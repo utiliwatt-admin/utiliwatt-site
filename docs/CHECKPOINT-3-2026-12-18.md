@@ -87,9 +87,9 @@
 - Step 5 uses the synthetic fixture. The real engine will come from Codex's API.
 - Lighthouse and axe audits, real-device tests, the Privacy Policy service names, and joint tests with Codex are still to do.
 
-## Package (split for the 7 MB upload limit; unzip all three into one folder)
+## Package (split for the 7 MB upload limit; unzip all four into one folder)
 
 - **part1:** the site without the hero PNGs and the city pages, plus `caps/hero-proof-browser.json`.
-- **part2:** Dot's Hero V2 PNG masters. They go in `assets/img/`.
+- **part2a + part2b:** Dot's Hero V2 PNG masters (desktop + tablet, then mobile). They go in `assets/img/`.
 - **part3:** the city pages, unchanged copies of pkg21. They go in `cities/`.
 - **Captures:** `v2-cp3-{phone-390,tablet-768,desktop-1440}-{first-screen,full}.jpg`.
