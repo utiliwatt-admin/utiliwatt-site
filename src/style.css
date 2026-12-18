@@ -540,3 +540,23 @@ input[aria-invalid=true]{border-color:var(--err)}
 .rail-c{display:none}
 @media(max-width:599px){#systems .rail-c{display:inline}}
 .br{scroll-margin-top:76px}
+/* cp9 section 03 how it works: heading and the two controls on one row, the drawing large across the section, then the
+   caption beside the three outage steps. The caption keeps one height for all four states (no jump). */
+#how-it-works .how{grid-template-areas:"h" "ctl" "dg" "cap"}
+#how-it-works .dg-ctl{gap:8px;margin-top:16px}
+#how-it-works .seg{margin-top:0;border-width:1px}
+#how-it-works .dg-box{margin:20px 0 0}
+#how-it-works .how-cap{margin-top:8px}
+#how-it-works .dg-cap{margin-top:0;font-size:16px;line-height:1.55}
+#how-it-works .how-cap .fine{margin-top:8px}
+#how-it-works .how-s{margin-top:14px;padding:14px 0 0 22px;border-top:1px solid var(--line);font-size:14.5px}
+@media(max-width:599px){#how-it-works .dg-box{margin:18px calc(-1*var(--gut) + 6px) 0}}
+@media(min-width:600px){#how-it-works .dg-ctl{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+ #how-it-works .how{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h ctl" "dg dg" "cap cap";column-gap:56px;align-items:end}
+ #how-it-works .dg-ctl{margin:0;align-self:end}
+ #how-it-works .dg-box{grid-area:dg;margin:24px auto 0;width:100%;max-width:860px;align-self:auto}
+ #how-it-works .how-cap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:56px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+ #how-it-works .dg-cap{grid-column:1;grid-row:1}
+ #how-it-works .how-cap .fine{grid-column:1;grid-row:2;margin-top:6px}
+ #how-it-works .how-s{grid-column:2;grid-row:1/span 2;margin:0;padding:0 0 0 22px;border-top:0;align-content:start}}
