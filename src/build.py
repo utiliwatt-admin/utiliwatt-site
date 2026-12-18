@@ -736,6 +736,9 @@ def guard(htm, label):
             assert not re.search(pat, vis), "credential claimed without a document (%s) in %s" % (k, label)
     if not CR.any_filled():
         assert "cr-reg" not in htm.split("</style>")[-1] and "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
+    for m in re.finditer(r"(?i)licens", re.sub(r"<[^>]+>", " ", htm)):   # GG Dec 18: only the independent installer may be called licensed
+        ctx = re.sub(r"<[^>]+>", " ", htm)[max(0, m.start() - 40):m.start()]
+        assert "independent" in ctx and "UtiliWatt" not in ctx, "GATE: 'licensed' must describe only the independent installing contractor: ..." + ctx
     assert "mask-image" in htm and "setInterval" not in htm and "autoplay" not in htm.lower(), "carousels: dissolving edges, user-controlled only: " + label
     if MODE == "production":
         assert "fixtures/" not in htm and "STAGING" not in htm, label

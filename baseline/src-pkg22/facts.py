@@ -108,7 +108,8 @@ def example_figures():
 # The Policy (s.4) shares data with installers, service providers and utilities; so the site never says "we don't share".
 PRIVACY_SHORT = "We never sell your information."
 PRIVACY_FAQ = ("We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, "
-               "for example with the licensed contractor who installs your system, or with your utility when we enroll you in a program.")
+               "for example with the independent licensed contractor who installs your system, or with your utility when we enroll you in a program.")
+# GG Dec 18: "licensed" may describe only the independent installing contractor, never UtiliWatt itself (no company license yet).
 
 # ---- Address lookup (owner #2/#5) ----------------------------------------------------------
 # Key-free provider (no sign-up, no billing). Typed address text is sent to it to fetch suggestions:
