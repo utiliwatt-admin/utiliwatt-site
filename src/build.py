@@ -354,11 +354,11 @@ def b05(made):
     keys = list(C.SEASONS)
     tabs = "".join(f'<button type="button" role="tab" id="st-{k}" aria-controls="sea-{k}" aria-selected="{"true" if k == keys[0] else "false"}" tabindex="{0 if k == keys[0] else -1}">{icon(SEASON_ICON[k])}<span>{v[0]}</span></button>'
                    for k, v in C.SEASONS.items())
-    panes = "".join(f'<div class="sea-p{" on" if k == keys[0] else ""}" id="sea-{k}" role="tabpanel" aria-labelledby="st-{k}" data-sea="{k}"><h3>{v[0]}<span class="now-t">This season</span></h3><p>{v[1]}</p></div>'
+    panes = "".join(f'<div class="sea-p{" on" if k == keys[0] else ""}" id="sea-{k}" role="tabpanel" aria-labelledby="st-{k}" data-sea="{k}"><span class="sea-i">{icon(SEASON_ICON[k])}</span><div><h3>{v[0]}<span class="now-t">This season</span></h3><p>{v[1]}</p></div></div>'
                     for k, v in C.SEASONS.items())
     return f"""<section class="blk alt" id="seasons" aria-labelledby="h-sea">
-<div class="wrap narrow">
- <h2 id="h-sea">Ready for every Massachusetts season.</h2>
+<div class="wrap sea-g">
+ <div class="sh"><h2 id="h-sea">Ready for every Massachusetts season.</h2></div>
  <div class="sea">
   <div class="tabs sea-t" role="tablist" aria-label="Seasons" data-fade>{tabs}</div>
   <div class="sea-f">{panes}</div>

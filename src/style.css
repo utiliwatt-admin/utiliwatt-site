@@ -560,3 +560,23 @@ input[aria-invalid=true]{border-color:var(--err)}
  #how-it-works .dg-cap{grid-column:1;grid-row:1}
  #how-it-works .how-cap .fine{grid-column:1;grid-row:2;margin-top:6px}
  #how-it-works .how-s{grid-column:2;grid-row:1/span 2;margin:0;padding:0 0 0 22px;border-top:0;align-content:start}}
+/* cp9 section 05 seasons: aligned to the page grid; one quiet frame with pill tabs and a season mark beside the text */
+#seasons .sea{margin-top:18px;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(9,40,62,.04)}
+#seasons .sea-t{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0;padding:6px;background:#fff;border-bottom:1px solid var(--line-2)}
+#seasons .sea-t button{min-height:40px;border:0;margin:0;border-radius:10px;font-size:14px;color:var(--ink-2);gap:7px}
+#seasons .sea-t button:hover{color:var(--navy);background:var(--mist)}
+#seasons .sea-t button[aria-selected=true]{background:var(--navy);color:#fff}
+#seasons .sea-t button[aria-selected=true] .ic{color:#fff;--ic-a:#8FD9A8}
+#seasons .sea-t .ic{width:17px;height:17px;color:var(--navy)}
+#seasons .sea-f{padding:20px 20px 22px}
+#seasons .sea-p{display:flex;gap:16px;align-items:flex-start}
+#seasons .sea-i .ic{width:48px;height:48px;padding:11px;border-radius:14px;background:var(--ok-bg);color:var(--navy)}
+#seasons .sea-p h3{font-size:18px}
+#seasons .sea-p p{margin-top:4px;font-size:15.5px;line-height:1.6}
+@media(max-width:479px){#seasons .sea-t button{font-size:13px;gap:5px;padding:0 2px}#seasons .sea-i{display:none}}
+@media(max-width:379px){#seasons .sea-t .ic{display:none}}
+@media(min-width:900px){
+ #seasons .sea-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:center}
+ #seasons .sea{margin:0}
+ #seasons .sea-f{padding:26px 28px 28px}
+ #seasons .sea-p p{font-size:16px}}
