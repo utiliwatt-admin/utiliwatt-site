@@ -438,7 +438,7 @@ def b09():
 <div class="wrap">
  <h2 id="h-inc">Massachusetts battery incentives.</h2>
  <p class="sub">These are separate programs, not a combined total.</p>
- {rail("programs", "Programs", "".join(cards), "pgs")}
+ {rail("programs", "Programs", "".join(cards), "pgs", fit=True)}
  <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither.{pend("Wording for GG check")}</p>
  <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
 </div></section>"""
