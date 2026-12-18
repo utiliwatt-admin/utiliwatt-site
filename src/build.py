@@ -132,7 +132,7 @@ def hero_picture():
     """Hero V6.2 Panorama: Dot's three WebP crops, byte for byte."""
     alt = IMAGES["hero"][1]
     out = ['<picture class="hero-img">']
-    for fmt, media in (("mobile", "(max-width: 599px)"), ("tablet", "(max-width: 1099px)")):
+    for fmt, media in (("mobile", "(max-width: 599px)"), ("tablet", "(max-width: 1279px)")):
         stem, w, h = HERO_FILES[fmt]
         out.append('<source media="%s" type="image/webp" srcset="assets/img/%s.webp" width="%d" height="%d">' % (media, stem, w, h))
     stem, w, h = HERO_FILES["desktop"]

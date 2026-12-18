@@ -484,9 +484,9 @@
   /* ------------------------------------------------------------------ start over (confirmed) */
   var dlg = $('#dlg-restart'), dlgFrom = null;
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-restart]')) { dlgFrom = document.activeElement; closeMenu(); dlg.hidden = false; dlg.querySelector('[data-dlg=no]').focus(); }
+    if (e.target.closest('[data-restart]')) { dlgFrom = document.activeElement; closeMenu(); openDlg(); }
     var d = e.target.closest('[data-dlg]'); if (!d) return;
-    dlg.hidden = true;
+    setDlg(false);
     if (d.dataset.dlg === 'yes') {
       try { sessionStorage.removeItem(KEY); } catch (x) {}
       S = fresh(); CONTACT = {}; idemKey = null; picked = null; save(); syncToggles();
@@ -494,10 +494,20 @@
       render(); $('#check').scrollIntoView(); $('#addr').focus(); say('Started over. Your answers were cleared.');
     } else if (dlgFrom) dlgFrom.focus();
   });
-  function closeDlg(restore) { if (dlg.hidden) return; dlg.hidden = true; if (restore && dlgFrom) dlgFrom.focus(); }
+  /* GG retest: the dialog closes on backdrop tap, Back/hash change, rotation and Escape, wherever focus is.
+     While it is open the page behind is inert, so focus cannot leave it. */
+  var dlgBg = $$('#hd, #menu, #main, .ft, .bbar');
+  function setDlg(open) { dlg.hidden = !open; dlgBg.forEach(function (n) { if (open) n.setAttribute('inert', ''); else n.removeAttribute('inert'); }); }
+  function openDlg() { setDlg(true); dlg.querySelector('[data-dlg=no]').focus(); }
+  function closeDlg(restore) { if (dlg.hidden) return; setDlg(false); if (restore && dlgFrom && document.contains(dlgFrom)) dlgFrom.focus(); }
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(true); });          // backdrop tap
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDlg(true); });  // Escape wherever focus is
+  window.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !dlg.hidden) { e.preventDefault(); closeDlg(true); } }, true);  // capture: Escape wherever focus is
+  document.addEventListener('focusin', function (e) { if (!dlg.hidden && !dlg.contains(e.target)) dlg.querySelector('[data-dlg=no]').focus(); });
   window.addEventListener('hashchange', function () { closeDlg(false); });
+  window.addEventListener('popstate', function () { closeDlg(false); }, true);                   // Back button
+  var dlgOri = window.matchMedia && matchMedia('(orientation: portrait)');
+  if (dlgOri) { if (dlgOri.addEventListener) dlgOri.addEventListener('change', function () { closeDlg(false); }); else if (dlgOri.addListener) dlgOri.addListener(function () { closeDlg(false); }); }
+  window.addEventListener('orientationchange', function () { closeDlg(false); });                // rotation
   window.addEventListener('pageshow', function (e) { if (e.persisted) { closeDlg(false); closeMenu(false); } });  // bfcache restore
   dlg.addEventListener('keydown', function (e) {
     if (e.key === 'Tab') { var b = $$('button', dlg); var i = b.indexOf(document.activeElement); if (e.shiftKey && i === 0) { e.preventDefault(); b[b.length - 1].focus(); } else if (!e.shiftKey && i === b.length - 1) { e.preventDefault(); b[0].focus(); } }

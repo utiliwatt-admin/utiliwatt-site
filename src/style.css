@@ -239,6 +239,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 /* dialog */
 .dlg{position:fixed;inset:0;z-index:60;background:rgba(9,40,62,.55);display:grid;place-items:center;padding:20px}
 .dlg[hidden]{display:none}
+.dlg{cursor:pointer}.dlg-in{cursor:auto}
 .dlg-in{background:#fff;border-radius:var(--r);padding:24px;max-width:420px;width:100%}
 .dlg-in p{margin-top:8px;color:var(--ink-2)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -429,32 +430,46 @@ input[aria-invalid=true]{border-color:var(--err)}
 .ft-s li{padding:6px 0}
 @media(min-width:900px){.ft-g{grid-template-columns:auto 1fr auto;align-items:start}.ft-l{justify-content:center}}
 
-/* ---------------- Hero V6.2 Panorama ---------------- */
-/* V6.2 Panorama + the live treatment: soft white fade on the left, the full text block over it (Drayton, Dec 18) */
-.hero{background:#fff;color:var(--navy);--ih:144.95vw}
-
-@media(min-width:600px) and (max-width:899px){.hero{--ih:55.32vw}}
-/* phone: the scene shows in a square frame (sky trimmed from the top), house, family and battery whole; keeps the CTA in the first screen */
-@media(max-width:599px){.hero{--ih:100vw}.hero .wz{margin-top:calc(var(--ih)*-.4)}.hero-img img{aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 72%}}
+/* ---------------- Hero V6.2 Panorama (Drayton review, Dec 18) ----------------
+   The approved art at its own proportions (desktop 1962x801, tablet 1448x801, mobile 941x1364): the hero image is never
+   stretched or re-cropped taller. A light haze only on the left; the live headline, subline, address field and buttons sit
+   over the image. No card around the form on desktop. */
+.hero{background:#fff;color:var(--navy);--ar:1.4495;--hh:calc(100vw * var(--ar))}
+@media(min-width:600px){.hero{--ar:.55318}}
+@media(min-width:1280px){.hero{--ar:.40826}}
+.hero::after{display:none}
+.hero-img{position:absolute;top:0;left:0;right:0;bottom:auto;height:var(--hh);z-index:-1;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-img::after{content:"";display:block!important;position:absolute;inset:0;height:auto;z-index:1}
 .hero h1{color:var(--navy)}.hero .h1-g{color:var(--green)}
-.lead{color:var(--ink-2);text-shadow:none}
-.hero-img::after{display:none}
-.hero::after{background:linear-gradient(170deg,#fff 0,rgba(255,255,255,.94) calc(var(--ih)*.22),rgba(255,255,255,.6) calc(var(--ih)*.32),rgba(255,255,255,0) calc(var(--ih)*.42))}
+.hero .lead{color:var(--ink);text-shadow:none}
 .hero>.wrap:last-of-type{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
 .benefits{color:var(--ink-2)}.benefits li{color:var(--ink-2)}.benefits strong{color:var(--navy)}.benefits .ic{color:var(--green)}
+.hero-meta{color:var(--ink)}.hero-meta a:last-child{white-space:nowrap}
 .wz{box-shadow:0 10px 32px rgba(9,40,62,.16);border:1px solid var(--line)}
 @media(min-width:900px){
- .hero::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.95) 26%,rgba(255,255,255,.7) 38%,rgba(255,255,255,.25) 50%,rgba(255,255,255,0) 60%)}
- .hero-img img{object-position:100% 50%}}
-
-.hero-meta a:last-child{white-space:nowrap}
-/* phone + tablet: the text block sits on white, the scene follows with a soft white fade at its top, the form starts below the battery */
+ .hero{min-height:0}
+ .hero-img::after{background:linear-gradient(90deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.76) 36%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.2) 54%,rgba(255,255,255,0) 61%)}
+ .hero-in{min-height:var(--hh);align-content:center;padding-top:28px;padding-bottom:28px;gap:16px;grid-template-columns:minmax(0,640px)}
+ .hero h1{max-width:none;font-size:clamp(44px,4.3vw,64px)}.hero .lead{max-width:27em;text-wrap:balance}
+ .hero .wz{max-width:520px}
+ .hero .wz{background:transparent;box-shadow:none;border:0;padding:0;margin-top:4px}
+ .hero .wz .hint,.hero .wz small{color:var(--ink)}
+ /* past the first step the planner needs room: it gets its card back and the hero grows below the image */
+ .hero .wz:has(.wz-top:not([hidden])){background:#fff;padding:28px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(9,40,62,.16)}
+}
+@media(min-width:900px) and (max-width:1279px){.hero h1{font-size:clamp(40px,4.6vw,54px)}.hero .lead{font-size:18px}}
+/* phone + tablet: the image at its own proportions, the headline and subline over its top, the form below the battery */
 @media(max-width:899px){
  .hero{display:flex;flex-direction:column}
- .hero::after{display:none}
  .hero-in{display:contents}
- .hero-copy{order:1;min-height:0;padding:20px var(--gut) 0;position:relative;z-index:2}
- .hero-img{order:2;position:relative;z-index:0;margin-top:-28px}
- .hero-img::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,#fff 0,rgba(255,255,255,.85) 22%,rgba(255,255,255,0) 100%);z-index:1}
- .wz{order:3;position:relative;z-index:2;margin:calc(var(--ih)*-.36) var(--gut) 0}
- .hero>.wrap:last-of-type{order:4}}
+ .hero-img{order:1;position:relative;height:auto;z-index:0}
+ .hero-img img{height:auto}
+ .hero-copy{position:absolute;top:0;left:0;right:0;min-height:0;padding:18px var(--gut) 0;z-index:2}
+ .wz{order:2;position:relative;z-index:2;margin:calc(var(--hh) * -.27) var(--gut) 0}
+ .hero>.wrap:last-of-type{order:3}}
+@media(max-width:599px){.hero-img::after{background:linear-gradient(180deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.72) 30%,rgba(255,255,255,.35) 40%,rgba(255,255,255,0) 48%)}}
+@media(min-width:600px) and (max-width:899px){
+ .hero-img::after{background:linear-gradient(90deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.74) 38%,rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 62%)}
+ .hero-copy{right:auto;max-width:60%}
+ .wz{margin-top:calc(var(--hh) * -.22)}}

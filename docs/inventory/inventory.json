@@ -218,7 +218,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1082,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -231,7 +231,7 @@
       "notes": []
      },
      "390": {
-      "height": 1035,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -244,7 +244,7 @@
       "notes": []
      },
      "768": {
-      "height": 902,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -257,33 +257,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 751,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -1773,11 +1773,11 @@
      ],
      [
       "li",
-      "Newton Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Dover Eversource"
      ],
      [
       "li",
@@ -1789,27 +1789,11 @@
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Lexington Eversource"
-     ],
-     [
-      "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
-     ],
-     [
-      "li",
-      "Foxborough National Grid"
-     ],
-     [
-      "a",
-      "Foxborough National Grid"
+      "Bridgewater National Grid"
      ],
      [
       "li",
@@ -1821,11 +1805,11 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Lexington Eversource"
      ],
      [
       "li",
@@ -1837,27 +1821,27 @@
      ],
      [
       "li",
+      "Newton Eversource"
+     ],
+     [
+      "a",
+      "Newton Eversource"
+     ],
+     [
+      "li",
+      "Foxborough National Grid"
+     ],
+     [
+      "a",
+      "Foxborough National Grid"
+     ],
+     [
+      "li",
       "Plainville National Grid"
      ],
      [
       "a",
       "Plainville National Grid"
-     ],
-     [
-      "li",
-      "Dover Eversource"
-     ],
-     [
-      "a",
-      "Dover Eversource"
-     ],
-     [
-      "li",
-      "Medford National Grid"
-     ],
-     [
-      "a",
-      "Medford National Grid"
      ],
      [
       "li",
@@ -1869,11 +1853,11 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Medford National Grid"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Medford National Grid"
      ],
      [
       "li",
@@ -1890,6 +1874,22 @@
      [
       "a",
       "Lynn National Grid"
+     ],
+     [
+      "li",
+      "Weston Eversource"
+     ],
+     [
+      "a",
+      "Weston Eversource"
+     ],
+     [
+      "li",
+      "Needham Eversource"
+     ],
+     [
+      "a",
+      "Needham Eversource"
      ],
      [
       "button",
@@ -2604,11 +2604,11 @@
    }
   ],
   "totals": {
-   "360": 10569,
-   "390": 10299,
-   "768": 8813,
-   "1024": 8388,
-   "1440": 7881
+   "360": 10539,
+   "390": 10306,
+   "768": 8686,
+   "1024": 8348,
+   "1440": 7835
   }
  },
  {
@@ -2830,7 +2830,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1123,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -2843,7 +2843,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -2856,7 +2856,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -2869,33 +2869,33 @@
       "notes": []
      },
      "1024": {
-      "height": 804,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -3567,14 +3567,6 @@
      ],
      [
       "li",
-      "Cohasset National Grid"
-     ],
-     [
-      "a",
-      "Cohasset National Grid"
-     ],
-     [
-      "li",
       "Plainville National Grid"
      ],
      [
@@ -3588,6 +3580,14 @@
      [
       "a",
       "Foxborough National Grid"
+     ],
+     [
+      "li",
+      "Cohasset National Grid"
+     ],
+     [
+      "a",
+      "Cohasset National Grid"
      ],
      [
       "p",
@@ -4306,11 +4306,11 @@
    }
   ],
   "totals": {
-   "360": 7604,
-   "390": 7325,
-   "768": 6193,
-   "1024": 5766,
-   "1440": 5676
+   "360": 7533,
+   "390": 7290,
+   "768": 6016,
+   "1024": 5666,
+   "1440": 5556
   }
  },
  {
@@ -4532,7 +4532,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1123,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -4545,7 +4545,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -4558,7 +4558,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -4571,33 +4571,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -5245,19 +5245,19 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "li",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "li",
@@ -5984,11 +5984,11 @@
    }
   ],
   "totals": {
-   "360": 7192,
-   "390": 6937,
-   "768": 5974,
-   "1024": 5497,
-   "1440": 5466
+   "360": 7121,
+   "390": 6902,
+   "768": 5797,
+   "1024": 5456,
+   "1440": 5346
   }
  },
  {
@@ -6210,7 +6210,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1055,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -6223,7 +6223,7 @@
       "notes": []
      },
      "390": {
-      "height": 1035,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -6236,7 +6236,7 @@
       "notes": []
      },
      "768": {
-      "height": 902,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -6249,33 +6249,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 751,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -6923,6 +6923,14 @@
      ],
      [
       "li",
+      "Weston Eversource"
+     ],
+     [
+      "a",
+      "Weston Eversource"
+     ],
+     [
+      "li",
       "Foxborough National Grid"
      ],
      [
@@ -6936,14 +6944,6 @@
      [
       "a",
       "Needham Eversource"
-     ],
-     [
-      "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
      ],
      [
       "p",
@@ -7662,11 +7662,11 @@
    }
   ],
   "totals": {
-   "360": 7097,
-   "390": 6818,
-   "768": 5923,
-   "1024": 5497,
-   "1440": 5392
+   "360": 7094,
+   "390": 6825,
+   "768": 5797,
+   "1024": 5456,
+   "1440": 5346
   }
  },
  {
@@ -7888,7 +7888,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1123,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -7901,7 +7901,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -7914,7 +7914,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -7927,33 +7927,33 @@
       "notes": []
      },
      "1024": {
-      "height": 804,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -8617,19 +8617,19 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "p",
@@ -9348,11 +9348,11 @@
    }
   ],
   "totals": {
-   "360": 7244,
-   "390": 6989,
-   "768": 5974,
-   "1024": 5556,
-   "1440": 5466
+   "360": 7173,
+   "390": 6954,
+   "768": 5797,
+   "1024": 5456,
+   "1440": 5346
   }
  },
  {
@@ -9574,7 +9574,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1123,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -9587,7 +9587,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -9600,7 +9600,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -9613,33 +9613,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -10287,19 +10287,19 @@
      ],
      [
       "li",
-      "Winchester Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Winchester Eversource"
+      "Weston Eversource"
      ],
      [
       "li",
-      "Weston Eversource"
+      "Winchester Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Winchester Eversource"
      ],
      [
       "li",
@@ -11026,11 +11026,11 @@
    }
   ],
   "totals": {
-   "360": 7192,
-   "390": 6943,
-   "768": 6000,
-   "1024": 5524,
-   "1440": 5494
+   "360": 7121,
+   "390": 6908,
+   "768": 5823,
+   "1024": 5484,
+   "1440": 5374
   }
  },
  {
@@ -11252,7 +11252,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1055,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -11265,7 +11265,7 @@
       "notes": []
      },
      "390": {
-      "height": 1035,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -11278,7 +11278,7 @@
       "notes": []
      },
      "768": {
-      "height": 902,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -11291,33 +11291,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 751,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -12720,11 +12720,11 @@
    }
   ],
   "totals": {
-   "360": 7506,
-   "390": 7222,
-   "768": 6169,
-   "1024": 5734,
-   "1440": 5630
+   "360": 7503,
+   "390": 7230,
+   "768": 6042,
+   "1024": 5694,
+   "1440": 5583
   }
  },
  {
@@ -12946,7 +12946,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1055,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -12959,7 +12959,7 @@
       "notes": []
      },
      "390": {
-      "height": 1035,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -12972,7 +12972,7 @@
       "notes": []
      },
      "768": {
-      "height": 902,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -12985,33 +12985,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -13675,19 +13675,19 @@
      ],
      [
       "li",
-      "Medford National Grid"
+      "Lynn National Grid"
      ],
      [
       "a",
-      "Medford National Grid"
+      "Lynn National Grid"
      ],
      [
       "li",
-      "Lynn National Grid"
+      "Medford National Grid"
      ],
      [
       "a",
-      "Lynn National Grid"
+      "Medford National Grid"
      ],
      [
       "li",
@@ -14414,11 +14414,11 @@
    }
   ],
   "totals": {
-   "360": 7480,
-   "390": 7199,
-   "768": 6169,
-   "1024": 5734,
-   "1440": 5703
+   "360": 7477,
+   "390": 7207,
+   "768": 6042,
+   "1024": 5694,
+   "1440": 5583
   }
  },
  {
@@ -14640,7 +14640,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1096,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -14653,7 +14653,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -14666,7 +14666,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -14679,33 +14679,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -15369,14 +15369,6 @@
      ],
      [
       "li",
-      "Malden National Grid"
-     ],
-     [
-      "a",
-      "Malden National Grid"
-     ],
-     [
-      "li",
       "Winchester Eversource"
      ],
      [
@@ -15390,6 +15382,14 @@
      [
       "a",
       "Lexington Eversource"
+     ],
+     [
+      "li",
+      "Malden National Grid"
+     ],
+     [
+      "a",
+      "Malden National Grid"
      ],
      [
       "p",
@@ -16108,11 +16108,11 @@
    }
   ],
   "totals": {
-   "360": 7521,
-   "390": 7295,
-   "768": 6220,
-   "1024": 5734,
-   "1440": 5703
+   "360": 7477,
+   "390": 7260,
+   "768": 6042,
+   "1024": 5694,
+   "1440": 5583
   }
  },
  {
@@ -16334,7 +16334,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1123,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -16347,7 +16347,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -16360,7 +16360,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -16373,33 +16373,33 @@
       "notes": []
      },
      "1024": {
-      "height": 804,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -17794,11 +17794,11 @@
    }
   ],
   "totals": {
-   "360": 7297,
-   "390": 7068,
-   "768": 6000,
-   "1024": 5584,
-   "1440": 5494
+   "360": 7225,
+   "390": 7033,
+   "768": 5823,
+   "1024": 5484,
+   "1440": 5374
   }
  },
  {
@@ -18020,7 +18020,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1123,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -18033,7 +18033,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -18046,7 +18046,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -18059,33 +18059,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -18741,14 +18741,6 @@
      ],
      [
       "li",
-      "Newton Eversource"
-     ],
-     [
-      "a",
-      "Newton Eversource"
-     ],
-     [
-      "li",
       "Dover Eversource"
      ],
      [
@@ -18762,6 +18754,14 @@
      [
       "a",
       "Weston Eversource"
+     ],
+     [
+      "li",
+      "Newton Eversource"
+     ],
+     [
+      "a",
+      "Newton Eversource"
      ],
      [
       "p",
@@ -19480,11 +19480,11 @@
    }
   ],
   "totals": {
-   "360": 7248,
-   "390": 6974,
-   "768": 5974,
-   "1024": 5497,
-   "1440": 5466
+   "360": 7177,
+   "390": 6938,
+   "768": 5797,
+   "1024": 5456,
+   "1440": 5346
   }
  },
  {
@@ -19706,7 +19706,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1096,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -19719,7 +19719,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -19732,7 +19732,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -19745,33 +19745,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -20427,14 +20427,6 @@
      ],
      [
       "li",
-      "Lexington Eversource"
-     ],
-     [
-      "a",
-      "Lexington Eversource"
-     ],
-     [
-      "li",
       "Needham Eversource"
      ],
      [
@@ -20448,6 +20440,14 @@
      [
       "a",
       "Weston Eversource"
+     ],
+     [
+      "li",
+      "Lexington Eversource"
+     ],
+     [
+      "a",
+      "Lexington Eversource"
      ],
      [
       "p",
@@ -21166,11 +21166,11 @@
    }
   ],
   "totals": {
-   "360": 7195,
-   "390": 6974,
-   "768": 5974,
-   "1024": 5497,
-   "1440": 5466
+   "360": 7151,
+   "390": 6938,
+   "768": 5797,
+   "1024": 5456,
+   "1440": 5346
   }
  },
  {
@@ -21392,7 +21392,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1096,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -21405,7 +21405,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -21418,7 +21418,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -21431,33 +21431,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -22133,19 +22133,19 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Foxborough National Grid"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Foxborough National Grid"
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -22864,11 +22864,11 @@
    }
   ],
   "totals": {
-   "360": 7446,
-   "390": 7194,
-   "768": 6141,
-   "1024": 5651,
-   "1440": 5620
+   "360": 7401,
+   "390": 7158,
+   "768": 5963,
+   "1024": 5610,
+   "1440": 5500
   }
  },
  {
@@ -23090,7 +23090,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1096,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -23103,7 +23103,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -23116,7 +23116,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -23129,33 +23129,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -23811,19 +23811,19 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "li",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "p",
@@ -24542,11 +24542,11 @@
    }
   ],
   "totals": {
-   "360": 7217,
-   "390": 6943,
-   "768": 5974,
-   "1024": 5497,
-   "1440": 5466
+   "360": 7173,
+   "390": 6908,
+   "768": 5797,
+   "1024": 5456,
+   "1440": 5346
   }
  },
  {
@@ -24768,7 +24768,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1123,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -24781,7 +24781,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -24794,7 +24794,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -24807,33 +24807,33 @@
       "notes": []
      },
      "1024": {
-      "height": 804,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -25489,6 +25489,14 @@
      ],
      [
       "li",
+      "Lexington Eversource"
+     ],
+     [
+      "a",
+      "Lexington Eversource"
+     ],
+     [
+      "li",
       "Medford National Grid"
      ],
      [
@@ -25502,14 +25510,6 @@
      [
       "a",
       "Malden National Grid"
-     ],
-     [
-      "li",
-      "Lexington Eversource"
-     ],
-     [
-      "a",
-      "Lexington Eversource"
      ],
      [
       "p",
@@ -26228,11 +26228,11 @@
    }
   ],
   "totals": {
-   "360": 7248,
-   "390": 6974,
-   "768": 5974,
-   "1024": 5556,
-   "1440": 5466
+   "360": 7177,
+   "390": 6938,
+   "768": 5797,
+   "1024": 5456,
+   "1440": 5346
   }
  },
  {
@@ -26454,7 +26454,7 @@
     ],
     "widths": {
      "360": {
-      "height": 1123,
+      "height": 1052,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -26467,7 +26467,7 @@
       "notes": []
      },
      "390": {
-      "height": 1078,
+      "height": 1043,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -26480,7 +26480,7 @@
       "notes": []
      },
      "768": {
-      "height": 953,
+      "height": 775,
       "pattern": "static",
       "rails": [],
       "gapL": 0,
@@ -26493,33 +26493,33 @@
       "notes": []
      },
      "1024": {
-      "height": 744,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 452,
+      "gapR": 352,
       "side": [
        0,
        0
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 824,
+      "height": 704,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 668,
+      "gapR": 568,
       "side": [
        100,
        100
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
+       "form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -27922,11 +27922,11 @@
    }
   ],
   "totals": {
-   "360": 7574,
-   "390": 7295,
-   "768": 6220,
-   "1024": 5734,
-   "1440": 5703
+   "360": 7503,
+   "390": 7260,
+   "768": 6042,
+   "1024": 5694,
+   "1440": 5583
   }
  }
 ]

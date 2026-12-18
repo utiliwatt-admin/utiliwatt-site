@@ -7,22 +7,22 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 | Page | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| index.html | 10569 | 10299 | 8813 | 8388 | 7881 |
-| cities/bridgewater.html | 7604 | 7325 | 6193 | 5766 | 5676 |
-| cities/cohasset.html | 7192 | 6937 | 5974 | 5497 | 5466 |
-| cities/dover.html | 7097 | 6818 | 5923 | 5497 | 5392 |
-| cities/foxborough.html | 7244 | 6989 | 5974 | 5556 | 5466 |
-| cities/lexington.html | 7192 | 6943 | 6000 | 5524 | 5494 |
-| cities/lynn.html | 7506 | 7222 | 6169 | 5734 | 5630 |
-| cities/malden.html | 7480 | 7199 | 6169 | 5734 | 5703 |
-| cities/medford.html | 7521 | 7295 | 6220 | 5734 | 5703 |
-| cities/nantucket.html | 7297 | 7068 | 6000 | 5584 | 5494 |
-| cities/needham.html | 7248 | 6974 | 5974 | 5497 | 5466 |
-| cities/newton.html | 7195 | 6974 | 5974 | 5497 | 5466 |
-| cities/plainville.html | 7446 | 7194 | 6141 | 5651 | 5620 |
-| cities/weston.html | 7217 | 6943 | 5974 | 5497 | 5466 |
-| cities/winchester.html | 7248 | 6974 | 5974 | 5556 | 5466 |
-| cities/worcester.html | 7574 | 7295 | 6220 | 5734 | 5703 |
+| index.html | 10539 | 10306 | 8686 | 8348 | 7835 |
+| cities/bridgewater.html | 7533 | 7290 | 6016 | 5666 | 5556 |
+| cities/cohasset.html | 7121 | 6902 | 5797 | 5456 | 5346 |
+| cities/dover.html | 7094 | 6825 | 5797 | 5456 | 5346 |
+| cities/foxborough.html | 7173 | 6954 | 5797 | 5456 | 5346 |
+| cities/lexington.html | 7121 | 6908 | 5823 | 5484 | 5374 |
+| cities/lynn.html | 7503 | 7230 | 6042 | 5694 | 5583 |
+| cities/malden.html | 7477 | 7207 | 6042 | 5694 | 5583 |
+| cities/medford.html | 7477 | 7260 | 6042 | 5694 | 5583 |
+| cities/nantucket.html | 7225 | 7033 | 5823 | 5484 | 5374 |
+| cities/needham.html | 7177 | 6938 | 5797 | 5456 | 5346 |
+| cities/newton.html | 7151 | 6938 | 5797 | 5456 | 5346 |
+| cities/plainville.html | 7401 | 7158 | 5963 | 5610 | 5500 |
+| cities/weston.html | 7173 | 6908 | 5797 | 5456 | 5346 |
+| cities/winchester.html | 7177 | 6938 | 5797 | 5456 | 5346 |
+| cities/worcester.html | 7503 | 7260 | 6042 | 5694 | 5583 |
 
 ## Spacing audit
 
@@ -31,8 +31,8 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 Justified exceptions (same on every page):
 
-- top-hero · 1024px: form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)
-- top-hero · 1440px: form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)
+- top-hero · 1024px: form column on the left by design: the right 352px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)
+- top-hero · 1440px: form column on the left by design: the right 568px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)
 
 ## Home page, section by section
 
@@ -66,7 +66,7 @@ Content (15 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 1082 | 1035 | 902 | 744 | 751 |
+| Height | 1052 | 1043 | 775 | 704 | 704 |
 
 Content (19 items):
 
@@ -377,36 +377,36 @@ Content (18 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
-- `li` Newton Eversource
-- `a` Newton Eversource
-- `li` Winchester Eversource
-- `a` Winchester Eversource
-- `li` Lexington Eversource
-- `a` Lexington Eversource
-- `li` Weston Eversource
-- `a` Weston Eversource
-- `li` Foxborough National Grid
-- `a` Foxborough National Grid
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
-- `li` Malden National Grid
-- `a` Malden National Grid
-- `li` Plainville National Grid
-- `a` Plainville National Grid
 - `li` Dover Eversource
 - `a` Dover Eversource
-- `li` Medford National Grid
-- `a` Medford National Grid
+- `li` Winchester Eversource
+- `a` Winchester Eversource
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
+- `li` Worcester National Grid
+- `a` Worcester National Grid
+- `li` Lexington Eversource
+- `a` Lexington Eversource
+- `li` Malden National Grid
+- `a` Malden National Grid
+- `li` Newton Eversource
+- `a` Newton Eversource
+- `li` Foxborough National Grid
+- `a` Foxborough National Grid
+- `li` Plainville National Grid
+- `a` Plainville National Grid
 - `li` Cohasset National Grid
 - `a` Cohasset National Grid
-- `li` Needham Eversource
-- `a` Needham Eversource
+- `li` Medford National Grid
+- `a` Medford National Grid
 - `li` Nantucket National Grid
 - `a` Nantucket National Grid
 - `li` Lynn National Grid
 - `a` Lynn National Grid
+- `li` Weston Eversource
+- `a` Weston Eversource
+- `li` Needham Eversource
+- `a` Needham Eversource
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
