@@ -1,0 +1,1904 @@
+{
+ "label": "pkg21",
+ "pages": {
+  "404.html": {
+   "meta": {
+    "title": "Page not found \u2014 UtiliWatt",
+    "desc": "This page isn't here. Check your address, call (781) 375-1507, or go back to the UtiliWatt home page.",
+    "canonical": "https://utiliwatt.com/404.html",
+    "robots": "noindex",
+    "og": {
+     "og:type": "website",
+     "og:title": "Page not found \u2014 UtiliWatt",
+     "og:description": "This page isn't here. Check your address, call (781) 375-1507, or go back to the UtiliWatt home page.",
+     "og:url": "https://utiliwatt.com/404.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [],
+    "h1": [
+     "This page isn't here."
+    ],
+    "h2": [
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [],
+    "addressInputs": 0,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 1411,
+    "screens": 1.67,
+    "screens_ceil": 2
+   },
+   "h_360x800": {
+    "px": 1435,
+    "screens": 1.79,
+    "screens_ceil": 2
+   },
+   "h_412x915": {
+    "px": 1365,
+    "screens": 1.49,
+    "screens_ceil": 2
+   },
+   "h_1440x900": {
+    "px": 1180
+   }
+  },
+  "cities/bridgewater.html": {
+   "meta": {
+    "title": "Home Battery Backup in Bridgewater, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Bridgewater homes. ConnectedSolutions+: Up to $7,500 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/bridgewater.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Bridgewater, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Bridgewater homes. ConnectedSolutions+: Up to $7,500 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/bridgewater.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Bridgewater."
+    ],
+    "h2": [
+     "Up to $7,500 + $300/kW",
+     "What matters in Bridgewater.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 5177,
+    "screens": 6.13,
+    "screens_ceil": 7
+   },
+   "h_360x800": {
+    "px": 5355,
+    "screens": 6.69,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 5064,
+    "screens": 5.53,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3721
+   }
+  },
+  "cities/cohasset.html": {
+   "meta": {
+    "title": "Home Battery Backup in Cohasset, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Cohasset homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/cohasset.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Cohasset, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Cohasset homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/cohasset.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Cohasset."
+    ],
+    "h2": [
+     "$275/kW per summer",
+     "What matters in Cohasset.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4971,
+    "screens": 5.89,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5071,
+    "screens": 6.34,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4930,
+    "screens": 5.39,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3672
+   }
+  },
+  "cities/dover.html": {
+   "meta": {
+    "title": "Home Battery Backup in Dover, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Dover homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/dover.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Dover, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Dover homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/dover.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Dover."
+    ],
+    "h2": [
+     "$275/kW per summer",
+     "What matters in Dover.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4971,
+    "screens": 5.89,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5052,
+    "screens": 6.32,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4904,
+    "screens": 5.36,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3672
+   }
+  },
+  "cities/foxborough.html": {
+   "meta": {
+    "title": "Home Battery Backup in Foxborough, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Foxborough homes. ConnectedSolutions+: Performance payments, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/foxborough.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Foxborough, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Foxborough homes. ConnectedSolutions+: Performance payments, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/foxborough.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Foxborough."
+    ],
+    "h2": [
+     "Performance payments",
+     "What matters in Foxborough.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4955,
+    "screens": 5.87,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5133,
+    "screens": 6.42,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4888,
+    "screens": 5.34,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3672
+   }
+  },
+  "cities/lexington.html": {
+   "meta": {
+    "title": "Home Battery Backup in Lexington, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Lexington homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/lexington.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Lexington, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Lexington homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/lexington.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Lexington."
+    ],
+    "h2": [
+     "$275/kW per summer",
+     "What matters in Lexington.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4971,
+    "screens": 5.89,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5100,
+    "screens": 6.38,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4930,
+    "screens": 5.39,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3698
+   }
+  },
+  "cities/lynn.html": {
+   "meta": {
+    "title": "Home Battery Backup in Lynn, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Lynn homes. ConnectedSolutions+: Up to $5,000 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/lynn.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Lynn, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Lynn homes. ConnectedSolutions+: Up to $5,000 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/lynn.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Lynn."
+    ],
+    "h2": [
+     "Up to $5,000 + $300/kW",
+     "What matters in Lynn.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4955,
+    "screens": 5.87,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5126,
+    "screens": 6.41,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4915,
+    "screens": 5.37,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3698
+   }
+  },
+  "cities/malden.html": {
+   "meta": {
+    "title": "Home Battery Backup in Malden, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Malden homes. ConnectedSolutions+: Up to $5,000 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/malden.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Malden, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Malden homes. ConnectedSolutions+: Up to $5,000 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/malden.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Malden."
+    ],
+    "h2": [
+     "Up to $5,000 + $300/kW",
+     "What matters in Malden.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 5129,
+    "screens": 6.08,
+    "screens_ceil": 7
+   },
+   "h_360x800": {
+    "px": 5326,
+    "screens": 6.66,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 5064,
+    "screens": 5.53,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3721
+   }
+  },
+  "cities/medford.html": {
+   "meta": {
+    "title": "Home Battery Backup in Medford, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Medford homes. ConnectedSolutions+: Up to $7,500 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/medford.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Medford, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Medford homes. ConnectedSolutions+: Up to $7,500 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/medford.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Medford."
+    ],
+    "h2": [
+     "Up to $7,500 + $300/kW",
+     "What matters in Medford.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4978,
+    "screens": 5.9,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5130,
+    "screens": 6.41,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4937,
+    "screens": 5.4,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3721
+   }
+  },
+  "cities/nantucket.html": {
+   "meta": {
+    "title": "Home Battery Backup in Nantucket, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Nantucket homes. ConnectedSolutions+: Performance payments, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/nantucket.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Nantucket, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Nantucket homes. ConnectedSolutions+: Performance payments, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/nantucket.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Nantucket."
+    ],
+    "h2": [
+     "Performance payments",
+     "What matters in Nantucket.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 5049,
+    "screens": 5.98,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5280,
+    "screens": 6.6,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4982,
+    "screens": 5.44,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3745
+   }
+  },
+  "cities/needham.html": {
+   "meta": {
+    "title": "Home Battery Backup in Needham, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Needham homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/needham.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Needham, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Needham homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/needham.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Needham."
+    ],
+    "h2": [
+     "$275/kW per summer",
+     "What matters in Needham.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4993,
+    "screens": 5.92,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5074,
+    "screens": 6.34,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4927,
+    "screens": 5.38,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3694
+   }
+  },
+  "cities/newton.html": {
+   "meta": {
+    "title": "Home Battery Backup in Newton, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Newton homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/newton.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Newton, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Newton homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/newton.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Newton."
+    ],
+    "h2": [
+     "$275/kW per summer",
+     "What matters in Newton.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 5019,
+    "screens": 5.95,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5100,
+    "screens": 6.38,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4953,
+    "screens": 5.41,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3721
+   }
+  },
+  "cities/plainville.html": {
+   "meta": {
+    "title": "Home Battery Backup in Plainville, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Plainville homes. ConnectedSolutions+: Up to $5,000 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/plainville.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Plainville, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Plainville homes. ConnectedSolutions+: Up to $5,000 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/plainville.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Plainville."
+    ],
+    "h2": [
+     "Up to $5,000 + $300/kW",
+     "What matters in Plainville.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 5080,
+    "screens": 6.02,
+    "screens_ceil": 7
+   },
+   "h_360x800": {
+    "px": 5255,
+    "screens": 6.57,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 5015,
+    "screens": 5.48,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3672
+   }
+  },
+  "cities/weston.html": {
+   "meta": {
+    "title": "Home Battery Backup in Weston, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Weston homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/weston.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Weston, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Weston homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/weston.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Weston."
+    ],
+    "h2": [
+     "$275/kW per summer",
+     "What matters in Weston.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4997,
+    "screens": 5.92,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5123,
+    "screens": 6.4,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4930,
+    "screens": 5.39,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3698
+   }
+  },
+  "cities/winchester.html": {
+   "meta": {
+    "title": "Home Battery Backup in Winchester, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Winchester homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/winchester.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Winchester, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Winchester homes. ConnectedSolutions: $275/kW per summer, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/winchester.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Winchester."
+    ],
+    "h2": [
+     "$275/kW per summer",
+     "What matters in Winchester.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4971,
+    "screens": 5.89,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5081,
+    "screens": 6.35,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4930,
+    "screens": 5.39,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3672
+   }
+  },
+  "cities/worcester.html": {
+   "meta": {
+    "title": "Home Battery Backup in Worcester, MA \u2014 UtiliWatt",
+    "desc": "Home battery backup for Worcester homes. ConnectedSolutions+: Up to $5,000 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/cities/worcester.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Home Battery Backup in Worcester, MA \u2014 UtiliWatt",
+     "og:description": "Home battery backup for Worcester homes. ConnectedSolutions+: Up to $5,000 + $300/kW, subject to verification for your address. Call (781) 375-1507.",
+     "og:url": "https://utiliwatt.com/cities/worcester.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [
+     "Service",
+     "BreadcrumbList"
+    ],
+    "h1": [
+     "Home battery backup in Worcester."
+    ],
+    "h2": [
+     "Up to $5,000 + $300/kW",
+     "What matters in Worcester.",
+     "Straight answers.",
+     "Talk to a local team.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "cityForm",
+      "cls": "cap",
+      "action": "../index.html#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 4981,
+    "screens": 5.9,
+    "screens_ceil": 6
+   },
+   "h_360x800": {
+    "px": 5137,
+    "screens": 6.42,
+    "screens_ceil": 7
+   },
+   "h_412x915": {
+    "px": 4915,
+    "screens": 5.37,
+    "screens_ceil": 6
+   },
+   "h_1440x900": {
+    "px": 3698
+   }
+  },
+  "demo/smart-form.html": {
+   "meta": {
+    "title": "Smart form demo (test page) \u2014 UtiliWatt",
+    "desc": "Internal test page.",
+    "canonical": "https://utiliwatt.com/demo/smart-form.html",
+    "robots": "noindex,nofollow",
+    "og": {
+     "og:type": "website",
+     "og:title": "Smart form demo (test page) \u2014 UtiliWatt",
+     "og:description": "Internal test page.",
+     "og:url": "https://utiliwatt.com/demo/smart-form.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [],
+    "h1": [
+     "See your three battery options."
+    ],
+    "h2": [
+     "Tell us a little about your home.",
+     "Your three options",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "sfForm",
+      "cls": "sf-form",
+      "action": null,
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "sfManual",
+      "cls": "sf-manual sf-form",
+      "action": null,
+      "fields": [
+       "size",
+       "solar",
+       "solar",
+       "brand",
+       "panels",
+       "watts"
+      ]
+     }
+    ],
+    "addressInputs": 1,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 1547,
+    "screens": 1.83,
+    "screens_ceil": 2
+   },
+   "h_360x800": {
+    "px": 1594,
+    "screens": 1.99,
+    "screens_ceil": 2
+   },
+   "h_412x915": {
+    "px": 1527,
+    "screens": 1.67,
+    "screens_ceil": 2
+   },
+   "h_1440x900": {
+    "px": 1172
+   }
+  },
+  "index.html": {
+   "meta": {
+    "title": "UtiliWatt \u2014 Home Battery Backup in Massachusetts",
+    "desc": "Home battery backup for Massachusetts homes. It switches on automatically and it's yours from day 1. Incentives checked for your exact address. Call (781) 375-1507.",
+    "canonical": "https://utiliwatt.com/",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:site_name": "UtiliWatt",
+     "og:title": "UtiliWatt \u2014 Home Battery Backup in Massachusetts",
+     "og:description": "Power goes out. Your life goes on. Home battery backup for Massachusetts homes, yours from day 1.",
+     "og:url": "https://utiliwatt.com/",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630",
+     "og:image:alt": "UtiliWatt home battery backup, Massachusetts"
+    },
+    "jsonld": [
+     "HomeAndConstructionBusiness",
+     "FAQPage"
+    ],
+    "h1": [
+     "Power goes out. Your life goes on."
+    ],
+    "h2": [
+     "Protect what matters most.",
+     "How Home Backup Works",
+     "The batteries we recommend, side by side.",
+     "What actually happens when the power goes out.",
+     "Ready for every Massachusetts season.",
+     "Installed where it belongs, and done safely.",
+     "Your power. Your property.",
+     "From your address to a working battery.",
+     "Your address decides which incentives you can get.",
+     "Done properly, and on paper.",
+     "Sixteen commitments, in writing.",
+     "Some of the Communities We Serve",
+     "Straight answers.",
+     "Find out what your home qualifies for.",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [
+     {
+      "id": "s1",
+      "cls": "pl-s",
+      "action": "#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "s6",
+      "cls": "pl-s",
+      "action": null,
+      "fields": [
+       "first_name",
+       "mobile",
+       "email",
+       "consent_auto"
+      ]
+     },
+     {
+      "id": "incForm",
+      "cls": "",
+      "action": "#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "finForm",
+      "cls": "addr",
+      "action": "#check",
+      "fields": [
+       "address"
+      ]
+     },
+     {
+      "id": "shortForm",
+      "cls": "short",
+      "action": null,
+      "fields": [
+       "given-name",
+       "mobile",
+       "zip",
+       "checkbox"
+      ]
+     }
+    ],
+    "addressInputs": 3,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 24855,
+    "screens": 29.45,
+    "screens_ceil": 30
+   },
+   "h_360x800": {
+    "px": 25732,
+    "screens": 32.16,
+    "screens_ceil": 33
+   },
+   "h_412x915": {
+    "px": 24520,
+    "screens": 26.8,
+    "screens_ceil": 27
+   },
+   "h_1440x900": {
+    "px": 15055
+   }
+  },
+  "privacy-policy.html": {
+   "meta": {
+    "title": "Privacy Policy \u2014 UtiliWatt",
+    "desc": "UtiliWatt Privacy Policy. UtiliWatt, East Bridgewater and Dedham, Massachusetts. (781) 375-1507 \u00b7 info@utiliwatt.com.",
+    "canonical": "https://utiliwatt.com/privacy-policy.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Privacy Policy \u2014 UtiliWatt",
+     "og:description": "UtiliWatt Privacy Policy. UtiliWatt, East Bridgewater and Dedham, Massachusetts. (781) 375-1507 \u00b7 info@utiliwatt.com.",
+     "og:url": "https://utiliwatt.com/privacy-policy.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [],
+    "h1": [
+     "Privacy Policy"
+    ],
+    "h2": [
+     "On this page",
+     "1. Information We Collect",
+     "2. How We Use Your Information",
+     "3. SMS / Text Messaging",
+     "4. How We Share Information",
+     "5. Data Retention and Security",
+     "6. Your Choices",
+     "7. Children\u2019s Privacy",
+     "8. Changes to This Policy",
+     "9. Contact Us",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [],
+    "addressInputs": 0,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 5863,
+    "screens": 6.95,
+    "screens_ceil": 7
+   },
+   "h_360x800": {
+    "px": 6117,
+    "screens": 7.65,
+    "screens_ceil": 8
+   },
+   "h_412x915": {
+    "px": 5740,
+    "screens": 6.27,
+    "screens_ceil": 7
+   },
+   "h_1440x900": {
+    "px": 4089
+   }
+  },
+  "terms.html": {
+   "meta": {
+    "title": "Terms & Conditions \u2014 UtiliWatt",
+    "desc": "UtiliWatt Terms & Conditions. UtiliWatt, East Bridgewater and Dedham, Massachusetts. (781) 375-1507 \u00b7 info@utiliwatt.com.",
+    "canonical": "https://utiliwatt.com/terms.html",
+    "robots": null,
+    "og": {
+     "og:type": "website",
+     "og:title": "Terms & Conditions \u2014 UtiliWatt",
+     "og:description": "UtiliWatt Terms & Conditions. UtiliWatt, East Bridgewater and Dedham, Massachusetts. (781) 375-1507 \u00b7 info@utiliwatt.com.",
+     "og:url": "https://utiliwatt.com/terms.html",
+     "og:image": "https://utiliwatt.com/assets/img/og-social-1200x630.png",
+     "og:image:width": "1200",
+     "og:image:height": "630"
+    },
+    "jsonld": [],
+    "h1": [
+     "Terms & Conditions"
+    ],
+    "h2": [
+     "On this page",
+     "1. Our Services",
+     "2. Estimates and Incentives",
+     "3. No Guarantee of Backup Performance Beyond Manufacturer Specifications",
+     "4. SMS Terms",
+     "5. Website Use",
+     "6. Intellectual Property",
+     "7. Limitation of Liability",
+     "8. Governing Law",
+     "9. Changes to These Terms",
+     "10. Contact",
+     "Contact",
+     "Explore",
+     "Some of the Communities We Serve"
+    ],
+    "forms": [],
+    "addressInputs": 0,
+    "tel": [
+     "tel:+17813751507"
+    ],
+    "sms": [
+     "sms:+17813751507"
+    ],
+    "mail": [
+     "mailto:info@utiliwatt.com"
+    ],
+    "social": [
+     "www.facebook.com",
+     "www.tiktok.com",
+     "www.instagram.com",
+     "www.threads.com"
+    ],
+    "fixed": [
+     "hdr",
+     "bbar",
+     "toTop"
+    ]
+   },
+   "errors": [],
+   "h_390x844": {
+    "px": 5782,
+    "screens": 6.85,
+    "screens_ceil": 7
+   },
+   "h_360x800": {
+    "px": 6139,
+    "screens": 7.67,
+    "screens_ceil": 8
+   },
+   "h_412x915": {
+    "px": 5582,
+    "screens": 6.1,
+    "screens_ceil": 7
+   },
+   "h_1440x900": {
+    "px": 3891
+   }
+  }
+ },
+ "robots.txt": "User-agent: *\nAllow: /\n\nSitemap: https://utiliwatt.com/sitemap.xml\n",
+ "sitemap.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://utiliwatt.com/</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/privacy-policy.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/terms.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/medford.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/bridgewater.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/malden.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/lynn.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/plainville.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/worcester.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/foxborough.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/nantucket.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/weston.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/dover.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/winchester.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/cohasset.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/needham.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/lexington.html</loc><lastmod>2026-12-17</lastmod></url>\n  <url><loc>https://utiliwatt.com/cities/newton.html</loc><lastmod>2026-12-17</lastmod></url>\n</urlset>\n",
+ "CNAME": "utiliwatt.com\n",
+ "site.webmanifest": "{\"name\":\"UtiliWatt\",\"short_name\":\"UtiliWatt\",\"icons\":[{\"src\":\"icon-192.png\",\"sizes\":\"192x192\",\"type\":\"image/png\"},{\"src\":\"icon-512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\"}],\"theme_color\":\"#09283E\",\"background_color\":\"#FFFFFF\",\"display\":\"standalone\"}\n",
+ "assets": [
+  ".nojekyll",
+  "CNAME",
+  "apple-touch-icon.png",
+  "assets/brand/apple-touch-icon.png",
+  "assets/brand/favicon-16.png",
+  "assets/brand/favicon-32.png",
+  "assets/brand/favicon-48.png",
+  "assets/brand/favicon.ico",
+  "assets/brand/favicon.svg",
+  "assets/brand/icon-192.png",
+  "assets/brand/icon-512.png",
+  "assets/brand/site.webmanifest",
+  "assets/brand/utiliwatt-logo-white.svg",
+  "assets/brand/utiliwatt-logo.svg",
+  "assets/img/hero-christmas-desktop.webp",
+  "assets/img/hero-christmas-phone.webp",
+  "assets/img/hero-christmas-tablet.webp",
+  "assets/img/hero-main-desktop.webp",
+  "assets/img/hero-main-phone.webp",
+  "assets/img/hero-main-tablet.webp",
+  "assets/img/install-exterior-desktop.webp",
+  "assets/img/install-exterior-phone.webp",
+  "assets/img/install-exterior-tablet.webp",
+  "assets/img/install-garage-desktop.webp",
+  "assets/img/install-garage-phone.webp",
+  "assets/img/install-garage-tablet.webp",
+  "assets/img/og-social-1200x630.png",
+  "assets/img/product-set-desktop.webp",
+  "assets/img/product-set-phone.webp",
+  "assets/img/product-set-tablet.webp",
+  "favicon.ico",
+  "favicon.svg",
+  "icon-192.png",
+  "icon-512.png",
+  "robots.txt",
+  "site.webmanifest",
+  "sitemap.xml"
+ ]
+}

@@ -1,0 +1,85 @@
+PASS block02 toggle pressed state
+PASS block02 count announces names
+PASS suggestions never cover Use my location
+PASS list closes after selection
+PASS address filled
+PASS incentive result shown
+PASS synthetic label on result
+PASS step 2 reached
+PASS step 2 reuses block-02 choices
+PASS medical note shown
+PASS toggle in wizard syncs block 02
+PASS heating follow-up appears
+PASS hash change + Back keeps step 2
+PASS bottom-bar CTA returns to current step (no reset)
+PASS reload keeps step and loads
+PASS no contact data in sessionStorage
+PASS step 3 reached
+PASS no duplicate heating question in step 3
+PASS step 4 requires a solar answer
+PASS step 5 shows numeric kW / kWh / runtime from API
+PASS step 5 shows solar scenario separately
+PASS step 6 three configurations
+PASS automated consent unchecked by default
+PASS validation names missing fields
+PASS failure shows Retry/Call/Text/Email
+PASS input preserved after failure
+PASS no receipt on failure
+PASS receipt only after acceptance
+PASS synthetic receipt labeled
+PASS contact not stored after send
+PASS start over asks to confirm
+PASS cancel keeps receipt
+PASS confirmed start over resets
+PASS GPS success announced with address
+PASS GPS denied announced
+PASS geo message is a live region
+PASS season boundaries in America/New_York
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45952)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/http/server.py", line 687, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 694, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/http/server.py", line 896, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+PASS manual season kept (no override)
+PASS outage+solar caption
+PASS utility isolated marker visible in outage
+PASS no grid flow in outage
+PASS 4th compare disabled at three
+PASS comparison shows three
+PASS tab order
+PASS faq expands with aria-expanded
+PASS 11 more commitments revealed
+PASS menu Escape restores focus
+PASS no runtime errors
+
+48 checks, 0 failed

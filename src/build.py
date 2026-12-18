@@ -1,0 +1,460 @@
+"""UtiliWatt v2 homepage prototype (staging). usage: python3 build.py [staging|production]
+
+staging     -> out/staging/   fixtures bundled, noindex, 'STAGING · SYNTHETIC DATA' ribbon, API mode = fixture
+production  -> out/production/ refuses to build unless UW_API_BASE (https, Codex) is set; no fixtures copied,
+               API mode = live. (Nothing is deployed from here: GG publishes.)
+
+Facts come from the baseline single sources (baseline/src-pkg22: facts, cities, equipment). Nothing factual is typed here."""
+import os, sys, json, html, shutil, pathlib, hashlib, datetime
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+BASE_SRC = ROOT / "baseline" / "src-pkg22"
+sys.path.insert(0, str(BASE_SRC))
+os.environ.setdefault("UW_EQUIPMENT", str(pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/site/data/equipment-database.gg.json")))
+import facts as F            # noqa: E402  (baseline single source)
+from cities import CITIES    # noqa: E402
+import equipment as EQ       # noqa: E402
+sys.path.insert(0, str(HERE))
+import content as C          # noqa: E402
+from icons import sprite, icon   # noqa: E402
+import diagram as D          # noqa: E402
+
+MODE = (sys.argv[1] if len(sys.argv) > 1 else "staging")
+assert MODE in ("staging", "production"), MODE
+API_BASE = os.environ.get("UW_API_BASE", "")
+if MODE == "production":
+    if not API_BASE.startswith("https://"):
+        raise SystemExit("production build refused: UW_API_BASE (Codex, https) is not set. Fixtures never ship.")
+OUT = ROOT / "out" / MODE
+IMG_SRC = pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/official/v3")
+LIVE = ROOT / "baseline" / "pkg21-live"
+e = html.escape
+YEAR = datetime.date.today().year
+
+
+def phone_link(cls="", label=None):
+    return '<a class="%s" href="tel:%s">%s</a>' % (cls, F.PHONE_TEL, label or F.PHONE_TXT)
+
+
+# ---------------------------------------------------------------- images (responsive, Dot's three formats)
+IMAGES = {  # key -> (source stem, alt)
+    "hero": ("hero-night-comfort", "A Massachusetts colonial home at night with warm lights on inside"),
+    "winter": ("section-winter-v3", "A New England home in winter snow with its lights on"),
+    "spring": ("section-spring-v3", "A shingled Cape house in spring rain with flowering trees"),
+    "summer": ("section-summer-v3", "A New England home on a summer evening with an open patio door"),
+    "fall": ("section-fall-v3", "A white colonial home in fall with red and orange maple leaves"),
+    "garage": ("install-garage-v2", "Illustrative scene: a battery and gateway mounted on a clean garage wall"),
+    "wall": ("install-exterior-v2", "Illustrative scene: a battery mounted on the outside wall of a home"),
+}
+WIDTHS = {"mobile": (941, [480, 720, 941]), "tablet": (1448, [1024, 1448]), "desktop": (1672, [1280, 1672])}
+
+
+def build_images():
+    from PIL import Image
+    d = OUT / "assets" / "img"; d.mkdir(parents=True, exist_ok=True)
+    made = {}
+    for key, (stem, _) in IMAGES.items():
+        made[key] = {}
+        for fmt, (full, ws) in WIDTHS.items():
+            src = IMG_SRC / ("%s-%s.webp" % (stem, fmt))
+            if not src.exists():
+                continue
+            im = Image.open(src).convert("RGB")
+            made[key][fmt] = []
+            for w in ws:
+                h = round(im.height * w / im.width)
+                name = "%s-%s-%d.webp" % (key, fmt, w)
+                (im if w == im.width else im.resize((w, h), Image.LANCZOS)).save(d / name, "WEBP", quality=72 if key == "hero" else 66, method=6)
+                made[key][fmt].append((name, w, h))
+    return made
+
+
+def picture(made, key, cls, eager=False, phone_ratio=True):
+    alt = IMAGES[key][1]
+    m = made[key]
+    srcset = lambda fmt: ", ".join("assets/img/%s %dw" % (n, w) for n, w, _ in m[fmt])
+    out = ['<picture class="%s">' % cls]
+    if phone_ratio and "mobile" in m:
+        out.append('<source media="(max-width: 599px)" srcset="%s" sizes="100vw">' % srcset("mobile"))
+    if "tablet" in m:
+        out.append('<source media="(max-width: 1099px)" srcset="%s" sizes="100vw">' % srcset("tablet"))
+    n, w, h = m["desktop"][-1]
+    out.append('<img src="assets/img/%s" srcset="%s" sizes="(max-width: 1279px) 100vw, 1280px" width="%d" height="%d" alt="%s"%s>'
+               % (m["desktop"][0][0], srcset("desktop"), w, h, e(alt),
+                  ' fetchpriority="high" decoding="async"' if eager else ' loading="lazy" decoding="async"'))
+    out.append("</picture>")
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- blocks
+def pend(note="GG approval"):
+    """Staging-only marker beside an operational promise awaiting GG's approval. Removed from production markup."""
+    return '' if MODE == "production" else '<span class="pend" title="Operational promise awaiting GG approval">%s</span>' % note
+
+
+def b01(made):
+    ben = "".join('<li>%s<span><strong>%s</strong> %s</span></li>' % (icon(i), t, d) for i, t, d in C.BENEFITS)
+    return f"""<section class="hero" id="top-hero" aria-labelledby="h1">
+{picture(made, "hero", "hero-img", eager=True)}
+<div class="wrap hero-in">
+ <div class="hero-copy">
+  <h1 id="h1">Power goes out. Your life goes on.</h1>
+  <p class="lead">Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar.</p>
+ </div>
+ <div class="wz" id="check" tabindex="-1" aria-labelledby="wz-h">
+  <h2 class="sr" id="wz-h">Check my incentives</h2>
+  <form id="uwf" class="wz-form" novalidate autocomplete="on">
+   <div class="wz-top" hidden>
+    <ol class="prog" aria-label="Progress"></ol>
+    <p class="wz-step" id="wz-step" aria-live="polite"></p>
+   </div>
+   <div class="wz-body" id="wz-body">{wizard_step1()}</div>
+   <p class="wz-status" id="wz-status" role="status" aria-live="polite"></p>
+   <div class="wz-nav" hidden>
+    <button type="button" class="btn ghost" data-act="back">Back</button>
+    <button type="submit" class="btn primary" data-act="next">Continue</button>
+   </div>
+  </form>
+  <p class="hero-meta">{icon("phone")}<span>Prefer to talk? Call or text {phone_link("tel")}</span></p>
+  <p class="hero-base">Based in {F.bases_and()}, Massachusetts.</p>
+ </div>
+</div>
+<div class="wrap"><ul class="benefits" aria-label="Why UtiliWatt">{ben}</ul></div>
+</section>"""
+
+
+def wizard_step1():
+    # Server-rendered step 1 (works before JS hydrates). app.js owns every later step in the same <form>.
+    return f"""<div class="st st1" data-step="1">
+ <label class="lbl" for="addr">Your home address</label>
+ <div class="cb" id="cb">
+  <input id="addr" name="address" type="text" inputmode="text" autocomplete="street-address" spellcheck="false"
+   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" aria-describedby="addr-hint geo-msg"
+   placeholder="Street address, town" required>
+  <ul class="sug" id="sug" role="listbox" aria-label="Address suggestions" hidden></ul>
+ </div>
+ <p class="hint" id="addr-hint">Used only to check programs for your home.</p>
+ <div class="row1">
+  <button type="button" class="btn ghost geo" id="geo">{icon("locate")}<span>Use my location</span></button>
+  <button type="submit" class="btn primary cta-main" data-act="next">Check My Incentives</button>
+ </div>
+ <p class="geo-msg" id="geo-msg" aria-live="polite" hidden></p>
+</div>"""
+
+
+def b02():
+    t = "".join(f'<li><button type="button" class="tg" data-load="{k}" aria-pressed="false">{icon(ic)}<span class="tg-l">{lab}</span><span class="tg-s" aria-hidden="true"><svg class="ic ck"><use href="#i-check"/></svg></span></button></li>'
+                for k, ic, lab in C.LOADS)
+    return f"""<section class="blk" id="protect" aria-labelledby="h-protect">
+<div class="wrap">
+ <h2 id="h-protect">Protect what matters most.</h2>
+ <p class="sub">Tap what should stay on in an outage. Your choices carry into your plan.</p>
+ <ul class="tgs" aria-label="What should stay on">{t}</ul>
+ <p class="tg-count" id="tg-count" aria-live="polite">Nothing selected yet.</p>
+ <a class="btn primary to-wz" href="#check" data-cta>Use these in my plan</a>
+</div></section>"""
+
+
+def b03():
+    return f"""<section class="blk alt" id="how-it-works" aria-labelledby="h-how">
+<div class="wrap how">
+ <div class="how-h"><h2 id="h-how">How home backup works.</h2>
+ <p class="sub">Choose a situation to see where the power comes from.</p></div>
+ {D.controls()}
+ <div class="dg-box">{D.svg()}{pend("Interim drawing · Dot's layered SVG pending")}</div>
+ <div class="how-cap">{D.caption()}</div>
+</div></section>"""
+
+
+def b04():
+    rows = EQ.comparison()
+    brands = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]
+    by = {b: [r for r in rows if r["brand"] == b] for b in brands}
+    order_ok = {"FranklinWH": ["aPower 2"], "Enphase": ["IQ Battery 10C", "IQ Battery 5P"],
+                "EG4": ["WallMount 314Ah Indoor", "WallMount 314Ah All Weather", "PowerPro WallMount All Weather 280Ah"],
+                "Sol-Ark": ["15K-2P Limitless", "12K-2P-LL Limitless"], "Tesla": ["Powerwall 3"]}
+    tabs, panels = [], []
+    for i, b in enumerate(brands):
+        items = sorted(by[b], key=lambda r: order_ok[b].index(r["model"]))
+        assert [r["model"] for r in items] == order_ok[b], (b, [r["model"] for r in items])
+        tabs.append(f'<button type="button" role="tab" id="tab-{i}" aria-controls="tp-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{b}</button>')
+        cards = []
+        for r in items:
+            inv_only = r["brand"] == "Sol-Ark"
+            bat_only = r["brand"] == "EG4"
+            cat = "Inverter only: needs a battery bank" if inv_only else ("Battery only: needs a hybrid inverter" if bat_only else "Battery system")
+            name = "%s %s" % (r["brand"], r["model"])
+            cards.append(f"""<li class="eq">
+ <div class="eq-h"><h3>{e(name)}</h3><span class="tag">{cat}</span></div>
+ <dl class="eq-d">
+  <div><dt>Stored energy</dt><dd>{e(r["kwh"])}</dd></div>
+  <div><dt>Continuous power</dt><dd>{e(r["kw"])}</dd></div>
+  <div><dt>Warranty</dt><dd>{e(r["warranty"])}</dd></div>
+  <div><dt>Also needs</dt><dd>{e(r["needs"])}</dd></div>
+  <div><dt>Existing solar</dt><dd>{e(r["solar"])}</dd></div>
+ </dl>
+ <div class="eq-f"><a href="{e(r["source"])}" rel="noopener" target="_blank">{e(r["src_label"])} specifications<span class="sr"> for {e(name)} (opens in a new tab)</span></a>
+ <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"> Compare</label></div>
+ <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>
+</li>""")
+        panels.append(f'<div role="tabpanel" id="tp-{i}" aria-labelledby="tab-{i}" tabindex="0"{"" if i == 0 else " hidden"}><ul class="eqs">{"".join(cards)}</ul></div>')
+    return f"""<section class="blk" id="systems" aria-labelledby="h-sys">
+<div class="wrap">
+ <h2 id="h-sys">Explore battery systems.</h2>
+ <p class="sub"><strong>kW</strong> is how much can run at the same time. <strong>kWh</strong> is how much energy is stored, which helps set how long it lasts.</p>
+ <div class="tabs nw" role="tablist" aria-label="Manufacturers">{"".join(tabs)}</div>
+ {"".join(panels)}
+ <div class="cmpbox" id="cmpbox" hidden>
+  <h3>Your comparison</h3><p class="fine" id="cmp-note" aria-live="polite"></p>
+  <div class="cmpt" id="cmpt"></div>
+  <button type="button" class="btn ghost sm" id="cmp-clear">Clear comparison</button>
+ </div>
+ <p class="fine">Specifications from each manufacturer, checked {e(EQ.CHECKED)}. Battery figures are as published; some are usable energy at the stated depth of discharge. Your plan confirms the right equipment for your home.{pend("Codex /catalog replaces this source")}</p>
+</div></section>"""
+
+
+def b05(made):
+    btn = "".join(f'<button type="button" role="radio" aria-checked="{"true" if k == "winter" else "false"}" data-season="{k}">{v[0]}</button>' for k, v in C.SEASONS.items())
+    figs = "".join(f'<figure class="sea" data-sea="{k}"{"" if k == "winter" else " hidden"}>{picture(made, k, "sea-img")}<figcaption><strong>{v[0]}.</strong> {v[1]}</figcaption></figure>'
+                   for k, v in C.SEASONS.items())
+    return f"""<section class="blk alt" id="seasons" aria-labelledby="h-sea">
+<div class="wrap">
+ <h2 id="h-sea">Ready for every Massachusetts season.</h2>
+ <div class="seg sea-seg" role="radiogroup" aria-label="Season">{btn}</div>
+ {figs}
+</div></section>"""
+
+
+def b06(made):
+    tabs = "".join(f'<button type="button" role="tab" id="it-{k}" aria-controls="ip-{k}" aria-selected="{"true" if k == "garage" else "false"}" tabindex="{0 if k == "garage" else -1}">{v[0]}</button>' for k, v in C.INSTALL.items())
+    pts = "".join("<li>%s%s</li>" % (icon("check"), p) for p in C.INSTALL_POINTS)
+    def panel(k):
+        t, d = C.INSTALL[k]
+        media = picture(made, k, "in-img", phone_ratio=False) if k != "plan" else '<div class="plan-box">%s</div>' % D.PLAN
+        lab = '<span class="ill">Illustrative scene</span>' if k != "plan" else '<span class="ill">Illustrative plan · not to scale</span>'
+        return f'<div role="tabpanel" id="ip-{k}" aria-labelledby="it-{k}" tabindex="0"{"" if k == "garage" else " hidden"}><div class="in-media">{media}{lab}</div><p>{d}</p></div>'
+    return f"""<section class="blk" id="installation" aria-labelledby="h-inst">
+<div class="wrap inst">
+ <div class="inst-h"><h2 id="h-inst">Installed where it belongs, and done safely.</h2>
+ <div class="tabs" role="tablist" aria-label="Installation location">{tabs}</div></div>
+ <div class="inst-p">{"".join(panel(k) for k in C.INSTALL)}</div>
+ <div class="inst-t"><ul class="ticks">{pts}</ul>{pend()}</div>
+</div></section>"""
+
+
+def b07():
+    rows = "".join(f'<div class="ow-r"><h3>{t}</h3><div class="ow-c ow-y"><span class="ow-k">You own</span>{y}</div><div class="ow-c ow-n"><span class="ow-k">Rent or lease</span>{n}</div></div>'
+                   for t, y, n in C.OWNERSHIP)
+    return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
+<div class="wrap">
+ <h2 id="h-own">Your power. Your property.</h2>
+ <p class="sub">{e(F.OWN_LINE)}</p>
+ <div class="ow">{rows}</div>
+ <p class="fine">Rental and lease terms vary by agreement. Read yours closely.</p>
+</div></section>"""
+
+
+def b08():
+    s = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(C.STEPS, 1))
+    return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
+<div class="wrap">
+ <h2 id="h-steps">From your address to a working battery.</h2>
+ <ol class="steps">{s}</ol>
+ <a class="btn primary to-wz" href="#check" data-cta>Start with your address</a>
+</div></section>"""
+
+
+def programs():
+    """Approved program records rendered at build; server copy (GET /v1/content/programs) controls expiry at runtime."""
+    return [
+        {"id": "csplus", "name": "ConnectedSolutions+", "amount": "Up to %s rebate, plus up to %s/kW per summer" % (F.CSPLUS_MAX_UP, F.CSPLUS_RATE),
+         "geo": "Select National Grid areas only", "basis": "Rebate per the program; summer payments on the battery's average performance during events",
+         "deadline": "Interconnection process must start by %s in select areas" % F.DEADLINE_TXT, "deadline_type": "Interconnection start",
+         "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/connectedsolutionsplus", "src_label": "National Grid",
+         "expires": F.DEADLINE_ISO},
+        {"id": "cs", "name": "ConnectedSolutions", "amount": "%s/kW per summer, rate locked for the first %d summers" % (F.BASE_RATE, F.BASE_LOCK_SUMMERS),
+         "geo": "Electric customers of %s" % F.CS_SPONSORS, "basis": "Paid on the battery's average contribution during summer events",
+         "deadline": "No enrollment deadline published", "deadline_type": "Enrollment",
+         "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/electric/home/ways-to-save/energy-saving-programs/connectedsolutions/battery-program", "src_label": "National Grid",
+         "expires": None},
+    ]
+
+
+def b09():
+    cards = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
+ <h3>{e(p["name"])}</h3><p class="amt">{e(p["amount"])}</p>
+ <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Paid on</dt><dd>{e(p["basis"])}</dd></div>
+ <div><dt>Deadline</dt><dd>{e(p["deadline"])}</dd></div>
+ <div><dt>Source</dt><dd><a href="{e(p["source"])}" rel="noopener" target="_blank">{e(p["src_label"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["verified"])}</dd></div></dl>
+ <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
+</li>""" for p in programs())
+    return f"""<section class="blk alt" id="incentives" aria-labelledby="h-inc">
+<div class="wrap">
+ <h2 id="h-inc">Massachusetts battery incentives.</h2>
+ <p class="sub">Which program applies depends on your address and utility. These are separate programs, not a combined total.</p>
+ <ul class="pgs">{"".join(cards)}</ul>
+ <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither. Program terms can change; nothing is guaranteed until the program confirms it.{pend("Wording for GG check")}</p>
+ <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
+</div></section>"""
+
+
+def b10():
+    cr = "".join(f'<li>{icon(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in C.CREDENTIALS)
+    cm = "".join(f'<li>{icon(i)}<span>{t}</span></li>' for t, i in C.COMMITMENTS)
+    more = "".join(f'<li>{icon("check")}<span>{t}</span></li>' for t in C.MORE_COMMITMENTS)
+    return f"""<section class="blk" id="trust" aria-labelledby="h-trust">
+<div class="wrap">
+ <h2 id="h-trust">Done properly, and on paper.</h2>
+ <ul class="creds">{cr}</ul>
+ <h3 class="h3">Our commitments to you{pend()}</h3>
+ <ul class="cms">{cm}</ul>
+ <button type="button" class="more" aria-expanded="false" aria-controls="cm-more">{icon("plus")}<span>Show {len(C.MORE_COMMITMENTS)} more commitments</span></button>
+ <ul class="cms" id="cm-more" hidden>{more}</ul>
+</div></section>"""
+
+
+def b11():
+    chips = "".join(f'<li><a class="chip" href="cities/{c["slug"]}.html">{e(c["name"])}</a></li>' for c in CITIES)
+    faq = []
+    for i, (q, a) in enumerate(C.FAQ):
+        a = a or F.PRIVACY_FAQ
+        faq.append(f'<div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev-d")}</button></h3>'
+                   f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}" hidden><p>{e(a)}</p></div></div>')
+    return f"""<section class="blk alt" id="communities" aria-labelledby="h-com">
+<div class="wrap">
+ <h2 id="h-com">{e(F.AREAS_HEADING)}</h2>
+ <ul class="chips">{chips}</ul>
+ <p class="chip-cta"><a href="#check" data-cta>Don&rsquo;t see yours? Check your address</a></p>
+</div></section>
+<section class="blk" id="faq" aria-labelledby="h-faq">
+<div class="wrap narrow">
+ <h2 id="h-faq">Straight answers.</h2>
+ <div class="faq">{"".join(faq)}</div>
+</div></section>"""
+
+
+def b12():
+    soc = "".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{n}<span class="sr"> (opens in a new tab)</span></a></li>' for n, u in F.SOCIAL)
+    return f"""<section class="close" aria-labelledby="h-close">
+<div class="wrap"><h2 id="h-close">Ready to protect your home?</h2>
+<a class="btn primary lg to-wz" href="#check" data-cta>Check My Incentives</a></div></section>
+<footer class="ft"><div class="wrap ft-g">
+ <div><img src="assets/brand/utiliwatt-logo-white.svg" alt="UtiliWatt" width="150" height="36" loading="lazy">
+ <p>Home battery backup for Massachusetts homeowners. UtiliWatt sells, designs, coordinates and supports your system; licensed independent contractors install it.</p>
+ <p>Based in {F.bases_and()}, Massachusetts.</p></div>
+ <div><h2 class="ft-h">Contact</h2><ul class="ft-l"><li>{phone_link("", "Call " + F.PHONE_TXT)}</li><li><a href="sms:{F.PHONE_TEL}">Text {F.PHONE_TXT}</a></li><li><a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li></ul>
+ <ul class="ft-s" aria-label="Social profiles">{soc}</ul></div>
+ <div><h2 class="ft-h">Explore</h2><ul class="ft-l"><li><a href="#how-it-works">How it works</a></li><li><a href="#systems">Battery systems</a></li><li><a href="#incentives">Incentives</a></li><li><a href="#faq">Questions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></div>
+</div>
+<div class="wrap ft-fine"><p>Incentive amounts depend on your address, utility and program rules, and are not guaranteed. Equipment specifications are the manufacturers'. Not affiliated with National Grid, Eversource or Mass Save.</p>
+<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
+</footer>"""
+
+
+def header():
+    nav = [("#how-it-works", "How it works"), ("#systems", "Batteries"), ("#incentives", "Incentives"), ("#installation", "Installation"), ("#faq", "Questions")]
+    links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in nav)
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="hd" id="hd"><div class="wrap hd-in">
+ <a class="logo" href="./" aria-label="UtiliWatt home"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32"></a>
+ <nav class="dnav" aria-label="Main"><ul>{links}</ul></nav>
+ <div class="dact"><a class="btn primary sm" href="#check" data-cta>Check My Incentives</a><a class="btn ghost sm" href="tel:{F.PHONE_TEL}">{icon("phone")}Call</a><a class="btn ghost sm" href="sms:{F.PHONE_TEL}">{icon("text")}Text</a></div>
+ <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu">{icon("menu")}<span>Menu</span></button>
+</div>
+<div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{links}<li><a href="#communities">Communities</a></li></ul></nav>
+<button type="button" class="btn ghost restart" data-restart>{icon("restart")}Start over</button></div>
+</header>
+<nav class="bbar" aria-label="Quick actions">
+ <a class="bb-main" href="#check" data-cta>{icon("bolt")}<span>Check My Incentives</span></a>
+ <a href="tel:{F.PHONE_TEL}">{icon("phone")}<span>Call</span></a>
+ <a href="sms:{F.PHONE_TEL}">{icon("text")}<span>Text</span></a>
+</nav>"""
+
+
+def page(made):
+    css = (HERE / "style.css").read_text()
+    js_cfg = {"mode": "fixture" if MODE == "staging" else "live", "api": API_BASE or "/v1", "build": MODE,
+              "loads": [[k, lab] for k, _, lab in C.LOADS], "dg": D.states_json(), "seasons": list(C.SEASONS),
+              "contact": {"tel": F.PHONE_TEL, "txt": F.PHONE_TXT, "email": F.EMAIL}}
+    robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" else ""
+    ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
+    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "UtiliWatt", "url": "https://utiliwatt.com/",
+          "telephone": F.PHONE_LD, "email": F.EMAIL, "address": F.bases_schema(), "areaServed": "Massachusetts",
+          "sameAs": [u for _, u in F.SOCIAL]}
+    return f"""<!doctype html>
+<html lang="en" class="{MODE}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UtiliWatt — Home Battery Backup in Massachusetts</title>
+<meta name="description" content="Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar. Check the incentives for your address.">
+<link rel="canonical" href="https://utiliwatt.com/">
+{robots}
+<meta property="og:type" content="website"><meta property="og:site_name" content="UtiliWatt">
+<meta property="og:title" content="UtiliWatt — Home Battery Backup in Massachusetts">
+<meta property="og:description" content="Power goes out. Your life goes on. Automatic home battery backup for Massachusetts homeowners.">
+<meta property="og:url" content="https://utiliwatt.com/"><meta property="og:image" content="https://utiliwatt.com/assets/img/og-social-1200x630.png">
+<meta name="theme-color" content="#09283E">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="assets/img/hero-mobile-720.webp" media="(max-width: 599px)" imagesrcset="assets/img/hero-mobile-480.webp 480w, assets/img/hero-mobile-720.webp 720w, assets/img/hero-mobile-941.webp 941w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>{css}</style>
+<script type="application/ld+json">{json.dumps(ld)}</script>
+</head>
+<body>
+{sprite()}
+{ribbon}
+{header()}
+<main id="main" tabindex="-1">
+{b01(made)}
+{b02()}
+{b03()}
+{b04()}
+{b05(made)}
+{b06(made)}
+{b07()}
+{b08()}
+{b09()}
+{b10()}
+{b11()}
+</main>
+{b12()}
+<div class="dlg" id="dlg-restart" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d" hidden>
+ <div class="dlg-in"><h2 id="dlg-t">Start over?</h2><p id="dlg-d">This clears your address and answers on this device. You can't undo it.</p>
+ <div class="row1"><button type="button" class="btn ghost" data-dlg="no">Keep my answers</button><button type="button" class="btn danger" data-dlg="yes">Start over</button></div></div>
+</div>
+<script>window.UW={json.dumps(js_cfg)};window.UW.programs={json.dumps(programs())};</script>
+<script src="assets/app.js" defer></script>
+</body></html>"""
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "assets").mkdir(parents=True)
+    # Preserve baseline routes untouched (15 city URLs, support documents) until the pattern is approved for propagation.
+    for p in ["cities", "privacy-policy.html", "terms.html", "404.html", "favicon.ico", "favicon.svg", "apple-touch-icon.png",
+              "icon-192.png", "icon-512.png", "site.webmanifest", "assets/brand"]:
+        s = LIVE / p
+        (shutil.copytree if s.is_dir() else shutil.copy2)(s, OUT / p)
+    made = build_images()
+    shutil.copy2(HERE / "app.js", OUT / "assets" / "app.js")
+    if MODE == "staging":
+        shutil.copytree(HERE / "fixtures", OUT / "fixtures")
+        (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    else:
+        assert not (OUT / "fixtures").exists()
+    htm = page(made)
+    EQ.leak_guard(htm)
+    for bad in ("857", "BYD", "LinkedIn", "YouTube", "Nextdoor", "$400"):
+        assert bad not in htm, "banned content in page: " + bad
+    if MODE == "production":
+        assert "fixtures/" not in htm and "STAGING" not in htm and 'class="pend"' not in htm
+    (OUT / "index.html").write_text(htm)
+    print("built", MODE, OUT / "index.html", len(htm.encode()), "bytes", hashlib.sha256(htm.encode()).hexdigest()[:16])
+
+
+if __name__ == "__main__":
+    main()

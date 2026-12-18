@@ -1,0 +1,62 @@
+"""Fine-line icon set (24 x 24, 1.5 stroke, round joins, currentColor). One inline <symbol> sprite per page.
+Interim set by the frontend for the GG/Dot review; Dot may replace any glyph without touching markup (ids stay)."""
+
+P = {
+ "bolt":     '<path d="M13 2.75 5.5 13.25h5.75L10.5 21.25 18.5 10.5h-5.75z"/>',
+ "home":     '<path d="M3.75 10.5 12 3.75l8.25 6.75"/><path d="M5.75 9v11.25h12.5V9"/><path d="M10 20.25v-5.5h4v5.5"/>',
+ "sun":      '<circle cx="12" cy="12" r="3.75"/><path d="M12 2.75v2M12 19.25v2M2.75 12h2M19.25 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/>',
+ "sun-off":  '<circle cx="12" cy="12" r="3.75"/><path d="M12 2.75v2M2.75 12h2M19.25 12h2M5.4 5.4l1.4 1.4M17.2 6.8l1.4-1.4"/><path d="m4 20 16-16"/>',
+ "battery":  '<rect x="6.75" y="4.75" width="10.5" height="16.5" rx="2"/><path d="M10 2.75h4"/><path d="m12.75 9-2 3.5h2.5l-2 3.5"/>',
+ "shield":   '<path d="M12 3 5.25 5.75v5.5c0 4.25 2.85 7.6 6.75 9.25 3.9-1.65 6.75-5 6.75-9.25v-5.5z"/><path d="m9 12 2.1 2.1L15.25 10"/>',
+ "pin":      '<path d="M12 21s-6.25-5.6-6.25-11A6.25 6.25 0 0 1 18.25 10C18.25 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.25"/>',
+ "locate":   '<circle cx="12" cy="12" r="6.25"/><circle cx="12" cy="12" r="1.75"/><path d="M12 2.75v3M12 18.25v3M2.75 12h3M18.25 12h3"/>',
+ "phone":    '<path d="M7.6 3.75H5.25a1.5 1.5 0 0 0-1.5 1.6c.6 8.15 6.75 14.3 14.9 14.9a1.5 1.5 0 0 0 1.6-1.5V16.4l-3.75-1.5-1.9 1.9a11.2 11.2 0 0 1-4.9-4.9l1.9-1.9z"/>',
+ "text":     '<path d="M4.75 5.75h14.5v10H10l-4 3.5v-3.5H4.75z"/><path d="M8.25 9.5h7.5M8.25 12.5h4.5"/>',
+ "mail":     '<rect x="3.75" y="5.75" width="16.5" height="12.5" rx="1.5"/><path d="m4.5 7 7.5 6 7.5-6"/>',
+ "check":    '<path d="m5 12.5 4.25 4.25L19 7"/>',
+ "menu":     '<path d="M4 7h16M4 12h16M4 17h16"/>',
+ "close":    '<path d="m6 6 12 12M18 6 6 18"/>',
+ "chev":     '<path d="m9 5.5 6.5 6.5L9 18.5"/>',
+ "chev-d":   '<path d="m5.5 9 6.5 6.5L18.5 9"/>',
+ "info":     '<circle cx="12" cy="12" r="8.75"/><path d="M12 11v5.5M12 7.75v.01"/>',
+ "warn":     '<path d="M12 3.75 2.75 19.75h18.5z"/><path d="M12 10v4.5M12 17v.01"/>',
+ "doc":      '<path d="M6.25 3.25h8l3.5 3.5v14H6.25z"/><path d="M14 3.25v3.75h3.75M9 12h6M9 15.5h6"/>',
+ "calendar": '<rect x="3.75" y="5.25" width="16.5" height="15" rx="1.5"/><path d="M3.75 9.75h16.5M8 3v4M16 3v4"/>',
+ "key":      '<circle cx="8" cy="14.5" r="3.75"/><path d="m10.75 11.75 8.5-8.5M16.25 6.25l2 2M14 8.5l1.75 1.75"/>',
+ "wrench":   '<path d="M14.5 4a4.5 4.5 0 0 0-4.1 6.35L3.75 17v3.25H7l6.65-6.65A4.5 4.5 0 0 0 20 9.5l-2.75 2.75-3.5-.75-.75-3.5L15.75 5.25A4.5 4.5 0 0 0 14.5 4z"/>',
+ "permit":   '<path d="M6.25 3.25h11.5v17.5H6.25z"/><path d="M9 8h6M9 11.25h6"/><path d="m9.25 15.75 1.75 1.75 3.5-3.5"/>',
+ "listed":   '<circle cx="12" cy="12" r="8.75"/><path d="M8.75 8.25v5a3.25 3.25 0 0 0 6.5 0v-5"/>',
+ "hand":     '<path d="M7.75 11.5V6.25a1.5 1.5 0 0 1 3 0v4.5M10.75 10V4.75a1.5 1.5 0 0 1 3 0V10M13.75 10.25V6a1.5 1.5 0 0 1 3 0v6.5c0 4.25-2.5 7.75-6.25 7.75-2.5 0-4-1.25-5.25-3.5l-1.9-3.4a1.45 1.45 0 0 1 2.4-1.6l2 2.25"/>',
+ "heat":     '<path d="M12 21c-3.6 0-6.25-2.6-6.25-6 0-3.75 3.5-5.75 3.5-9.25 2.5 1.25 3.75 3.5 3.75 5.75 1-.5 1.75-1.5 2-2.75 1.75 1.5 3.25 3.75 3.25 6.25 0 3.4-2.65 6-6.25 6z"/><path d="M14.75 3.75 17 6M17 3.75 14.75 6"/>',
+ "fridge":   '<rect x="6.25" y="2.75" width="11.5" height="18.5" rx="1.75"/><path d="M6.25 10h11.5M9.25 5.75v2M9.25 12.75v3"/>',
+ "well":     '<path d="M5 9.25h14M6.75 9.25v11.5M17.25 9.25v11.5M4.75 20.75h14.5"/><path d="M8 9.25 12 4.25l4 5"/><path d="M12 9.25v4.25"/><path d="M10.75 13.5h2.5v2.5h-2.5z"/>',
+ "sump":     '<path d="M3.75 13.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 1.5-1"/><rect x="8.25" y="5.25" width="7.5" height="5.5" rx="1"/><path d="M12 2.75v2.5M12 10.75v8.5M9 20.75h6"/>',
+ "medical":  '<path d="M12 20.25S3.75 15.5 3.75 9.25A4.25 4.25 0 0 1 12 7a4.25 4.25 0 0 1 8.25 2.25c0 6.25-8.25 11-8.25 11z"/><path d="M7 12.25h2.75l1.5-2.5 2 4.5 1.25-2h2.5"/>',
+ "bulb":     '<path d="M9 17.25h6M9.75 20.25h4.5M12 3.25a6 6 0 0 0-3.5 10.9c.6.45.75 1.1.75 1.85v1.25h5.5V16c0-.75.15-1.4.75-1.85A6 6 0 0 0 12 3.25z"/>',
+ "wifi":     '<path d="M3 9.25a13 13 0 0 1 18 0M6 12.5a8.6 8.6 0 0 1 12 0M9 15.75a4.25 4.25 0 0 1 6 0"/><path d="M12 19v.01"/>',
+ "garage":   '<path d="M3.25 9.5 12 4l8.75 5.5v11.25H3.25z"/><path d="M6.75 20.75V12h10.5v8.75M6.75 14.75h10.5M6.75 17.75h10.5"/>',
+ "ev":       '<path d="M4.75 15.25V11l1.75-4.25h8.25L16.5 11v4.25z"/><path d="M4.75 11H16.5M7.25 15.25v2M14 15.25v2"/><path d="M19.25 7v4.25a1.25 1.25 0 0 1-2.5 0"/><path d="M18 4.25V7M20.5 4.25V7"/>',
+ "snow":     '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>',
+ "leaf":     '<path d="M5 19c0-8 4.5-13.25 14-14.25C19 13.5 14 18.25 6.5 18"/><path d="M5 19c2.5-4 5.5-6.5 9-8.5"/>',
+ "storm":    '<path d="M7 15.75a4 4 0 0 1-.6-7.95 5.5 5.5 0 0 1 10.6 1.2 3.4 3.4 0 0 1 .25 6.75"/><path d="m12.5 13-2 3.5h3l-2 4"/>',
+ "grid":     '<path d="M12 3 7.5 21M12 3l4.5 18M8.75 9h6.5M7.5 14.25h9M5 6.5h14"/>',
+ "plus":     '<path d="M12 5v14M5 12h14"/>',
+ "minus":    '<path d="M5 12h14"/>',
+ "restart":  '<path d="M4.75 12a7.25 7.25 0 1 0 2.2-5.2"/><path d="M4.75 4.25v4.5h4.5"/>',
+ "clock":    '<circle cx="12" cy="12" r="8.75"/><path d="M12 7.5V12l3 2"/>',
+ "people":   '<circle cx="9" cy="8.5" r="3"/><path d="M3.75 19.25a5.25 5.25 0 0 1 10.5 0"/><circle cx="16.5" cy="9.25" r="2.5"/><path d="M15.25 14.25a4.5 4.5 0 0 1 5 5"/>',
+ "star":     '<path d="m12 3.75 2.5 5.25 5.75.75-4.25 4 1.1 5.75L12 16.75 6.9 19.5 8 13.75l-4.25-4 5.75-.75z"/>',
+}
+
+
+def sprite():
+    body = "".join('<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (k, v) for k, v in P.items())
+    return ('<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">'
+            '<defs><style>symbol{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}</style></defs>'
+            + body + '</svg>')
+
+
+def icon(name, cls="ic", label=None):
+    assert name in P, name
+    a = ('role="img" aria-label="%s"' % label) if label else 'aria-hidden="true" focusable="false"'
+    return '<svg class="%s" %s><use href="#i-%s"/></svg>' % (cls, a, name)
