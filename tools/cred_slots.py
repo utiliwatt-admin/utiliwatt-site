@@ -2,7 +2,7 @@
 
 1. The real staging build (empty slots) renders no credential markup, text or structured data.
 2. A throwaway build in a temp dir, with obviously fake TEST values, drops each value into exactly
-   the prepared places (trust line, footer, JSON-LD) on home and all 15 cities.
+   the prepared places (footer line, JSON-LD) on home and all 15 cities.
 3. The guard rejects a credential claim in copy while its slot is empty.
 Usage: python3 tools/cred_slots.py
 """
@@ -35,16 +35,15 @@ runpy.run_path(str(SRC / "build.py"), run_name="__main__")
 pages = [tmp / "index.html"] + sorted((tmp / "cities").glob("*.html"))
 for f in pages:
     h = f.read_text(); body = h.split("</style>")[-1]
-    trust = re.search(r'<p class="cr-reg">(.*?)</p>', body); foot = re.search(r'<p class="ft-cred">(.*?)</p>', body)
+    foot = re.search(r'<p class="ft-cred">(.*?)</p>', body)
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h).group(1))
     ids = {i["name"]: i["value"] for i in ld.get("identifier", [])}
-    want_t = {k for k in TEST if "trust" in CR.SLOTS[k][1]}; want_f = {k for k in TEST if "footer" in CR.SLOTS[k][1]}
     tv = lambda place: " · ".join(TEST[k] for k in TEST if place in CR.SLOTS[k][1])   # SLOTS order = render order
-    check(trust and trust.group(1) == tv("trust") and foot and foot.group(1) == tv("footer")
+    check("cr-reg" not in body and foot and foot.group(1) == tv("footer")
           and ld.get("legalName") == TEST["legal_name"] and ids == {CR.SLOTS[k][0]: TEST[k] for k in TEST if "ld" in CR.SLOTS[k][1] and k != "legal_name"}
           and TEST["legal_name"] not in body.split('<script type="application/ld+json">')[0]
-          and not re.search(r"(?i)Reg\.|License|insurance|business ID", (trust.group(1) + foot.group(1))),
-          "filled slots show ONLY the document numbers, in the prepared places only (no label, icon or words): " + f.name)
+          and not re.search(r"(?i)Reg\.|License|insurance|business ID", foot.group(1)),
+          "filled slots show ONLY the document numbers, in the footer line only (no label, icon or words): " + f.name)
 
 # 3. guard rejects an invented claim while the slot is empty
 for k in CR.SLOTS:

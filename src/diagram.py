@@ -16,8 +16,7 @@ STATES = {
     ("off", "on"):  ("Power outage, with solar",
                      "Your home stays disconnected from the grid. Compatible solar helps run the chosen loads and recharges the battery with any surplus. Nothing is sent to the grid."),
 }
-QUALIFIER = ("The solar views assume compatible solar and controls with enough sunlight. "
-             "Actual backup depends on your system design and the energy stored in the battery.")
+QUALIFIER = "The solar views assume compatible solar and controls with enough sunlight."
 
 
 def svg():

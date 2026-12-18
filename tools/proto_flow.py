@@ -140,7 +140,7 @@ with sync_playwright() as p:
     # owner, Dec 18 11:37: phone/tablet carousels; edges dissolve where more cards wait; user-controlled only
     rails = pg.evaluate("""[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]')).map(r => ({id: r.id, sc: r.scrollWidth > r.clientWidth, mask: getComputedStyle(r).maskImage || getComputedStyle(r).webkitMaskImage}))""")
     ok("phone (cp9, no stacking): brands, installation, process, commitments, programs and cities are carousels; seasons stay one tabbed frame",
-       {r["id"] for r in rails if r["sc"]} >= {"rail-brands", "rail-install", "rail-steps", "rail-commit", "rail-programs", "rail-cities"}
+       {r["id"] for r in rails if r["sc"]} >= {"rail-brands", "rail-install", "rail-steps", "rail-programs", "rail-cities"}
        and pg.locator("#rail-seasons").count() == 0, rails)
     ok("process: six stage cards side by side on phone", len(set(pg.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and pg.locator(".steps > li").count() == 6)
@@ -202,28 +202,27 @@ with sync_playwright() as p:
     ok("comparison shows three", pg.locator("#cmpt .r").first.locator("span").count() == 3)
     pg.click("#br-0 .br-x"); ok("the same button collapses the models", pg.is_hidden("#brm-0") and pg.get_attribute("#br-0 .br-x", "aria-expanded") == "false")
     # faq + more
-    ok("faq has 15 topics", pg.locator(".qa").count() == 15)
+    ok("faq has 7 questions, none repeating another section; no topic chips (Drayton, Dec 18)", pg.locator(".qa").count() == 7 and pg.locator(".fls, .fl").count() == 0)
     pg.click("#qb-1"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-1", "aria-expanded") == "true" and pg.is_visible("#qa-1"))
     pg.click("#qb-2"); ok("faq: one open at a time", pg.is_hidden("#qa-1") and pg.is_visible("#qa-2"))
-    ok("faq opens on the first topic", pg.locator(".qa:visible").count() == 6 and pg.get_attribute(".fl[data-f=system]", "aria-pressed") == "true")
-    for f, n in (("install", 3), ("cost", 3), ("own", 3), ("system", 6)):
-        pg.click(".fl[data-f=%s]" % f); ok("faq filter %s shows %d" % (f, n), pg.locator(".qa:visible").count() == n)
+    ok("phone faq: all seven questions listed", pg.locator(".qa:visible").count() == 7)
     ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
     dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
     ok("desktop: grids, no carousel", dp.evaluate("[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]') && r.scrollWidth > r.clientWidth).length") == 0)
     ok("desktop: installation shows both images side by side", len(set(dp.evaluate("[...document.querySelectorAll('.ip')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1 and dp.locator(".ip").count() == 2)
-    ok("desktop: three ownership cards in a row, process one six-stage row, four commitment panels two by two (self-review Dec 18: balanced rows replace four uneven columns)", len(set(dp.evaluate("[...document.querySelectorAll('.lv')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
+    ok("desktop: three ownership cards in a row, process one six-stage row; no commitments section (Drayton, Dec 18: commitments belong in the quote)",
+       len(set(dp.evaluate("[...document.querySelectorAll('.lv')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and len(set(dp.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
-       and dp.evaluate("(() => { const r = [...document.querySelectorAll('.cm')].map(e => e.getBoundingClientRect()); const ys = new Set(r.map(b => Math.round(b.y))), xs = new Set(r.map(b => Math.round(b.x))); return r.length === 4 && ys.size === 2 && xs.size === 2 && Math.round(r[0].height) === Math.round(r[1].height) && Math.round(r[2].height) === Math.round(r[3].height); })()"))
+       and dp.locator("#trust, .cm, #rail-commit").count() == 0)
     dp.click("#qb-3"); ok("desktop faq: list beside one answer panel; an open answer stays open", dp.is_visible("#qa-3") and dp.locator(".qa-a:visible").count() == 1
        and dp.evaluate("document.getElementById('qa-3').getBoundingClientRect().left > document.getElementById('qb-3').getBoundingClientRect().right"))
     dp.click("#qb-3"); ok("desktop faq: clicking the open question keeps its answer", dp.is_visible("#qa-3"))
-    dp.click(".fl[data-f=cost]"); ok("desktop faq: a topic opens its first answer", dp.locator(".qa-a:visible").count() == 1 and dp.locator(".qa:visible").count() == 3)
-    dp.evaluate("location.hash='#q-11'"); dp.wait_for_timeout(150); ok("faq deep link switches topic and opens the answer", dp.get_attribute(".fl[data-f=own]", "aria-pressed") == "true" and dp.is_visible("#qa-10"))
+    dp.evaluate("location.hash='#q-6'"); dp.wait_for_timeout(150); ok("faq deep link opens the answer", dp.is_visible("#qa-5") and dp.locator(".qa-a:visible").count() == 1)
     ok("brand photos: five, one size, 4:3", dp.evaluate("[...document.querySelectorAll('.br-p')].map(i => i.naturalWidth + 'x' + i.naturalHeight).join()") == ",".join(["1200x900"] * 5))
     ok("desktop: five brand cards in one row", len(set(dp.evaluate("[...document.querySelectorAll('.br')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1)
     dp.close()
-    ok("contact card and footer: one phone number and one e-mail each (V2.1), QR, vCard link", all(pg.evaluate("(s) => document.querySelector(s).innerText.split('(781) 375-1507').length - 1", x) == 1 and pg.evaluate("(s) => document.querySelector(s).innerText.split('info@utiliwatt.com').length - 1", x) == 1 for x in ("#contact", ".ft"))
+    ok("contact card: one phone number and one e-mail (V2.1), QR, vCard link; the footer repeats none of it (Dec 18: no duplicates)", all(pg.evaluate("(s) => document.querySelector(s).innerText.split('(781) 375-1507').length - 1", x) == 1 and pg.evaluate("(s) => document.querySelector(s).innerText.split('info@utiliwatt.com').length - 1", x) == 1 for x in ("#contact",))
+       and pg.evaluate("(() => { const t = document.querySelector('.ft').innerText; return !t.includes('375-1507') && !t.includes('info@utiliwatt.com') && !t.includes('Dedham') && !document.querySelector('.ft .soc') })()")
        and not re.search(r"\(857\)|857[-. ]\d{3}|\+1857", pg.evaluate("document.documentElement.outerHTML")) and pg.locator("#contact svg.qr").count() == 1
        and pg.get_attribute(".vc-add", "href") == "assets/utiliwatt.vcf")
     vcf = pg.evaluate("fetch('assets/utiliwatt.vcf').then(r => r.text())")
@@ -231,11 +230,10 @@ with sync_playwright() as p:
     ok("Brand Book QR: one QR page-wide, only in #contact, green-outlined card, label 'Add our contact'",
        q["n"] == 1 and q["inContact"] and q["label"] == "Add our contact" and q["frame"] == "rgb(8, 124, 51)", q)
     ok("vCard download matches the QR payload", vcf == json.load(open(OUT.parent.parent / "src/vendor/contact-qr.json"))["payload"])
-    ok("commitments: four areas, every item readable", pg.locator(".cm").count() == 4 and pg.locator(".cm li").count() == 14 and pg.evaluate("[...document.querySelectorAll('.cm li')].every(l => getComputedStyle(l).display !== 'none')"))
     ok("installation: Garage and Exterior cards plus one checklist of four", pg.locator(".ip").count() == 2 and pg.locator(".ichk li").count() == 4)
-    ok("ownership (Drayton rework): three equal level cards, none outlined or emphasized over another, each with icons; four ownership points",
+    ok("ownership (Drayton rework): three equal level cards, none outlined or emphasized over another, each with icons; no separate ownership band (its points are said once elsewhere)",
        pg.locator(".lv").count() == 3 and len(set(pg.evaluate("[...document.querySelectorAll('.lv')].map(e => getComputedStyle(e).borderColor + '|' + getComputedStyle(e).boxShadow)"))) == 1
-       and pg.locator(".lv .lv-l .ic").count() == 11 and pg.locator(".own-b > li").count() == 4 and pg.locator("#lt-0, .lv.on, .lv-t").count() == 0)
+       and pg.locator(".lv .lv-l .ic").count() == 11 and pg.locator(".own-b").count() == 0 and pg.locator("#lt-0, .lv.on, .lv-t").count() == 0)
     # menu + Escape restores focus
     pg.click("#menu-b"); pg.keyboard.press("Escape")
     ok("menu Escape restores focus", pg.evaluate("document.activeElement.id") == "menu-b")

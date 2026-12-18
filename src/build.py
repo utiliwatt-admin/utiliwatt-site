@@ -189,7 +189,6 @@ def b01(made, h1="Power goes out. Your life goes on.",
     <button type="submit" class="btn primary" data-act="next">Continue</button>
    </div>
   </form>
-  <p class="hero-meta">{icon("phone")}<span>Prefer to talk? <a class="tel" href="tel:{F.PHONE_TEL}">Call</a> or <a class="tel" href="sms:{F.PHONE_TEL}">text</a> <a class="tel" href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a></span></p>
  </div>
 </div>
 <div class="wrap"><ul class="benefits" aria-label="Why UtiliWatt">{ben}</ul></div>
@@ -329,14 +328,14 @@ def b04():
     return f"""<section class="blk" id="systems" aria-labelledby="h-sys">
 <div class="wrap">
  <div class="sh"><h2 id="h-sys">Explore battery systems.</h2>
- <p class="sub"><strong>kW</strong> is how much can run at the same time. <strong>kWh</strong> is how much energy is stored, which helps set how long it lasts.</p></div>
+ <p class="sub"><strong>kW</strong> is how much can run at the same time. <strong>kWh</strong> is how much energy is stored.</p></div>
  {rail("brands", "Five manufacturers", "".join(cards), "br-g")}
  <div class="cmpbox" id="cmpbox" hidden>
   <h3>Your comparison</h3><p class="fine" id="cmp-note" aria-live="polite"></p>
   <div class="cmpt" id="cmpt"></div>
   <button type="button" class="btn ghost sm" id="cmp-clear">Clear comparison</button>
  </div>
- <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Product images are illustrative and not to scale. Your plan confirms the right equipment for your home.</p>
+ <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Product images are illustrative and not to scale.</p>
 </div></section>"""
 
 
@@ -394,20 +393,18 @@ def b06(made):
 def b07():
     """Ownership (Drayton rework, Dec 18): three equal level cards, none emphasized over the others. Each card: a tier
     glyph, the level, a one-line promise and the loads it typically covers (Dot's C_01 icons). Below, one ownership band
-    of four points with icons. Phone: the cards move sideways (fit rail); the band is a compact list."""
+    of four points was removed (Dec 18): every point is stated once elsewhere. Phone: the cards move sideways (fit rail)."""
     cards = []
     for i, (t, promise, loads) in enumerate(C.LEVELS, 1):
         li = "".join(f'<li>{icon(ic, "ic lv-li")}<span>{e(lab)}</span></li>' for ic, lab in loads)
         cards.append(f'<li class="lv" id="lv-{i}"><div class="lv-h"><span class="lv-i">{icon("tier-%d" % i)}</span>'
                      f'<p class="lv-k">Level {i}</p></div><h3>{e(t)}</h3><p class="lv-p">{e(promise)}</p>'
                      f'<p class="lv-s">Typically covers</p><ul class="lv-l">{li}</ul></li>')
-    pts = "".join(f'<li>{icon(ic, "ic own-i")}<div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for ic, h, d in C.OWNERSHIP)
     return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
 <div class="wrap">
  <h2 id="h-own">Your system, your starting point.</h2>
  <p class="sub">{e(C.OWN_SUB)}</p>
  {rail("levels", "Backup levels", "".join(cards), "lvs", fit=True)}
- <ul class="own-b" aria-label="Owning your system">{pts}</ul>
 </div></section>"""
 
 
@@ -447,21 +444,7 @@ def b09():
  <h2 id="h-inc">Massachusetts battery incentives.</h2>
  <p class="sub">These are separate programs, not a combined total.</p>
  {rail("programs", "Programs", "".join(cards), "pgs", fit=True)}
- <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither.{pend("Wording for GG check")}</p>
  <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
-</div></section>"""
-
-
-def b10():
-    """cp9: four commitment panels, everything visible (phone: a carousel)."""
-    cards = []
-    for k, t, ic, items in C.COMMIT_GROUPS:
-        li = "".join(f'<li>{icon("check")}<span>{e(x)}</span></li>' for x in items)
-        cards.append(f'<li class="cm" id="cm-{k}"><span class="cm-i">{icon(ic)}</span><h3>{e(t)}</h3><ul>{li}</ul></li>')
-    return f"""<section class="blk alt" id="trust" aria-labelledby="h-trust">
-<div class="wrap">
- <div class="sh"><h2 id="h-trust">Done properly, and on paper.</h2></div>
- {rail("commit", "Our commitments", "".join(cards), "cms", fit=True)}{cred_line("trust", "cr-reg")}
 </div></section>"""
 
 
@@ -482,18 +465,16 @@ def b11(city=None):
 
 
 def faq_block():
-    """cp9: category tabs + question list + one answer panel (desktop master-detail); phone: chips + short accordion."""
-    cats = C.FAQ_FILTERS
+    """Seven questions the rest of the page does not answer (Dec 18). Desktop: question list beside one answer panel;
+    phone and tablet: a short accordion. No topic chips: seven questions need no filter."""
     faq = []
-    for i, (cat, q, a) in enumerate(C.FAQ):
+    for i, (q, a) in enumerate(C.FAQ):
         a = a or F.PRIVACY_FAQ
-        faq.append(f'<div class="qa" data-cat="{cat}" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev")}</button></h3>'
+        faq.append(f'<div class="qa" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev")}</button></h3>'
                    f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{e(a)}</p></div></div>')
-    filt = "".join(f'<button type="button" class="fl" aria-pressed="{"true" if j == 0 else "false"}" data-f="{k}">{e(t)}<span class="fl-n">{sum(1 for c, _, _ in C.FAQ if c == k)}</span></button>' for j, (k, t) in enumerate(cats))
     return f"""<section class="blk" id="faq" aria-labelledby="h-faq">
 <div class="wrap faq-g">
- <div class="faq-h"><h2 id="h-faq">Straight answers.</h2>
- <div class="fls" role="group" aria-label="Question topics" hidden>{filt}</div></div>
+ <div class="faq-h"><h2 id="h-faq">Straight answers.</h2></div>
  <div class="faq" id="faq-l">{"".join(faq)}</div>
 </div></section>"""
 
@@ -570,10 +551,8 @@ def b12(home="#"):
 </div></section>
 <footer class="ft"><div class="wrap ft-g">
  <div class="ft-b"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy">
-  <p>{e(F.bases_and())}, MA</p>
-  <p><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a> &middot; <a href="mailto:{F.EMAIL}">{F.EMAIL}</a></p></div>
+</div>
  <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}</ul></nav>
- {social_icons("soc ft-s")}
 </div>
 <div class="wrap ft-fine"><p><a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a> &middot; Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
@@ -608,21 +587,26 @@ def _date(iso):
     return datetime.date(y, m, d).strftime("%b %-d, %Y")
 
 
-SAID_ELSEWHERE = ("simplest place",)   # installation block already says it
+SAID_ELSEWHERE = ("simplest place", "ConnectedSolutions", "selected areas", "your street", "Eversource", "National Grid", "Cape Light", "Municipal", "municipal", "summer performance", "current rate", "current figures")   # said by Installation, the utility fact or the incentives cards (Dec 18: no duplicates)
+
+
+def _unsaid(text, vals=()):
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+    return [x for x in sents if not any(v in x for v in vals) and not any(k in x for k in SAID_ELSEWHERE)]
 
 
 def city_local(c):
     """One local paragraph + the utility and recorded facts. Sentences that repeat a listed fact or another block are dropped."""
     facts = c.get("facts", [])
     vals = [v.replace("about ", "") for _, v in facts]
-    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", c["local"]) if x.strip()]
-    keep = [x for x in sents if not any(v in x for v in vals) and not any(k in x for k in SAID_ELSEWHERE)]
+    keep = _unsaid(c["local"], vals)
     local = f'<p>{e(" ".join(keep))}</p>' if keep else ""
+    intro = " ".join(_unsaid(c["intro"])) or re.split(r"(?<=[.!?])\s+", c["intro"])[0]
     fl = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in facts)
     return f"""<section class="blk" id="local" aria-labelledby="h-local">
 <div class="wrap narrow">
  <h2 id="h-local">About {e(c["name"])}.</h2>
- <p class="sub">{e(c["intro"])}</p>
+ <p class="sub">{e(intro)}</p>
  {local}
  <dl class="cfacts"><div><dt>Electric utility</dt><dd>{e(c["utility"])}</dd></div>{fl}</dl>
 </div></section>"""
@@ -660,7 +644,6 @@ def city_programs(c):
  <h2 id="h-inc">Battery incentives in {e(c["name"])}.</h2>
  <p class="sub">These are separate programs, not a combined total.</p>
  <ul class="pgs">{li}</ul>
- <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither.</p>
 </div></section>"""
 
 
@@ -693,13 +676,13 @@ def page(made, city=None):
         ogd = desc
         body = "\n".join([b01(made, h1="Home battery backup in %s." % city["name"],
                                 lead="Power goes out. Your life goes on. Automatic battery backup for %s homes, with or without solar." % city["name"]),
-                           city_local(city), b03(), city_programs(city), b08(), b10(), b11(city)])
+                           city_local(city), b03(), city_programs(city), b08(), b11(city)])
         foot, hdr = b12(home="../#"), header(home="../#")
     else:
         title = "UtiliWatt — Home Battery Backup in Massachusetts"
         desc = "Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar. Check the incentives for your address."
         ogd = "Power goes out. Your life goes on. Automatic home battery backup for Massachusetts homeowners."
-        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b10(), b09(), b11()])
+        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b09(), b11()])
         foot, hdr = b12(), header()
     htm = f"""<!doctype html>
 <html lang="en" class="{MODE}">
@@ -761,6 +744,8 @@ def guard(htm, label):
     assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
     lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
+    new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|start-?ups?|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
+    assert not new_hits, "owner directive: never present UtiliWatt as new (%s): %s" % (label, new_hits)
     vis = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(style|script)[^>]*>.*?</\1>", " ", txt))
     for k, pat in CR.CLAIM_PATTERNS.items():   # owner: invent nothing until the company documents exist
         if not CR.CREDS[k]:
@@ -768,9 +753,9 @@ def guard(htm, label):
     assert CR.AWAITING not in htm.lower(), "the 'awaiting document' tag is an internal build reminder, never public copy: " + label
     assert not re.search(r'(?i)<section[^>]*id="[^"]*(?:safety|credential)', htm) and not re.search(r"(?i)<h2[^>]*>[^<]*(?:safety|credential)", htm), "no standalone Safety & Credentials section until the documents exist: " + label
     if not CR.any_filled():
-        assert "cr-reg" not in htm.split("</style>")[-1] and "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
-    for m in re.finditer(r"(?i)licens", re.sub(r"<[^>]+>", " ", re.sub(r'<p class="(cr-reg|ft-cred)">.*?</p>', "", htm, flags=re.S))):   # GG Dec 18: only the independent installer may be called licensed
-        ctx = re.sub(r"<[^>]+>", " ", re.sub(r'<p class="(cr-reg|ft-cred)">.*?</p>', "", htm, flags=re.S))[max(0, m.start() - 40):m.start()]
+        assert "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
+    for m in re.finditer(r"(?i)licens", re.sub(r"<[^>]+>", " ", re.sub(r'<p class="ft-cred">.*?</p>', "", htm, flags=re.S))):   # GG Dec 18: only the independent installer may be called licensed
+        ctx = re.sub(r"<[^>]+>", " ", re.sub(r'<p class="ft-cred">.*?</p>', "", htm, flags=re.S))[max(0, m.start() - 40):m.start()]
         assert "independent" in ctx and "UtiliWatt" not in ctx, "GATE: 'licensed' must describe only the independent installing contractor: ..." + ctx
     assert "mask-image" in htm and "setInterval" not in htm and "autoplay" not in htm.lower(), "carousels: dissolving edges, user-controlled only: " + label
     if MODE == "production":

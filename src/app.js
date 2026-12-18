@@ -693,27 +693,14 @@
   }
   var acB = $$('.ac-b');
   acB.forEach(function (b) { b.addEventListener('click', function () { oneOpen(acB, b, b.getAttribute('aria-expanded') !== 'true'); }); });
-  /* 11 FAQ (cp9): topic buttons; desktop shows the list beside one answer panel (always one answer open),
-     phone shows the topic's questions as a short accordion. Without JavaScript every answer is readable. */
-  var qaB = $$('.qa button'), fls = $('.fls'), WIDE = matchMedia('(min-width: 900px)');
+  /* 11 FAQ: desktop shows the list beside one answer panel (always one answer open),
+     phone and tablet show a short accordion. Without JavaScript every answer is readable. */
+  var qaB = $$('.qa button'), WIDE = matchMedia('(min-width: 900px)');
   qaB.forEach(function (b) { document.getElementById(b.getAttribute('aria-controls')).hidden = true;
     b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') !== 'true'; if (WIDE.matches && !o) return; oneOpen(qaB, b, o); }); });
-  function topic(k, keep) {
-    if (!fls) return;
-    $$('.fl', fls).forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.f === k)); });
-    $$('.qa').forEach(function (q) { q.hidden = q.dataset.cat !== k; });
-    if (keep) oneOpen(qaB, keep, true);
-    else if (WIDE.matches) { var f = $$('.qa').filter(function (q) { return !q.hidden; })[0]; oneOpen(qaB, f && f.querySelector('button'), true); }
-    else oneOpen(qaB, null, false);
-  }
-  if (fls) {
-    fls.hidden = false;
-    $$('.fl', fls).forEach(function (f) { f.addEventListener('click', function () { topic(f.dataset.f); }); });
-    topic($('.fl', fls).dataset.f);
-    WIDE.addEventListener('change', function () { var o = qaB.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
-      topic($('.fl[aria-pressed=true]', fls).dataset.f, o || null); });
-  }
-  function qaDeep() { var m = /^#q-(\d+)$/.exec(location.hash), q = m && document.getElementById('q-' + m[1]); if (q) { if (fls) topic(q.dataset.cat, q.querySelector('button')); else { q.hidden = false; oneOpen(qaB, q.querySelector('button'), true); } } }
+  function qaFirst() { if (WIDE.matches && !qaB.some(function (b) { return b.getAttribute('aria-expanded') === 'true'; })) oneOpen(qaB, qaB[0], true); }
+  qaFirst(); WIDE.addEventListener('change', qaFirst);
+  function qaDeep() { var m = /^#q-(\d+)$/.exec(location.hash), q = m && document.getElementById('q-' + m[1]); if (q) oneOpen(qaB, q.querySelector('button'), true); }
   qaDeep(); window.addEventListener('hashchange', qaDeep);
 
   /* 09 server-controlled expiry (build-time date is only the fallback) */

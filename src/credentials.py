@@ -1,8 +1,7 @@
 """Company credentials: PREPARED SLOTS, EMPTY BY DESIGN.
 
-Owner note (Dec 18): UtiliWatt is not registered yet and holds no license or
-documents. Registration comes last. Until the documents exist, every value
-below stays None and the site renders NOTHING for them: no label, no
+Owner note (Dec 18): the documents are not on file in this build. Until they
+are handed over, every value below stays None and the site renders NOTHING for them: no label, no
 placeholder, no "pending" text, no structured data.
 
 When the owner hands the documents to GG and GG passes them on, fill a slot by
@@ -11,8 +10,8 @@ copying the value exactly as printed on the document, plus where it came from:
     "hic": {"value": "123456", "doc": "MA OCABR HIC registration certificate",   # value = the document number
             "issued": "2027-01-15", "expires": "2029-01-15"},
 
-Nothing else in the build needs to change: the slots below drop into the trust
-block, the footer and the structured data, and the build guard checks that.
+Nothing else in the build needs to change: the slots below drop into the footer
+line and the structured data, and the build guard checks that.
 """
 import re
 
@@ -30,10 +29,10 @@ AWAITING = "awaiting document"
 SLOTS = {
     "legal_name": ("Legal name", ("ld",), r"[A-Za-z0-9 .,&'-]{2,80}"),
     "sos_id":     ("Massachusetts business ID", ("footer", "ld"), r"[0-9]{6,12}"),
-    "hic":        ("Massachusetts Home Improvement Contractor Reg.", ("trust", "footer", "ld"), r"[0-9]{4,8}"),
-    "csl":        ("Construction Supervisor License", ("trust", "footer"), r"(?:CS-)?[0-9]{4,8}"),
-    "electrical": ("Massachusetts electrical license", ("trust", "footer"), r"[A-Z]{1,2}-?[0-9]{4,8}"),
-    "insurance":  ("General liability policy number", ("trust",), r"[A-Z0-9][A-Z0-9-]{3,29}"),
+    "hic":        ("Massachusetts Home Improvement Contractor Reg.", ("footer", "ld"), r"[0-9]{4,8}"),
+    "csl":        ("Construction Supervisor License", ("footer",), r"(?:CS-)?[0-9]{4,8}"),
+    "electrical": ("Massachusetts electrical license", ("footer",), r"[A-Z]{1,2}-?[0-9]{4,8}"),
+    "insurance":  ("General liability policy number", ("footer",), r"[A-Z0-9][A-Z0-9-]{3,29}"),
 }
 
 # All empty until the documents exist. Do not fill from memory, examples or the web.

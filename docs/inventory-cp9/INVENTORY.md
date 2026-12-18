@@ -7,22 +7,22 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 | Page | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| index.html | 10048 | 9873 | 8679 | 8188 | 7424 |
-| cities/bridgewater.html | 6670 | 6578 | 5751 | 4981 | 4960 |
-| cities/cohasset.html | 6191 | 6121 | 5501 | 4744 | 4723 |
-| cities/dover.html | 6165 | 6065 | 5501 | 4744 | 4723 |
-| cities/foxborough.html | 6221 | 6172 | 5501 | 4744 | 4723 |
-| cities/lexington.html | 6191 | 6147 | 5528 | 4772 | 4751 |
-| cities/lynn.html | 6640 | 6518 | 5778 | 5009 | 4988 |
-| cities/malden.html | 6613 | 6495 | 5778 | 5009 | 4988 |
-| cities/medford.html | 6613 | 6548 | 5778 | 5009 | 4988 |
-| cities/nantucket.html | 6273 | 6252 | 5528 | 4772 | 4751 |
-| cities/needham.html | 6247 | 6178 | 5501 | 4744 | 4723 |
-| cities/newton.html | 6221 | 6178 | 5501 | 4744 | 4723 |
-| cities/plainville.html | 6538 | 6446 | 5699 | 4925 | 4904 |
-| cities/weston.html | 6244 | 6147 | 5501 | 4744 | 4723 |
-| cities/winchester.html | 6247 | 6178 | 5501 | 4744 | 4723 |
-| cities/worcester.html | 6640 | 6548 | 5778 | 5009 | 4988 |
+| index.html | 8525 | 8483 | 7222 | 7145 | 6446 |
+| cities/bridgewater.html | 5551 | 5554 | 4630 | 4200 | 4207 |
+| cities/cohasset.html | 5204 | 5229 | 4432 | 4019 | 4026 |
+| cities/dover.html | 5231 | 5199 | 4432 | 4019 | 4026 |
+| cities/foxborough.html | 5102 | 5148 | 4353 | 3935 | 3943 |
+| cities/lexington.html | 5231 | 5229 | 4432 | 4019 | 4026 |
+| cities/lynn.html | 5495 | 5468 | 4630 | 4200 | 4207 |
+| cities/malden.html | 5600 | 5576 | 4682 | 4256 | 4263 |
+| cities/medford.html | 5627 | 5603 | 4682 | 4256 | 4263 |
+| cities/nantucket.html | 5234 | 5280 | 4432 | 4019 | 4026 |
+| cities/needham.html | 5261 | 5285 | 4432 | 4019 | 4026 |
+| cities/newton.html | 5261 | 5259 | 4432 | 4019 | 4026 |
+| cities/plainville.html | 5551 | 5554 | 4630 | 4200 | 4207 |
+| cities/weston.html | 5257 | 5229 | 4432 | 4019 | 4026 |
+| cities/winchester.html | 5261 | 5285 | 4432 | 4019 | 4026 |
+| cities/worcester.html | 5679 | 5656 | 4709 | 4284 | 4291 |
 
 ## Spacing audit
 
@@ -66,9 +66,9 @@ Content (15 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 1128 | 1152 | 849 | 566 | 588 |
+| Height | 1019 | 1063 | 756 | 566 | 588 |
 
-Content (19 items):
+Content (14 items):
 
 - `img` [image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>
 - `h1` Power goes out. Your life goes on.
@@ -81,13 +81,8 @@ Content (19 items):
 - `button` Use my location
 - `button` Back
 - `button` Continue
-- `p` Prefer to talk? Call or text (781) 375-1507
-- `a` Call
-- `a` text
-- `a` (781) 375-1507
 - `li` Automatic switch-over Takes over on its own in an outage, when the system is designed for it.
 - `li` Own your home backup system When you buy, you own it outright from installation.
-- `li` With or without solar Compatible systems work on their own or alongside solar.
 - `li` Local team Based in East Bridgewater and Dedham, MA.
 
 ### 3. protect — Protect what matters most.
@@ -127,7 +122,7 @@ Content (22 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | diagram | diagram | diagram | diagram | diagram |
-| Height | 876 | 866 | 713 | 634 | 625 |
+| Height | 836 | 846 | 693 | 614 | 605 |
 
 Content (13 items):
 
@@ -143,19 +138,19 @@ Content (13 items):
 - `p` The grid loses power.
 - `p` The gateway isolates your home from the grid.
 - `p` The loads your system was designed for stay on.
-- `p` The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery.
+- `p` The solar views assume compatible solar and controls with enough sunlight.
 
 ### 5. systems — Explore battery systems.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | carousel | carousel | carousel | grid | grid |
-| Height | 807 | 807 | 738 | 1204 | 711 |
+| Height | 760 | 760 | 691 | 1156 | 662 |
 
 Content (53 items):
 
 - `h2` Explore battery systems.
-- `p` kW is how much can run at the same time. kWh is how much energy is stored, which helps set how long it lasts.
+- `p` kW is how much can run at the same time. kWh is how much energy is stored.
 - `img` [image] FranklinWH equipment <brand-franklinwh.webp>
 - `h3` FranklinWH
 - `dt` Stored energy
@@ -206,14 +201,14 @@ Content (53 items):
 - `li` Also needs Tesla Gateway for backup (solar inverter built in)
 - `h3` Your comparison
 - `button` Clear comparison
-- `p` Manufacturer specifications, checked Dec 17, 2026; some battery figures are usable energy at the stated depth of discharge. Product images are illustrative and not to scale. Your plan confirms the right equipment for you
+- `p` Manufacturer specifications, checked Dec 17, 2026; some battery figures are usable energy at the stated depth of discharge. Product images are illustrative and not to scale.
 
 ### 6. seasons — Ready for every Massachusetts season.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | tabs | tabs | tabs | tabs | tabs |
-| Height | 395 | 371 | 321 | 393 | 400 |
+| Height | 371 | 371 | 296 | 393 | 400 |
 
 Content (13 items):
 
@@ -223,11 +218,11 @@ Content (13 items):
 - `button[tab]` Summer
 - `button[tab]` Fall
 - `h3` Winter This season
-- `p` Nor'easters and ice can take lines down for days. Backup keeps the heating system's controls and blower, the fridge and the lights on while the roads are cleared.
+- `p` Nor'easters and ice can take lines down for days. Backup keeps the heating system's controls and blower on while the roads are cleared.
 - `h3` SpringThis season
 - `p` Heavy rain raises the water table. A sump pump that keeps running during an outage protects the basement when it matters most.
 - `h3` SummerThis season
-- `p` Thunderstorms and heat waves strain the grid. Backup keeps the essentials and the Wi-Fi going, and summer is also when battery programs pay for performance.
+- `p` Thunderstorms and heat waves strain the grid.
 - `h3` FallThis season
 - `p` Wind and falling branches bring early-season outages. A battery is ready before the first storm, with no fuel to store and no generator to start.
 
@@ -236,21 +231,21 @@ Content (13 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | carousel | carousel | grid | grid | grid |
-| Height | 1044 | 1039 | 874 | 629 | 573 |
+| Height | 950 | 945 | 803 | 577 | 541 |
 
 Content (13 items):
 
 - `h2` Installed where it belongs, and done safely.
 - `img` [image] A wall-mounted battery and gateway clear of the garage door and vehicle path. <UtiliWatt_Garage_Desktop_1672x941.webp>
 - `h3` Garage
-- `p` An attached garage is often the simplest place: protected from weather and close to the electrical panel. We plan the location around how you use the space, so your car can still move in and out and the doors open freely
+- `p` An attached garage is often the simplest place: protected from weather and close to the electrical panel.
 - `img` [image] A battery and gateway on a shingled home’s gray exterior wall, above the lawn. <UtiliWatt_Exterior_Desktop_1672x941.webp>
 - `h3` Exterior
-- `p` Some systems are rated for outdoor mounting. An exterior wall works when the manufacturer allows it, with room around the unit, away from windows and doors that open, and above areas where water collects.
+- `p` Some systems are rated for outdoor mounting on an exterior wall.
 - `h3` What every installation follows
 - `li` Access for service and the shutoff
 - `li` Room to park and open car doors
-- `li` Distance from openings, as the manufacturer requires
+- `li` Distance from openings
 - `li` A dry, well-drained spot
 - `p` Every location follows the manufacturer's installation requirements and local code. You never need to open electrical equipment yourself.
 
@@ -259,9 +254,9 @@ Content (13 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | carousel | carousel | grid | grid | grid |
-| Height | 1144 | 1077 | 835 | 871 | 845 |
+| Height | 711 | 685 | 581 | 642 | 635 |
 
-Content (31 items):
+Content (23 items):
 
 - `h2` Your system, your starting point.
 - `p` Choose how much of your home stays powered. Every level is designed around your home and confirmed by a load assessment.
@@ -286,14 +281,6 @@ Content (31 items):
 - `li` Everything in Expanded
 - `li` Most circuits on your panel
 - `li` Sized to your largest loads
-- `h3` Yours from installation
-- `p` Every level is a system you own outright from the day it is installed.
-- `h3` One written quote
-- `p` The equipment, the scope of work and the total, in writing before you decide.
-- `h3` Manufacturer warranties
-- `p` Coverage applies under each manufacturer's documented conditions.
-- `h3` If you sell your home
-- `p` The warranty registration and any program enrollment may need to be checked.
 
 ### 9. steps — From your address to a working battery.
 
@@ -314,7 +301,7 @@ Content (18 items):
 - `h3` Assessment and written price
 - `p` We review your home and panel, then give you one written quote with the scope and the total.
 - `h3` Permit, installation and inspection
-- `p` INSTALLING CONTRACTOR
+- `p` INDEPENDENT CONTRACTOR
 - `p` The contractor files the permit and installs the system; the local inspector checks the work.
 - `h3` Utility approval and activation
 - `p` YOUR UTILITY
@@ -323,43 +310,14 @@ Content (18 items):
 - `p` We set up the app with you and help you enroll in the programs your home qualifies for.
 - `p` Each stage depends on your home, the permit office and your utility; none comes with a set date.
 
-### 10. trust — Done properly, and on paper.
+### 10. incentives — Massachusetts battery incentives.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | carousel | carousel | grid | grid | grid |
-| Height | 501 | 501 | 734 | 679 | 654 |
+| Height | 756 | 729 | 553 | 613 | 598 |
 
-Content (19 items):
-
-- `h2` Done properly, and on paper.
-- `h3` Communication
-- `li` One named contact who keeps you updated
-- `li` Your project milestones come with dates
-- `li` A local number you can call or text
-- `h3` Written terms
-- `li` Your scope and total, including any fees, in one written quote
-- `li` Our commitments to you, in writing
-- `li` Time to review, with the quote's validity in writing
-- `h3` Program and ownership
-- `li` Clear answers on what incentives your address can and can't get
-- `li` Copies of every filing we make for you
-- `li` Your system is yours from installation
-- `li` Manufacturer warranties explained and organized for you
-- `h3` Installation and support
-- `li` You'll know who your installer is before work starts
-- `li` Assessment, permit and inspection explained step by step
-- `li` App setup with you at activation
-- `li` We check in after activation and follow up on monitoring
-
-### 11. incentives — Massachusetts battery incentives.
-
-| | 360 | 390 | 768 | 1024 | 1440 |
-|---|---|---|---|---|---|
-| Pattern | carousel | carousel | grid | grid | grid |
-| Height | 857 | 810 | 614 | 673 | 659 |
-
-Content (18 items):
+Content (17 items):
 
 - `h2` Massachusetts battery incentives.
 - `p` These are separate programs, not a combined total.
@@ -377,10 +335,9 @@ Content (18 items):
 - `p` $275/kW per summer, rate locked for the first 5 summers
 - `dd` Electric customers of National Grid, Eversource or Cape Light Compact
 - `dd` Paid on the battery's average contribution during summer events
-- `p` Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither.
 - `a` Check My Incentives
 
-### 12. communities — Some of the Communities We Serve
+### 11. communities — Some of the Communities We Serve
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
@@ -390,90 +347,62 @@ Content (18 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
+- `li` Cohasset National Grid
+- `a` Cohasset National Grid
 - `li` Malden National Grid
 - `a` Malden National Grid
-- `li` Needham Eversource
-- `a` Needham Eversource
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
+- `li` Dover Eversource
+- `a` Dover Eversource
+- `li` Foxborough National Grid
+- `a` Foxborough National Grid
+- `li` Nantucket National Grid
+- `a` Nantucket National Grid
 - `li` Plainville National Grid
 - `a` Plainville National Grid
+- `li` Lexington Eversource
+- `a` Lexington Eversource
+- `li` Needham Eversource
+- `a` Needham Eversource
+- `li` Medford National Grid
+- `a` Medford National Grid
+- `li` Worcester National Grid
+- `a` Worcester National Grid
+- `li` Weston Eversource
+- `a` Weston Eversource
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
+- `li` Lynn National Grid
+- `a` Lynn National Grid
 - `li` Newton Eversource
 - `a` Newton Eversource
 - `li` Winchester Eversource
 - `a` Winchester Eversource
-- `li` Weston Eversource
-- `a` Weston Eversource
-- `li` Cohasset National Grid
-- `a` Cohasset National Grid
-- `li` Dover Eversource
-- `a` Dover Eversource
-- `li` Lynn National Grid
-- `a` Lynn National Grid
-- `li` Nantucket National Grid
-- `a` Nantucket National Grid
-- `li` Foxborough National Grid
-- `a` Foxborough National Grid
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Medford National Grid
-- `a` Medford National Grid
-- `li` Lexington Eversource
-- `a` Lexington Eversource
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
 
-### 13. faq — Straight answers.
+### 12. faq — Straight answers.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | accordion | accordion | accordion | accordion | accordion |
-| Height | 545 | 529 | 534 | 414 | 417 |
+| Height | 482 | 474 | 479 | 510 | 517 |
 
-Content (50 items):
+Content (22 items):
 
 - `h2` Straight answers.
-- `button` System 6
-- `button` Installation 3
-- `button` Cost & incentives 3
-- `button` Ownership & privacy 3
 - `h3` How much does a home battery cost?
 - `button` How much does a home battery cost?
-- `p` It depends on the equipment, how many batteries you need and your home's wiring. We don't publish prices because every home is different. Your written quote shows the full total before you decide.
+- `p` It depends on the equipment, how many batteries you need and your home's wiring. We don't publish prices because every home is different.
 - `h3` How long will the battery run my home?
 - `button` How long will the battery run my home?
 - `p` That depends on what you keep on and how much energy the system stores. Your plan gives a realistic range for your home. No battery runs forever, and we won't say otherwise.
-- `h3` Do I need solar?
-- `button` Do I need solar?
-- `p` No. A battery works on its own and recharges from the grid. With compatible solar, it can also recharge during an outage.
-- `h3` Can it run my heating or air conditioning?
-- `button` Can it run my heating or air conditioning?
-- `p` Often, yes, with the right system. Heating controls and blowers are common choices. Large heat pumps and central air need more power, so we size for them on purpose.
-- `h3` How many batteries do I need?
-- `button` How many batteries do I need?
-- `p` It depends on the loads you choose and how long you want them to run. The check on this page gives a starting point, and a professional review confirms it.
-- `h3` Can it back up my whole home?
-- `button` Can it back up my whole home?
-- `p` Sometimes. Whole-home backup takes more capacity and depends on your panel and largest loads. Many homeowners choose the essentials instead.
-- `h3` Which incentives can I get?
-- `button` Which incentives can I get?
-- `p` It depends on your exact address, your electric utility, your equipment and each program's current terms. Check your address on this page to see the programs that may apply; the program itself confirms eligibility.
-- `h3` Where can the battery be installed?
-- `button` Where can the battery be installed?
-- `p` Where the manufacturer and local code allow it, often a garage or a suitable exterior wall, with room for service and away from openings. We confirm the spot during the assessment.
-- `h3` Who installs the system?
-- `button` Who installs the system?
-- `p` An independent electrical contractor installs it under a permit, and the local inspector checks the work. UtiliWatt designs and coordinates your project, and you'll know who your installer is before work starts.
 - `h3` What happens if I sell my home?
 - `button` What happens if I sell my home?
 - `p` An owned system is part of the home, like other equipment you own. The warranty registration and any program enrollment may need to be checked, and your real estate agent can advise on how it's presented in the sale.
 - `h3` What warranty and support do I get?
 - `button` What warranty and support do I get?
 - `p` The manufacturer's warranty, under its documented terms. We help you register it, hand over the documents and check in after activation.
-- `h3` What should I ask any installer?
-- `button` What should I ask any installer?
-- `p` Ask for the total in writing, what's included, who installs it, what permits are needed and what the warranty covers. You'll get all of that from us.
 - `h3` Is financing available?
 - `button` Is financing available?
 - `p` Ask us. We'll explain your options honestly, including what any loan means for ownership.
@@ -484,7 +413,7 @@ Content (50 items):
 - `button` What do you do with my information?
 - `p` We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti
 
-### 14. contact — Ready to protect your home?
+### 13. contact — Ready to protect your home?
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
@@ -505,20 +434,16 @@ Content (11 items):
 - `p` Add our contact
 - `a` Save contact
 
-### 15. footer.ft
+### 14. footer.ft
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 425 | 425 | 315 | 206 | 206 |
+| Height | 314 | 314 | 217 | 153 | 153 |
 
-Content (19 items):
+Content (15 items):
 
 - `img` [image] UtiliWatt <utiliwatt-logo.svg>
-- `p` East Bridgewater and Dedham, MA
-- `p` (781) 375-1507 · info@utiliwatt.com
-- `a` (781) 375-1507
-- `a` info@utiliwatt.com
 - `li` Home Backup
 - `a` Home Backup
 - `li` How It Works
@@ -540,11 +465,11 @@ Same template as the home page; the sections that differ by city are listed per 
 
 ### cities/bridgewater.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Bridgewater.: Home battery backup in Bridgewater. · Power goes out. Your life goes on. Automatic battery backup for Bridgewater homes, with or without solar.
 
-- **local** — About Bridgewater.: About Bridgewater. · Bridgewater is about ten minutes from our East Bridgewater base, so this is home ground for us. Bridgewater is served by National Grid, and selected areas of town are on the ConnectedSolutions+ list. We check whether you · National Grid addresses in selected areas can qualify for the top ConnectedSolutions+ offer. · Electric utility · National Grid · Owner-occupied homes (Census) · 75.6%
+- **local** — About Bridgewater.: About Bridgewater. · Bridgewater is about ten minutes from our East Bridgewater base, so this is home ground for us. · Electric utility · National Grid · Owner-occupied homes (Census) · 75.6%
 
 - **incentives** — Battery incentives in Bridgewater.: Battery incentives in Bridgewater. · Selected National Grid areas of Bridgewater · Bridgewater addresses outside the selected areas
 
@@ -552,11 +477,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/cohasset.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Cohasset.: Home battery backup in Cohasset. · Power goes out. Your life goes on. Automatic battery backup for Cohasset homes, with or without solar.
 
-- **local** — About Cohasset.: About Cohasset. · Cohasset sits right on the South Shore coast, where nor'easters bring wind, surge and outages most winters. It's served by National Grid and can take part in Mass Save's ConnectedSolutions program. · Near the water, we pay extra attention to where the equipment goes: garage or a sheltered outside wall, rated for the conditions. · Electric utility · National Grid
+- **local** — About Cohasset.: About Cohasset. · Cohasset sits right on the South Shore coast, where nor'easters bring wind, surge and outages most winters. · Near the water, we pay extra attention to where the equipment goes: garage or a sheltered outside wall, rated for the conditions. · Electric utility · National Grid
 
 - **incentives** — Battery incentives in Cohasset.: Battery incentives in Cohasset. · National Grid electric customers in Cohasset
 
@@ -564,11 +489,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/dover.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Dover.: Home battery backup in Dover. · Power goes out. Your life goes on. Automatic battery backup for Dover homes, with or without solar.
 
-- **local** — About Dover.: About Dover. · Dover is a quiet, heavily wooded town served by Eversource. Tree-lined roads are beautiful right up until a storm brings branches down on the lines, which is exactly when a battery earns its place. · If your home is on a well, put the well pump on your list. No power means no water, and that's usually the first thing people miss. · Electric utility · Eversource
+- **local** — About Dover.: About Dover. · Tree-lined roads are beautiful right up until a storm brings branches down on the lines, which is exactly when a battery earns its place. · If your home is on a well, put the well pump on your list. No power means no water, and that's usually the first thing people miss. · Electric utility · Eversource
 
 - **incentives** — Battery incentives in Dover.: Battery incentives in Dover. · Eversource electric customers in Dover · Eversource (opens in a new tab) , verified Dec 16, 2026 · Eversource (opens in a new tab)
 
@@ -576,11 +501,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/foxborough.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Foxborough.: Home battery backup in Foxborough. · Power goes out. Your life goes on. Automatic battery backup for Foxborough homes, with or without solar.
 
-- **local** — About Foxborough.: About Foxborough. · Foxborough has its own version of National Grid's ConnectedSolutions+. There's no upfront rebate: the money comes from summer performance. We confirm the current rate for your address. · Because the money here comes from summer performance rather than a one-time rebate, we size the system with both backup and summer events in mind. · Electric utility · National Grid · Owner-occupied homes (Census) · 74%
+- **local** — About Foxborough.: About Foxborough. · Foxborough has its own version of National Grid's ConnectedSolutions+. · Electric utility · National Grid · Owner-occupied homes (Census) · 74%
 
 - **incentives** — Battery incentives in Foxborough.: Battery incentives in Foxborough. · Current rate confirmed for your address · Selected National Grid areas of Foxborough · Summer performance payments; we confirm the current terms before any numbers
 
@@ -588,11 +513,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/lexington.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Lexington.: Home battery backup in Lexington. · Power goes out. Your life goes on. Automatic battery backup for Lexington homes, with or without solar.
 
-- **local** — About Lexington.: About Lexington. · Lexington is served by Eversource and can take part in Mass Save's ConnectedSolutions program. Larger homes often have central air or electric heat, so we size the system to what you actually want running, not to a broch · If you heat or cool with a heat pump, it can be backed up, but it needs the right battery capacity. We'll show you the numbers for your house. · Electric utility · Eversource
+- **local** — About Lexington.: About Lexington. · Larger homes often have central air or electric heat, so we size the system to what you actually want running, not to a brochure. · If you heat or cool with a heat pump, it can be backed up, but it needs the right battery capacity. We'll show you the numbers for your house. · Electric utility · Eversource
 
 - **incentives** — Battery incentives in Lexington.: Battery incentives in Lexington. · Eversource electric customers in Lexington · Eversource (opens in a new tab) , verified Dec 16, 2026 · Eversource (opens in a new tab)
 
@@ -600,11 +525,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/lynn.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Lynn.: Home battery backup in Lynn. · Power goes out. Your life goes on. Automatic battery backup for Lynn homes, with or without solar.
 
-- **local** — About Lynn.: About Lynn. · Lynn sits on the North Shore coast, where a strong nor'easter can take out power to whole neighborhoods. Homes served by National Grid in selected areas of Lynn can qualify for ConnectedSolutions+, one of the stronger ba · ConnectedSolutions+ pays on how your battery performs during summer events. We walk you through how those events affect your payments, with the current figures for your address. · Electric utility · National Grid
+- **local** — About Lynn.: About Lynn. · Lynn sits on the North Shore coast, where a strong nor'easter can take out power to whole neighborhoods. · Electric utility · National Grid
 
 - **incentives** — Battery incentives in Lynn.: Battery incentives in Lynn. · Up to $5,000 rebate, plus up to $300/kW per summer · Selected National Grid areas of Lynn · Lynn addresses outside the selected areas
 
@@ -612,11 +537,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/malden.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Malden.: Home battery backup in Malden. · Power goes out. Your life goes on. Automatic battery backup for Malden homes, with or without solar.
 
-- **local** — About Malden.: About Malden. · Malden is on National Grid's ConnectedSolutions+ list, with a rebate of up to $5,000 plus a performance rate in selected areas. Whether you own a single-family or a multi-family house, we start with the electrical panel  · If more than one unit shares the building, tell us early. It changes how the system is wired and which circuits make sense to back up. · Electric utility · National Grid
+- **local** — About Malden.: About Malden. · Whether you own a single-family or a multi-family house, we start with the electrical panel and what has to stay on. · If more than one unit shares the building, tell us early. It changes how the system is wired and which circuits make sense to back up. · Electric utility · National Grid
 
 - **incentives** — Battery incentives in Malden.: Battery incentives in Malden. · Up to $5,000 rebate, plus up to $300/kW per summer · Selected National Grid areas of Malden · Malden addresses outside the selected areas
 
@@ -624,11 +549,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/medford.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Medford.: Home battery backup in Medford. · Power goes out. Your life goes on. Automatic battery backup for Medford homes, with or without solar.
 
-- **local** — About Medford.: About Medford. · Medford is one of the few places in Massachusetts where National Grid offers its top ConnectedSolutions+ rebate. If your home is in one of the selected areas, a battery here can qualify for more incentive money than almo · Most of our conversations in Medford start the same way: keep the heat, the fridge and the Wi-Fi on, and find out exactly what the address qualifies for. · Electric utility · National Grid
+- **local** — About Medford.: About Medford. · Medford is one of the few places in Massachusetts where National Grid offers its top ConnectedSolutions+ rebate. · Most of our conversations in Medford start the same way: keep the heat, the fridge and the Wi-Fi on, and find out exactly what the address qualifies for. · Electric utility · National Grid
 
 - **incentives** — Battery incentives in Medford.: Battery incentives in Medford. · Selected National Grid areas of Medford · Medford addresses outside the selected areas
 
@@ -636,11 +561,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/nantucket.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Nantucket.: Home battery backup in Nantucket. · Power goes out. Your life goes on. Automatic battery backup for Nantucket homes, with or without solar.
 
-- **local** — About Nantucket.: About Nantucket. · On Nantucket, power reaches the island through undersea cables from the mainland, and the island has its own ConnectedSolutions+ offer. We confirm the current rate for your address. We serve Nantucket selectively and pla · Many island homes are seasonal. If the house sits empty part of the year, a battery keeps the essentials and monitoring running while you're away. · Electric utility · National Grid (Nantucket Electric) · Home solar systems on record (MA SMART list) · 158
+- **local** — About Nantucket.: About Nantucket. · We serve Nantucket selectively and plan each job around ferry logistics, so tell us your timing early. · Many island homes are seasonal. If the house sits empty part of the year, a battery keeps the essentials and monitoring running while you're away. · Electric utility · National Grid (Nantucket Electric) · Home solar systems on record (MA SMART list) · 158
 
 - **incentives** — Battery incentives in Nantucket.: Battery incentives in Nantucket. · Current rate confirmed for your address · Selected National Grid areas of Nantucket · Summer performance payments; we confirm the current terms before any numbers
 
@@ -648,11 +573,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/needham.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Needham.: Home battery backup in Needham. · Power goes out. Your life goes on. Automatic battery backup for Needham homes, with or without solar.
 
-- **local** — About Needham.: About Needham. · Needham is served by Eversource, and about 83% of homes are owner-occupied, according to the Census. The plan starts the same way for every house here: your address and what has to stay on. · If you have solar already, including panels from another company, a battery can usually be added. We confirm compatibility during the assessment. · Electric utility · Eversource · Owner-occupied homes (Census) · 83%
+- **local** — About Needham.: About Needham. · The plan starts the same way for every house here: your address and what has to stay on. · If you have solar already, including panels from another company, a battery can usually be added. We confirm compatibility during the assessment. · Electric utility · Eversource · Owner-occupied homes (Census) · 83%
 
 - **incentives** — Battery incentives in Needham.: Battery incentives in Needham. · Eversource electric customers in Needham · Eversource (opens in a new tab) , verified Dec 16, 2026 · Eversource (opens in a new tab)
 
@@ -660,11 +585,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/newton.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Newton.: Home battery backup in Newton. · Power goes out. Your life goes on. Automatic battery backup for Newton homes, with or without solar.
 
-- **local** — About Newton.: About Newton. · Newton is the largest city on our list, with more than 32,000 households across its villages, served by Eversource. Whether you're near a village center or on a quiet side street, the plan starts with your address and wh · If you work from home, put the home office and the router on your list. They need very little power to keep running. · Electric utility · Eversource · Households (Census) · 32,000+
+- **local** — About Newton.: About Newton. · Whether you're near a village center or on a quiet side street, the plan starts with your address and what has to stay on. · If you work from home, put the home office and the router on your list. They need very little power to keep running. · Electric utility · Eversource · Households (Census) · 32,000+
 
 - **incentives** — Battery incentives in Newton.: Battery incentives in Newton. · Eversource electric customers in Newton · Eversource (opens in a new tab) , verified Dec 16, 2026 · Eversource (opens in a new tab)
 
@@ -672,11 +597,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/plainville.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Plainville.: Home battery backup in Plainville. · Power goes out. Your life goes on. Automatic battery backup for Plainville homes, with or without solar.
 
-- **local** — About Plainville.: About Plainville. · Plainville is a smaller town served by National Grid, and it's on the ConnectedSolutions+ list. It's a good fit for homeowners who want reliable backup and want the incentive picture checked properly, not estimated. · Electric utility · National Grid · Owner-occupied homes (Census) · about 70%
+- **local** — About Plainville.: About Plainville. · It's a good fit for homeowners who want reliable backup and want the incentive picture checked properly, not estimated. · Electric utility · National Grid · Owner-occupied homes (Census) · about 70%
 
 - **incentives** — Battery incentives in Plainville.: Battery incentives in Plainville. · Up to $5,000 rebate, plus up to $300/kW per summer · Selected National Grid areas of Plainville · Plainville addresses outside the selected areas
 
@@ -684,11 +609,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/weston.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Weston.: Home battery backup in Weston. · Power goes out. Your life goes on. Automatic battery backup for Weston homes, with or without solar.
 
-- **local** — About Weston.: About Weston. · Weston homes are served by Eversource and can take part in Mass Save's ConnectedSolutions program. Larger homes often carry bigger loads, so whole-home backup is a common conversation here, and we size it honestly. · If you're weighing a generator against a battery, we'll give you a straight comparison for your house: noise, fuel, maintenance and what each can actually run. · Electric utility · Eversource
+- **local** — About Weston.: About Weston. · Larger homes often carry bigger loads, so whole-home backup is a common conversation here, and we size it honestly. · If you're weighing a generator against a battery, we'll give you a straight comparison for your house: noise, fuel, maintenance and what each can actually run. · Electric utility · Eversource
 
 - **incentives** — Battery incentives in Weston.: Battery incentives in Weston. · Eversource electric customers in Weston · Eversource (opens in a new tab) , verified Dec 16, 2026 · Eversource (opens in a new tab)
 
@@ -696,11 +621,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/winchester.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Winchester.: Home battery backup in Winchester. · Power goes out. Your life goes on. Automatic battery backup for Winchester homes, with or without solar.
 
-- **local** — About Winchester.: About Winchester. · Winchester is served by Eversource, and about 82% of homes are owner-occupied, according to the Census. Most are single-family houses close to Boston, a natural fit for an essentials-first battery system. · Older homes sometimes need panel work before a battery goes in. We look at that during the assessment and put it in writing, so there are no surprises. · Electric utility · Eversource · Owner-occupied homes (Census) · 81.7%
+- **local** — About Winchester.: About Winchester. · Most are single-family houses close to Boston, a natural fit for an essentials-first battery system. · Older homes sometimes need panel work before a battery goes in. We look at that during the assessment and put it in writing, so there are no surprises. · Electric utility · Eversource · Owner-occupied homes (Census) · 81.7%
 
 - **incentives** — Battery incentives in Winchester.: Battery incentives in Winchester. · Eversource electric customers in Winchester · Eversource (opens in a new tab) , verified Dec 16, 2026 · Eversource (opens in a new tab)
 
@@ -708,11 +633,11 @@ Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communiti
 
 ### cities/worcester.html
 
-Sections: hd, top-hero, local, how-it-works, incentives, steps, trust, communities, faq, contact, footer.ft
+Sections: hd, top-hero, local, how-it-works, incentives, steps, communities, faq, contact, footer.ft
 
 - **top-hero** — Home battery backup in Worcester.: Home battery backup in Worcester. · Power goes out. Your life goes on. Automatic battery backup for Worcester homes, with or without solar.
 
-- **local** — About Worcester.: About Worcester. · Worcester is the second-largest city in New England, and central Massachusetts winters are hard on power lines. The December 2008 ice storm left much of the region dark for days. Homes in selected National Grid areas of  · Ice on the lines is the classic Worcester outage. A battery sized for heat, the fridge and the sump pump covers what matters most while crews work. · Electric utility · National Grid
+- **local** — About Worcester.: About Worcester. · Worcester is the second-largest city in New England, and central Massachusetts winters are hard on power lines. The December 2008 ice storm left much of the region dark for days. · Ice on the lines is the classic Worcester outage. A battery sized for heat, the fridge and the sump pump covers what matters most while crews work. · Electric utility · National Grid
 
 - **incentives** — Battery incentives in Worcester.: Battery incentives in Worcester. · Up to $5,000 rebate, plus up to $300/kW per summer · Selected National Grid areas of Worcester · Worcester addresses outside the selected areas
 

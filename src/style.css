@@ -73,9 +73,6 @@ body.kb .bbar{display:none}
 .hero h1{color:#fff;max-width:13ch}
 .lead{margin-top:12px;font-size:18px;line-height:1.5;color:#EAF1F4;max-width:34ch;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .wz{background:#fff;color:var(--ink);border-radius:var(--r);padding:20px;box-shadow:0 8px 28px rgba(9,40,62,.25);outline:none}
-.hero-meta{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;color:var(--ink-2)}
-.hero-meta .ic{width:18px;height:18px;color:var(--green)}
-.hero-meta a{font-weight:700;color:var(--navy)}
 .benefits{list-style:none;margin:0;padding:20px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;color:#fff}
 .benefits li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:#DCE6EC}
 .benefits strong{display:block;color:#fff;font-size:15px}
@@ -87,7 +84,7 @@ body.kb .bbar{display:none}
  /* Copy and form share the left column; the house, the family and the battery stay clear on the right. */
  .hero-in{grid-template-columns:minmax(0,540px);padding-top:56px;padding-bottom:24px;gap:28px}
  .hero h1{max-width:15ch}.lead{font-size:20px}.wz{margin-top:0;padding:28px}
- .benefits{grid-template-columns:repeat(4,1fr);padding:8px var(--gut) 48px;gap:24px}}
+ .benefits{grid-template-columns:repeat(3,auto);justify-content:space-between;padding:8px var(--gut) 48px;gap:24px}}
 /* wizard */
 .lbl{display:block;font-weight:700;color:var(--navy);margin-bottom:8px}
 .cb{position:relative}
@@ -202,7 +199,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 .pg dl>div{display:grid;grid-template-columns:84px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line-2);font-size:14px}
 .pg dt{color:var(--ink-2)}.pg dd{margin:0}
 .pg.expired .amt,.pg.expired dl{display:none}
-/* 10 trust */
+/* shared "see more" control (communities) */
 .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:0;border:0;background:none;color:var(--green-d);font-weight:700;font-size:16px;font-family:inherit;cursor:pointer}
 /* 11 communities + faq */
 .chip-cta{margin-top:16px;font-weight:700}
@@ -220,7 +217,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 .cfacts dt{font-size:13px;color:var(--ink-2)}.cfacts dd{margin:2px 0 0;font-weight:700;color:var(--navy)}
 
 /* prepared credential slots: render only when a real document value exists (credentials.py) */
-.cr-reg{display:flex;gap:8px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--ink-2)}.cr-reg .ic{color:var(--green);width:18px;height:18px;flex:none;margin-top:2px}
 .ft-cred{font-size:13px}
 
 /* ================= carousels (owner, Dec 18 11:37): phone/tablet swipe sideways, desktop keeps grids =================
@@ -307,7 +303,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 .hero .lead{color:var(--ink);text-shadow:none}
 .hero>.wrap:last-of-type{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
 .benefits{color:var(--ink-2)}.benefits li{color:var(--ink-2)}.benefits strong{color:var(--navy)}.benefits .ic{color:var(--green)}
-.hero-meta{color:var(--ink)}.hero-meta a:last-child{white-space:nowrap}
 .wz{box-shadow:0 10px 32px rgba(9,40,62,.16);border:1px solid var(--line)}
 @media(min-width:900px){
  .hero{min-height:0}
@@ -402,28 +397,11 @@ input[aria-invalid=true]{border-color:var(--err)}
 @media(max-width:899px){.steps>li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}}
 @media(min-width:900px){.steps{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
  .steps::before{content:"";position:absolute;left:17px;top:17px;right:calc((100% - 120px) / 6 - 17px);height:1.5px;background:linear-gradient(90deg,var(--green),var(--line))}}
-/* 10 commitments: four panels, all visible */
-.cms{gap:16px}
-.cms{align-items:start}
-.cm{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.cm .ic{width:20px;height:20px}
-.cm-i .ic{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--ok-bg);color:var(--navy)}
-.cm h3{font-size:17px}
-.cm ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.cm li{display:flex;gap:9px;font-size:14.5px;line-height:1.45;color:var(--ink)}
-.cm li .ic{width:16px;height:16px;color:var(--green);margin-top:3px;flex:none}
-@media(min-width:900px){.cms{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px}
- .cm{background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:2px 28px}
- .cm:first-child{border-left:0;padding-left:0}.cm:last-child{padding-right:0}}
 /* 11 communities grid on desktop */
 @media(min-width:900px){.cc-g{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
 @media(min-width:900px) and (max-width:1199px){.cc-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* 11 FAQ: topics + questions + one answer (desktop); topic chips + short accordion (phone) */
+/* 11 FAQ: questions + one answer panel (desktop); short accordion (phone, tablet) */
 .faq-g{display:grid;gap:14px}.faq-g>*{min-width:0}
-.fls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.fl{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-align:left;background:#fff;color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;transition:background var(--t),border-color var(--t)}
-.fl-n{font-size:12px;font-weight:700;color:var(--ink-2)}
-.fl[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.fl[aria-pressed=true] .fl-n{color:#B9D0DE}
 .faq{border-top:1px solid var(--line)}
 .qa{border-bottom:1px solid var(--line)}.qa[hidden]{display:none}
 .qa h3{font-size:inherit;margin:0}
@@ -432,8 +410,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 .qa button[aria-expanded=true] .ic{transform:rotate(-90deg)}
 .qa-a p{padding:0 0 14px;font-size:15px;line-height:1.55;color:var(--ink-2)}
 @media(min-width:900px){
- .faq-g{grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
- .fls{grid-template-columns:1fr;margin-top:22px;gap:6px}
+ .faq-g{gap:28px}
  .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:28px;border-top:0;grid-auto-rows:min-content;align-items:start}
  .qa{display:contents}.qa[hidden]{display:none}
  .qa h3{grid-column:1;border-bottom:1px solid var(--line-2)}
@@ -477,13 +454,11 @@ input[aria-invalid=true]{border-color:var(--err)}
 /* footer */
 .ft{background:#fff;color:var(--ink-2);border-top:1px solid var(--line);padding:28px 0 calc(16px + var(--bb) + env(safe-area-inset-bottom));font-size:14px}
 .ft-g{display:grid;gap:14px}
-.ft-b p{margin-top:6px;font-size:13.5px;line-height:1.5}
 .ft-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}.ft-l li{padding:5px 0}
 .ft a{color:var(--navy);font-weight:600;text-decoration:none}.ft a:hover{color:var(--green);text-decoration:underline}
-.ft .soc{margin:0}.ft .soc a:hover{text-decoration:none}
 .ft-fine{margin-top:18px;border-top:1px solid var(--line-2);padding-top:12px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
 .ft-fine p{max-width:none;margin-top:4px}
-@media(min-width:900px){.ft-g{grid-template-columns:auto 1fr auto;gap:40px;align-items:center}.ft-l{justify-content:center}}
+@media(min-width:900px){.ft-g{grid-template-columns:auto 1fr;gap:40px;align-items:center}.ft-l{justify-content:flex-end}}
 @media(max-width:599px){
  /* brands: one card per screen at the phone's full content width; the next card starts exactly at the screen edge (no peek) */
  #rail-brands{--cw:100%;column-gap:var(--gut);--fl:0px!important;--fr:0px!important;-webkit-mask-image:none;mask-image:none}
@@ -589,9 +564,6 @@ input[aria-invalid=true]{border-color:var(--err)}
  .hero .st1 .geo .ic{width:16px;height:16px;color:#7FD39C}
  .hero .st1 .geo-msg{grid-column:1/-1}
  .hero .sug{position:absolute;left:0;right:0;top:100%;z-index:30;box-shadow:0 14px 34px rgba(9,40,62,.28)}
- .hero .wz>.hero-meta,.hero .hero-meta{color:rgba(255,255,255,.86);margin-top:12px;font-size:14.5px}
- .hero .hero-meta a{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
- .hero .hero-meta .ic{color:#7FD39C}
  /* the four promises: a quiet band across the foot of the photo */
  .hero>.wrap:last-of-type{position:absolute;left:0;right:0;top:calc(var(--hh) - var(--bar));height:var(--bar);margin:0 auto;background:none;box-shadow:none;clip-path:none;z-index:2;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.16)}
  .hero .benefits{width:100%;padding:0;gap:28px;align-items:center}
@@ -615,11 +587,10 @@ input[aria-invalid=true]{border-color:var(--err)}
  .hero:not(:has(.wz-top:not([hidden]))) .benefits strong{font-size:14.5px;line-height:1.3;margin:0}
  .hero:not(:has(.wz-top:not([hidden]))) .benefits li{align-items:center}
  .hero:not(:has(.wz-top:not([hidden]))) .benefits .ic{margin-top:0}}
-@media(min-width:900px) and (max-width:1279px){.hero:not(:has(.wz-top:not([hidden]))) .benefits{grid-template-columns:repeat(4,auto);justify-content:space-between}.hero:not(:has(.wz-top:not([hidden]))) .benefits strong{white-space:nowrap}}
+@media(min-width:900px) and (max-width:1279px){.hero:not(:has(.wz-top:not([hidden]))) .benefits{grid-template-columns:repeat(3,auto);justify-content:space-between}.hero:not(:has(.wz-top:not([hidden]))) .benefits strong{white-space:nowrap}}
 @media(min-width:1600px){.hero-img::after{background:
    linear-gradient(0deg,rgba(var(--veil),.78) 0,rgba(var(--veil),.5) 92px,rgba(var(--veil),0) 190px),
    linear-gradient(90deg,rgba(var(--veil),.9) 0%,rgba(var(--veil),.82) 40%,rgba(var(--veil),.55) 52%,rgba(var(--veil),.16) 62%,rgba(var(--veil),0) 68%)}}
-@media(min-width:900px){.hero .wz:has(.wz-top:not([hidden])) .hero-meta{color:var(--ink)}.hero .wz:has(.wz-top:not([hidden])) .hero-meta a{color:var(--navy);text-decoration-color:currentColor}.hero .wz:has(.wz-top:not([hidden])) .hero-meta .ic{color:var(--green)}}
 
 /* ================= Hero "as-is" (Drayton via GG, Dec 18): the hero is the approved V6.2 image itself, full frame, no
    white and no veil over it. Legibility comes from the type: white, set tight, with a soft shadow that only sits
@@ -636,13 +607,12 @@ input[aria-invalid=true]{border-color:var(--err)}
 .hero .h1-g{color:#8FE0AD}
 .hero .lead{color:#fff;font-weight:500;letter-spacing:-.005em;text-shadow:0 1px 2px rgba(3,16,28,.55),0 2px 14px rgba(3,16,28,.55)}
 @media(min-width:900px){
- .hero .wz .lbl,.hero .wz .hint,.hero .hero-meta,.hero .st1 .geo{text-shadow:0 1px 2px rgba(3,16,28,.6),0 2px 12px rgba(3,16,28,.5)}
+ .hero .wz .lbl,.hero .wz .hint,.hero .st1 .geo{text-shadow:0 1px 2px rgba(3,16,28,.6),0 2px 12px rgba(3,16,28,.5)}
  .hero .wz .hint{color:#fff}
- .hero .hero-meta{color:#fff}
  .hero>.wrap:last-of-type{border-top:0}
  .hero>.wrap:last-of-type::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:rgba(7,30,46,.58);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border-top:1px solid rgba(255,255,255,.14)}
  .hero:has(.wz-top:not([hidden]))>.wrap:last-of-type::before{display:none}
- .hero .wz:has(.wz-top:not([hidden])) .lbl,.hero .wz:has(.wz-top:not([hidden])) .hint,.hero .wz:has(.wz-top:not([hidden])) .hero-meta{text-shadow:none}
+ .hero .wz:has(.wz-top:not([hidden])) .lbl,.hero .wz:has(.wz-top:not([hidden])) .hint{text-shadow:none}
  .hero .wz:has(.wz-top:not([hidden])) .hint{color:var(--ink-2)}
 }
 @media(max-width:899px){
@@ -701,20 +671,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 #steps .fine{margin-top:20px}@media(min-width:900px){#steps .fine{margin-top:28px}}
 @media(max-width:599px){#rail-steps{align-items:start}}
 
-/* ---- S09 Commitments, AAA pass (Dec 18) ---- */
-#trust .cm h3{font-size:18px;letter-spacing:-.01em}
-#trust .cm li{font-size:15px;line-height:1.5}
-/* desktop: four open columns; full-height hairline dividers drawn on the row, so every divider has the same length */
-@media(min-width:900px){
- #trust .cms{align-items:start;background:linear-gradient(var(--line),var(--line)) 25% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 75% 0/1px 100% no-repeat}
- #trust .cm{border-left:0;padding:2px 28px}
- #trust .cm:first-child{padding-left:0}#trust .cm:last-child{padding-right:0}}
-/* tablet: two by two, each row pairs commitments of similar length */
-@media(min-width:600px) and (max-width:899px){
- #rail-commit{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;overflow:visible;margin:20px 0 0;padding:0;gap:16px;align-items:stretch;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
- #trust .rail-n{display:none!important}}
-/* phone: one commitment per view, frames aligned to one height */
-@media(max-width:599px){#trust .cm{padding:20px 20px 22px}}
 @media(max-width:599px){.rail[data-fit]{align-items:start;transition:height .28s cubic-bezier(.2,.7,.2,1),--fl .45s cubic-bezier(.2,.7,.2,1),--fr .45s cubic-bezier(.2,.7,.2,1)}}
 @media(max-width:599px) and (prefers-reduced-motion:reduce){.rail[data-fit]{transition:none}}
 
@@ -757,15 +713,6 @@ input[aria-invalid=true]{border-color:var(--err)}
  #seasons .sea-p h3{font-size:21px}
  #seasons .sea-p p{margin-top:6px;font-size:17px;line-height:1.6;max-width:58ch}
 }
-/* Self-review: Commitments desktop. Four open columns of uneven length left dead space under two of them;
-   now a balanced two-by-two of cards (rows pair 3+3 and 4+4 commitments), icon beside the content */
-@media(min-width:900px){
- #trust .cms{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px;background:none;align-items:stretch}
- #trust .cm,#trust .cm:first-child,#trust .cm:last-child{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:20px;row-gap:10px;align-content:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 30px 28px}
- #trust .cm-i{grid-row:1/span 2}
- #trust .cm h3{grid-column:2;align-self:center;min-height:44px;display:flex;align-items:center}
- #trust .cm ul{grid-column:2;gap:10px}
-}
 /* Self-review: Incentives. Each detail row (Where / Paid on / Source) now shares its row line across both cards,
    so neither card ends with an empty band */
 @media(min-width:600px){
@@ -784,33 +731,22 @@ input[aria-invalid=true]{border-color:var(--err)}
  .qa-a{align-self:stretch}
  .qa-a p{height:100%;box-sizing:border-box;padding:26px 30px;background:var(--mist);border:0;border-left:3px solid var(--green);border-radius:0 14px 14px 0;font-size:17px;line-height:1.65}
 }
-@media(max-width:599px){.fl{white-space:nowrap;font-size:13px;padding:0 11px;gap:6px}}
 /* Self-review: Footer. Social icons align to the text edge; the divider keeps to the content width */
-.ft .soc{margin-left:-7px}
-@media(min-width:900px){.ft .soc{margin:0 -7px 0 0}}
 .ft-fine{border-top:0;background:linear-gradient(var(--line-2),var(--line-2)) var(--gut) 0/calc(100% - 2*var(--gut)) 1px no-repeat}
-@media(min-width:900px) and (max-width:1199px){
- #trust .cm,#trust .cm:first-child,#trust .cm:last-child{column-gap:16px;padding:24px 26px 26px}
- #trust .cm-i{grid-row:auto}
- #trust .cm ul{grid-column:1/-1;margin-top:4px}
- #trust .cm li{font-size:14.5px}
-}
-/* S12 FAQ: the reading pane always runs the full height of the block (topics column included), whatever the number of questions in a topic */
+/* S12 FAQ: the reading pane always runs the full height of the question list */
 @media(min-width:900px){
- .faq-g{align-items:stretch}
- .faq{grid-template-rows:repeat(6,min-content) 1fr}
+ .faq{grid-template-rows:repeat(7,min-content) 1fr}
  .qa-a{grid-row:1/-1}
 }
 /* S13 Contact: no orphaned last word in the heading or the lead */
 #contact .vc-t h2{text-wrap:balance}
 #contact .vc-t p{text-wrap:pretty}
-/* S14 Footer: tablet no longer stacks four rows; brand left, socials right on one line, the link row beneath */
+/* S14 Footer (Dec 18, no duplicates): logo and the page links only; phone, email, socials and bases live once, above */
 @media(min-width:600px) and (max-width:899px){
- .ft-g{grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:24px}
- .ft-g>nav{grid-column:1/-1;grid-row:2}
- .ft .soc{grid-column:2;grid-row:1;margin:0 -7px 0 0}
+ .ft-g{grid-template-columns:auto 1fr;align-items:center;column-gap:24px}
+ .ft-l{justify-content:flex-end;gap:0 16px}
 }
-/* ---- Ownership rework (Drayton, Dec 18): three equal level cards, no card emphasized over another; one ownership band ---- */
+/* ---- Ownership rework (Drayton, Dec 18): three equal level cards, no card emphasized over another ---- */
 #ownership .sub{max-width:44em}
 #ownership .lvs{margin-top:24px}
 #ownership .lv{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;box-shadow:0 1px 2px rgba(9,40,62,.04),0 8px 24px rgba(9,40,62,.04)}
@@ -823,18 +759,9 @@ input[aria-invalid=true]{border-color:var(--err)}
 #ownership .lv-l{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
 #ownership .lv-l li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.4;color:var(--ink)}
 #ownership .lv-l .ic{width:28px;height:28px;flex:none;color:var(--navy)}
-/* the ownership band: four points, each with its icon; one quiet white panel */
-#ownership .own-b{list-style:none;margin:20px 0 0;padding:6px 22px;display:grid;background:#fff;border:1px solid var(--line);border-radius:16px}
-#ownership .own-b li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line-2)}
-#ownership .own-b li:first-child{border-top:0}
-#ownership .own-i{width:40px;height:40px;padding:9px;flex:none;border-radius:12px;background:var(--ok-bg);color:var(--navy)}
-#ownership .own-b h3{font-size:16px;letter-spacing:-.005em;color:var(--navy)}
-#ownership .own-b p{margin-top:3px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 @media(min-width:600px){
  #rail-levels{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:24px 0 0;padding:0;gap:16px;align-items:stretch;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none;height:auto!important}
  #ownership .rail-n{display:none!important}
- #ownership .own-b{grid-template-columns:1fr 1fr;padding:8px 28px;column-gap:40px}
- #ownership .own-b li:nth-child(2){border-top:0}
 }
 @media(min-width:600px) and (max-width:899px){
  #ownership .lv{padding:20px 18px 18px}
@@ -846,22 +773,12 @@ input[aria-invalid=true]{border-color:var(--err)}
 }
 @media(min-width:900px){
  #rail-levels{gap:20px}
- #ownership .own-b{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0;padding:0}
- #ownership .own-b li{flex-direction:column;gap:12px;padding:24px 26px 26px;border-top:0;border-left:1px solid var(--line-2)}
- #ownership .own-b li:first-child{border-left:0}
 }
 #ownership .lv-i .ic{width:52px;height:52px;padding:10px}
 @media(min-width:600px){
  #rail-levels{row-gap:0}
  #ownership .lv{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
  #ownership .lv-p{align-self:start}
-}
-@media(max-width:599px){
- #ownership .own-b{padding:2px 18px}
- #ownership .own-b li{gap:12px;padding:13px 0}
- #ownership .own-i{width:34px;height:34px;padding:7px;border-radius:10px}
- #ownership .own-b h3{font-size:15px}
- #ownership .own-b p{font-size:14px;line-height:1.45;margin-top:2px}
 }
 /* ---- How it works rework (Drayton, Dec 18): compact, three parts. Choose (choices on the heading row), read (caption and
    three separate numbered steps), see (the drawing in its own card). Below 900: heading, choices, caption, drawing, steps ---- */
@@ -915,3 +832,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 }
 #how-it-works .hs p{text-wrap:pretty}
 @media(max-width:599px){#how-it-works .dg-box{padding:12px 6px 8px}}
+/* Dec 18, no duplicates: the hero strip carries three points. Phone: one clean list; tablet: one row of three */
+@media(max-width:599px){.benefits{grid-template-columns:1fr;gap:12px}}
+@media(min-width:600px) and (max-width:899px){.benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}}
