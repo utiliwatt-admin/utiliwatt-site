@@ -49,11 +49,29 @@ IMAGES = {  # key -> (source stem, alt)
 WIDTHS = {"mobile": (941, [480, 720, 941]), "tablet": (1448, [1024, 1448]), "desktop": (1672, [1280, 1672])}
 
 
+HERO_PNG = IMG_SRC.parent / "nightpng"  # Dot's PNG masters (Drive folder 1E2d2OcyLR29JbSiSOAGdSVIcjgCmZBo0)
+HERO_DIMS = {"mobile": (941, 1672), "tablet": (1448, 1086), "desktop": (1672, 941)}
+
+
+def copy_hero_masters(d):
+    """Hero = Dot's exact files, byte for byte (no resize, no re-encode). Returns {fmt: sha256} for the proof."""
+    import hashlib
+    proof = {}
+    for fmt in HERO_DIMS:
+        for ext, base in (("webp", IMG_SRC), ("png", HERO_PNG)):
+            name = "hero-night-comfort-%s.%s" % (fmt, ext)
+            shutil.copyfile(base / name, d / name)
+            proof[name] = hashlib.sha256((d / name).read_bytes()).hexdigest()
+    return proof
+
+
 def build_images():
     from PIL import Image
     d = OUT / "assets" / "img"; d.mkdir(parents=True, exist_ok=True)
-    made = {}
+    made = {"_hero_proof": copy_hero_masters(d)}
     for key, (stem, _) in IMAGES.items():
+        if key == "hero":
+            continue
         made[key] = {}
         for fmt, (full, ws) in WIDTHS.items():
             src = IMG_SRC / ("%s-%s.webp" % (stem, fmt))
@@ -67,6 +85,20 @@ def build_images():
                 (im if w == im.width else im.resize((w, h), Image.LANCZOS)).save(d / name, "WEBP", quality=72 if key == "hero" else 66, method=6)
                 made[key][fmt].append((name, w, h))
     return made
+
+
+def hero_picture():
+    """Dot's Hero V2 Night Comfort masters: WebP first, PNG fallback, each in her three formats."""
+    alt = IMAGES["hero"][1]
+    out = ['<picture class="hero-img">']
+    for fmt, media in (("mobile", "(max-width: 599px)"), ("tablet", "(max-width: 1099px)")):
+        out.append('<source media="%s" type="image/webp" srcset="assets/img/hero-night-comfort-%s.webp">' % (media, fmt))
+        out.append('<source media="%s" type="image/png" srcset="assets/img/hero-night-comfort-%s.png">' % (media, fmt))
+    out.append('<source type="image/webp" srcset="assets/img/hero-night-comfort-desktop.webp">')
+    w, h = HERO_DIMS["desktop"]
+    out.append('<img src="assets/img/hero-night-comfort-desktop.png" width="%d" height="%d" alt="%s" fetchpriority="high" decoding="async">' % (w, h, e(alt)))
+    out.append("</picture>")
+    return "".join(out)
 
 
 def picture(made, key, cls, eager=False, phone_ratio=True):
@@ -89,13 +121,13 @@ def picture(made, key, cls, eager=False, phone_ratio=True):
 # ---------------------------------------------------------------- blocks
 def pend(note="GG approval"):
     """Staging-only marker beside an operational promise awaiting GG's approval. Removed from production markup."""
-    return '' if MODE == "production" else '<span class="pend" title="Operational promise awaiting GG approval">%s</span>' % note
+    return ''  # GG gate cp1: no staging marks in markup; approvals are tracked in the checkpoint report
 
 
 def b01(made):
     ben = "".join('<li>%s<span><strong>%s</strong> %s</span></li>' % (icon(i), t, d) for i, t, d in C.BENEFITS)
     return f"""<section class="hero" id="top-hero" aria-labelledby="h1">
-{picture(made, "hero", "hero-img", eager=True)}
+{hero_picture()}
 <div class="wrap hero-in">
  <div class="hero-copy">
   <h1 id="h1">Power goes out. Your life goes on.</h1>
@@ -397,7 +429,7 @@ def page(made):
 <meta name="theme-color" content="#09283E">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" as="image" href="assets/img/hero-mobile-720.webp" media="(max-width: 599px)" imagesrcset="assets/img/hero-mobile-480.webp 480w, assets/img/hero-mobile-720.webp 720w, assets/img/hero-mobile-941.webp 941w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/img/hero-night-comfort-mobile.webp" media="(max-width: 599px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>{css}</style>
@@ -433,13 +465,15 @@ def page(made):
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
-    (OUT / "assets").mkdir(parents=True)
+    (OUT / "assets" / "img").mkdir(parents=True)
     # Preserve baseline routes untouched (15 city URLs, support documents) until the pattern is approved for propagation.
     for p in ["cities", "privacy-policy.html", "terms.html", "404.html", "favicon.ico", "favicon.svg", "apple-touch-icon.png",
-              "icon-192.png", "icon-512.png", "site.webmanifest", "assets/brand"]:
+              "icon-192.png", "icon-512.png", "site.webmanifest", "assets/brand", "assets/img/og-social-1200x630.png"]:
         s = LIVE / p
         (shutil.copytree if s.is_dir() else shutil.copy2)(s, OUT / p)
     made = build_images()
+    import json as _j
+    (OUT / "assets" / "img" / "hero-proof.json").write_text(_j.dumps(made["_hero_proof"], indent=1)) if MODE == "staging" else None
     shutil.copy2(HERE / "app.js", OUT / "assets" / "app.js")
     if MODE == "staging":
         shutil.copytree(HERE / "fixtures", OUT / "fixtures")
@@ -450,6 +484,10 @@ def main():
     EQ.leak_guard(htm)
     for bad in ("857", "BYD", "LinkedIn", "YouTube", "Nextdoor", "$400"):
         assert bad not in htm, "banned content in page: " + bad
+    assert 'class="pend"' not in htm and "GG approval" not in htm, "staging approval marks must not be in markup"
+    assert (OUT / "assets/img/og-social-1200x630.png").exists(), "og:image file missing"
+    for fmt in HERO_DIMS:
+        assert "assets/img/hero-night-comfort-%s.webp" % fmt in htm and "assets/img/hero-night-comfort-%s.png" % fmt in htm
     if MODE == "production":
         assert "fixtures/" not in htm and "STAGING" not in htm and 'class="pend"' not in htm
     (OUT / "index.html").write_text(htm)

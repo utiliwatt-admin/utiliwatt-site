@@ -1,0 +1,32 @@
+{
+ "phone-390": {
+  "viewport": [
+   390,
+   844
+  ],
+  "currentSrc": "hero-night-comfort-mobile.webp",
+  "served_sha256": "f9a06e68c99d509a2b88962f7b3dbc519da42a55564c1275277b96adb6122ac2",
+  "dot_master_sha256": "f9a06e68c99d509a2b88962f7b3dbc519da42a55564c1275277b96adb6122ac2",
+  "identical": true
+ },
+ "tablet-768": {
+  "viewport": [
+   768,
+   1024
+  ],
+  "currentSrc": "hero-night-comfort-tablet.webp",
+  "served_sha256": "1ab091429a5570bda5cae0b4352ac5b32e5b3af927b2d55bb01528c1035a6ad2",
+  "dot_master_sha256": "1ab091429a5570bda5cae0b4352ac5b32e5b3af927b2d55bb01528c1035a6ad2",
+  "identical": true
+ },
+ "desktop-1440": {
+  "viewport": [
+   1440,
+   900
+  ],
+  "currentSrc": "hero-night-comfort-desktop.webp",
+  "served_sha256": "841d6af046838f0c5c193753baf1edd16e421318c3f39399fdf8be8c66ffeeeb",
+  "dot_master_sha256": "841d6af046838f0c5c193753baf1edd16e421318c3f39399fdf8be8c66ffeeeb",
+  "identical": true
+ }
+}

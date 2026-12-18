@@ -1,8 +1,8 @@
 {
  "phones": {
   "390x844": {
-   "px": 11070,
-   "screens": 13.12,
+   "px": 10998,
+   "screens": 13.03,
    "screens_ceil": 14,
    "cta_top": 609.6875,
    "cta_bottom": 661.6875,
@@ -42,7 +42,7 @@
     ],
     [
      "systems",
-     781
+     759
     ],
     [
      "seasons",
@@ -50,7 +50,7 @@
     ],
     [
      "installation",
-     863
+     837
     ],
     [
      "ownership",
@@ -62,11 +62,11 @@
     ],
     [
      "incentives",
-     1183
+     1160
     ],
     [
      "trust",
-     877
+     876
     ],
     [
      "communities",
@@ -83,8 +83,8 @@
    ]
   },
   "360x800": {
-   "px": 11517,
-   "screens": 14.4,
+   "px": 11443,
+   "screens": 14.3,
    "screens_ceil": 15,
    "cta_top": 650.234375,
    "cta_bottom": 702.234375,
@@ -124,7 +124,7 @@
     ],
     [
      "systems",
-     824
+     823
     ],
     [
      "seasons",
@@ -132,7 +132,7 @@
     ],
     [
      "installation",
-     844
+     818
     ],
     [
      "ownership",
@@ -144,11 +144,11 @@
     ],
     [
      "incentives",
-     1317
+     1295
     ],
     [
      "trust",
-     922
+     898
     ],
     [
      "communities",
@@ -165,8 +165,8 @@
    ]
   },
   "412x915": {
-   "px": 10882,
-   "screens": 11.89,
+   "px": 10831,
+   "screens": 11.84,
    "screens_ceil": 12,
    "cta_top": 622.34375,
    "cta_bottom": 674.34375,
@@ -206,7 +206,7 @@
     ],
     [
      "systems",
-     782
+     760
     ],
     [
      "seasons",
@@ -214,7 +214,7 @@
     ],
     [
      "installation",
-     853
+     827
     ],
     [
      "ownership",
@@ -226,11 +226,11 @@
     ],
     [
      "incentives",
-     1099
+     1098
     ],
     [
      "trust",
-     799
+     798
     ],
     [
      "communities",
@@ -250,37 +250,37 @@
  "widths": {
   "320": {
    "overflow": false,
-   "px": 12416,
+   "px": 12343,
    "errors": []
   },
   "430": {
    "overflow": false,
-   "px": 10825,
+   "px": 10753,
    "errors": []
   },
   "768": {
    "overflow": false,
-   "px": 10033,
+   "px": 10004,
    "errors": []
   },
   "1024": {
    "overflow": false,
-   "px": 8869,
+   "px": 8865,
    "errors": []
   },
   "1280": {
    "overflow": false,
-   "px": 8813,
+   "px": 8809,
    "errors": []
   },
   "1440": {
    "overflow": false,
-   "px": 8858,
+   "px": 8855,
    "errors": []
   },
   "1920": {
    "overflow": false,
-   "px": 8858,
+   "px": 8855,
    "errors": []
   }
  }
