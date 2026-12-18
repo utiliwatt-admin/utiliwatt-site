@@ -342,3 +342,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 .vc-add{margin-top:12px}
 @media(max-width:479px){.vc{grid-template-columns:1fr;gap:14px}.vc-qr{order:2;display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid var(--line-2)}.vc-qr p{text-align:left;max-width:none}.qr{width:104px;height:104px}}
 @media(min-width:900px){.cl-g{grid-template-columns:1fr minmax(0,520px);gap:56px}.qr{width:152px;height:152px}.vc{padding:20px 24px}}
+/* prepared credential slots: render only when a real document value exists (credentials.py) */
+.cr-reg{display:flex;gap:8px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--ink-2)}.cr-reg .ic{color:var(--green);width:18px;height:18px;flex:none;margin-top:2px}
+.ft-cred{font-size:13px}

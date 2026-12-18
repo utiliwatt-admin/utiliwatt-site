@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE))
 import content as C          # noqa: E402
 from icons import sprite, icon   # noqa: E402
 import diagram as D          # noqa: E402
+import credentials as CR     # noqa: E402  (prepared slots, empty until the company documents exist)
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 OPTS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
@@ -410,7 +411,7 @@ def b10():
     return f"""<section class="blk" id="trust" aria-labelledby="h-trust">
 <div class="wrap">
  <h2 id="h-trust">Done properly, and on paper.</h2>
- <ul class="creds">{cr}</ul>
+ <ul class="creds">{cr}</ul>{cred_line("trust", "cr-reg")}
  <h3 class="h3">Our commitments to you{pend()}</h3>
  <ul class="cms">{cm}</ul>
  <button type="button" class="more" aria-expanded="false" aria-controls="cm-more">{icon("plus")}<span>Show {len(C.MORE_COMMITMENTS)} more commitments</span></button>
@@ -444,6 +445,15 @@ def b11(city=None):
 
 
 QR = json.loads((HERE / "vendor" / "contact-qr.json").read_text())
+
+
+def cred_line(place, cls):
+    """Prepared credential slot. Renders nothing at all until a real document value is filled in credentials.py."""
+    got = CR.filled(place)
+    if not got:
+        return ""
+    return '<p class="%s">%s%s</p>' % (cls, icon("check") if place == "trust" else "",
+                                     " · ".join(e(val) if k == "legal_name" else "%s: %s" % (e(lbl), e(val)) if k == "insurance" else "%s #%s" % (e(lbl), e(val)) for k, lbl, val in got))
 
 
 def vcard():
@@ -502,7 +512,7 @@ def b12(home="#"):
  <nav aria-label="Footer"><ul class="ft-l"><li><a href="#how-it-works">How it works</a></li><li><a href="{home}systems">Battery systems</a></li><li><a href="#incentives">Incentives</a></li><li><a href="#faq">Questions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></nav>
 </div>
 <div class="wrap ft-fine"><p>Incentive amounts depend on your address, utility and program rules, and are not guaranteed. Equipment specifications are the manufacturers'. Not affiliated with National Grid, Eversource or Mass Save.</p>
-<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
+{cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
 </footer>"""
 
 
@@ -605,6 +615,11 @@ def page(made, city=None):
           "telephone": F.PHONE_LD, "email": F.EMAIL, "address": F.bases_schema(),
           "areaServed": ({"@type": "City", "name": city["name"] + ", MA"} if city else "Massachusetts"),
           "sameAs": [u for _, u in F.SOCIAL]}
+    for k, lbl, val in CR.filled("ld"):   # prepared slots; nothing is added until the documents exist
+        if k == "legal_name":
+            ld["legalName"] = val
+        else:
+            ld.setdefault("identifier", []).append({"@type": "PropertyValue", "name": lbl, "value": val})
     if city:
         title = "Home Battery Backup in %s, MA — UtiliWatt" % city["name"]
         desc = "Home battery backup for %s homes. Check the incentives for your address and keep the essentials running in an outage. Call %s." % (city["name"], F.PHONE_TXT)
@@ -678,6 +693,12 @@ def guard(htm, label):
     assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
     lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
+    vis = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(style|script)[^>]*>.*?</\1>", " ", txt))
+    for k, pat in CR.CLAIM_PATTERNS.items():   # owner: invent nothing until the company documents exist
+        if not CR.CREDS[k]:
+            assert not re.search(pat, vis), "credential claimed without a document (%s) in %s" % (k, label)
+    if not CR.any_filled():
+        assert "cr-reg" not in htm.split("</style>")[-1] and "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
     if MODE == "production":
         assert "fixtures/" not in htm and "STAGING" not in htm, label
 
