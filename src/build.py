@@ -555,7 +555,7 @@ def b12(home="#"):
    {social_icons("soc")}
   </div>
   <div class="vc-qr"><div class="qr-f">{qr_svg()}</div>
-   <p>Scan to save our contact</p>
+   <p class="qr-l">Add our contact</p>
    <a class="btn ghost sm vc-add" href="assets/utiliwatt.vcf" download="UtiliWatt.vcf" type="text/vcard">{icon("user-plus")}Save contact</a></div>
  </div>
 </div></section>

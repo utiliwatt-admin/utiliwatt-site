@@ -580,3 +580,18 @@ input[aria-invalid=true]{border-color:var(--err)}
  #seasons .sea{margin:0}
  #seasons .sea-f{padding:26px 28px 28px}
  #seasons .sea-p p{font-size:16px}}
+/* Drayton, Dec 18: on phone and tablet the form sits directly on the page's clean background below the scene; no floating
+   white card over the image, at any step. */
+@media(max-width:899px){
+ .hero .wz,.hero .wz:has(.wz-top:not([hidden])){margin:22px var(--gut) 0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}}
+/* With the form no longer overlapping the scene, the phone frame trims only the foreground path and flowers (CSS crop,
+   same file), so the battery, the copy and the first form action all stay in the first screen. */
+@media(max-width:599px){.hero-img img{aspect-ratio:390/468;object-fit:cover;object-position:50% 0}}
+/* City pages on phone: the town headline sets a step smaller so headline and lead stay in the sky, clear of the roofline. */
+@media(max-width:599px){.hero-copy h1:not(:has(.h1-g)){font-size:30px;max-width:none;text-wrap:balance}.hero-copy h1:not(:has(.h1-g))+.lead{font-size:16px;margin-top:8px}}
+@media(max-width:379px){.hero h1{font-size:34px}.hero .lead{font-size:15.5px;line-height:1.45}}
+/* Brand Book: the contact QR lives only in #contact, on a small white card with a brand-green outline and a soft shadow. */
+#contact .qr-f{padding:5px;background:#fff;border:1.5px solid #087C33;border-radius:12px;box-shadow:0 1px 2px rgba(9,40,62,.06),0 6px 18px rgba(9,40,62,.08)}
+#contact .qr{border-radius:6px}
+#contact .qr-l{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--navy)}
+@media(min-width:600px){#contact .vc-qr .qr-l{align-self:center}}

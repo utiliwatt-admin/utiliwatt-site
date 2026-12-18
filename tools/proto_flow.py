@@ -227,6 +227,9 @@ with sync_playwright() as p:
        and not re.search(r"\(857\)|857[-. ]\d{3}|\+1857", pg.evaluate("document.documentElement.outerHTML")) and pg.locator("#contact svg.qr").count() == 1
        and pg.get_attribute(".vc-add", "href") == "assets/utiliwatt.vcf")
     vcf = pg.evaluate("fetch('assets/utiliwatt.vcf').then(r => r.text())")
+    q = pg.evaluate("() => { const s = [...document.querySelectorAll('svg.qr')]; return {n: s.length, inContact: s.every(e => e.closest('#contact')), label: (document.querySelector('#contact .qr-l') || {}).textContent, frame: getComputedStyle(document.querySelector('#contact .qr-f')).borderTopColor} }")
+    ok("Brand Book QR: one QR page-wide, only in #contact, green-outlined card, label 'Add our contact'",
+       q["n"] == 1 and q["inContact"] and q["label"] == "Add our contact" and q["frame"] == "rgb(8, 124, 51)", q)
     ok("vCard download matches the QR payload", vcf == json.load(open(OUT.parent.parent / "src/vendor/contact-qr.json"))["payload"])
     ok("commitments: four areas, every item readable", pg.locator(".cm").count() == 4 and pg.locator(".cm li").count() == 14 and pg.evaluate("[...document.querySelectorAll('.cm li')].every(l => getComputedStyle(l).display !== 'none')"))
     ok("installation: Garage and Exterior cards plus one checklist of four", pg.locator(".ip").count() == 2 and pg.locator(".ichk li").count() == 4)
