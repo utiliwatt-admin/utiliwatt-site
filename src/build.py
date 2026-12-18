@@ -502,12 +502,12 @@ QR = json.loads((HERE / "vendor" / "contact-qr.json").read_text())
 
 
 def cred_line(place, cls):
-    """Prepared credential slot. Renders nothing at all until a real document value is filled in credentials.py."""
+    """Prepared credential slot. Renders nothing at all until a real document is filled in credentials.py; then ONLY the
+    document number(s), nothing else (Drayton's rule, Dec 18): no label, no icon, no words."""
     got = CR.filled(place)
     if not got:
         return ""
-    return '<p class="%s">%s%s</p>' % (cls, icon("check") if place == "trust" else "",
-                                     " · ".join(e(val) if k == "legal_name" else "%s: %s" % (e(lbl), e(val)) if k == "insurance" else "%s #%s" % (e(lbl), e(val)) for k, lbl, val in got))
+    return '<p class="%s">%s</p>' % (cls, " · ".join(e(val) for _, _, val in got))
 
 
 def vcard():
@@ -765,6 +765,8 @@ def guard(htm, label):
     for k, pat in CR.CLAIM_PATTERNS.items():   # owner: invent nothing until the company documents exist
         if not CR.CREDS[k]:
             assert not re.search(pat, vis), "credential claimed without a document (%s) in %s" % (k, label)
+    assert CR.AWAITING not in htm.lower(), "the 'awaiting document' tag is an internal build reminder, never public copy: " + label
+    assert not re.search(r'(?i)<section[^>]*id="[^"]*(?:safety|credential)', htm) and not re.search(r"(?i)<h2[^>]*>[^<]*(?:safety|credential)", htm), "no standalone Safety & Credentials section until the documents exist: " + label
     if not CR.any_filled():
         assert "cr-reg" not in htm.split("</style>")[-1] and "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
     for m in re.finditer(r"(?i)licens", re.sub(r"<[^>]+>", " ", re.sub(r'<p class="(cr-reg|ft-cred)">.*?</p>', "", htm, flags=re.S))):   # GG Dec 18: only the independent installer may be called licensed
@@ -807,6 +809,9 @@ def main():
                 assert not re.search(r"\$\d", ch.split('id="incentives"')[1].split("</section>")[0]), "held/pending city shows a figure: " + c["slug"]
             (OUT / "cities" / ("%s.html" % c["slug"])).write_text(ch)
         print("cities", CITY_MODE, len(CITIES), "pages")
+    aw = [k for k, v in CR.status().items() if v == CR.AWAITING]
+    if aw:
+        print("credential slots (internal): %s: %s" % (CR.AWAITING, ", ".join(aw)))
     print("built", MODE, OUT / "index.html", len(htm.encode()), "bytes", hashlib.sha256(htm.encode()).hexdigest()[:16])
 
 
