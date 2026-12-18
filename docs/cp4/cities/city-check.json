@@ -1,0 +1,215 @@
+{
+ "rows": [
+  {
+   "page": "bridgewater@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.79,
+   "pass": true
+  },
+  {
+   "page": "bridgewater@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.76,
+   "pass": true
+  },
+  {
+   "page": "cohasset@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.29,
+   "pass": true
+  },
+  {
+   "page": "cohasset@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.53,
+   "pass": true
+  },
+  {
+   "page": "dover@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.22,
+   "pass": true
+  },
+  {
+   "page": "dover@1440",
+   "cta_bottom": 635,
+   "bbar": 900,
+   "screens": 5.45,
+   "pass": true
+  },
+  {
+   "page": "foxborough@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.35,
+   "pass": true
+  },
+  {
+   "page": "foxborough@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.53,
+   "pass": true
+  },
+  {
+   "page": "lexington@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.32,
+   "pass": true
+  },
+  {
+   "page": "lexington@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.56,
+   "pass": true
+  },
+  {
+   "page": "lynn@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.72,
+   "pass": true
+  },
+  {
+   "page": "lynn@1440",
+   "cta_bottom": 635,
+   "bbar": 900,
+   "screens": 5.71,
+   "pass": true
+  },
+  {
+   "page": "malden@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.7,
+   "pass": true
+  },
+  {
+   "page": "malden@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.79,
+   "pass": true
+  },
+  {
+   "page": "medford@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.76,
+   "pass": true
+  },
+  {
+   "page": "medford@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.79,
+   "pass": true
+  },
+  {
+   "page": "nantucket@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.45,
+   "pass": true
+  },
+  {
+   "page": "nantucket@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.56,
+   "pass": true
+  },
+  {
+   "page": "needham@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.36,
+   "pass": true
+  },
+  {
+   "page": "needham@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.53,
+   "pass": true
+  },
+  {
+   "page": "newton@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.36,
+   "pass": true
+  },
+  {
+   "page": "newton@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.53,
+   "pass": true
+  },
+  {
+   "page": "plainville@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.64,
+   "pass": true
+  },
+  {
+   "page": "plainville@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.7,
+   "pass": true
+  },
+  {
+   "page": "weston@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.32,
+   "pass": true
+  },
+  {
+   "page": "weston@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.53,
+   "pass": true
+  },
+  {
+   "page": "winchester@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.36,
+   "pass": true
+  },
+  {
+   "page": "winchester@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.53,
+   "pass": true
+  },
+  {
+   "page": "worcester@390",
+   "cta_bottom": 706,
+   "bbar": 779,
+   "screens": 7.76,
+   "pass": true
+  },
+  {
+   "page": "worcester@1440",
+   "cta_bottom": 708,
+   "bbar": 900,
+   "screens": 5.79,
+   "pass": true
+  }
+ ],
+ "fails": []
+}

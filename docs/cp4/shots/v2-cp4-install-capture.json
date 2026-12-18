@@ -1,0 +1,95 @@
+{
+ "phone-390": {
+  "installation_tabs": [
+   {
+    "tab": "Outside wall",
+    "visible": true,
+    "img": {
+     "src": "wall-tablet-1024.webp",
+     "natural": [
+      390,
+      292
+     ],
+     "shown": [
+      350,
+      219
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-phone-390-installation-wall.png"
+   },
+   {
+    "tab": "Garage",
+    "visible": true,
+    "img": null,
+    "plan_svg": true,
+    "rendered": true,
+    "capture": "v2-cp4-phone-390-installation-garage.png"
+   }
+  ],
+  "blank_images_in_full_capture": []
+ },
+ "tablet-768": {
+  "installation_tabs": [
+   {
+    "tab": "Outside wall",
+    "visible": true,
+    "img": {
+     "src": "wall-tablet-1448.webp",
+     "natural": [
+      768,
+      576
+     ],
+     "shown": [
+      728,
+      455
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-tablet-768-installation-wall.png"
+   },
+   {
+    "tab": "Garage",
+    "visible": true,
+    "img": null,
+    "plan_svg": true,
+    "rendered": true,
+    "capture": "v2-cp4-tablet-768-installation-garage.png"
+   }
+  ],
+  "blank_images_in_full_capture": []
+ },
+ "desktop-1440": {
+  "installation_tabs": [
+   {
+    "tab": "Outside wall",
+    "visible": true,
+    "img": {
+     "src": "wall-desktop-1672.webp",
+     "natural": [
+      1280,
+      720
+     ],
+     "shown": [
+      587,
+      367
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-desktop-1440-installation-wall.png"
+   },
+   {
+    "tab": "Garage",
+    "visible": true,
+    "img": null,
+    "plan_svg": true,
+    "rendered": true,
+    "capture": "v2-cp4-desktop-1440-installation-garage.png"
+   }
+  ],
+  "blank_images_in_full_capture": []
+ }
+}

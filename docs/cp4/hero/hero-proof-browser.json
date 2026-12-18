@@ -1,0 +1,95 @@
+{
+ "phone-390": {
+  "viewport": [
+   390,
+   844
+  ],
+  "currentSrc": "UtiliWatt_Hero_Mobile_941x1672_v2.webp",
+  "served_sha256": "0ed19a24cc15ec13a22637c1c9ef31aa34e773f9ae6460590cd14e12e7848da4",
+  "dot_master_sha256": "0ed19a24cc15ec13a22637c1c9ef31aa34e773f9ae6460590cd14e12e7848da4",
+  "identical": true,
+  "battery": {
+   "hero": [
+    83,
+    1132
+   ],
+   "img": [
+    83,
+    776
+   ],
+   "box": {
+    "x0": 300,
+    "y0": 437,
+    "x1": 333,
+    "y1": 492
+   },
+   "inside_first_screen": true,
+   "covered": [],
+   "px_w": 33,
+   "px_h": 55
+  },
+  "pass": true
+ },
+ "tablet-768": {
+  "viewport": [
+   768,
+   1024
+  ],
+  "currentSrc": "UtiliWatt_Hero_Tablet_1448x1086_v2.webp",
+  "served_sha256": "f4bbee0bd1e12c70666b46b4f144383ddcfd53f8c0e9e455ff70e6e9ee30a0f9",
+  "dot_master_sha256": "f4bbee0bd1e12c70666b46b4f144383ddcfd53f8c0e9e455ff70e6e9ee30a0f9",
+  "identical": true,
+  "battery": {
+   "hero": [
+    83,
+    894
+   ],
+   "img": [
+    83,
+    659
+   ],
+   "box": {
+    "x0": 627,
+    "y0": 374,
+    "x1": 671,
+    "y1": 439
+   },
+   "inside_first_screen": true,
+   "covered": [],
+   "px_w": 45,
+   "px_h": 65
+  },
+  "pass": true
+ },
+ "desktop-1440": {
+  "viewport": [
+   1440,
+   900
+  ],
+  "currentSrc": "UtiliWatt_Hero_Desktop_1672x941_v2.webp",
+  "served_sha256": "b72b39952c6559a0f6022cf0ae296003e768b44962c9d41dd799c36c0ea31961",
+  "dot_master_sha256": "b72b39952c6559a0f6022cf0ae296003e768b44962c9d41dd799c36c0ea31961",
+  "identical": true,
+  "battery": {
+   "hero": [
+    91,
+    840
+   ],
+   "img": [
+    91,
+    840
+   ],
+   "box": {
+    "x0": 1178,
+    "y0": 450,
+    "x1": 1267,
+    "y1": 582
+   },
+   "inside_first_screen": true,
+   "covered": [],
+   "px_w": 89,
+   "px_h": 132
+  },
+  "pass": true
+ }
+}

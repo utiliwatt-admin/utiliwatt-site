@@ -1,0 +1,46 @@
+127.0.0.1 - - [18/Dec/2026 15:15:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:15:49] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:15:49] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:15:49] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:15:49] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:15:49] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:15:49] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:15:52] "GET /assets/img/UtiliWatt_Exterior_Mobile_941x1672.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:15:58] "GET /assets/brand/utiliwatt-logo-white.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:03] "GET /assets/img/UtiliWatt_Garage_Mobile_941x1672.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:04] "GET /assets/img/UtiliWatt_Technical_Mobile_941x1672.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:21] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:21] "GET /assets/img/UtiliWatt_Hero_Tablet_1448x1086_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:21] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:21] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:21] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:21] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:23] "GET /assets/img/UtiliWatt_Exterior_Tablet_1448x1086.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:28] "GET /assets/brand/utiliwatt-logo-white.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:34] "GET /assets/img/UtiliWatt_Garage_Tablet_1448x1086.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:35] "GET /assets/img/UtiliWatt_Technical_Tablet_1448x1086.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:50] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:50] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:50] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:50] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:51] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:51] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:52] "GET /assets/img/UtiliWatt_Exterior_Desktop_1672x941.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:16:57] "GET /assets/brand/utiliwatt-logo-white.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:17:02] "GET /assets/img/UtiliWatt_Garage_Desktop_1672x941.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:17:03] "GET /assets/img/UtiliWatt_Technical_Desktop_1672x941.webp HTTP/1.1" 200 -
+phone-390 Outside wall image UtiliWatt_Exterior_Mobile_941x1672.webp [941, 1672] RENDERED
+phone-390 Garage image UtiliWatt_Garage_Mobile_941x1672.webp [941, 1672] RENDERED
+phone-390 Utility room image UtiliWatt_Technical_Mobile_941x1672.webp [941, 1672] RENDERED
+phone-390 blank images in full-page capture: []
+tablet-768 Outside wall image UtiliWatt_Exterior_Tablet_1448x1086.webp [1448, 1086] RENDERED
+tablet-768 Garage image UtiliWatt_Garage_Tablet_1448x1086.webp [1448, 1086] RENDERED
+tablet-768 Utility room image UtiliWatt_Technical_Tablet_1448x1086.webp [1448, 1086] RENDERED
+tablet-768 blank images in full-page capture: []
+desktop-1440 Outside wall image UtiliWatt_Exterior_Desktop_1672x941.webp [1672, 941] RENDERED
+desktop-1440 Garage image UtiliWatt_Garage_Desktop_1672x941.webp [1672, 941] RENDERED
+desktop-1440 Utility room image UtiliWatt_Technical_Desktop_1672x941.webp [1672, 941] RENDERED
+desktop-1440 blank images in full-page capture: []
+INSTALL CAPTURE PASS

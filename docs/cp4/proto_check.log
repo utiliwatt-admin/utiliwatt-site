@@ -1,0 +1,272 @@
+{
+ "phones": {
+  "390x844": {
+   "px": 8890,
+   "screens": 10.53,
+   "screens_ceil": 11,
+   "cta_top": 654.484375,
+   "cta_bottom": 706.484375,
+   "bbar_top": 779,
+   "cta_in_first_screen": true,
+   "errors": [],
+   "forms": 1,
+   "addr": 1,
+   "overflow": false,
+   "h2": [
+    "Check My Incentives",
+    "Protect what matters most.",
+    "How home backup works.",
+    "Explore battery systems.",
+    "Ready for every Massachusetts season.",
+    "Installed where it belongs, and done safely.",
+    "From your address to a working battery.",
+    "Massachusetts battery incentives.",
+    "Done properly, and on paper.",
+    "Some of the Communities We Serve",
+    "Straight answers.",
+    "Ready to protect your home?"
+   ],
+   "blocks": [
+    [
+     "top-hero",
+     1049
+    ],
+    [
+     "protect",
+     580
+    ],
+    [
+     "how-it-works",
+     700
+    ],
+    [
+     "systems",
+     772
+    ],
+    [
+     "seasons",
+     427
+    ],
+    [
+     "installation",
+     1039
+    ],
+    [
+     "steps",
+     369
+    ],
+    [
+     "incentives",
+     824
+    ],
+    [
+     "trust",
+     854
+    ],
+    [
+     "communities",
+     575
+    ],
+    [
+     "faq",
+     529
+    ],
+    [
+     "contact",
+     637
+    ]
+   ]
+  },
+  "360x800": {
+   "px": 9071,
+   "screens": 11.34,
+   "screens_ceil": 12,
+   "cta_top": 643.65625,
+   "cta_bottom": 695.65625,
+   "bbar_top": 735,
+   "cta_in_first_screen": true,
+   "errors": [],
+   "forms": 1,
+   "addr": 1,
+   "overflow": false,
+   "h2": [
+    "Check My Incentives",
+    "Protect what matters most.",
+    "How home backup works.",
+    "Explore battery systems.",
+    "Ready for every Massachusetts season.",
+    "Installed where it belongs, and done safely.",
+    "From your address to a working battery.",
+    "Massachusetts battery incentives.",
+    "Done properly, and on paper.",
+    "Some of the Communities We Serve",
+    "Straight answers.",
+    "Ready to protect your home?"
+   ],
+   "blocks": [
+    [
+     "top-hero",
+     1058
+    ],
+    [
+     "protect",
+     610
+    ],
+    [
+     "how-it-works",
+     706
+    ],
+    [
+     "systems",
+     833
+    ],
+    [
+     "seasons",
+     450
+    ],
+    [
+     "installation",
+     1012
+    ],
+    [
+     "steps",
+     369
+    ],
+    [
+     "incentives",
+     846
+    ],
+    [
+     "trust",
+     901
+    ],
+    [
+     "communities",
+     575
+    ],
+    [
+     "faq",
+     539
+    ],
+    [
+     "contact",
+     637
+    ]
+   ]
+  },
+  "412x915": {
+   "px": 8774,
+   "screens": 9.59,
+   "screens_ceil": 10,
+   "cta_top": 678.328125,
+   "cta_bottom": 730.328125,
+   "bbar_top": 850,
+   "cta_in_first_screen": true,
+   "errors": [],
+   "forms": 1,
+   "addr": 1,
+   "overflow": false,
+   "h2": [
+    "Check My Incentives",
+    "Protect what matters most.",
+    "How home backup works.",
+    "Explore battery systems.",
+    "Ready for every Massachusetts season.",
+    "Installed where it belongs, and done safely.",
+    "From your address to a working battery.",
+    "Massachusetts battery incentives.",
+    "Done properly, and on paper.",
+    "Some of the Communities We Serve",
+    "Straight answers.",
+    "Ready to protect your home?"
+   ],
+   "blocks": [
+    [
+     "top-hero",
+     1052
+    ],
+    [
+     "protect",
+     581
+    ],
+    [
+     "how-it-works",
+     712
+    ],
+    [
+     "systems",
+     773
+    ],
+    [
+     "seasons",
+     407
+    ],
+    [
+     "installation",
+     1081
+    ],
+    [
+     "steps",
+     372
+    ],
+    [
+     "incentives",
+     784
+    ],
+    [
+     "trust",
+     801
+    ],
+    [
+     "communities",
+     578
+    ],
+    [
+     "faq",
+     520
+    ],
+    [
+     "contact",
+     614
+    ]
+   ]
+  }
+ },
+ "widths": {
+  "320": {
+   "overflow": false,
+   "px": 9785,
+   "errors": []
+  },
+  "430": {
+   "overflow": false,
+   "px": 8742,
+   "errors": []
+  },
+  "768": {
+   "overflow": false,
+   "px": 7759,
+   "errors": []
+  },
+  "1024": {
+   "overflow": false,
+   "px": 7479,
+   "errors": []
+  },
+  "1280": {
+   "overflow": false,
+   "px": 6828,
+   "errors": []
+  },
+  "1440": {
+   "overflow": false,
+   "px": 6877,
+   "errors": []
+  },
+  "1920": {
+   "overflow": false,
+   "px": 6877,
+   "errors": []
+  }
+ }
+}

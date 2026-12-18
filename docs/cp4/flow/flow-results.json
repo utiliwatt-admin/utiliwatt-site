@@ -1,0 +1,351 @@
+[
+ [
+  "block02 toggle pressed state",
+  true,
+  ""
+ ],
+ [
+  "block02 count announces names",
+  true,
+  ""
+ ],
+ [
+  "suggestions never cover Use my location",
+  true,
+  [
+   {
+    "t": 489.796875,
+    "b": 626.078125,
+    "l": 40,
+    "r": 350
+   },
+   {
+    "t": 729.765625,
+    "b": 781.765625,
+    "l": 40,
+    "r": 350
+   }
+  ]
+ ],
+ [
+  "list closes after selection",
+  true,
+  ""
+ ],
+ [
+  "address filled",
+  true,
+  "10 Fixture Lane, Dedham, MA 02026"
+ ],
+ [
+  "incentive result shown",
+  true,
+  "SYNTHETIC RESULT\nPrograms that may apply to your home\n\n10 Fixture Lane, Dedham, MA 02026 \u00b7 Eversource\n\nConnectedSolutions\n\n$275/kW per summer, rate locked for the first 5 summers\n\nElectric customers o"
+ ],
+ [
+  "synthetic label on result",
+  true,
+  ""
+ ],
+ [
+  "step 2 reached",
+  true,
+  ""
+ ],
+ [
+  "step 2 reuses block-02 choices",
+  true,
+  ""
+ ],
+ [
+  "medical note shown",
+  true,
+  ""
+ ],
+ [
+  "toggle in wizard syncs block 02",
+  true,
+  ""
+ ],
+ [
+  "heating follow-up appears",
+  true,
+  ""
+ ],
+ [
+  "hash change + Back keeps step 2",
+  true,
+  2
+ ],
+ [
+  "bottom-bar CTA returns to current step (no reset)",
+  true,
+  ""
+ ],
+ [
+  "reload keeps step and loads",
+  true,
+  ""
+ ],
+ [
+  "no contact data in sessionStorage",
+  true,
+  ""
+ ],
+ [
+  "step 3 reached",
+  true,
+  ""
+ ],
+ [
+  "no duplicate heating question in step 3",
+  true,
+  ""
+ ],
+ [
+  "step 4 requires a solar answer",
+  true,
+  ""
+ ],
+ [
+  "step 5 shows numeric kW / kWh / runtime from API",
+  true,
+  "SYNTHETIC RESULT\nYour backup estimate\nPower to run your loads together\n7\u20139 kW\nStored energy needed\n15\u201325 kWh\nRuntime without solar\n12\u201320 hours\nWith your solar\nRuntime with solar\n18\u201336 hours\n\nSynthetic solar scenario for interface testing\n\nSupported: Refrigerator, Medical equipment, Heating and cooli"
+ ],
+ [
+  "step 5 shows solar scenario separately",
+  true,
+  ""
+ ],
+ [
+  "step 6 three configurations",
+  true,
+  ""
+ ],
+ [
+  "automated consent unchecked by default",
+  true,
+  ""
+ ],
+ [
+  "validation names missing fields",
+  true,
+  "Enter your first name. Enter a 10-digit US mobile number. Check the box so we may contact you."
+ ],
+ [
+  "failure shows Retry/Call/Text/Email",
+  true,
+  ""
+ ],
+ [
+  "input preserved after failure",
+  true,
+  ""
+ ],
+ [
+  "no receipt on failure",
+  true,
+  ""
+ ],
+ [
+  "receipt only after acceptance",
+  true,
+  ""
+ ],
+ [
+  "synthetic receipt labeled",
+  true,
+  ""
+ ],
+ [
+  "contact not stored after send",
+  true,
+  ""
+ ],
+ [
+  "start over asks to confirm",
+  true,
+  ""
+ ],
+ [
+  "cancel keeps receipt",
+  true,
+  ""
+ ],
+ [
+  "dialog closes on Escape after focus left it",
+  true,
+  ""
+ ],
+ [
+  "dialog closes on backdrop tap",
+  true,
+  ""
+ ],
+ [
+  "confirmed start over resets",
+  true,
+  ""
+ ],
+ [
+  "GPS success announced with address",
+  true,
+  ""
+ ],
+ [
+  "GPS denied announced",
+  true,
+  ""
+ ],
+ [
+  "geo message is a live region",
+  true,
+  ""
+ ],
+ [
+  "season boundaries in America/New_York",
+  true,
+  {
+   "2026-12-01T05:30:00Z": "winter",
+   "2026-12-01T04:30:00Z": "fall",
+   "2027-01-01T04:59:00Z": "winter",
+   "2027-03-01T05:00:00Z": "spring",
+   "2027-06-01T04:00:00Z": "summer",
+   "2027-09-01T04:00:00Z": "fall",
+   "2027-08-31T23:00:00Z": "summer"
+  }
+ ],
+ [
+  "current season card marked",
+  true,
+  "winter"
+ ],
+ [
+  "no season photos served",
+  true,
+  ""
+ ],
+ [
+  "outage+solar caption",
+  true,
+  ""
+ ],
+ [
+  "utility isolated shown in outage (Dot C_02)",
+  true,
+  ""
+ ],
+ [
+  "no mains route in outage",
+  true,
+  ""
+ ],
+ [
+  "diagram desc follows state",
+  true,
+  ""
+ ],
+ [
+  "diagram state on|off",
+  true,
+  ""
+ ],
+ [
+  "diagram state on|on",
+  true,
+  ""
+ ],
+ [
+  "diagram state off|off",
+  true,
+  ""
+ ],
+ [
+  "five brand cards in order",
+  true,
+  ""
+ ],
+ [
+  "no click-out in systems",
+  true,
+  ""
+ ],
+ [
+  "models hidden until expanded",
+  true,
+  ""
+ ],
+ [
+  "EG4 expands in place",
+  true,
+  ""
+ ],
+ [
+  "4th compare disabled at three",
+  true,
+  ""
+ ],
+ [
+  "comparison shows three",
+  true,
+  ""
+ ],
+ [
+  "EG4 collapses",
+  true,
+  ""
+ ],
+ [
+  "faq expands with aria-expanded",
+  true,
+  ""
+ ],
+ [
+  "faq shows six first",
+  true,
+  ""
+ ],
+ [
+  "faq reveals the rest",
+  true,
+  ""
+ ],
+ [
+  "cities in random order with all 15",
+  true,
+  ""
+ ],
+ [
+  "contact card: one phone number, one e-mail, QR, vCard link",
+  true,
+  ""
+ ],
+ [
+  "vCard download matches the QR payload",
+  true,
+  ""
+ ],
+ [
+  "more commitments revealed",
+  true,
+  ""
+ ],
+ [
+  "menu Escape restores focus",
+  true,
+  ""
+ ],
+ [
+  "exactly one animated energy graphic",
+  true,
+  {
+   "graphics": 1,
+   "hosts": []
+  }
+ ],
+ [
+  "no runtime errors",
+  true,
+  []
+ ]
+]

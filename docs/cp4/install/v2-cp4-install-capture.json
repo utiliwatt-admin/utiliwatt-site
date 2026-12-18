@@ -1,0 +1,179 @@
+{
+ "phone-390": {
+  "installation_tabs": [
+   {
+    "tab": "Outside wall",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Exterior_Mobile_941x1672.webp",
+     "natural": [
+      941,
+      1672
+     ],
+     "shown": [
+      350,
+      622
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-phone-390-installation-wall.png"
+   },
+   {
+    "tab": "Garage",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Garage_Mobile_941x1672.webp",
+     "natural": [
+      941,
+      1672
+     ],
+     "shown": [
+      350,
+      622
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-phone-390-installation-garage.png"
+   },
+   {
+    "tab": "Utility room",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Technical_Mobile_941x1672.webp",
+     "natural": [
+      941,
+      1672
+     ],
+     "shown": [
+      350,
+      622
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-phone-390-installation-technical.png"
+   }
+  ],
+  "blank_images_in_full_capture": []
+ },
+ "tablet-768": {
+  "installation_tabs": [
+   {
+    "tab": "Outside wall",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Exterior_Tablet_1448x1086.webp",
+     "natural": [
+      1448,
+      1086
+     ],
+     "shown": [
+      728,
+      546
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-tablet-768-installation-wall.png"
+   },
+   {
+    "tab": "Garage",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Garage_Tablet_1448x1086.webp",
+     "natural": [
+      1448,
+      1086
+     ],
+     "shown": [
+      728,
+      546
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-tablet-768-installation-garage.png"
+   },
+   {
+    "tab": "Utility room",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Technical_Tablet_1448x1086.webp",
+     "natural": [
+      1448,
+      1086
+     ],
+     "shown": [
+      728,
+      546
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-tablet-768-installation-technical.png"
+   }
+  ],
+  "blank_images_in_full_capture": []
+ },
+ "desktop-1440": {
+  "installation_tabs": [
+   {
+    "tab": "Outside wall",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Exterior_Desktop_1672x941.webp",
+     "natural": [
+      1672,
+      941
+     ],
+     "shown": [
+      587,
+      330
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-desktop-1440-installation-wall.png"
+   },
+   {
+    "tab": "Garage",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Garage_Desktop_1672x941.webp",
+     "natural": [
+      1672,
+      941
+     ],
+     "shown": [
+      587,
+      330
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-desktop-1440-installation-garage.png"
+   },
+   {
+    "tab": "Utility room",
+    "visible": true,
+    "img": {
+     "src": "UtiliWatt_Technical_Desktop_1672x941.webp",
+     "natural": [
+      1672,
+      941
+     ],
+     "shown": [
+      587,
+      330
+     ]
+    },
+    "plan_svg": false,
+    "rendered": true,
+    "capture": "v2-cp4-desktop-1440-installation-technical.png"
+   }
+  ],
+  "blank_images_in_full_capture": []
+ }
+}

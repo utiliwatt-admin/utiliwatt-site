@@ -795,3 +795,14 @@ input[aria-invalid=true]{border-color:var(--err)}
  #incentives .pg .amt{align-self:start}}
 @media(min-width:900px){#rail-programs{column-gap:24px}#incentives .pg{padding:26px 28px 20px}#incentives .pg .amt{font-size:23px}}
 #incentives .pg .amt{text-wrap:balance}
+/* S11 Communities (AAA): same 1px card line as the other sections, quiet link chevron, gentle hover */
+.cc{position:relative;border-width:1px;min-height:64px;padding:11px 36px 11px 16px;transition:border-color var(--t),box-shadow var(--t)}
+.cc::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;margin-top:-4px;border:solid var(--green);border-width:1.75px 1.75px 0 0;transform:rotate(45deg);opacity:.55;transition:opacity var(--t),transform var(--t)}
+.cc-n{font-weight:700;letter-spacing:-.005em}
+.cc-u{margin-top:1px}
+.cc:hover,.cc:focus-visible{box-shadow:0 4px 14px rgba(9,40,62,.07)}
+.cc:hover::after,.cc:focus-visible::after{opacity:1;transform:translateX(2px) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.cc::after{transition:none}.cc:hover::after,.cc:focus-visible::after{transform:rotate(45deg)}}
+#communities .chip-cta{margin-top:18px}
+@media(max-width:599px){.cc{padding:11px 30px 11px 14px}.cc::after{right:13px}}
+@media(min-width:600px) and (max-width:899px){.rail-w.all .cc-g{grid-template-columns:repeat(3,minmax(0,1fr))}}

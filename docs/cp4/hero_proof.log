@@ -1,0 +1,25 @@
+127.0.0.1 - - [18/Dec/2026 15:45:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:26] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:26] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:26] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:26] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:26] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:26] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:28] "GET /assets/img/UtiliWatt_Hero_Tablet_1448x1086_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:28] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:28] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:29] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:29] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:29] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:31] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:31] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:31] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:32] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:32] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:32] "GET /favicon.ico HTTP/1.1" 200 -
+phone-390 UtiliWatt_Hero_Mobile_941x1672_v2.webp bytes-identical battery {'x0': 300, 'y0': 437, 'x1': 333, 'y1': 492} 33x55 in-first-screen covered: [] hero [83, 1132] PASS
+tablet-768 UtiliWatt_Hero_Tablet_1448x1086_v2.webp bytes-identical battery {'x0': 627, 'y0': 374, 'x1': 671, 'y1': 439} 45x65 in-first-screen covered: [] hero [83, 894] PASS
+desktop-1440 UtiliWatt_Hero_Desktop_1672x941_v2.webp bytes-identical battery {'x0': 1178, 'y0': 450, 'x1': 1267, 'y1': 582} 89x132 in-first-screen covered: [] hero [91, 840] PASS
+HERO PROOF PASS

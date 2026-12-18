@@ -1,0 +1,241 @@
+127.0.0.1 - - [18/Dec/2026 15:43:23] "GET /cities/bridgewater.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:23] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:23] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:23] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:23] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:23] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:23] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:26] "GET /cities/bridgewater.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:26] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:26] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:26] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:26] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:26] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:26] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:27] "GET /cities/cohasset.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:27] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:27] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:27] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:28] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:28] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:28] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:30] "GET /cities/cohasset.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:30] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:30] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:30] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:31] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:31] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:31] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:32] "GET /cities/dover.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:32] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:32] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:32] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:32] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:32] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:32] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:35] "GET /cities/dover.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:35] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:35] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:35] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:35] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:35] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:35] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:36] "GET /cities/foxborough.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:36] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:36] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:36] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:37] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:37] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:37] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:39] "GET /cities/foxborough.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:39] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:39] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:39] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:40] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:40] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:40] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:41] "GET /cities/lexington.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:41] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:41] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:41] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:41] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:42] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:42] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:44] "GET /cities/lexington.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:44] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:44] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:44] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:44] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:44] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:44] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:45] "GET /cities/lynn.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:45] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:45] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:45] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:46] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:46] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:46] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:48] "GET /cities/lynn.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:48] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:48] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:48] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:49] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:49] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:49] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:50] "GET /cities/malden.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:50] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:50] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:50] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:50] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:51] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:51] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:53] "GET /cities/malden.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:53] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:53] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:53] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:53] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:54] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:54] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:55] "GET /cities/medford.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:55] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:55] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:55] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:55] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:55] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:55] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:58] "GET /cities/medford.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:58] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:58] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:58] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:58] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:58] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:58] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:59] "GET /cities/nantucket.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:59] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:59] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:59] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:43:59] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:00] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:00] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:02] "GET /cities/nantucket.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:02] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:02] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:02] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:02] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:03] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:03] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:04] "GET /cities/needham.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:04] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:04] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:04] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:04] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:04] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:04] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:06] "GET /cities/needham.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:06] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:06] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:07] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:07] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:07] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:07] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:08] "GET /cities/newton.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:08] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:08] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:08] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:08] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:09] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:09] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:11] "GET /cities/newton.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:11] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:11] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:11] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:11] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:11] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:11] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:12] "GET /cities/plainville.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:12] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:12] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:12] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:13] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:13] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:13] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:15] "GET /cities/plainville.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:15] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:15] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:15] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:16] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:16] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:16] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:17] "GET /cities/weston.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:17] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:17] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:17] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:18] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:18] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:18] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:20] "GET /cities/weston.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:20] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:20] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:20] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:21] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:21] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:21] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:22] "GET /cities/winchester.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:22] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:22] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:22] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:22] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:23] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:23] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:25] "GET /cities/winchester.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:25] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:25] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:25] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:25] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:26] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:26] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:27] "GET /cities/worcester.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:27] "GET /assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:27] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:27] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:27] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:27] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:27] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:30] "GET /cities/worcester.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:30] "GET /assets/brand/utiliwatt-logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:30] "GET /assets/img/UtiliWatt_Hero_Desktop_1672x941_v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:30] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:30] "GET /fixtures/v1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:30] "GET /assets/brand/favicon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:44:30] "GET /favicon.ico HTTP/1.1" 200 -
+bridgewater@390 screens 7.79 cta 706 / 779 PASS
+bridgewater@1440 screens 5.76 cta 708 / 900 PASS
+cohasset@390 screens 7.29 cta 706 / 779 PASS
+cohasset@1440 screens 5.53 cta 708 / 900 PASS
+dover@390 screens 7.22 cta 706 / 779 PASS
+dover@1440 screens 5.45 cta 635 / 900 PASS
+foxborough@390 screens 7.35 cta 706 / 779 PASS
+foxborough@1440 screens 5.53 cta 708 / 900 PASS
+lexington@390 screens 7.32 cta 706 / 779 PASS
+lexington@1440 screens 5.56 cta 708 / 900 PASS
+lynn@390 screens 7.72 cta 706 / 779 PASS
+lynn@1440 screens 5.71 cta 635 / 900 PASS
+malden@390 screens 7.7 cta 706 / 779 PASS
+malden@1440 screens 5.79 cta 708 / 900 PASS
+medford@390 screens 7.76 cta 706 / 779 PASS
+medford@1440 screens 5.79 cta 708 / 900 PASS
+nantucket@390 screens 7.45 cta 706 / 779 PASS
+nantucket@1440 screens 5.56 cta 708 / 900 PASS
+needham@390 screens 7.36 cta 706 / 779 PASS
+needham@1440 screens 5.53 cta 708 / 900 PASS
+newton@390 screens 7.36 cta 706 / 779 PASS
+newton@1440 screens 5.53 cta 708 / 900 PASS
+plainville@390 screens 7.64 cta 706 / 779 PASS
+plainville@1440 screens 5.7 cta 708 / 900 PASS
+weston@390 screens 7.32 cta 706 / 779 PASS
+weston@1440 screens 5.53 cta 708 / 900 PASS
+winchester@390 screens 7.36 cta 706 / 779 PASS
+winchester@1440 screens 5.53 cta 708 / 900 PASS
+worcester@390 screens 7.76 cta 706 / 779 PASS
+worcester@1440 screens 5.79 cta 708 / 900 PASS
+CITY CHECK PASS 30 page-views
