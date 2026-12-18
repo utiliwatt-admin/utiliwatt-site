@@ -503,7 +503,16 @@ input[aria-invalid=true]{border-color:var(--err)}
 .ft-fine{margin-top:18px;border-top:1px solid var(--line-2);padding-top:12px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
 .ft-fine p{max-width:none;margin-top:4px}
 @media(min-width:900px){.ft-g{grid-template-columns:auto 1fr auto;gap:40px;align-items:center}.ft-l{justify-content:center}}
-@media(max-width:599px){#rail-brands{--cw:min(66%,250px)}}
+@media(max-width:599px){
+ /* brands: one card per screen at the phone's full content width; the next card starts exactly at the screen edge (no peek) */
+ #rail-brands{--cw:100%;column-gap:var(--gut);--fl:0px!important;--fr:0px!important;-webkit-mask-image:none;mask-image:none}
+ #rail-brands>li{scroll-snap-stop:always}
+ #systems .rail-w.scrolls .rail-n{margin-top:12px}
+ #systems .rail-b{display:grid}
+ #systems .rail-c{font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+ #systems .br-f{aspect-ratio:4/3;max-height:240px}
+ #systems .br-p{height:100%;object-fit:contain}
+ #systems .br-h{min-height:0}}
 @media(min-width:600px) and (max-width:899px){#rail-brands{--cw:min(36%,260px)}}
 /* cp9 section 02 protect: header with the live count and action beside it; larger icons; quiet check mark */
 #protect .pr-h{display:grid;gap:14px}
@@ -528,3 +537,6 @@ input[aria-invalid=true]{border-color:var(--err)}
  #protect .tgs{margin-top:24px;gap:12px}
  #protect .tg{min-height:112px;font-size:14px}
  #protect .tg .ic{width:36px;height:36px}}
+.rail-c{display:none}
+@media(max-width:599px){#systems .rail-c{display:inline}}
+.br{scroll-margin-top:76px}

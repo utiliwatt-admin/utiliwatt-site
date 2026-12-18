@@ -341,7 +341,7 @@ def rail(key, label, items, cls, shuffle=False, tag="ul"):
     position bar; arrows only for a mouse). Nothing moves by itself. Desktop (>=900px): the same list is a grid."""
     return (f'<div class="rail-w" data-rail="{key}"><{tag} class="rail {cls}" id="rail-{key}" aria-label="{e(label)}"'
             f'{" data-shuffle" if shuffle else ""}>{items}</{tag}>'
-            f'<div class="rail-n"><span class="rail-p" aria-hidden="true"><i></i></span>'
+            f'<div class="rail-n"><span class="rail-p" aria-hidden="true"><i></i></span><span class="rail-c" aria-live="polite"></span>'
             f'<button type="button" class="rail-b" data-dir="-1" aria-label="Previous" aria-controls="rail-{key}">{icon("chev")}</button>'
             f'<button type="button" class="rail-b" data-dir="1" aria-label="Next" aria-controls="rail-{key}">{icon("chev")}</button></div></div>')
 

@@ -144,7 +144,18 @@ with sync_playwright() as p:
        and pg.locator("#rail-seasons").count() == 0, rails)
     ok("process: six stage cards side by side on phone", len(set(pg.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and pg.locator(".steps > li").count() == 6)
-    ok("every carousel has the dissolving edge mask", all("gradient" in (r["mask"] or "") for r in rails), rails)
+    ok("every multi-card carousel has the dissolving edge mask", all("gradient" in (r["mask"] or "") for r in rails if r["id"] != "rail-brands"), rails)
+    # owner, Dec 18: phone battery cards are one per screen at the ideal width, with navigation, opening and closing cleanly
+    bw = pg.evaluate("""(() => { const r = document.getElementById('rail-brands'), cs = getComputedStyle(r); const cw = r.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        const vis = [...r.children].filter(c => { const b = c.getBoundingClientRect(); return b.right > 1 && b.left < innerWidth - 1; });
+        return {w: Math.round(r.children[0].getBoundingClientRect().width), cw: Math.round(cw), vis: vis.length, nav: [...document.querySelectorAll('#systems .rail-b')].every(b => b.offsetWidth > 0), cnt: document.querySelector('#systems .rail-c').textContent}; })()""")
+    ok("phone brands: one card per screen at the full content width, arrows and 1 of 5", bw["w"] == bw["cw"] and bw["vis"] == 1 and bw["nav"] and bw["cnt"] == "1 of 5", bw)
+    pg.evaluate("document.querySelector('#br-0').scrollIntoView({block:'center',inline:'nearest'})"); pg.click("#br-0 .br-x"); pg.wait_for_timeout(300)
+    ok("phone brands: the card opens in place", pg.is_visible("#brm-0"))
+    pg.click("#systems .rail-b[data-dir='1']"); pg.wait_for_timeout(900)
+    ok("phone brands: next shows brand 2 alone and closes the one left behind", pg.is_hidden("#brm-0") and pg.inner_text("#systems .rail-c") == "2 of 5"
+       and pg.evaluate("(() => { const b = document.getElementById('br-1').getBoundingClientRect(); return Math.abs(b.left - 20) < 2; })()"))
+    pg.click("#systems .rail-b[data-dir='-1']"); pg.wait_for_timeout(900)
     ok("only carousels scroll sideways on phone", pg.evaluate("""[...document.querySelectorAll('body *')].filter(e => { const o = getComputedStyle(e).overflowX;
         return (o === 'auto' || o === 'scroll') && e.scrollWidth > e.clientWidth + 1 && !e.classList.contains('rail') && !e.closest('.tabs'); }).length""") == 0)
     fl = lambda rid: pg.evaluate("(id) => [getComputedStyle(document.getElementById(id)).getPropertyValue('--fl').trim(), getComputedStyle(document.getElementById(id)).getPropertyValue('--fr').trim()]", rid)

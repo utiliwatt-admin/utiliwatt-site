@@ -599,6 +599,7 @@
     $$('.br-x').forEach(function (o) {
       var on = open && o === bt, m = document.getElementById(o.getAttribute('aria-controls'));
       o.setAttribute('aria-expanded', String(on)); m.hidden = !on; o.closest('.br').classList.toggle('sel', on); brandLabel(o, on);
+      if (!open && o === bt && scroll) { var cr = o.closest('.br').getBoundingClientRect(); if (cr.top < 64) o.closest('.br').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); }
       if (on && scroll) { var card = o.closest('.br'), r = card.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0 || r.left < 0 || r.right > innerWidth) card.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest'}); }
     });
     var bw = $('#rail-brands'); if (bw && bw.dataset.on) railState(bw);
@@ -643,6 +644,13 @@
     var b = $$('.rail-b', w); if (b.length) { b[0].disabled = !on || x < 4; b[1].disabled = !on || x > max - 4; }
     var bar = $('.rail-p i', w);
     if (bar && on) { var f = ul.clientWidth / ul.scrollWidth; bar.style.width = (f * 100) + '%'; bar.style.transform = 'translateX(' + ((x / max) * (1 / f - 1) * 100) + '%)'; }
+    var cnt = $('.rail-c', w), kids = ul.children, n = kids.length;
+    if (cnt && on && n) { var st = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : 1, i = Math.min(n, Math.round(x / st) + 1); if (cnt.__i !== i) { cnt.__i = i; cnt.textContent = i + ' of ' + n; } }
+    /* brands on phone (one card per screen): moving to another brand closes the open one, so nothing is left expanded off screen */
+    if (ul.id === 'rail-brands') { clearTimeout(ul.__t); ul.__t = setTimeout(function () {
+      var o = $('#rail-brands .br.sel'); if (!o) return; var r = o.getBoundingClientRect();
+      if (r.right < 1 || r.left > innerWidth - 1 || (r.left < 0 && -r.left > r.width / 2) || (r.right > innerWidth && r.right - innerWidth > r.width / 2)) brandOpen($('.br-x', o), false);
+    }, 160); }
   }
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('.rail').forEach(function (ul) { if (!ul.closest('[hidden]')) railInit(ul); });
