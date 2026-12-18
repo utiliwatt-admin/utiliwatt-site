@@ -30,7 +30,7 @@ with sync_playwright() as p:
               const bt = bb && getComputedStyle(bb).display !== 'none' ? bb.getBoundingClientRect().top : innerHeight;
               const inc = document.querySelector('#incentives');
               return {h1: document.querySelector('h1').textContent, forms: document.forms.length, cta_bottom: Math.round(c.bottom), bbar: Math.round(bt),
-                ovf: document.documentElement.scrollWidth > innerWidth, dg: document.querySelectorAll('svg.dg').length,
+                ovf: document.documentElement.scrollWidth > innerWidth, dg: document.querySelectorAll('svg#dg').length,
                 inc_money: /\\$\\d/.test(inc.textContent), canon: document.querySelector('link[rel=canonical]').href,
                 screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(2)}; }""")
             name = "%s@%d" % (slug, vw)

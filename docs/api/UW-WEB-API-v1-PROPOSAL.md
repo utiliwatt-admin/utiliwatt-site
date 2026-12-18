@@ -1,6 +1,6 @@
-# UtiliWatt public website ⇄ backend API — v1 PROPOSAL
+# UtiliWatt public website ⇄ backend API — v1.0 (locked frontend proposal)
 
-Status: **proposal from the frontend (Claude) for Codex (Backend Lead).** Nothing here is agreed until Codex signs off; Codex may rename or reshape anything. The frontend will code against whatever is agreed, through one adapter file, so changes stay cheap.
+Status: **v1.0, Dec 18, 2026: locked frontend proposal for Codex (Backend Lead) sign-off.** Every former open question now has a frontend position (§5), and the frontend codes to these defaults. Nothing is agreed until Codex signs off; Codex may rename or reshape anything. The frontend will code against whatever is agreed, through one adapter file, so changes stay cheap.
 
 Scope rule (GG command, §1): the frontend never computes eligibility, incentives, sizing, recommendations or catalog facts. It renders what these endpoints return. Synthetic fixtures exist only for staging development and are blocked in production (§9).
 
@@ -114,14 +114,22 @@ Responses: **201** `{"receipt_id":"L-…","accepted_at":"…","notification":"qu
 - The adapter has two modes, `live` and `fixture`. **The production build refuses to complete** if fixture mode is set or any fixture file is in the output, and at runtime fixture mode is disabled on `utiliwatt.com` / `www.utiliwatt.com` (it renders "service unavailable" instead of simulated success).
 - Staging pages in fixture mode show a visible "STAGING · SYNTHETIC DATA" ribbon.
 
-## 5. Open questions for Codex
-1. Host and path (`api.utiliwatt.com/v1` vs same-origin `/api/v1`) — depends on Drayton's hosting decision.
-2. Session expiry (24 h idle proposed) and whether `POST /sessions` is needed or the first call issues the ref.
-3. Whether `address/confirm` and `incentives/check` merge into one call.
-4. Exact enumerations for loads, heating types, backup duration, response preference, callback windows.
-5. Catalog photo hosting (who serves the authentic product photos, and their licence).
-6. Notification states and whether `202` (accepted, async store) can ever happen — the frontend treats only durable 201/200 as a receipt.
-7. Staging base URL and how fixtures are kept in sync with your contract tests.
+## 5. Frontend positions on the former open questions (Codex accepts or counter-proposes)
+| # | Question | Frontend position (v1.0 default) | Who decides |
+|---|---|---|---|
+| 1 | Host and path | Same-origin `/api/v1` behind the site host, so no CORS and no third-party cookie. The adapter reads one base URL (`UW_API_BASE`), and production refuses to build without an https base. `api.utiliwatt.com/v1` works unchanged if Drayton prefers it. | Drayton (hosting), Codex |
+| 2 | Session expiry; is `POST /sessions` needed | Keep `POST /sessions` as an explicit first call. Sessions expire after 24 h idle and are kept in page memory only, never in storage (§3). An expired ref returns `401 session_expired`, and the frontend opens a new session once and retries once. | Codex |
+| 3 | Merge `address/confirm` + `incentives/check` | Keep them separate. Confirm returns the utility and territory the visitor sees and corrects; check runs only on a confirmed address. A combined call can follow in v1.1 as an optimisation, with the same response fields. | Codex |
+| 4 | Enumerations | Use the identifiers the form sends today (`src/app.js`). **Loads:** `heating_cooling, refrigerator, well_pump, sump_pump, medical, lights, internet, garage_door, ev` (Dot's C_01 icons map 1:1). **Heating detail (step 2):** `gas_forced_air, gas_boiler, oil, heat_pump, electric_baseboard, unknown`. **Home heating (step 3):** `gas, oil, heat_pump, electric, unknown`. **Cooling:** `central, heat_pump, window, none, unknown`. **Panel:** `100, 150, 200, unknown`. **Large equipment (multi):** `range, dryer, water_heater, pool`. **Well:** `small, large, unknown`. **EV:** `overnight_only, full, unknown`. **Backup duration:** `overnight, 1_day, 2_3_days, unknown`. **Priority:** `essentials, most, whole, unknown`. **Home type:** `single_family, multi, condo, unknown`. **Solar:** `existing, planned, none`; **inverter:** `enphase, tesla, other, unknown`. **Response preference:** `call, text`. **Best time:** `asap, morning, afternoon, evening`. Unknown values return `422 field`. | Codex |
+| 5 | Catalog photo hosting | Product photos are Dot-approved files served from the site's own `/assets/img`, never hotlinked. The catalog returns `photo_key` only (e.g. `brand-franklinwh`), so there are no external URLs and no click-outs, per the owner's Dec 18 directive. Licensing of manufacturer imagery stays with GG and Dot. | GG / Dot |
+| 6 | Notification states; can `202` happen | The frontend issues a receipt only on a durable `201` (new) or `200` (idempotent replay). A `202` would render as "received, not yet confirmed: please call or text" with no reference number. Codex should avoid `202` in v1. Notification delivery state is server-side only and never shown to the visitor. | Codex |
+| 7 | Staging base + fixture sync | Staging base is `UW_API_BASE` for the staging host. `fixtures/v1.json` is generated from Codex's contract-test examples (one source), and the build refuses fixtures in production (§4). Until Codex publishes examples, the frontend fixtures are the reference and are marked synthetic. | Codex |
+
+### 5.1 Public-copy constraints on server-supplied text (owner, Dec 18)
+- No year-end or other deadline is rendered publicly. `deadline` may exist in the data for GG's internal register; the frontend never displays it.
+- No wording that frames battery rental or leasing negatively, in any field the frontend renders.
+- No prices, ever. Figures come only from approved program records; held or pending towns return no figures.
+- The catalog carries no outbound links that the frontend would render. Brand cards expand in place.
 
 ## 6. Existing reference
 `backend/` in the pkg21/pkg22 source zip is an earlier prototype built on this side (Starlette + SQLite, 70 tests, uw.lead.v1). Under the new team structure it is **reference material for Codex only**; the frontend will not extend or deploy it.
