@@ -595,3 +595,68 @@ input[aria-invalid=true]{border-color:var(--err)}
 #contact .qr{border-radius:6px}
 #contact .qr-l{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--navy)}
 @media(min-width:600px){#contact .vc-qr .qr-l{align-self:center}}
+
+/* ================= Hero "dusk" (Drayton, Dec 18): no white haze. Live text in white over a deep navy veil that rises
+   from the left (desktop/tablet) or the top (phone); the photo stays untouched on the right where the house and the
+   battery are. Desktop: headline, form and the four promises all live inside the hero. ================= */
+.hero{--veil:7,30,46}
+.hero h1{color:#fff}.hero .h1-g{color:#7FD39C}
+.hero .lead{color:rgba(255,255,255,.9)}
+@media(max-width:599px){
+ .hero-img::after{background:linear-gradient(180deg,rgba(var(--veil),.86) 0%,rgba(var(--veil),.74) 30%,rgba(var(--veil),.38) 44%,rgba(var(--veil),0) 56%)}}
+@media(min-width:600px) and (max-width:899px){
+ .hero-img::after{background:linear-gradient(90deg,rgba(var(--veil),.86) 0%,rgba(var(--veil),.76) 34%,rgba(var(--veil),.4) 50%,rgba(var(--veil),0) 64%)}}
+@media(min-width:900px){
+ .hero-img::after{background:
+   linear-gradient(0deg,rgba(var(--veil),.78) 0,rgba(var(--veil),.5) 92px,rgba(var(--veil),0) 190px),
+   linear-gradient(90deg,rgba(var(--veil),.9) 0%,rgba(var(--veil),.8) 30%,rgba(var(--veil),.5) 44%,rgba(var(--veil),.14) 56%,rgba(var(--veil),0) 64%)}
+ .hero-in{min-height:var(--hh);align-content:center;padding-top:32px;padding-bottom:calc(var(--bar) + 20px);gap:14px;grid-template-columns:minmax(0,600px)}
+ .hero{--bar:92px}
+ .hero .lead{max-width:34em;font-size:19px;line-height:1.5}
+ .hero .wz{max-width:600px;margin-top:6px}
+ .hero .wz .lbl{color:#fff;font-size:15px;letter-spacing:.01em}
+ .hero .wz .hint{color:rgba(255,255,255,.74);font-size:13.5px;margin-top:8px}
+ /* step 1 in two lines: address + main action, then the privacy note and "Use my location" as a quiet link */
+ .hero .st1{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
+ .hero .st1 .lbl{grid-column:1/-1}
+ .hero .st1 .cb{grid-column:1;grid-row:2}
+ .hero .st1 .row1{display:contents}
+ .hero .st1 .cta-main{grid-column:2;grid-row:2;align-self:stretch;margin:0;padding-inline:26px;max-height:58px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+ .hero .st1 .hint{grid-column:1;grid-row:3}
+ .hero .st1 .geo{grid-column:2;grid-row:3;justify-self:end;margin-top:6px;min-height:0;padding:2px 0;background:none;border:0;box-shadow:none;color:#fff;font-size:14px;font-weight:600;gap:6px}
+ .hero .st1 .geo span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+ .hero .st1 .geo:hover span{text-decoration-color:#fff}
+ .hero .st1 .geo .ic{width:16px;height:16px;color:#7FD39C}
+ .hero .st1 .geo-msg{grid-column:1/-1}
+ .hero .sug{position:absolute;left:0;right:0;top:100%;z-index:30;box-shadow:0 14px 34px rgba(9,40,62,.28)}
+ .hero .wz>.hero-meta,.hero .hero-meta{color:rgba(255,255,255,.86);margin-top:12px;font-size:14.5px}
+ .hero .hero-meta a{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+ .hero .hero-meta .ic{color:#7FD39C}
+ /* the four promises: a quiet band across the foot of the photo */
+ .hero>.wrap:last-of-type{position:absolute;left:0;right:0;top:calc(var(--hh) - var(--bar));height:var(--bar);margin:0 auto;background:none;box-shadow:none;clip-path:none;z-index:2;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.16)}
+ .hero .benefits{width:100%;padding:0;gap:28px;align-items:center}
+ .hero .benefits li{color:rgba(255,255,255,.78);font-size:13.5px;line-height:1.35}
+ .hero .benefits strong{color:#fff;font-size:14.5px;margin-bottom:1px}
+ .hero .benefits .ic{color:#7FD39C}
+ /* past step 1 the planner takes its white card and the hero grows; the promises return below, on white */
+ .hero:has(.wz-top:not([hidden]))>.wrap:last-of-type{position:static;height:auto;border-top:0;background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+ .hero:has(.wz-top:not([hidden])) .benefits{padding:24px 0 32px}
+ .hero:has(.wz-top:not([hidden])) .benefits li{color:var(--ink-2)}.hero:has(.wz-top:not([hidden])) .benefits strong{color:var(--navy)}.hero:has(.wz-top:not([hidden])) .benefits .ic{color:var(--green)}
+ .hero .wz:has(.wz-top:not([hidden])) .lbl{color:var(--navy)}.hero .wz:has(.wz-top:not([hidden])) .hint{color:var(--ink-2)}
+}
+@media(min-width:900px) and (max-width:1279px){.hero{--bar:84px}.hero .lead{font-size:17.5px}.hero .benefits{gap:20px}.hero .benefits li{font-size:13px}}
+@media(min-width:900px) and (max-width:1279px){
+ .hero-img::after{background:
+   linear-gradient(0deg,rgba(var(--veil),.8) 0,rgba(var(--veil),.5) 84px,rgba(var(--veil),0) 180px),
+   linear-gradient(90deg,rgba(var(--veil),.9) 0%,rgba(var(--veil),.82) 38%,rgba(var(--veil),.55) 56%,rgba(var(--veil),.18) 68%,rgba(var(--veil),0) 76%)}
+ .hero{--bar:64px}
+ /* narrower laptops: the band keeps the four promise titles on one line; the details stay for screen readers */
+ .hero:not(:has(.wz-top:not([hidden]))) .benefits li>span{font-size:0;line-height:0}
+ .hero:not(:has(.wz-top:not([hidden]))) .benefits strong{font-size:14.5px;line-height:1.3;margin:0}
+ .hero:not(:has(.wz-top:not([hidden]))) .benefits li{align-items:center}
+ .hero:not(:has(.wz-top:not([hidden]))) .benefits .ic{margin-top:0}}
+@media(min-width:900px) and (max-width:1279px){.hero:not(:has(.wz-top:not([hidden]))) .benefits{grid-template-columns:repeat(4,auto);justify-content:space-between}.hero:not(:has(.wz-top:not([hidden]))) .benefits strong{white-space:nowrap}}
+@media(min-width:1600px){.hero-img::after{background:
+   linear-gradient(0deg,rgba(var(--veil),.78) 0,rgba(var(--veil),.5) 92px,rgba(var(--veil),0) 190px),
+   linear-gradient(90deg,rgba(var(--veil),.9) 0%,rgba(var(--veil),.82) 40%,rgba(var(--veil),.55) 52%,rgba(var(--veil),.16) 62%,rgba(var(--veil),0) 68%)}}
+@media(min-width:900px){.hero .wz:has(.wz-top:not([hidden])) .hero-meta{color:var(--ink)}.hero .wz:has(.wz-top:not([hidden])) .hero-meta a{color:var(--navy);text-decoration-color:currentColor}.hero .wz:has(.wz-top:not([hidden])) .hero-meta .ic{color:var(--green)}}
