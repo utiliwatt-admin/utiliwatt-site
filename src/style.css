@@ -586,7 +586,6 @@ input[aria-invalid=true]{border-color:var(--err)}
  .hero .wz,.hero .wz:has(.wz-top:not([hidden])){margin:22px var(--gut) 0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}}
 /* With the form no longer overlapping the scene, the phone frame trims only the foreground path and flowers (CSS crop,
    same file), so the battery, the copy and the first form action all stay in the first screen. */
-@media(max-width:599px){.hero-img img{aspect-ratio:390/468;object-fit:cover;object-position:50% 0}}
 /* City pages on phone: the town headline sets a step smaller so headline and lead stay in the sky, clear of the roofline. */
 @media(max-width:599px){.hero-copy h1:not(:has(.h1-g)){font-size:30px;max-width:none;text-wrap:balance}.hero-copy h1:not(:has(.h1-g))+.lead{font-size:16px;margin-top:8px}}
 @media(max-width:379px){.hero h1{font-size:34px}.hero .lead{font-size:15.5px;line-height:1.45}}
@@ -660,3 +659,45 @@ input[aria-invalid=true]{border-color:var(--err)}
    linear-gradient(0deg,rgba(var(--veil),.78) 0,rgba(var(--veil),.5) 92px,rgba(var(--veil),0) 190px),
    linear-gradient(90deg,rgba(var(--veil),.9) 0%,rgba(var(--veil),.82) 40%,rgba(var(--veil),.55) 52%,rgba(var(--veil),.16) 62%,rgba(var(--veil),0) 68%)}}
 @media(min-width:900px){.hero .wz:has(.wz-top:not([hidden])) .hero-meta{color:var(--ink)}.hero .wz:has(.wz-top:not([hidden])) .hero-meta a{color:var(--navy);text-decoration-color:currentColor}.hero .wz:has(.wz-top:not([hidden])) .hero-meta .ic{color:var(--green)}}
+
+/* ================= Hero "as-is" (Drayton via GG, Dec 18): the hero is the approved V6.2 image itself, full frame, no
+   white and no veil over it. Legibility comes from the type: white, set tight, with a soft shadow that only sits
+   under the letters. The only layer on the photo is UI: the form controls and, on desktop, a frosted promises band. */
+.hero-img::after{display:none!important;background:none!important}
+/* a soft shade that lives only behind the text block (desktop/tablet: left; phone: top); the rest of the photo is untouched */
+.hero-in::before{content:"";position:absolute;pointer-events:none;z-index:-1}
+@media(min-width:900px){
+ .hero-in{position:relative}
+ .hero-in::before{left:calc(-1 * max(var(--gut), (100vw - 100%) / 2));width:min(980px,68vw);top:0;height:var(--hh);
+  background:radial-gradient(ellipse 72% 62% at 34% 46%,rgba(3,16,28,.56) 0%,rgba(3,16,28,.42) 42%,rgba(3,16,28,.16) 72%,rgba(3,16,28,0) 100%)}}
+.hero h1{color:#fff;font-weight:700;letter-spacing:-.028em;line-height:1.04;text-wrap:balance;
+ text-shadow:0 1px 1px rgba(3,16,28,.35),0 2px 6px rgba(3,16,28,.35),0 6px 28px rgba(3,16,28,.45)}
+.hero .h1-g{color:#8FE0AD}
+.hero .lead{color:#fff;font-weight:500;letter-spacing:-.005em;text-shadow:0 1px 2px rgba(3,16,28,.55),0 2px 14px rgba(3,16,28,.55)}
+@media(min-width:900px){
+ .hero .wz .lbl,.hero .wz .hint,.hero .hero-meta,.hero .st1 .geo{text-shadow:0 1px 2px rgba(3,16,28,.6),0 2px 12px rgba(3,16,28,.5)}
+ .hero .wz .hint{color:#fff}
+ .hero .hero-meta{color:#fff}
+ .hero>.wrap:last-of-type{border-top:0}
+ .hero>.wrap:last-of-type::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:rgba(7,30,46,.58);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border-top:1px solid rgba(255,255,255,.14)}
+ .hero:has(.wz-top:not([hidden]))>.wrap:last-of-type::before{display:none}
+ .hero .wz:has(.wz-top:not([hidden])) .lbl,.hero .wz:has(.wz-top:not([hidden])) .hint,.hero .wz:has(.wz-top:not([hidden])) .hero-meta{text-shadow:none}
+ .hero .wz:has(.wz-top:not([hidden])) .hint{color:var(--ink-2)}
+}
+@media(max-width:899px){
+ .hero-copy::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-8px -10px -34px -10px;
+  background:radial-gradient(ellipse 70% 66% at 36% 46%,rgba(3,16,28,.5) 0%,rgba(3,16,28,.36) 46%,rgba(3,16,28,.12) 76%,rgba(3,16,28,0) 100%)}}
+@media(min-width:600px) and (max-width:899px){.hero-copy::before{inset:-16px -60px -40px -40px}}
+/* the shade follows the text column at every desktop width (wide screens centre the content) */
+@media(min-width:900px){.hero-in::before{left:-220px;width:1060px;
+  background:radial-gradient(ellipse 64% 64% at 42% 47%,rgba(3,16,28,.58) 0%,rgba(3,16,28,.46) 46%,rgba(3,16,28,.18) 76%,rgba(3,16,28,0) 100%)}}
+@media(min-width:900px) and (max-width:1279px){.hero-in::before{left:-200px;width:1000px}}
+@media(min-width:600px) and (max-width:899px){.hero-copy::before{background:radial-gradient(ellipse 70% 68% at 38% 48%,rgba(3,16,28,.6) 0%,rgba(3,16,28,.46) 46%,rgba(3,16,28,.16) 76%,rgba(3,16,28,0) 100%)}}
+/* the shade always fades to nothing inside its own box: no visible edge at any width */
+@media(min-width:900px){.hero-in::before{left:-300px;width:1240px;top:-40px;height:calc(var(--hh) + 40px);
+  background:radial-gradient(closest-side at 50% 52%,rgba(3,16,28,.58) 0%,rgba(3,16,28,.5) 40%,rgba(3,16,28,.24) 72%,rgba(3,16,28,0) 100%)}}
+@media(min-width:900px) and (max-width:1279px){.hero-in::before{left:-260px;width:1140px}}
+@media(max-width:899px){.hero-copy::before{background:radial-gradient(closest-side at 50% 50%,rgba(3,16,28,.6) 0%,rgba(3,16,28,.48) 44%,rgba(3,16,28,.2) 76%,rgba(3,16,28,0) 100%)!important;inset:-40px -70px -60px -70px!important}}
+.hero h1{letter-spacing:-.022em}
+.hero{overflow-x:clip}
+@media(min-width:600px) and (max-width:899px){.hero-copy h1:not(:has(.h1-g)){font-size:40px;max-width:none}.hero-copy h1:not(:has(.h1-g))+.lead{font-size:17px;max-width:27em}}

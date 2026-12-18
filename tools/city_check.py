@@ -27,16 +27,21 @@ with sync_playwright() as p:
             fmt = next(f for f, v in P["files"].items() if v[0] in src)
             vis = pg.evaluate(JS, P["battery_box"][fmt])
             r = pg.evaluate("""() => { const c = document.querySelector('.cta-main').getBoundingClientRect(); const bb = document.querySelector('.bbar');
+              const ad = document.querySelector('#addr').getBoundingClientRect();
+              const bc = bb && getComputedStyle(bb).display !== 'none' ? [...bb.querySelectorAll('a,button')].find(x => /Check My Incentives/.test(x.textContent)) : null;
+              const bcr = bc ? bc.getBoundingClientRect() : null;
               const bt = bb && getComputedStyle(bb).display !== 'none' ? bb.getBoundingClientRect().top : innerHeight;
               const inc = document.querySelector('#incentives');
-              return {h1: document.querySelector('h1').textContent, forms: document.forms.length, cta_bottom: Math.round(c.bottom), bbar: Math.round(bt),
+              return {h1: document.querySelector('h1').textContent, forms: document.forms.length, cta_bottom: Math.round(c.bottom), bbar: Math.round(bt), addr_top: Math.round(ad.top), bar_cta: bcr ? (bcr.top >= 0 && bcr.bottom <= innerHeight) : null,
                 ovf: document.documentElement.scrollWidth > innerWidth, dg: document.querySelectorAll('svg#dg').length,
                 inc_money: /\\$\\d/.test(inc.textContent), canon: document.querySelector('link[rel=canonical]').href,
                 screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(2)}; }""")
             name = "%s@%d" % (slug, vw)
             checks = {"no runtime errors": not errs, "no failed requests": not bad, "one form": r["forms"] == 1,
                       "city in H1": slug.replace("-", " ") in r["h1"].lower(), "battery visible": vis["inside_first_screen"] and not vis["covered"],
-                      "CTA above bottom bar": r["cta_bottom"] <= r["bbar"], "no overflow": not r["ovf"], "one animated graphic": r["dg"] == 1,
+                      # Dec 18 (GG/Drayton: full hero image as-is): on phone the in-form button may sit below the first screen; the address
+                      # field must start in the first screen and the bar's Check My Incentives must be on screen. Desktop: in-form CTA on screen.
+                      "first-screen action": (r["addr_top"] < r["bbar"] and r["bar_cta"] is True) if r["bar_cta"] is not None else r["cta_bottom"] <= r["bbar"], "no overflow": not r["ovf"], "one animated graphic": r["dg"] == 1,
                       "held town shows no figure": (not r["inc_money"]) if slug in HELD else True,
                       "canonical": r["canon"] == "https://utiliwatt.com/cities/%s.html" % slug}
             if vw == 390:
