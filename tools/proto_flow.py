@@ -90,6 +90,8 @@ with sync_playwright() as p:
     pg.click("#retry-send"); pg.wait_for_selector(".receipt")
     ok("receipt only after acceptance", "Request received" in pg.inner_text("#wz-body") and pg.evaluate("__uw.state().receipt.id").startswith("L-FX-"))
     ok("synthetic receipt labeled", "no real request was sent" in pg.inner_text("#wz-body"))
+    ok("no stale sending notice after the receipt", pg.inner_text("#wz-status").strip() == "")
+    ok("page never wider than the screen", pg.evaluate("document.documentElement.scrollWidth") == pg.evaluate("innerWidth"))
     ok("contact not stored after send", "7815550100" not in pg.evaluate("JSON.stringify(sessionStorage)"))
     pg.screenshot(path=str(SHOTS / "flow-390-receipt.png"))
 
@@ -125,18 +127,25 @@ with sync_playwright() as p:
     cur = pg.evaluate("__uwSeason(new Date())")
     ok("current season card marked", pg.evaluate("[...document.querySelectorAll('.sea-c.now')].map(c=>c.dataset.sea)") == [cur], cur)
     ok("no season photos served", pg.evaluate("document.querySelectorAll('.sea-img, img[src*=section-]').length") == 0)
-    # owner, Dec 18: no side-scrolling; phone/tablet use vertical patterns
-    ok("no horizontally scrollable element on phone", pg.evaluate("""[...document.querySelectorAll('body *')].filter(e => { const o = getComputedStyle(e).overflowX;
-        return (o === 'auto' || o === 'scroll') && e.scrollWidth > e.clientWidth + 1; }).length""") == 0)
-    ok("seasons: tabs on phone, current season selected, one card shown",
-       pg.get_attribute("#st-" + cur, "aria-selected") == "true" and pg.locator(".sea-c:visible").count() == 1 and pg.is_visible("#sea-" + cur))
-    other = [k for k in ("winter", "spring", "summer", "fall") if k != cur][0]
-    pg.click("#st-" + other); ok("season tab switches the card", pg.is_visible("#sea-" + other) and pg.is_hidden("#sea-" + cur))
-    pg.focus("#st-" + other); pg.keyboard.press("End"); ok("season tabs: End key selects the last tab", pg.get_attribute("#st-fall", "aria-selected") == "true")
-    pg.click("#st-" + cur)
-    pg.click("#br-1 .br-h h3"); ok("brand row: tapping the row expands it", pg.is_visible("#brm-1") and pg.get_attribute("#br-1 .br-x", "aria-expanded") == "true")
-    pg.click("#br-1 .br-h h3"); ok("brand row: tapping again collapses it", pg.is_hidden("#brm-1"))
-    ok("brand rows show type and stored energy collapsed", all(pg.is_visible("#br-%d .tag" % i) and pg.is_visible("#br-%d .br-k > div:nth-child(2)" % i) for i in range(5)))
+    # owner, Dec 18 11:37: phone/tablet carousels; edges dissolve where more cards wait; user-controlled only
+    rails = pg.evaluate("""[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]')).map(r => ({id: r.id, sc: r.scrollWidth > r.clientWidth, mask: getComputedStyle(r).maskImage || getComputedStyle(r).webkitMaskImage}))""")
+    ok("phone: brands, seasons, steps, programs and cities are carousels", {r["id"] for r in rails if r["sc"]} >= {"rail-brands", "rail-seasons", "rail-steps", "rail-programs", "rail-cities"}, rails)
+    ok("every carousel has the dissolving edge mask", all("gradient" in (r["mask"] or "") for r in rails), rails)
+    ok("only carousels scroll sideways on phone", pg.evaluate("""[...document.querySelectorAll('body *')].filter(e => { const o = getComputedStyle(e).overflowX;
+        return (o === 'auto' || o === 'scroll') && e.scrollWidth > e.clientWidth + 1 && !e.classList.contains('rail') && !e.closest('.tabs'); }).length""") == 0)
+    fl = lambda rid: pg.evaluate("(id) => [getComputedStyle(document.getElementById(id)).getPropertyValue('--fl').trim(), getComputedStyle(document.getElementById(id)).getPropertyValue('--fr').trim()]", rid)
+    ok("at the start: no fade on the left, fade on the right", fl("rail-steps") == ["0px", "56px"], fl("rail-steps"))
+    x0 = pg.evaluate("document.getElementById('rail-steps').scrollLeft"); pg.wait_for_timeout(2500)
+    ok("nothing moves by itself", pg.evaluate("document.getElementById('rail-steps').scrollLeft") == x0)
+    bar0 = pg.evaluate("getComputedStyle(document.querySelector('[data-rail=steps] .rail-p i')).transform")
+    pg.evaluate("document.getElementById('rail-steps').scrollLeft = 300"); pg.wait_for_timeout(700)
+    ok("mid-carousel: both edges dissolve", fl("rail-steps") == ["56px", "56px"], fl("rail-steps"))
+    ok("position bar follows the swipe", pg.evaluate("getComputedStyle(document.querySelector('[data-rail=steps] .rail-p i')).transform") != bar0)
+    pg.evaluate("const r = document.getElementById('rail-steps'); r.scrollLeft = r.scrollWidth"); pg.wait_for_timeout(700)
+    ok("at the end: no fade on the right", fl("rail-steps")[1] == "0px", fl("rail-steps"))
+    ok("seasons carousel opens on the current season", pg.evaluate("(k) => { const r = document.getElementById('rail-seasons'), c = document.getElementById('sea-' + k); return Math.abs(c.getBoundingClientRect().left - r.getBoundingClientRect().left - 20) < 4; }", cur))
+    ok("cities carousel starts at its first card", pg.evaluate("document.getElementById('rail-cities').scrollLeft") == 0)
+    ok("brand cards show type, key figure and warranty", all(pg.is_visible("#br-%d .tag" % i) and pg.locator("#br-%d .br-k > div" % i).count() == 2 for i in range(5)))
 
     # diagram: four states, utility isolated in outage, no export
     pg.click("[data-dg=grid][data-v=off]"); pg.click("[data-dg=solar][data-v=on]"); pg.wait_for_timeout(400)
@@ -154,18 +163,20 @@ with sync_playwright() as p:
     ok("no click-out in systems", pg.locator("#systems a[href^=http]").count() == 0)
     ok("models hidden until expanded", pg.is_hidden("#brm-2"))
     pg.click("#br-2 .br-x"); ok("EG4 expands in place", pg.is_visible("#brm-2") and pg.get_attribute("#br-2 .br-x", "aria-expanded") == "true")
+    ok("one card per model, in a carousel", pg.locator("#brm-2 .rail > .eq").count() == 3 and pg.evaluate("(() => { const r = document.querySelector('#brm-2 .rail'); return r.scrollWidth > r.clientWidth; })()"))
     boxes = pg.locator("#brm-2 [data-cmp]")
     for i in range(3): boxes.nth(i).check()
-    pg.click("#br-0 .br-x"); ok("4th compare disabled at three", pg.is_disabled("#brm-0 [data-cmp]"))
+    pg.click("#br-0 .br-x"); ok("one brand open at a time", pg.is_visible("#brm-0") and pg.is_hidden("#brm-2"))
+    ok("4th compare disabled at three", pg.is_disabled("#brm-0 [data-cmp]"))
     ok("comparison shows three", pg.locator("#cmpt .r").first.locator("span").count() == 3)
-    pg.click("#br-2 .br-x"); ok("EG4 collapses", pg.is_hidden("#brm-2"))
+    pg.click("#brm-0 .br-c"); ok("close button collapses the models", pg.is_hidden("#brm-0") and pg.get_attribute("#br-0 .br-x", "aria-expanded") == "false")
     # faq + more
     pg.click("#qb-0"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-0", "aria-expanded") == "true" and pg.is_visible("#qa-0"))
     ok("faq shows six first", pg.locator(".qa:visible").count() == 6)
     pg.click(".qa-more"); ok("faq reveals the rest", pg.locator(".qa:visible").count() == len(pg.locator(".qa").all()))
-    ok("cities in random order with all 15", pg.locator("#city-list .chip").count() == 15)
+    ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
     dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
-    ok("desktop: all four seasons, no tab row", dp.evaluate("[...document.querySelectorAll('.sea-c')].filter(e => getComputedStyle(e).display !== 'none').length") == 4 and dp.is_hidden(".sea-t"))
+    ok("desktop: grids, no carousel", dp.evaluate("[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]') && r.scrollWidth > r.clientWidth).length") == 0)
     ok("desktop: five brand cards in one row", len(set(dp.evaluate("[...document.querySelectorAll('.br')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1)
     dp.close()
     ok("contact card: one phone number, one e-mail, QR, vCard link", pg.evaluate("document.body.innerText.split('(781) 375-1507').length - 1") == 1

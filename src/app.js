@@ -121,7 +121,8 @@
   /* ------------------------------------------------------------------ helpers */
   var form = $('#uwf'), body = $('#wz-body'), status = $('#wz-status');
   var STEP1 = body.innerHTML;
-  function say(t) { status.textContent = ''; if (t) setTimeout(function () { status.textContent = t; }, 30); }
+  var sayT = 0;   // a newer message (or a clear) always cancels a pending one
+  function say(t) { clearTimeout(sayT); status.textContent = ''; if (t) sayT = setTimeout(function () { status.textContent = t; }, 30); }
   function msg(tone, html) { return '<p class="msg ' + tone + '">' + html + '</p>'; }
   function ico(n) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
   function opts(name, list, val, type) {
@@ -436,7 +437,7 @@
       sending = false; busy(btn, false);
       if (!r.receipt_id || (r._status !== 201 && r._status !== 200)) throw Object.assign(new Error('We couldn\u2019t confirm your request was saved.'), {retryable: true});
       S.receipt = {id: r.receipt_id, at: r.accepted_at, notification: r.notification}; save();
-      CONTACT = {}; idemKey = null; receipt(S.receipt);
+      CONTACT = {}; idemKey = null; say(''); receipt(S.receipt);   // the receipt replaces the sending notice
     }).catch(function (e) {
       sending = false; busy(btn, false);
       $('#send-err').innerHTML = msg('err', ico('warn') + '<span>' + esc(e.message || 'Your request didn\u2019t go through.') + ' Nothing was lost. Try again, or reach us directly.</span>') +
@@ -555,6 +556,18 @@
     });
   });
 
+  /* the caption keeps exactly the height of its longest text at the current width: no jump, no reserved blank */
+  function capFit() {
+    if (!cap || !CFG.dg) return;
+    var probe = cap.cloneNode(false); probe.removeAttribute('id'); probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;visibility:hidden;left:0;right:0;min-height:0;margin:0';
+    cap.parentNode.appendChild(probe); probe.style.width = cap.getBoundingClientRect().width + 'px';
+    var h = 0; Object.keys(CFG.dg).forEach(function (k) { var st = CFG.dg[k]; probe.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]); h = Math.max(h, probe.offsetHeight); });
+    probe.remove(); cap.style.minHeight = h + 'px';
+  }
+  capFit(); if (document.fonts) document.fonts.ready.then(capFit);
+  var cfT = 0; window.addEventListener('resize', function () { clearTimeout(cfT); cfT = setTimeout(capFit, 150); });
+
   /* 05 seasons: four cards; the current America/New_York season is marked "This season" */
   function nySeason(d) {
     var m = +new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', month: 'numeric'}).format(d || new Date());
@@ -562,50 +575,58 @@
   }
   window.__uwSeason = nySeason;   // exposed for boundary tests
   (function () { var k = nySeason(); $$('.sea-c').forEach(function (c) { var on = c.dataset.sea === k; c.classList.toggle('now', on); if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
-    /* phone/tablet: tabs, the current season selected first (desktop shows all four; the tab row is hidden there) */
-    var tl = $('.sea-t'), g = $('.sea-g'); if (!tl || !g) return;
-    var tabs = $$('[role=tab]', tl);
-    function sel(t, focus) {
-      tabs.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
-        document.getElementById(b.getAttribute('aria-controls')).classList.toggle('sel', on); });
-      if (focus) t.focus();
-    }
-    g.classList.add('tabbed');
-    sel(document.getElementById('st-' + k) || tabs[0]);
-    tabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { sel(b); });
-      b.addEventListener('keydown', function (ev) {
-        var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
-        if (ev.key === 'Home') { ev.preventDefault(); sel(tabs[0], true); } else if (ev.key === 'End') { ev.preventDefault(); sel(tabs[tabs.length - 1], true); }
-        else if (d) { ev.preventDefault(); sel(tabs[(i + d + tabs.length) % tabs.length], true); }
-      });
-    });
+    var now = $('.sea-c.now'); if (now) now.parentNode.dataset.start = [].indexOf.call(now.parentNode.children, now);
   })();
 
-  /* 04 brand cards expand in place */
-  $$('.br-x').forEach(function (bt) {
-    bt.addEventListener('click', function () {
-      var open = bt.getAttribute('aria-expanded') !== 'true', m = document.getElementById(bt.getAttribute('aria-controls'));
-      bt.setAttribute('aria-expanded', String(open)); m.hidden = !open; bt.closest('.br').classList.toggle('open', open);
-      var n = m.querySelectorAll('.eq').length;
-      bt.querySelector('span').textContent = open ? 'Show less' : (n === 1 ? 'See the model' : 'See all ' + n + ' models');
+  /* 04 brand cards: the brand's models open in place under the brands, one card per model (one brand at a time) */
+  function brandLabel(bt, open) { var n = $('#' + bt.getAttribute('aria-controls')).querySelectorAll('.eq').length;
+    bt.querySelector('span').textContent = open ? 'Hide models' : (n === 1 ? 'See the model' : 'See all ' + n + ' models'); }
+  function brandOpen(bt, open, scroll) {
+    $$('.br-x').forEach(function (o) {
+      var on = open && o === bt, m = document.getElementById(o.getAttribute('aria-controls'));
+      o.setAttribute('aria-expanded', String(on)); m.hidden = !on; o.closest('.br').classList.toggle('sel', on); brandLabel(o, on);
+      if (on) { railInit(m.querySelector('.rail')); if (scroll) { var r = m.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) m.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'nearest'}); } }
     });
-  });
-
-  /* brand rows (phone/tablet): a tap anywhere on the row expands it, like its button */
-  $$('.br').forEach(function (c) {
-    c.addEventListener('click', function (ev) {
-      if (matchMedia('(min-width: 900px)').matches || ev.target.closest('button, a, input, label, .br-m')) return;
-      $('.br-x', c).click();
-    });
-  });
+  }
+  $$('.br-x').forEach(function (bt) { bt.addEventListener('click', function () { brandOpen(bt, bt.getAttribute('aria-expanded') !== 'true', true); }); });
+  $$('.br-c').forEach(function (c) { c.addEventListener('click', function () { var bt = $('#br-' + c.dataset.close + ' .br-x'); brandOpen(bt, false); bt.focus(); }); });
 
   /* random order where asked (communities); nothing moves by itself */
   $$('[data-shuffle]').forEach(function (ul) {
     var li = [].slice.call(ul.children);
     for (var i = li.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = li[i]; li[i] = li[k]; li[k] = x; }
     li.forEach(function (n) { ul.appendChild(n); });
+    ul.scrollLeft = 0; requestAnimationFrame(function () { ul.scrollLeft = 0; });   // the browser re-snaps to the card that was first; start at the new first card
   });
+
+  /* carousels (phone/tablet): native swipe with snap; the edges dissolve only where more cards wait;
+     a slim bar shows the position; arrows only where a mouse needs them. Desktop shows the grid. */
+  function railInit(ul) {
+    if (!ul || ul.dataset.on) { if (ul) railState(ul); return; }
+    ul.dataset.on = '1';
+    var w = ul.parentNode, bar = $('.rail-p i', w), raf = 0;
+    if (ul.dataset.start && ul.scrollWidth > ul.clientWidth) { var c = ul.children[+ul.dataset.start]; if (c) ul.scrollLeft = c.offsetLeft - ul.firstElementChild.offsetLeft; }
+    ul.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; railState(ul); }); }, {passive: true});
+    $$('.rail-b', w).forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        var c = ul.children[0], step = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(ul).columnGap || 12) : ul.clientWidth * 0.8;
+        ul.scrollBy({left: step * (+bt.dataset.dir), behavior: RM ? 'auto' : 'smooth'});
+      });
+    });
+    railState(ul);
+  }
+  function railState(ul) {
+    var w = ul.parentNode, max = ul.scrollWidth - ul.clientWidth, x = ul.scrollLeft, on = max > 2;
+    w.classList.toggle('scrolls', on);
+    ul.classList.toggle('at-start', !on || x < 4); ul.classList.toggle('at-end', !on || x > max - 4);
+    var b = $$('.rail-b', w); if (b.length) { b[0].disabled = !on || x < 4; b[1].disabled = !on || x > max - 4; }
+    var bar = $('.rail-p i', w);
+    if (bar && on) { var f = ul.clientWidth / ul.scrollWidth; bar.style.width = (f * 100) + '%'; bar.style.transform = 'translateX(' + ((x / max) * (1 / f - 1) * 100) + '%)'; }
+  }
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.rail').forEach(function (ul) { if (!ul.closest('[hidden]')) railInit(ul); });
+  var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { $$('.rail[data-on]').forEach(railState); }, 120); });
+
   /* expand in place: installation checklist (phone/tablet), extra FAQ */
   $$('.disc').forEach(function (bt) {
     bt.addEventListener('click', function () { var o = bt.getAttribute('aria-expanded') !== 'true'; bt.setAttribute('aria-expanded', String(o)); bt.parentNode.classList.toggle('open', o); });
