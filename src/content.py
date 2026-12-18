@@ -4,7 +4,7 @@ approval="GG" and is listed in the handoff report; staging shows a small 'GG app
 
 BENEFITS = [
     ("bolt", "Automatic backup", "Switches on by itself when the grid goes down."),
-    ("key", "Yours from day one", "You own the system from installation. No rental, no lease."),
+    ("key", "Yours from day one", "When you buy, the system is yours from installation."),
     ("sun", "With or without solar", "Works on its own or alongside compatible solar."),
     ("pin", "Local Massachusetts support", "Based in East Bridgewater and Dedham."),
 ]
@@ -29,20 +29,22 @@ SEASONS = {
     "fall": ("Fall", "Wind and falling branches bring early-season outages. A battery is ready before the first storm, with no fuel to store and no generator to start."),
 }
 
-INSTALL = {
-    "garage": ("Garage", "An attached garage is often the simplest place: protected from weather and close to the electrical panel. We plan the location around how you use the space, so your car can still move in and out and the doors open freely."),
-    "wall": ("Outside wall", "Some systems are rated for outdoor mounting. An exterior wall works when the manufacturer allows it, with room around the unit, away from windows and doors that open, and above areas where water collects."),
-    "plan": ("Placement and clearances", "Every location follows the manufacturer's installation requirements and local code. Licensed independent contractors do the electrical work, pull the permits and arrange the inspection. You never need to open electrical equipment yourself."),
+INSTALL = {  # tab key -> (label, text). Views are Dot's C_03 set (GG Brand Book PASS, Dec 18).
+    "wall": ('Outside wall', 'Some systems are rated for outdoor mounting. An exterior wall works when the manufacturer allows it, with room around the unit, away from windows and doors that open, and above areas where water collects.'),
+    "garage": ('Garage', 'An attached garage is often the simplest place: protected from weather and close to the electrical panel. We plan the location around how you use the space, so your car can still move in and out and the doors open freely.'),
+    "technical": ('Utility room', 'When the manufacturer allows indoor installation, a clear section of basement or utility room wall near the electrical panel keeps the system out of the weather, with room left for service.'),
 }
+INSTALL_NOTE = "Every location follows the manufacturer's installation requirements and local code. Licensed independent contractors do the electrical work, pull the permits and arrange the inspection. You never need to open electrical equipment yourself."
+
 INSTALL_POINTS = ["Access for service and the shutoff", "Room to park and open car doors", "Distance from openings, as the manufacturer requires",
                   "A dry, well-drained spot", "Permits and inspection before the system turns on"]
 
-OWNERSHIP = [  # (topic, you own, rent or lease)
-    ("Who owns the system", "You do, from the day it's installed.", "The provider owns the equipment."),
-    ("Ongoing obligations", "No rental or lease payments.", "Payments set by the agreement, which may increase over time."),
-    ("Program incentives", "Paid to the enrolled owner, under program rules.", "May go to the provider, depending on the agreement."),
-    ("Selling your home", "Owned equipment is part of the home sale discussion with your buyer.", "The buyer may need to take over the agreement, or it may need to be paid off, depending on its terms."),
-    ("End of term", "There's no term to end.", "Removal, renewal or purchase, depending on the agreement."),
+OWN_SUB = "When you buy your system, it belongs to you from the day it's installed."
+OWNERSHIP = [  # (topic, what ownership means for a buyer)
+    ("Who owns the system", "You do, from the day it's installed."),
+    ("Program incentives", "Paid to the enrolled owner, under program rules."),
+    ("Selling your home", "Owned equipment is part of the home, and part of the sale discussion with your buyer."),
+    ("Your paperwork", "Warranty documents and program filings, organized and handed over to you."),
 ]
 
 STEPS = [
@@ -70,7 +72,7 @@ COMMITMENTS = [
 MORE_COMMITMENTS = [
     "We respond to your inquiry promptly.",
     "Your project milestones come with dates.",
-    "No lease and no payment escalator.",
+    "Payment terms explained clearly before you sign.",
     "Every promise we make is in writing.",
     "Time to think it over, without pressure.",
     "Copies of every filing we make for you.",

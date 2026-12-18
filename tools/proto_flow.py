@@ -125,19 +125,29 @@ with sync_playwright() as p:
     # diagram: four states, utility isolated in outage, no export
     pg.click("[data-dg=grid][data-v=off]"); pg.click("[data-dg=solar][data-v=on]"); pg.wait_for_timeout(400)
     ok("outage+solar caption", "Nothing is sent to the grid" in pg.inner_text("#dg-cap"))
-    ok("utility isolated marker visible in outage", pg.evaluate("getComputedStyle(document.querySelector('#d-iso')).opacity") == "1")
-    ok("no grid flow in outage", pg.evaluate("getComputedStyle(document.querySelector('.f-grid')).opacity") == "0")
+    vis = lambda sel: pg.evaluate("[...document.querySelectorAll('#dg %s')].some(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0)" % sel)
+    ok("utility isolated shown in outage (Dot C_02)", vis(".isolated") and not vis(".connected"))
+    ok("no mains route in outage", not vis(".mains"))
+    ok("diagram desc follows state", "Nothing is sent to the grid" in pg.evaluate("document.querySelector('#dg desc').textContent"))
+    for g, s_ in (("on", "off"), ("on", "on"), ("off", "off")):
+        pg.click("[data-dg=grid][data-v=%s]" % g); pg.click("[data-dg=solar][data-v=%s]" % s_); pg.wait_for_timeout(150)
+        ok("diagram state %s|%s" % (g, s_), pg.evaluate("[document.querySelector('#dg').dataset.grid, document.querySelector('#dg').dataset.solar]") == [g, s_])
 
     # equipment compare max 3
-    for i in range(4):
-        pass
-    pg.click("#tab-2"); boxes = pg.locator("#tp-2 [data-cmp]")
+    ok("five brand cards in order", pg.locator(".br h3").all_inner_texts() == ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"])
+    ok("no click-out in systems", pg.locator("#systems a[href^=http]").count() == 0)
+    ok("models hidden until expanded", pg.is_hidden("#brm-2"))
+    pg.click("#br-2 .br-x"); ok("EG4 expands in place", pg.is_visible("#brm-2") and pg.get_attribute("#br-2 .br-x", "aria-expanded") == "true")
+    boxes = pg.locator("#brm-2 [data-cmp]")
     for i in range(3): boxes.nth(i).check()
-    pg.click("#tab-0"); ok("4th compare disabled at three", pg.is_disabled("#tp-0 [data-cmp]"))
+    pg.click("#br-0 .br-x"); ok("4th compare disabled at three", pg.is_disabled("#brm-0 [data-cmp]"))
     ok("comparison shows three", pg.locator("#cmpt .r").first.locator("span").count() == 3)
-    ok("tab order", pg.locator("[role=tablist][aria-label=Manufacturers] [role=tab]").all_inner_texts() == ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"])
+    pg.click("#br-2 .br-x"); ok("EG4 collapses", pg.is_hidden("#brm-2"))
     # faq + more
     pg.click("#qb-0"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-0", "aria-expanded") == "true" and pg.is_visible("#qa-0"))
+    ok("faq shows six first", pg.locator(".qa:visible").count() == 6)
+    pg.click(".qa-more"); ok("faq reveals the rest", pg.locator(".qa:visible").count() == len(pg.locator(".qa").all()))
+    ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
     pg.click(".more"); ok("11 more commitments revealed", pg.locator("#cm-more li").count() == 11 and pg.is_visible("#cm-more"))
     # menu + Escape restores focus
     pg.click("#menu-b"); pg.keyboard.press("Escape")
@@ -147,10 +157,10 @@ with sync_playwright() as p:
     for y in range(0, pg.evaluate("document.body.scrollHeight"), 600):
         pg.evaluate("y => window.scrollTo(0, y)", y); pg.wait_for_timeout(60)
     an = pg.evaluate("""() => { const hosts = new Set(document.getAnimations().filter(a => a instanceof CSSAnimation).map(a => {
-        const t = a.effect && a.effect.target; const g = t && t.closest && t.closest('svg, [class]'); const s = t && t.closest && t.closest('svg.dg');
-        return s ? 'svg.dg' : (t ? (t.className && t.className.baseVal !== undefined ? t.className.baseVal : t.className) || t.tagName : 'none'); }));
-        return {graphics: document.querySelectorAll('svg.dg').length, hosts: [...hosts]}; }""")
-    ok("exactly one animated energy graphic", an["graphics"] == 1 and an["hosts"] in (["svg.dg"], []), an)
+        const t = a.effect && a.effect.target; const g = t && t.closest && t.closest('svg, [class]'); const s = t && t.closest && t.closest('svg#dg');
+        return s ? 'svg#dg' : (t ? (t.className && t.className.baseVal !== undefined ? t.className.baseVal : t.className) || t.tagName : 'none'); }));
+        return {graphics: document.querySelectorAll('svg#dg').length, hosts: [...hosts]}; }""")
+    ok("exactly one animated energy graphic", an["graphics"] == 1 and an["hosts"] in (["svg#dg"], []), an)
     ok("no runtime errors", not errs, errs)
     ctx.close(); b.close()
 

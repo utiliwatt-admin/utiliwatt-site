@@ -1,0 +1,7 @@
+      dg.setAttribute('data-' + b.dataset.dg, b.dataset.v);
+      var st = CFG.dg[dg.getAttribute('data-grid') + '|' + dg.getAttribute('data-solar')];
+      cap.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]);
+      dg.querySelector('desc').textContent = st[0] + '. ' + st[1];
+      dg.classList.remove('run');
+      dg.getBoundingClientRect();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) dg.classList.add('run');

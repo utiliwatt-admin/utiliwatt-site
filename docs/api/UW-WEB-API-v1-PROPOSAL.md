@@ -58,7 +58,7 @@ Response 200
 ```json
 {"status":"verified|pending|not_eligible|unknown","data_version":"inc-2026-12-18.1",
  "programs":[{"program_id":"csplus-ngrid","name":"ConnectedSolutions+","geography":"National Grid CS+ area","amount_text":"Up to $7,500 upfront + $300/kW",
-   "basis":"performance, per summer","conditions":["…"],"deadline":{"type":"interconnection_start|enrollment","date":"2026-12-31"},
+   "basis":"performance, per summer","conditions":["…"],"deadline":{"type":"interconnection_start|enrollment","date":"YYYY-MM-DD"},   // internal register only: never rendered publicly (owner, Dec 18)
    "source_url":"https://…","verified_on":"2026-12-10","expires_at":"2027-01-01T00:00:00-05:00"}],
  "banner":null,"notes":["A website inquiry does not start interconnection or enrollment."]}
 ```

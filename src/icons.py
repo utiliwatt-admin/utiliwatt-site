@@ -49,11 +49,22 @@ P = {
 }
 
 
+import pathlib as _pl, re as _re, hashlib as _hl
+_VD = _pl.Path(__file__).parent / "vendor"
+VENDOR_SHA = {'dot-loads.svg': '1d6a2620516608957fd921f729f49bb24ab5699331a7ecd6f70d447284275633', 'Energy.svg': '08c9302244b204b544fb1d498971dae424471a26c88b740dca89ccb4be0e186a', 'CP3-callback.js.txt': 'e0dd41d387987c3a9f17c5ecd484f5989339969e6a45566fa14f35199cec36ff'}
+for _n, _h in VENDOR_SHA.items():
+    assert _hl.sha256((_VD / _n).read_bytes()).hexdigest() == _h, "vendor file changed: " + _n
+# Dot's C_01 load icons (GG Brand Book PASS, Dec 18): 48 x 48 symbols with their own colors; they replace the
+# frontend glyphs with the same ids. Everything else in the sprite stays the frontend set.
+DOT = {m.group(2): m.group(1) for m in _re.finditer(r'(<symbol id="i-([a-z-]+)".*?</symbol>)', (_VD / "dot-loads.svg").read_text(), _re.S)}
+assert sorted(DOT) == sorted(["heat", "fridge", "well", "sump", "medical", "bulb", "wifi", "garage", "ev"]), sorted(DOT)
+
+
 def sprite():
-    body = "".join('<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (k, v) for k, v in P.items())
+    body = "".join('<symbol class="u" id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (k, v) for k, v in P.items() if k not in DOT)
     return ('<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">'
-            '<defs><style>symbol{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}</style></defs>'
-            + body + '</svg>')
+            '<defs><style>symbol.u{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}</style></defs>'
+            + body + "".join(DOT.values()) + '</svg>')
 
 
 def icon(name, cls="ic", label=None):

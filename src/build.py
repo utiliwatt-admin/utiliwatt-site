@@ -45,8 +45,6 @@ def phone_link(cls="", label=None):
 # ---------------------------------------------------------------- images (responsive, Dot's three formats)
 IMAGES = {  # key -> (source stem, alt)
     "hero": ("UtiliWatt_Hero_v2", "A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall"),
-    "garage": ("install-garage-v2", "Illustrative scene: a battery and gateway mounted on a clean garage wall"),
-    "wall": ("install-exterior-v2", "Illustrative scene: a battery mounted on the outside wall of a home"),
 }
 WIDTHS = {"mobile": (941, [480, 720, 941]), "tablet": (1448, [1024, 1448]), "desktop": (1672, [1280, 1672])}
 
@@ -80,10 +78,40 @@ def copy_hero_masters(d):
     return proof
 
 
+C03 = IMG_SRC.parent / "c03"
+INSTALL_VIEW = {"wall": "Exterior", "garage": "Garage", "technical": "Technical"}
+INSTALL_SIZES = {"Mobile": (941, 1672), "Tablet": (1448, 1086), "Desktop": (1672, 941)}
+
+
+def copy_c03(d):
+    import csv
+    want = {r["path"].split("/")[-1]: r["sha256"] for r in csv.DictReader(open(C03 / "Manifest.csv")) if r["path"].startswith("WebP/")}
+    assert len(want) == 9, want
+    alt = {}
+    for r in csv.DictReader(open(C03 / "Placement.csv", encoding="utf-8")):
+        alt[r["file"].split("_")[1]] = r["alt"]
+    for name, h in want.items():
+        got = hashlib.sha256((C03 / name).read_bytes()).hexdigest()
+        assert got == h, "C_03 hash mismatch: " + name
+        shutil.copyfile(C03 / name, d / name)
+    return alt
+
+
+def install_picture(k, alt):
+    v = INSTALL_VIEW[k]
+    f = lambda dev: "UtiliWatt_%s_%s_%dx%d.webp" % ((v, dev) + INSTALL_SIZES[dev])
+    out = ['<picture class="in-img">']
+    for dev, media in (("Mobile", "(max-width: 599px)"), ("Tablet", "(max-width: 1099px)")):
+        out.append('<source media="%s" type="image/webp" srcset="assets/img/%s" width="%d" height="%d">' % ((media, f(dev)) + INSTALL_SIZES[dev]))
+    out.append('<img src="assets/img/%s" width="1672" height="941" alt="%s" loading="lazy" decoding="async">' % (f("Desktop"), e(alt)))
+    out.append("</picture>")
+    return "".join(out)
+
+
 def build_images():
     from PIL import Image
     d = OUT / "assets" / "img"; d.mkdir(parents=True, exist_ok=True)
-    made = {"_hero_proof": copy_hero_masters(d)}
+    made = {"_hero_proof": copy_hero_masters(d), "_c03_alt": copy_c03(d)}
     for key, (stem, _) in IMAGES.items():
         if key == "hero":
             continue
@@ -210,31 +238,56 @@ def b03():
  <div class="how-h"><h2 id="h-how">How home backup works.</h2>
  <p class="sub">Choose a situation to see where the power comes from.</p></div>
  {D.controls()}
- <div class="dg-box">{D.svg()}{pend("Interim drawing · Dot's layered SVG pending")}</div>
+ <div class="dg-box">{D.svg()}</div>
  <div class="how-cap">{D.caption()}</div>
 </div></section>"""
 
 
+BRANDS = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]
+BRAND_PHOTOS = IMG_SRC.parent / "brands"   # Dot's per-brand product shots: <slug>.webp, all the same size. Not delivered yet.
+
+
+def _span(vals):
+    """'5 kWh','10 kWh' -> '5–10 kWh'; identical tails merge; otherwise the distinct values joined."""
+    u = list(dict.fromkeys(vals))
+    if len(u) == 1:
+        return u[0]
+    m = [re.match(r"^([\d.]+)(\s.*)$", v) for v in u]
+    if all(m) and len({x.group(2) for x in m}) == 1:
+        n = sorted(float(x.group(1)) for x in m)
+        f = lambda x: ("%g" % x)
+        return "%s\u2013%s%s" % (f(n[0]), f(n[-1]), m[0].group(2))
+    return " \u00b7 ".join(u)
+
+
+def brand_photos():
+    from PIL import Image
+    have = {b: BRAND_PHOTOS / ("%s.webp" % b.lower().replace("-", "")) for b in BRANDS}
+    have = {b: p for b, p in have.items() if p.exists()}
+    if len(have) != len(BRANDS):
+        return {}          # all five, or none: no empty frames, no mixed cards
+    sizes = {Image.open(p).size for p in have.values()}
+    assert len(sizes) == 1, "brand photos must share one size: %s" % sizes
+    return have
+
+
 def b04():
     rows = EQ.comparison()
-    brands = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]
-    by = {b: [r for r in rows if r["brand"] == b] for b in brands}
+    by = {b: [r for r in rows if r["brand"] == b] for b in BRANDS}
     order_ok = {"FranklinWH": ["aPower 2"], "Enphase": ["IQ Battery 10C", "IQ Battery 5P"],
                 "EG4": ["WallMount 314Ah Indoor", "WallMount 314Ah All Weather", "PowerPro WallMount All Weather 280Ah"],
                 "Sol-Ark": ["15K-2P Limitless", "12K-2P-LL Limitless"], "Tesla": ["Powerwall 3"]}
-    tabs, panels = [], []
-    for i, b in enumerate(brands):
+    photos = brand_photos()
+    cards = []
+    for i, b in enumerate(BRANDS):
         items = sorted(by[b], key=lambda r: order_ok[b].index(r["model"]))
         assert [r["model"] for r in items] == order_ok[b], (b, [r["model"] for r in items])
-        tabs.append(f'<button type="button" role="tab" id="tab-{i}" aria-controls="tp-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{b}</button>')
-        cards = []
+        cat = "Inverter only: needs a battery bank" if b == "Sol-Ark" else ("Battery only: needs a hybrid inverter" if b == "EG4" else "Battery system")
+        models = []
         for r in items:
-            inv_only = r["brand"] == "Sol-Ark"
-            bat_only = r["brand"] == "EG4"
-            cat = "Inverter only: needs a battery bank" if inv_only else ("Battery only: needs a hybrid inverter" if bat_only else "Battery system")
             name = "%s %s" % (r["brand"], r["model"])
-            cards.append(f"""<li class="eq">
- <div class="eq-h"><h3>{e(name)}</h3><span class="tag">{cat}</span></div>
+            models.append(f"""<li class="eq">
+ <h4>{e(r["model"])}</h4>
  <dl class="eq-d">
   <div><dt>Stored energy</dt><dd>{e(r["kwh"])}</dd></div>
   <div><dt>Continuous power</dt><dd>{e(r["kw"])}</dd></div>
@@ -242,24 +295,41 @@ def b04():
   <div><dt>Also needs</dt><dd>{e(r["needs"])}</dd></div>
   <div><dt>Existing solar</dt><dd>{e(r["solar"])}</dd></div>
  </dl>
- <div class="eq-f"><a href="{e(r["source"])}" rel="noopener" target="_blank">{e(r["src_label"])} specifications<span class="sr"> for {e(name)} (opens in a new tab)</span></a>
- <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"> Compare</label></div>
+ <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"> Compare</label>
  <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>
 </li>""")
-        panels.append(f'<div role="tabpanel" id="tp-{i}" aria-labelledby="tab-{i}" tabindex="0"{"" if i == 0 else " hidden"}><ul class="eqs">{"".join(cards)}</ul></div>')
+        n = len(items)
+        photo = (f'<img class="br-p" src="assets/img/brand-{b.lower().replace("-", "")}.webp" alt="{e(b)} equipment" loading="lazy" decoding="async">' if photos else "")
+        cards.append(f"""<li class="br" id="br-{i}">{photo}
+ <div class="br-h"><h3>{e(b)}</h3><span class="tag">{cat}</span></div>
+ <dl class="br-k">
+  <div><dt>{"Model" if n == 1 else "Models"}</dt><dd>{e(", ".join(r["model"] for r in items))}</dd></div>
+  <div><dt>{"Power" if b == "Sol-Ark" else "Stored energy"}</dt><dd>{e(_span([r["kw"] if b == "Sol-Ark" else r["kwh"] for r in items]))}</dd></div>
+  <div><dt>Warranty</dt><dd>{e(_span([r["warranty"] for r in items]))}</dd></div>
+ </dl>
+ <button type="button" class="br-x" aria-expanded="false" aria-controls="brm-{i}"><span>{"See the model" if n == 1 else "See all %d models" % n}</span>{icon("chev-d")}</button>
+ <div class="br-m" id="brm-{i}" hidden><ul class="eqs">{"".join(models)}</ul></div>
+</li>""")
     return f"""<section class="blk" id="systems" aria-labelledby="h-sys">
 <div class="wrap">
  <h2 id="h-sys">Explore battery systems.</h2>
  <p class="sub"><strong>kW</strong> is how much can run at the same time. <strong>kWh</strong> is how much energy is stored, which helps set how long it lasts.</p>
- <div class="tabs nw" role="tablist" aria-label="Manufacturers">{"".join(tabs)}</div>
- {"".join(panels)}
+ {rail("brands", "Five manufacturers", "".join(cards), "br-g")}
  <div class="cmpbox" id="cmpbox" hidden>
   <h3>Your comparison</h3><p class="fine" id="cmp-note" aria-live="polite"></p>
   <div class="cmpt" id="cmpt"></div>
   <button type="button" class="btn ghost sm" id="cmp-clear">Clear comparison</button>
  </div>
- <p class="fine">Specifications from each manufacturer, checked {e(EQ.CHECKED)}. Battery figures are as published; some are usable energy at the stated depth of discharge. Your plan confirms the right equipment for your home.{pend("Codex /catalog replaces this source")}</p>
+ <p class="fine">Specifications from each manufacturer, checked {e(EQ.CHECKED)}. Battery figures are as published; some are usable energy at the stated depth of discharge. Your plan confirms the right equipment for your home.</p>
 </div></section>"""
+
+
+def rail(key, label, items, cls, shuffle=False, tag="ul"):
+    """Phone/tablet: a user-controlled horizontal swipe row (scroll-snap, no autoplay). Desktop (>=900px): the grid."""
+    return (f'<div class="rail-w" data-rail="{key}"><{tag} class="rail {cls}" id="rail-{key}" aria-label="{e(label)}" tabindex="0"'
+            f'{" data-shuffle" if shuffle else ""}>{items}</{tag}>'
+            f'<div class="rail-n" aria-hidden="true"><button type="button" class="rail-b" data-dir="-1" tabindex="-1">{icon("chev")}</button>'
+            f'<button type="button" class="rail-b" data-dir="1" tabindex="-1">{icon("chev")}</button></div></div>')
 
 
 SEASON_ICON = {"winter": "snow", "spring": "storm", "summer": "sun", "fall": "leaf"}
@@ -272,36 +342,37 @@ def b05(made):
     return f"""<section class="blk alt" id="seasons" aria-labelledby="h-sea">
 <div class="wrap">
  <h2 id="h-sea">Ready for every Massachusetts season.</h2>
- <ul class="sea-g">{cards}</ul>
+ {rail("seasons", "Seasons", cards, "sea-g")}
 </div></section>"""
 
 
 def b06(made):
-    tabs = "".join(f'<button type="button" role="tab" id="it-{k}" aria-controls="ip-{k}" aria-selected="{"true" if k == "garage" else "false"}" tabindex="{0 if k == "garage" else -1}">{v[0]}</button>' for k, v in C.INSTALL.items())
+    keys = list(C.INSTALL)                       # first tab is the default
+    alt = made["_c03_alt"]
+    tabs = "".join(f'<button type="button" role="tab" id="it-{k}" aria-controls="ip-{k}" aria-selected="{"true" if k == keys[0] else "false"}" tabindex="{0 if k == keys[0] else -1}">{v[0]}</button>' for k, v in C.INSTALL.items())
     pts = "".join("<li>%s%s</li>" % (icon("check"), p) for p in C.INSTALL_POINTS)
     def panel(k):
         t, d = C.INSTALL[k]
-        media = picture(made, k, "in-img", phone_ratio=False) if k != "plan" else '<div class="plan-box">%s</div>' % D.PLAN
-        lab = '<span class="ill">Illustrative scene</span>' if k != "plan" else '<span class="ill">Illustrative plan · not to scale</span>'
-        return f'<div role="tabpanel" id="ip-{k}" aria-labelledby="it-{k}" tabindex="0"{"" if k == "garage" else " hidden"}><div class="in-media">{media}{lab}</div><p>{d}</p></div>'
+        media = install_picture(k, alt[INSTALL_VIEW[k]]) + '<span class="ill">Illustrative scene</span>'
+        return f'<div role="tabpanel" id="ip-{k}" aria-labelledby="it-{k}" tabindex="0"{"" if k == keys[0] else " hidden"}><div class="in-media">{media}</div><p>{d}</p></div>'
     return f"""<section class="blk" id="installation" aria-labelledby="h-inst">
 <div class="wrap inst">
  <div class="inst-h"><h2 id="h-inst">Installed where it belongs, and done safely.</h2>
  <div class="tabs" role="tablist" aria-label="Installation location">{tabs}</div></div>
  <div class="inst-p">{"".join(panel(k) for k in C.INSTALL)}</div>
- <div class="inst-t"><ul class="ticks">{pts}</ul>{pend()}</div>
+ <div class="inst-t"><button type="button" class="disc" aria-expanded="false" aria-controls="inst-b"><span>What every installation follows</span>{icon("chev-d")}</button>
+ <div class="inst-b" id="inst-b"><ul class="ticks">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div></div>
 </div></section>"""
 
 
 def b07():
-    rows = "".join(f'<div class="ow-r"><h3>{t}</h3><div class="ow-c ow-y"><span class="ow-k">You own</span>{y}</div><div class="ow-c ow-n"><span class="ow-k">Rent or lease</span>{n}</div></div>'
-                   for t, y, n in C.OWNERSHIP)
+    rows = "".join(f'<li class="ow-r"><h3>{e(t)}</h3><div class="ow-c ow-y"><span class="ow-k">When you own</span>{e(y)}</div></li>'
+                   for t, y in C.OWNERSHIP)
     return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
 <div class="wrap">
  <h2 id="h-own">Your power. Your property.</h2>
- <p class="sub">{e(F.OWN_LINE)}</p>
- <div class="ow">{rows}</div>
- <p class="fine">Rental and lease terms vary by agreement. Read yours closely.</p>
+ <p class="sub">{e(C.OWN_SUB)}</p>
+ {rail("ownership", "What ownership means", rows, "ow")}
 </div></section>"""
 
 
@@ -310,7 +381,7 @@ def b08():
     return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
 <div class="wrap">
  <h2 id="h-steps">From your address to a working battery.</h2>
- <ol class="steps">{s}</ol>
+ {rail("steps", "Six steps", s, "steps", tag="ol")}
  <a class="btn primary to-wz" href="#check" data-cta>Start with your address</a>
 </div></section>"""
 
@@ -320,12 +391,10 @@ def programs():
     return [
         {"id": "csplus", "name": "ConnectedSolutions+", "amount": "Up to %s rebate, plus up to %s/kW per summer" % (F.CSPLUS_MAX_UP, F.CSPLUS_RATE),
          "geo": "Select National Grid areas only", "basis": "Rebate per the program; summer payments on the battery's average performance during events",
-         "deadline": "Interconnection process must start by %s in select areas" % F.DEADLINE_TXT, "deadline_type": "Interconnection start",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/connectedsolutionsplus", "src_label": "National Grid",
-         "expires": F.DEADLINE_ISO},
+         "expires": None},   # owner, Dec 18: the year-end deadline is not published; expiry is server-controlled
         {"id": "cs", "name": "ConnectedSolutions", "amount": "%s/kW per summer, rate locked for the first %d summers" % (F.BASE_RATE, F.BASE_LOCK_SUMMERS),
          "geo": "Electric customers of %s" % F.CS_SPONSORS, "basis": "Paid on the battery's average contribution during summer events",
-         "deadline": "No enrollment deadline published", "deadline_type": "Enrollment",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/electric/home/ways-to-save/energy-saving-programs/connectedsolutions/battery-program", "src_label": "National Grid",
          "expires": None},
     ]
@@ -335,7 +404,6 @@ def b09():
     cards = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
  <h3>{e(p["name"])}</h3><p class="amt">{e(p["amount"])}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Paid on</dt><dd>{e(p["basis"])}</dd></div>
- <div><dt>Deadline</dt><dd>{e(p["deadline"])}</dd></div>
  <div><dt>Source</dt><dd><a href="{e(p["source"])}" rel="noopener" target="_blank">{e(p["src_label"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["verified"])}</dd></div></dl>
  <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
 </li>""" for p in programs())
@@ -343,7 +411,7 @@ def b09():
 <div class="wrap">
  <h2 id="h-inc">Massachusetts battery incentives.</h2>
  <p class="sub">Which program applies depends on your address and utility. These are separate programs, not a combined total.</p>
- <ul class="pgs">{"".join(cards)}</ul>
+ {rail("programs", "Programs", "".join(cards), "pgs")}
  <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither. Program terms can change; nothing is guaranteed until the program confirms it.{pend("Wording for GG check")}</p>
  <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
 </div></section>"""
@@ -367,24 +435,25 @@ def b10():
 def b11(city=None):
     pool = [c for c in CITIES if city is None or c["slug"] in city["nearby"]]
     pre = "" if city is None else "../cities/"
-    chips = "".join(f'<li><a class="chip" href="{pre if city else "cities/"}{c["slug"]}.html">{e(c["name"])}</a></li>' for c in pool)
-    if city:
-        chips += '<li><a class="chip" href="../#communities">All communities</a></li>' 
+    chips = "".join(f'<li><a class="cc" href="{pre if city else "cities/"}{c["slug"]}.html"><span class="cc-n">{e(c["name"])}</span>'
+                    f'<span class="cc-u">{e(c["utility"])}</span>{icon("chev")}</a></li>' for c in pool)
+    allc = '<p class="chip-cta"><a href="../#communities">All communities</a></p>' if city else ""
     faq = []
     for i, (q, a) in enumerate(C.FAQ):
         a = a or F.PRIVACY_FAQ
-        faq.append(f'<div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev-d")}</button></h3>'
+        faq.append(f'<div class="qa{" qa-x" if i >= 6 else ""}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev-d")}</button></h3>'
                    f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}" hidden><p>{e(a)}</p></div></div>')
     return f"""<section class="blk alt" id="communities" aria-labelledby="h-com">
 <div class="wrap">
  <h2 id="h-com">{e(F.AREAS_HEADING) if city is None else "Nearby communities"}</h2>
- <ul class="chips">{chips}</ul>
+ {rail("cities", "Communities we serve", chips, "cc-g" + (" cc-3" if len(pool) > 6 else ""), shuffle=True)}{allc}
  <p class="chip-cta"><a href="#check" data-cta>Don&rsquo;t see yours? Check your address</a></p>
 </div></section>
 <section class="blk" id="faq" aria-labelledby="h-faq">
 <div class="wrap narrow">
  <h2 id="h-faq">Straight answers.</h2>
- <div class="faq">{"".join(faq)}</div>
+ <div class="faq" id="faq-l">{"".join(faq)}</div>
+ {f'<button type="button" class="more qa-more" aria-expanded="false" aria-controls="faq-l">{icon("plus")}<span>Show {len(faq) - 6} more questions</span></button>' if len(faq) > 6 else ""}
 </div></section>"""
 
 
@@ -456,9 +525,9 @@ def city_programs(c):
         else:
             amt = "Up to %s rebate, plus up to %s/kW per summer" % (c["up"], c["rate"])
             basis = "Rebate per the program; summer payments on the battery's average performance during events"
-        dl = ('<div><dt>Deadline</dt><dd>Interconnection process must start by %s in select areas</dd></div>' % e(F.DEADLINE_TXT)) if c.get("deadline_quoted") else ""
+        dl = ""   # owner decision Dec 18: no deadline notice on the public site
         cards.append(dict(id="csplus", name="ConnectedSolutions+", amt=amt, geo="Selected %s areas of %s" % (util, c["name"]), basis=basis, dl=dl,
-                          src=src, lab=util, vd=vd, exp=F.DEADLINE_ISO if c.get("deadline_quoted") else None))
+                          src=src, lab=util, vd=vd, exp=None))
         geo2 = "%s addresses outside the selected areas" % c["name"]
         if not (c.get("hold") or c.get("pending")):   # owner hold / unverified: no figures of any kind on the page
           cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo=geo2, basis=base["basis"], dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
@@ -555,15 +624,23 @@ def page(made, city=None):
 
 def guard(htm, label):
     EQ.leak_guard(htm)
+    txt = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "data:", htm)   # embedded art bytes are not copy
     for bad in ("857", "BYD", "LinkedIn", "YouTube", "Nextdoor", "$400"):
-        assert bad not in htm, "banned content in %s: %s" % (label, bad)
+        assert bad not in txt, "banned content in %s: %s" % (label, bad)
     assert 'class="pend"' not in htm and "GG approval" not in htm, "staging approval marks must not be in markup: " + label
     for stem, _, _ in HERO_FILES.values():
         assert "assets/img/%s.webp" % stem in htm and "assets/img/%s.png" % stem in htm, label
     assert "section-" not in htm and "sea-img" not in htm, "withdrawn season photos must not be served: " + label
     assert "hero-night-comfort" not in htm, "superseded hero set must not be served: " + label
-    assert htm.count('<svg class="dg"') == 1, "exactly one animated energy graphic: " + label
+    assert "garage-" not in htm and "install-garage" not in htm, "withdrawn garage scene must not be served: " + label
+    assert "install-exterior-v2" not in htm and "plan-box" not in htm, "superseded installation art must not be served: " + label
+    assert htm.count('id="dg"') == 1 and 'class="dg"' not in htm and htm.count("@keyframes uw-current") == 1, "exactly one animated energy graphic (Dot C_02): " + label
+    assert "RealWinter" not in htm and "Winter_" not in htm, "failed winter scene must not be served: " + label
+    assert htm.count('class="br"') in (0, 5) and 'target="_blank"' not in htm.split('id="systems"')[-1].split("</section>")[0], "brand cards: five, no click-out: " + label
     assert htm.count("<form") == 1, "one form per landing document: " + label
+    assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
+    lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
+    assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
     if MODE == "production":
         assert "fixtures/" not in htm and "STAGING" not in htm, label
 

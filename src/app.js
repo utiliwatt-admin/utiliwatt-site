@@ -255,7 +255,7 @@
     var progs = (inc.programs || []).map(function (p) { return P[p.program_id]; }).filter(Boolean).filter(function (p) { return !expired(p); });
     var head = inc.status === 'verified' && progs.length ? 'Programs that may apply to your home' : 'Incentives: verification pending';
     var listHtml = progs.length ? '<ul class="cfgs">' + progs.map(function (p) {
-      return '<li class="cfg"><h4>' + esc(p.name) + '</h4><p>' + esc(p.amount) + '</p><p>' + esc(p.geo) + ' · ' + esc(p.deadline) + '</p><p><a href="' + esc(p.source) + '" target="_blank" rel="noopener">Source: ' + esc(p.src_label) + '</a>, verified ' + esc(p.verified) + '</p></li>';
+      return '<li class="cfg"><h4>' + esc(p.name) + '</h4><p>' + esc(p.amount) + '</p><p>' + esc(p.geo) + '</p><p><a href="' + esc(p.source) + '" target="_blank" rel="noopener">Source: ' + esc(p.src_label) + '</a>, verified ' + esc(p.verified) + '</p></li>';
     }).join('') + '</ul>' : msg('', ico('info') + '<span>We\u2019ll confirm which programs apply to this address during your review. No figure is shown until it\u2019s verified.</span>');
     body.innerHTML = '<div class="st" data-step="1">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RESULT</span>' : '') +
       '<h3>' + esc(head) + '</h3><p class="hint">' + esc(S.display) + (S.utility && S.utility.name ? ' · ' + esc(S.utility.name) : '') +
@@ -540,9 +540,13 @@
   var dg = $('#dg'), cap = $('#dg-cap');
   $$('.dg-ctl .seg').forEach(function (g) {
     radios(g, function (b) {
-      dg.setAttribute('data-' + b.dataset.dg, b.dataset.v); dg.classList.add('run');
+      dg.setAttribute('data-' + b.dataset.dg, b.dataset.v);
       var st = CFG.dg[dg.getAttribute('data-grid') + '|' + dg.getAttribute('data-solar')];
       cap.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]);
+      dg.querySelector('desc').textContent = st[0] + '. ' + st[1];
+      dg.classList.remove('run');
+      dg.getBoundingClientRect();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) dg.classList.add('run');
     });
   });
 
@@ -552,7 +556,47 @@
     return m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'fall';
   }
   window.__uwSeason = nySeason;   // exposed for boundary tests
-  (function () { var k = nySeason(); $$('.sea-c').forEach(function (c) { var on = c.dataset.sea === k; c.classList.toggle('now', on); if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); }); })();
+  (function () { var k = nySeason(); $$('.sea-c').forEach(function (c) { var on = c.dataset.sea === k; c.classList.toggle('now', on); if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    var now = $('.sea-c.now'), r = now && now.parentNode; if (r && r.scrollWidth > r.clientWidth) r.scrollLeft = now.offsetLeft - r.offsetLeft - parseFloat(getComputedStyle(r).paddingLeft || 0); })();
+
+  /* 04 brand cards expand in place */
+  $$('.br-x').forEach(function (bt) {
+    bt.addEventListener('click', function () {
+      var open = bt.getAttribute('aria-expanded') !== 'true', m = document.getElementById(bt.getAttribute('aria-controls'));
+      bt.setAttribute('aria-expanded', String(open)); m.hidden = !open; bt.closest('.br').classList.toggle('open', open);
+      var n = m.querySelectorAll('.eq').length;
+      bt.querySelector('span').textContent = open ? 'Show less' : (n === 1 ? 'See the model' : 'See all ' + n + ' models');
+    });
+  });
+
+  /* swipe rails (phone/tablet): user-controlled only; random order where asked; no autoplay */
+  $$('[data-shuffle]').forEach(function (ul) {
+    var li = [].slice.call(ul.children);
+    for (var i = li.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = li[i]; li[i] = li[k]; li[k] = x; }
+    li.forEach(function (n) { ul.appendChild(n); });
+  });
+  $$('.rail-w').forEach(function (w) {
+    var ul = $('.rail', w);
+    $$('.rail-b', w).forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        var c = ul.children[0]; var step = c ? c.getBoundingClientRect().width + 12 : ul.clientWidth * 0.8;
+        ul.scrollBy({left: step * (+bt.dataset.dir), behavior: 'smooth'});
+      });
+    });
+    function edge() { var b = $$('.rail-b', w); b[0].disabled = ul.scrollLeft < 4; b[1].disabled = ul.scrollLeft + ul.clientWidth > ul.scrollWidth - 4; }
+    ul.addEventListener('scroll', edge, {passive: true}); window.addEventListener('resize', edge); edge();
+  });
+
+  /* expand in place: installation checklist (phone/tablet), extra FAQ */
+  $$('.disc').forEach(function (bt) {
+    bt.addEventListener('click', function () { var o = bt.getAttribute('aria-expanded') !== 'true'; bt.setAttribute('aria-expanded', String(o)); bt.parentNode.classList.toggle('open', o); });
+  });
+  var qm = $('.qa-more');
+  if (qm) qm.addEventListener('click', function () {
+    var o = qm.getAttribute('aria-expanded') !== 'true', n = $$('.qa-x').length;
+    qm.setAttribute('aria-expanded', String(o)); $('#faq-l').classList.toggle('all', o);
+    qm.querySelector('span').textContent = o ? 'Show fewer questions' : 'Show ' + n + ' more questions';
+  });
 
   /* 04 compare up to three */
   var cmpBox = $('#cmpbox'), cmpT = $('#cmpt'), cmpNote = $('#cmp-note');
