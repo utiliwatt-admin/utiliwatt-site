@@ -835,3 +835,13 @@ input[aria-invalid=true]{border-color:var(--err)}
 /* Dec 18, no duplicates: the hero strip carries three points. Phone: one clean list; tablet: one row of three */
 @media(max-width:599px){.benefits{grid-template-columns:1fr;gap:12px}}
 @media(min-width:600px) and (max-width:899px){.benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}}
+/* Contact QR, final spec (Drayton, Dec 18): ECL H with the logo in the middle is a denser code (version 23, 109 modules),
+   so the code is drawn larger to keep every module crisp at native size: 152px on phone and tablet, 148px on desktop */
+#contact .qr{width:152px;height:152px}
+@media(min-width:900px){#contact .qr{width:148px;height:148px}}
+@media(max-width:599px){#contact .vc-qr{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}#contact .vc-qr .qr-l,#contact .vc-add{align-self:center}}
+/* ...and never fewer than 2 physical pixels per module on lower-density screens (1x, 1.25x, 1.5x monitors), so a camera
+   pointed at the screen always gets clean modules: 117 modules x 2px = 234 device px */
+@media (max-resolution:1.99dppx) and (min-resolution:1.5dppx){#contact .qr{width:156px;height:156px}}
+@media (max-resolution:1.49dppx) and (min-resolution:1.2dppx){#contact .qr{width:195px;height:195px}}
+@media (max-resolution:1.19dppx){#contact .qr{width:234px;height:234px}}

@@ -7,22 +7,22 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 | Page | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| index.html | 8525 | 8483 | 7222 | 7145 | 6446 |
-| cities/bridgewater.html | 5551 | 5554 | 4630 | 4200 | 4207 |
-| cities/cohasset.html | 5204 | 5229 | 4432 | 4019 | 4026 |
-| cities/dover.html | 5231 | 5199 | 4432 | 4019 | 4026 |
-| cities/foxborough.html | 5102 | 5148 | 4353 | 3935 | 3943 |
-| cities/lexington.html | 5231 | 5229 | 4432 | 4019 | 4026 |
-| cities/lynn.html | 5495 | 5468 | 4630 | 4200 | 4207 |
-| cities/malden.html | 5600 | 5576 | 4682 | 4256 | 4263 |
-| cities/medford.html | 5627 | 5603 | 4682 | 4256 | 4263 |
-| cities/nantucket.html | 5234 | 5280 | 4432 | 4019 | 4026 |
-| cities/needham.html | 5261 | 5285 | 4432 | 4019 | 4026 |
-| cities/newton.html | 5261 | 5259 | 4432 | 4019 | 4026 |
-| cities/plainville.html | 5551 | 5554 | 4630 | 4200 | 4207 |
-| cities/weston.html | 5257 | 5229 | 4432 | 4019 | 4026 |
-| cities/winchester.html | 5261 | 5285 | 4432 | 4019 | 4026 |
-| cities/worcester.html | 5679 | 5656 | 4709 | 4284 | 4291 |
+| index.html | 8731 | 8689 | 7222 | 7247 | 6548 |
+| cities/bridgewater.html | 5757 | 5760 | 4630 | 4302 | 4309 |
+| cities/cohasset.html | 5410 | 5435 | 4432 | 4121 | 4128 |
+| cities/dover.html | 5437 | 5405 | 4432 | 4121 | 4128 |
+| cities/foxborough.html | 5308 | 5354 | 4353 | 4037 | 4045 |
+| cities/lexington.html | 5437 | 5435 | 4432 | 4121 | 4128 |
+| cities/lynn.html | 5701 | 5674 | 4630 | 4302 | 4309 |
+| cities/malden.html | 5806 | 5783 | 4682 | 4358 | 4365 |
+| cities/medford.html | 5833 | 5809 | 4682 | 4358 | 4365 |
+| cities/nantucket.html | 5440 | 5486 | 4432 | 4121 | 4128 |
+| cities/needham.html | 5467 | 5491 | 4432 | 4121 | 4128 |
+| cities/newton.html | 5467 | 5465 | 4432 | 4121 | 4128 |
+| cities/plainville.html | 5757 | 5760 | 4630 | 4302 | 4309 |
+| cities/weston.html | 5463 | 5435 | 4432 | 4121 | 4128 |
+| cities/winchester.html | 5467 | 5491 | 4432 | 4121 | 4128 |
+| cities/worcester.html | 5885 | 5862 | 4709 | 4386 | 4393 |
 
 ## Spacing audit
 
@@ -347,36 +347,36 @@ Content (17 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
-- `li` Cohasset National Grid
-- `a` Cohasset National Grid
-- `li` Malden National Grid
-- `a` Malden National Grid
-- `li` Dover Eversource
-- `a` Dover Eversource
-- `li` Foxborough National Grid
-- `a` Foxborough National Grid
-- `li` Nantucket National Grid
-- `a` Nantucket National Grid
-- `li` Plainville National Grid
-- `a` Plainville National Grid
 - `li` Lexington Eversource
 - `a` Lexington Eversource
+- `li` Winchester Eversource
+- `a` Winchester Eversource
+- `li` Newton Eversource
+- `a` Newton Eversource
 - `li` Needham Eversource
 - `a` Needham Eversource
 - `li` Medford National Grid
 - `a` Medford National Grid
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Weston Eversource
-- `a` Weston Eversource
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
 - `li` Lynn National Grid
 - `a` Lynn National Grid
-- `li` Newton Eversource
-- `a` Newton Eversource
-- `li` Winchester Eversource
-- `a` Winchester Eversource
+- `li` Worcester National Grid
+- `a` Worcester National Grid
+- `li` Malden National Grid
+- `a` Malden National Grid
+- `li` Weston Eversource
+- `a` Weston Eversource
+- `li` Nantucket National Grid
+- `a` Nantucket National Grid
+- `li` Foxborough National Grid
+- `a` Foxborough National Grid
+- `li` Plainville National Grid
+- `a` Plainville National Grid
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
+- `li` Dover Eversource
+- `a` Dover Eversource
+- `li` Cohasset National Grid
+- `a` Cohasset National Grid
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
@@ -418,7 +418,7 @@ Content (22 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 660 | 660 | 457 | 406 | 406 |
+| Height | 866 | 866 | 457 | 508 | 508 |
 
 Content (11 items):
 

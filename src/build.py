@@ -493,13 +493,17 @@ def cred_line(place, cls):
 
 def vcard():
     """The one vCard: what the QR encodes and what 'Add our contact' downloads (same bytes)."""
+    v = vcard_text()
+    assert v == QR["payload"], "contact QR is stale: run tools/qr_encode.py, then tools/qr_verify.py and tools/qr_render_check.py"
+    return v
+
+
+def vcard_text():
     soc = dict((n.lower(), u) for n, u in F.SOCIAL)
     lines = ["BEGIN:VCARD", "VERSION:3.0", "N:;;;;", "FN:UtiliWatt", "ORG:UtiliWatt", "X-ABShowAs:COMPANY",
              "TEL;TYPE=WORK,VOICE:" + F.PHONE_TEL, "EMAIL;TYPE=WORK:" + F.EMAIL, "URL:https://utiliwatt.com"]
     lines += ["X-SOCIALPROFILE;TYPE=%s:%s" % (k, soc[k]) for k in ("facebook", "instagram", "threads", "tiktok")]
-    v = "\r\n".join(lines + ["END:VCARD"]) + "\r\n"
-    assert v == QR["payload"], "contact QR is stale: re-encode src/vendor/contact-qr.json from vcard() and run tools/qr_verify.py"
-    return v
+    return "\r\n".join(lines + ["END:VCARD"]) + "\r\n"
 
 
 def qr_svg():
@@ -516,8 +520,23 @@ def qr_svg():
             else:
                 x += 1
     d = "".join(d)
-    return (f'<svg class="qr" viewBox="0 0 {n + 2 * q} {n + 2 * q}" role="img" aria-label="QR code that adds UtiliWatt to your contacts" shape-rendering="crispEdges">'
-            f'<rect width="100%" height="100%" fill="#fff"/><path fill="#09283E" d="{d}"/></svg>')
+    # Drayton's final spec (Dec 18): ECL H with the official UtiliWatt logo in the middle of the code, on a white badge.
+    # The badge size is pinned with the matrix (logo_w, in modules) and gated by tools/qr_verify.py + qr_render_check.py.
+    lw = QR["logo_w"]
+    lh = round(lw * LOGO_VB[3] / LOGO_VB[2])
+    bw, bh = lw + 2, lh + 2
+    bx, by = q + (n - bw) // 2, q + (n - bh) // 2
+    logo = (f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="1.6" fill="#fff"/>'
+            f'<svg x="{bx + 1}" y="{by + 1}" width="{lw}" height="{lh}" viewBox="{" ".join(map(str, LOGO_VB))}" shape-rendering="geometricPrecision">{LOGO_INNER}</svg>')
+    return (f'<svg class="qr" viewBox="0 0 {n + 2 * q} {n + 2 * q}" role="img" aria-label="QR code that adds UtiliWatt to your contacts">'
+            f'<rect width="100%" height="100%" fill="#fff"/><path fill="#09283E" shape-rendering="crispEdges" d="{d}"/>{logo}</svg>')
+
+
+# the official logo (same file the header uses), inlined into the QR; its clip id is namespaced for the page
+_LOGO_SVG = (BASE_SRC.parent / "pkg21-live" / "assets" / "brand" / "utiliwatt-logo.svg").read_text()
+LOGO_VB = [int(v) for v in re.search(r'viewBox="([^"]+)"', _LOGO_SVG).group(1).split()]
+LOGO_INNER = re.sub(r"<title>.*?</title>", "", re.search(r"(?s)<svg[^>]*>(.*)</svg>", _LOGO_SVG).group(1)).replace('id="w-shape"', 'id="qr-w-shape"').replace("url(#w-shape)", "url(#qr-w-shape)")
+assert LOGO_INNER.count("<path") == 5 and "qr-w-shape" in LOGO_INNER, "official logo changed shape: review the QR badge"
 
 
 SOCIAL_ORDER = ["Facebook", "Instagram", "Threads", "TikTok"]
