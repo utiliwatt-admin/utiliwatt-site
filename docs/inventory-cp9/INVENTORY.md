@@ -7,22 +7,22 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 | Page | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| index.html | 9519 | 9341 | 8318 | 7881 | 7114 |
-| cities/bridgewater.html | 6589 | 6428 | 5750 | 5058 | 5025 |
-| cities/cohasset.html | 6110 | 5971 | 5500 | 4821 | 4788 |
-| cities/dover.html | 6084 | 5915 | 5500 | 4821 | 4788 |
-| cities/foxborough.html | 6140 | 6022 | 5500 | 4821 | 4788 |
-| cities/lexington.html | 6110 | 5997 | 5527 | 4849 | 4816 |
-| cities/lynn.html | 6559 | 6368 | 5777 | 5086 | 5053 |
-| cities/malden.html | 6533 | 6345 | 5777 | 5086 | 5053 |
-| cities/medford.html | 6533 | 6398 | 5777 | 5086 | 5053 |
-| cities/nantucket.html | 6193 | 6101 | 5527 | 4849 | 4816 |
-| cities/needham.html | 6167 | 6027 | 5500 | 4821 | 4788 |
-| cities/newton.html | 6141 | 6027 | 5500 | 4821 | 4788 |
-| cities/plainville.html | 6457 | 6296 | 5698 | 5002 | 4969 |
-| cities/weston.html | 6163 | 5997 | 5500 | 4821 | 4788 |
-| cities/winchester.html | 6167 | 6027 | 5500 | 4821 | 4788 |
-| cities/worcester.html | 6559 | 6398 | 5777 | 5086 | 5053 |
+| index.html | 10048 | 9873 | 8679 | 8188 | 7424 |
+| cities/bridgewater.html | 6670 | 6578 | 5751 | 4981 | 4960 |
+| cities/cohasset.html | 6191 | 6121 | 5501 | 4744 | 4723 |
+| cities/dover.html | 6165 | 6065 | 5501 | 4744 | 4723 |
+| cities/foxborough.html | 6221 | 6172 | 5501 | 4744 | 4723 |
+| cities/lexington.html | 6191 | 6147 | 5528 | 4772 | 4751 |
+| cities/lynn.html | 6640 | 6518 | 5778 | 5009 | 4988 |
+| cities/malden.html | 6613 | 6495 | 5778 | 5009 | 4988 |
+| cities/medford.html | 6613 | 6548 | 5778 | 5009 | 4988 |
+| cities/nantucket.html | 6273 | 6252 | 5528 | 4772 | 4751 |
+| cities/needham.html | 6247 | 6178 | 5501 | 4744 | 4723 |
+| cities/newton.html | 6221 | 6178 | 5501 | 4744 | 4723 |
+| cities/plainville.html | 6538 | 6446 | 5699 | 4925 | 4904 |
+| cities/weston.html | 6244 | 6147 | 5501 | 4744 | 4723 |
+| cities/winchester.html | 6247 | 6178 | 5501 | 4744 | 4723 |
+| cities/worcester.html | 6640 | 6548 | 5778 | 5009 | 4988 |
 
 ## Spacing audit
 
@@ -127,7 +127,7 @@ Content (22 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | diagram | diagram | diagram | diagram | diagram |
-| Height | 796 | 716 | 712 | 712 | 691 |
+| Height | 876 | 866 | 713 | 634 | 625 |
 
 Content (13 items):
 
@@ -137,13 +137,13 @@ Content (13 items):
 - `button` Power outage
 - `button` No solar
 - `button` With solar
-- `svg` Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-
 - `p` Grid on, no solar. The utility powers your home and the battery stays charged and ready.
-- `p` The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery.
+- `svg` Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-
 - `p` IN AN OUTAGE
-- `li` The grid loses power.
-- `li` The gateway isolates your home from the grid.
-- `li` The loads your system was designed for stay on.
+- `p` The grid loses power.
+- `p` The gateway isolates your home from the grid.
+- `p` The loads your system was designed for stay on.
+- `p` The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery.
 
 ### 5. systems — Explore battery systems.
 
@@ -258,26 +258,42 @@ Content (13 items):
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| Pattern | tabs | tabs | static | static | static |
-| Height | 696 | 696 | 476 | 487 | 470 |
+| Pattern | carousel | carousel | grid | grid | grid |
+| Height | 1144 | 1077 | 835 | 871 | 845 |
 
-Content (15 items):
+Content (31 items):
 
 - `h2` Your system, your starting point.
-- `p` Three ways to begin, each subject to design and a load assessment.
-- `button[tab]` Essential
-- `button[tab]` Expanded
-- `button[tab]` Whole-Home
+- `p` Choose how much of your home stays powered. Every level is designed around your home and confirmed by a load assessment.
+- `p` LEVEL 1
 - `h3` Essential
-- `p` A short list of essentials, such as the refrigerator, lights, internet and heating controls.
+- `p` The essentials stay on.
+- `p` TYPICALLY COVERS
+- `li` Refrigerator
+- `li` Lights
+- `li` Internet
+- `li` Heating controls
+- `p` LEVEL 2
 - `h3` Expanded
-- `p` Essentials plus larger loads, such as a well pump, a sump pump or some cooling, where the design allows.
+- `p` Essentials, plus bigger loads.
+- `li` Everything in Essential
+- `li` Well pump
+- `li` Sump pump
+- `li` Some cooling, where the design allows
+- `p` LEVEL 3
 - `h3` Whole-Home
-- `p` Most of the home, depending on your panel, your largest loads and a load assessment.
-- `li` Every level is a system you own from installation.
-- `li` Your written quote lists the equipment, the scope of work and the total.
-- `li` Manufacturer warranties apply under their documented conditions.
-- `li` If you sell your home, the warranty registration and any program enrollment may need to be checked.
+- `p` Most of your home, as usual.
+- `li` Everything in Expanded
+- `li` Most circuits on your panel
+- `li` Sized to your largest loads
+- `h3` Yours from installation
+- `p` Every level is a system you own outright from the day it is installed.
+- `h3` One written quote
+- `p` The equipment, the scope of work and the total, in writing before you decide.
+- `h3` Manufacturer warranties
+- `p` Coverage applies under each manufacturer's documented conditions.
+- `h3` If you sell your home
+- `p` The warranty registration and any program enrollment may need to be checked.
 
 ### 9. steps — From your address to a working battery.
 
@@ -374,36 +390,36 @@ Content (18 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
-- `li` Foxborough National Grid
-- `a` Foxborough National Grid
-- `li` Lynn National Grid
-- `a` Lynn National Grid
-- `li` Plainville National Grid
-- `a` Plainville National Grid
-- `li` Lexington Eversource
-- `a` Lexington Eversource
-- `li` Cohasset National Grid
-- `a` Cohasset National Grid
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Newton Eversource
-- `a` Newton Eversource
-- `li` Dover Eversource
-- `a` Dover Eversource
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
-- `li` Needham Eversource
-- `a` Needham Eversource
 - `li` Malden National Grid
 - `a` Malden National Grid
-- `li` Medford National Grid
-- `a` Medford National Grid
+- `li` Needham Eversource
+- `a` Needham Eversource
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
+- `li` Plainville National Grid
+- `a` Plainville National Grid
+- `li` Newton Eversource
+- `a` Newton Eversource
 - `li` Winchester Eversource
 - `a` Winchester Eversource
 - `li` Weston Eversource
 - `a` Weston Eversource
+- `li` Cohasset National Grid
+- `a` Cohasset National Grid
+- `li` Dover Eversource
+- `a` Dover Eversource
+- `li` Lynn National Grid
+- `a` Lynn National Grid
 - `li` Nantucket National Grid
 - `a` Nantucket National Grid
+- `li` Foxborough National Grid
+- `a` Foxborough National Grid
+- `li` Worcester National Grid
+- `a` Worcester National Grid
+- `li` Medford National Grid
+- `a` Medford National Grid
+- `li` Lexington Eversource
+- `a` Lexington Eversource
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address

@@ -38,9 +38,9 @@ def controls():
 </div></div>""")
 
 
-def caption():
+def caption_only():
     t, d = STATES[("on", "off")]
-    return '<p class="dg-cap" id="dg-cap" aria-live="polite"><strong>%s.</strong> %s</p><p class="fine">%s</p>' % (t, d, QUALIFIER)
+    return '<p class="dg-cap" id="dg-cap" aria-live="polite"><strong>%s.</strong> %s</p>' % (t, d)
 
 
 def states_json():

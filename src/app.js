@@ -567,7 +567,7 @@
       var st = CFG.dg[dg.getAttribute('data-grid') + '|' + dg.getAttribute('data-solar')];
       var h0 = cap.offsetHeight;
       cap.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]);
-      if (innerWidth < 900 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {   // phone/tablet: the caption takes its own height, eased (user-triggered only)
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {   // the caption takes its own height, eased (user-triggered only)
         cap.style.height = ''; var h1 = cap.offsetHeight;
         if (h1 !== h0) { cap.style.height = h0 + 'px'; cap.getBoundingClientRect(); cap.style.height = h1 + 'px';
           clearTimeout(cap.__t); cap.__t = setTimeout(function () { cap.style.height = ''; }, 320); }
@@ -578,19 +578,6 @@
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) dg.classList.add('run');
     });
   });
-
-  /* the caption keeps exactly the height of its longest text at the current width: no jump, no reserved blank */
-  function capFit() {
-    if (!cap || !CFG.dg) return;
-    if (innerWidth < 900) { cap.style.minHeight = ''; return; }   // below 900 nothing is reserved: no blank under short captions
-    var probe = cap.cloneNode(false); probe.removeAttribute('id'); probe.setAttribute('aria-hidden', 'true');
-    probe.style.cssText = 'position:absolute;visibility:hidden;left:0;right:0;min-height:0;margin:0';
-    cap.parentNode.appendChild(probe); probe.style.width = cap.getBoundingClientRect().width + 'px';
-    var h = 0; Object.keys(CFG.dg).forEach(function (k) { var st = CFG.dg[k]; probe.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]); h = Math.max(h, probe.offsetHeight); });
-    probe.remove(); cap.style.minHeight = h + 'px';
-  }
-  capFit(); if (document.fonts) document.fonts.ready.then(capFit);
-  var cfT = 0; window.addEventListener('resize', function () { clearTimeout(cfT); cfT = setTimeout(capFit, 150); });
 
   /* 05 seasons: four cards; the current America/New_York season is marked "This season" */
   function nySeason(d) {

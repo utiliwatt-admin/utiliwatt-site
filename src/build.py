@@ -229,15 +229,19 @@ def b02():
 
 
 def b03():
+    """How it works (Drayton rework, Dec 18): compact and organized in three parts. Choose (the two choices, on the heading
+    row), read (the live caption and the outage sequence as three separate numbered steps), see (the drawing in its card)."""
+    steps = "".join(f'<li class="hs"><span class="hs-n" aria-hidden="true">{i}</span><p>{e(t)}</p></li>' for i, t in enumerate(C.HOW_STEPS, 1))
     return f"""<section class="blk alt" id="how-it-works" aria-labelledby="h-how">
 <div class="wrap how">
  <div class="how-h"><h2 id="h-how">How home backup works.</h2>
  <p class="sub">Choose a situation to see where the power comes from.</p></div>
  {D.controls()}
+ {D.caption_only()}
  <div class="dg-box">{D.svg()}</div>
- <div class="how-cap">{D.caption()}<div class="how-o"><p class="how-sl" id="how-sl">In an outage</p><ol class="how-s" aria-labelledby="how-sl">{"".join("<li>%s</li>" % e(t) for t in C.HOW_STEPS)}</ol></div></div>
+ <div class="how-o"><p class="how-sl" id="how-sl">In an outage</p><ol class="how-s" aria-labelledby="how-sl">{steps}</ol></div>
+ <p class="fine how-f">{e(D.QUALIFIER)}</p>
 </div></section>"""
-
 
 BRANDS = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]
 BRAND_PHOTOS = pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/brand5/x")   # Dot's UtiliWatt_5_Brand_Cards_GG_REVIEW (verified 20/20)
@@ -388,18 +392,22 @@ def b06(made):
 
 
 def b07():
-    """V2.1 ownership: three positive starting points. Desktop three compact cards; phone three selectors, one description."""
-    tabs = "".join(f'<button type="button" role="tab" id="lt-{i}" aria-controls="lv-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{e(t)}</button>' for i, (t, d) in enumerate(C.LEVELS))
-    meter = lambda i: '<span class="lv-m" aria-hidden="true">' + "".join('<i class="f"></i>' if k <= i else "<i></i>" for k in range(len(C.LEVELS))) + "</span>"
-    cards = "".join(f'<div class="lv{" on" if i == 0 else ""}" id="lv-{i}" role="tabpanel" aria-labelledby="lt-{i}">{meter(i)}<h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(C.LEVELS))
-    pts = "".join("<li>%s%s</li>" % (icon("check"), e(p)) for p in C.OWNERSHIP)
+    """Ownership (Drayton rework, Dec 18): three equal level cards, none emphasized over the others. Each card: a tier
+    glyph, the level, a one-line promise and the loads it typically covers (Dot's C_01 icons). Below, one ownership band
+    of four points with icons. Phone: the cards move sideways (fit rail); the band is a compact list."""
+    cards = []
+    for i, (t, promise, loads) in enumerate(C.LEVELS, 1):
+        li = "".join(f'<li>{icon(ic, "ic lv-li")}<span>{e(lab)}</span></li>' for ic, lab in loads)
+        cards.append(f'<li class="lv" id="lv-{i}"><div class="lv-h"><span class="lv-i">{icon("tier-%d" % i)}</span>'
+                     f'<p class="lv-k">Level {i}</p></div><h3>{e(t)}</h3><p class="lv-p">{e(promise)}</p>'
+                     f'<p class="lv-s">Typically covers</p><ul class="lv-l">{li}</ul></li>')
+    pts = "".join(f'<li>{icon(ic, "ic own-i")}<div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for ic, h, d in C.OWNERSHIP)
     return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
 <div class="wrap">
  <h2 id="h-own">Your system, your starting point.</h2>
- <p class="sub">Three ways to begin, each subject to design and a load assessment.</p>
- <div class="tabs seg-t lv-t" role="tablist" aria-label="Backup level">{tabs}</div>
- <div class="lvs">{cards}</div>
- <ul class="ticks own-l">{pts}</ul>
+ <p class="sub">{e(C.OWN_SUB)}</p>
+ {rail("levels", "Backup levels", "".join(cards), "lvs", fit=True)}
+ <ul class="own-b" aria-label="Owning your system">{pts}</ul>
 </div></section>"""
 
 

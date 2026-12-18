@@ -233,7 +233,9 @@ with sync_playwright() as p:
     ok("vCard download matches the QR payload", vcf == json.load(open(OUT.parent.parent / "src/vendor/contact-qr.json"))["payload"])
     ok("commitments: four areas, every item readable", pg.locator(".cm").count() == 4 and pg.locator(".cm li").count() == 14 and pg.evaluate("[...document.querySelectorAll('.cm li')].every(l => getComputedStyle(l).display !== 'none')"))
     ok("installation: Garage and Exterior cards plus one checklist of four", pg.locator(".ip").count() == 2 and pg.locator(".ichk li").count() == 4)
-    pg.click("#lt-2"); ok("ownership: three selectors, one description", pg.locator(".lv").count() == 3 and pg.evaluate("[...document.querySelectorAll('.lv')].filter(e => getComputedStyle(e).visibility === 'visible').length") == 1)
+    ok("ownership (Drayton rework): three equal level cards, none outlined or emphasized over another, each with icons; four ownership points",
+       pg.locator(".lv").count() == 3 and len(set(pg.evaluate("[...document.querySelectorAll('.lv')].map(e => getComputedStyle(e).borderColor + '|' + getComputedStyle(e).boxShadow)"))) == 1
+       and pg.locator(".lv .lv-l .ic").count() == 11 and pg.locator(".own-b > li").count() == 4 and pg.locator("#lt-0, .lv.on, .lv-t").count() == 0)
     # menu + Escape restores focus
     pg.click("#menu-b"); pg.keyboard.press("Escape")
     ok("menu Escape restores focus", pg.evaluate("document.activeElement.id") == "menu-b")

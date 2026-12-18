@@ -478,41 +478,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -521,11 +521,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -534,7 +534,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -547,7 +547,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -560,7 +560,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -1189,19 +1189,11 @@
      ],
      [
       "p",
-      "Three ways to begin, each subject to design and a load assessment."
+      "Choose how much of your home stays powered. Every level is designed around your home and confirmed by a load assessment."
      ],
      [
-      "button[tab]",
-      "Essential"
-     ],
-     [
-      "button[tab]",
-      "Expanded"
-     ],
-     [
-      "button[tab]",
-      "Whole-Home"
+      "p",
+      "LEVEL 1"
      ],
      [
       "h3",
@@ -1209,7 +1201,31 @@
      ],
      [
       "p",
-      "A short list of essentials, such as the refrigerator, lights, internet and heating controls."
+      "The essentials stay on."
+     ],
+     [
+      "p",
+      "TYPICALLY COVERS"
+     ],
+     [
+      "li",
+      "Refrigerator"
+     ],
+     [
+      "li",
+      "Lights"
+     ],
+     [
+      "li",
+      "Internet"
+     ],
+     [
+      "li",
+      "Heating controls"
+     ],
+     [
+      "p",
+      "LEVEL 2"
      ],
      [
       "h3",
@@ -1217,7 +1233,27 @@
      ],
      [
       "p",
-      "Essentials plus larger loads, such as a well pump, a sump pump or some cooling, where the design allows."
+      "Essentials, plus bigger loads."
+     ],
+     [
+      "li",
+      "Everything in Essential"
+     ],
+     [
+      "li",
+      "Well pump"
+     ],
+     [
+      "li",
+      "Sump pump"
+     ],
+     [
+      "li",
+      "Some cooling, where the design allows"
+     ],
+     [
+      "p",
+      "LEVEL 3"
      ],
      [
       "h3",
@@ -1225,30 +1261,65 @@
      ],
      [
       "p",
-      "Most of the home, depending on your panel, your largest loads and a load assessment."
+      "Most of your home, as usual."
      ],
      [
       "li",
-      "Every level is a system you own from installation."
+      "Everything in Expanded"
      ],
      [
       "li",
-      "Your written quote lists the equipment, the scope of work and the total."
+      "Most circuits on your panel"
      ],
      [
       "li",
-      "Manufacturer warranties apply under their documented conditions."
+      "Sized to your largest loads"
      ],
      [
-      "li",
-      "If you sell your home, the warranty registration and any program enrollment may need to be checked."
+      "h3",
+      "Yours from installation"
+     ],
+     [
+      "p",
+      "Every level is a system you own outright from the day it is installed."
+     ],
+     [
+      "h3",
+      "One written quote"
+     ],
+     [
+      "p",
+      "The equipment, the scope of work and the total, in writing before you decide."
+     ],
+     [
+      "h3",
+      "Manufacturer warranties"
+     ],
+     [
+      "p",
+      "Coverage applies under each manufacturer's documented conditions."
+     ],
+     [
+      "h3",
+      "If you sell your home"
+     ],
+     [
+      "p",
+      "The warranty registration and any program enrollment may need to be checked."
      ]
     ],
     "widths": {
      "360": {
-      "height": 696,
-      "pattern": "tabs",
-      "rails": [],
+      "height": 1144,
+      "pattern": "carousel",
+      "rails": [
+       {
+        "id": "rail-levels",
+        "carousel": true,
+        "items": 3,
+        "fade": true
+       }
+      ],
       "gapL": 20,
       "gapR": 20,
       "side": [
@@ -1259,9 +1330,16 @@
       "notes": []
      },
      "390": {
-      "height": 696,
-      "pattern": "tabs",
-      "rails": [],
+      "height": 1077,
+      "pattern": "carousel",
+      "rails": [
+       {
+        "id": "rail-levels",
+        "carousel": true,
+        "items": 3,
+        "fade": true
+       }
+      ],
       "gapL": 20,
       "gapR": 20,
       "side": [
@@ -1272,9 +1350,16 @@
       "notes": []
      },
      "768": {
-      "height": 476,
-      "pattern": "static",
-      "rails": [],
+      "height": 835,
+      "pattern": "grid",
+      "rails": [
+       {
+        "id": "rail-levels",
+        "carousel": false,
+        "items": 3,
+        "fade": false
+       }
+      ],
       "gapL": 20,
       "gapR": 20,
       "side": [
@@ -1285,9 +1370,16 @@
       "notes": []
      },
      "1024": {
-      "height": 487,
-      "pattern": "static",
-      "rails": [],
+      "height": 871,
+      "pattern": "grid",
+      "rails": [
+       {
+        "id": "rail-levels",
+        "carousel": false,
+        "items": 3,
+        "fade": false
+       }
+      ],
       "gapL": 32,
       "gapR": 32,
       "side": [
@@ -1298,9 +1390,16 @@
       "notes": []
      },
      "1440": {
-      "height": 470,
-      "pattern": "static",
-      "rails": [],
+      "height": 845,
+      "pattern": "grid",
+      "rails": [
+       {
+        "id": "rail-levels",
+        "carousel": false,
+        "items": 3,
+        "fade": false
+       }
+      ],
       "gapL": 32,
       "gapR": 32,
       "side": [
@@ -1866,75 +1965,11 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Malden National Grid"
      ],
      [
       "a",
-      "Foxborough National Grid"
-     ],
-     [
-      "li",
-      "Lynn National Grid"
-     ],
-     [
-      "a",
-      "Lynn National Grid"
-     ],
-     [
-      "li",
-      "Plainville National Grid"
-     ],
-     [
-      "a",
-      "Plainville National Grid"
-     ],
-     [
-      "li",
-      "Lexington Eversource"
-     ],
-     [
-      "a",
-      "Lexington Eversource"
-     ],
-     [
-      "li",
-      "Cohasset National Grid"
-     ],
-     [
-      "a",
-      "Cohasset National Grid"
-     ],
-     [
-      "li",
-      "Worcester National Grid"
-     ],
-     [
-      "a",
-      "Worcester National Grid"
-     ],
-     [
-      "li",
-      "Newton Eversource"
-     ],
-     [
-      "a",
-      "Newton Eversource"
-     ],
-     [
-      "li",
-      "Dover Eversource"
-     ],
-     [
-      "a",
-      "Dover Eversource"
-     ],
-     [
-      "li",
-      "Bridgewater National Grid"
-     ],
-     [
-      "a",
-      "Bridgewater National Grid"
+      "Malden National Grid"
      ],
      [
       "li",
@@ -1946,19 +1981,27 @@
      ],
      [
       "li",
-      "Malden National Grid"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Malden National Grid"
+      "Bridgewater National Grid"
      ],
      [
       "li",
-      "Medford National Grid"
+      "Plainville National Grid"
      ],
      [
       "a",
-      "Medford National Grid"
+      "Plainville National Grid"
+     ],
+     [
+      "li",
+      "Newton Eversource"
+     ],
+     [
+      "a",
+      "Newton Eversource"
      ],
      [
       "li",
@@ -1978,11 +2021,67 @@
      ],
      [
       "li",
+      "Cohasset National Grid"
+     ],
+     [
+      "a",
+      "Cohasset National Grid"
+     ],
+     [
+      "li",
+      "Dover Eversource"
+     ],
+     [
+      "a",
+      "Dover Eversource"
+     ],
+     [
+      "li",
+      "Lynn National Grid"
+     ],
+     [
+      "a",
+      "Lynn National Grid"
+     ],
+     [
+      "li",
       "Nantucket National Grid"
      ],
      [
       "a",
       "Nantucket National Grid"
+     ],
+     [
+      "li",
+      "Foxborough National Grid"
+     ],
+     [
+      "a",
+      "Foxborough National Grid"
+     ],
+     [
+      "li",
+      "Worcester National Grid"
+     ],
+     [
+      "a",
+      "Worcester National Grid"
+     ],
+     [
+      "li",
+      "Medford National Grid"
+     ],
+     [
+      "a",
+      "Medford National Grid"
+     ],
+     [
+      "li",
+      "Lexington Eversource"
+     ],
+     [
+      "a",
+      "Lexington Eversource"
      ],
      [
       "button",
@@ -2641,11 +2740,11 @@
    }
   ],
   "totals": {
-   "360": 9519,
-   "390": 9341,
-   "768": 8318,
-   "1024": 7881,
-   "1440": 7114
+   "360": 10048,
+   "390": 9873,
+   "768": 8679,
+   "1024": 8188,
+   "1440": 7424
   }
  },
  {
@@ -3067,41 +3166,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -3110,11 +3209,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -3123,7 +3222,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -3136,7 +3235,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -3149,7 +3248,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -3678,19 +3777,19 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Plainville National Grid"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Plainville National Grid"
      ],
      [
       "li",
-      "Plainville National Grid"
+      "Foxborough National Grid"
      ],
      [
       "a",
-      "Plainville National Grid"
+      "Foxborough National Grid"
      ],
      [
       "li",
@@ -4361,11 +4460,11 @@
    }
   ],
   "totals": {
-   "360": 6589,
-   "390": 6428,
-   "768": 5750,
-   "1024": 5058,
-   "1440": 5025
+   "360": 6670,
+   "390": 6578,
+   "768": 5751,
+   "1024": 4981,
+   "1440": 4960
   }
  },
  {
@@ -4779,41 +4878,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -4822,11 +4921,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -4835,7 +4934,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -4848,7 +4947,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -4861,7 +4960,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -5374,11 +5473,11 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Needham Eversource"
      ],
      [
       "li",
@@ -5390,11 +5489,11 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -6057,11 +6156,11 @@
    }
   ],
   "totals": {
-   "360": 6110,
-   "390": 5971,
-   "768": 5500,
-   "1024": 4821,
-   "1440": 4788
+   "360": 6191,
+   "390": 6121,
+   "768": 5501,
+   "1024": 4744,
+   "1440": 4723
   }
  },
  {
@@ -6475,41 +6574,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -6518,11 +6617,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -6531,7 +6630,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -6544,7 +6643,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -6557,7 +6656,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -7070,11 +7169,11 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Needham Eversource"
      ],
      [
       "li",
@@ -7086,11 +7185,11 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Weston Eversource"
      ],
      [
       "p",
@@ -7753,11 +7852,11 @@
    }
   ],
   "totals": {
-   "360": 6084,
-   "390": 5915,
-   "768": 5500,
-   "1024": 4821,
-   "1440": 4788
+   "360": 6165,
+   "390": 6065,
+   "768": 5501,
+   "1024": 4744,
+   "1440": 4723
   }
  },
  {
@@ -8179,41 +8278,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -8222,11 +8321,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -8235,7 +8334,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -8248,7 +8347,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -8261,7 +8360,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -8774,6 +8873,14 @@
      ],
      [
       "li",
+      "Bridgewater National Grid"
+     ],
+     [
+      "a",
+      "Bridgewater National Grid"
+     ],
+     [
+      "li",
       "Dover Eversource"
      ],
      [
@@ -8787,14 +8894,6 @@
      [
       "a",
       "Plainville National Grid"
-     ],
-     [
-      "li",
-      "Bridgewater National Grid"
-     ],
-     [
-      "a",
-      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -9457,11 +9556,11 @@
    }
   ],
   "totals": {
-   "360": 6140,
-   "390": 6022,
-   "768": 5500,
-   "1024": 4821,
-   "1440": 4788
+   "360": 6221,
+   "390": 6172,
+   "768": 5501,
+   "1024": 4744,
+   "1440": 4723
   }
  },
  {
@@ -9875,41 +9974,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -9918,11 +10017,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -9931,7 +10030,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -9944,7 +10043,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -9957,7 +10056,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -10478,19 +10577,19 @@
      ],
      [
       "li",
-      "Newton Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Weston Eversource"
      ],
      [
       "li",
-      "Weston Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Newton Eversource"
      ],
      [
       "p",
@@ -11153,11 +11252,11 @@
    }
   ],
   "totals": {
-   "360": 6110,
-   "390": 5997,
-   "768": 5527,
-   "1024": 4849,
-   "1440": 4816
+   "360": 6191,
+   "390": 6147,
+   "768": 5528,
+   "1024": 4772,
+   "1440": 4751
   }
  },
  {
@@ -11571,41 +11670,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -11614,11 +11713,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -11627,7 +11726,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -11640,7 +11739,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -11653,7 +11752,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -12182,19 +12281,19 @@
      ],
      [
       "li",
-      "Medford National Grid"
+      "Winchester Eversource"
      ],
      [
       "a",
-      "Medford National Grid"
+      "Winchester Eversource"
      ],
      [
       "li",
-      "Winchester Eversource"
+      "Medford National Grid"
      ],
      [
       "a",
-      "Winchester Eversource"
+      "Medford National Grid"
      ],
      [
       "li",
@@ -12865,11 +12964,11 @@
    }
   ],
   "totals": {
-   "360": 6559,
-   "390": 6368,
-   "768": 5777,
-   "1024": 5086,
-   "1440": 5053
+   "360": 6640,
+   "390": 6518,
+   "768": 5778,
+   "1024": 5009,
+   "1440": 4988
   }
  },
  {
@@ -13283,41 +13382,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -13326,11 +13425,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -13339,7 +13438,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -13352,7 +13451,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -13365,7 +13464,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -14577,11 +14676,11 @@
    }
   ],
   "totals": {
-   "360": 6533,
-   "390": 6345,
-   "768": 5777,
-   "1024": 5086,
-   "1440": 5053
+   "360": 6613,
+   "390": 6495,
+   "768": 5778,
+   "1024": 5009,
+   "1440": 4988
   }
  },
  {
@@ -14995,41 +15094,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -15038,11 +15137,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -15051,7 +15150,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -15064,7 +15163,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -15077,7 +15176,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -15614,19 +15713,19 @@
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Winchester Eversource"
      ],
      [
       "a",
-      "Lexington Eversource"
+      "Winchester Eversource"
      ],
      [
       "li",
-      "Winchester Eversource"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Winchester Eversource"
+      "Lexington Eversource"
      ],
      [
       "p",
@@ -16289,11 +16388,11 @@
    }
   ],
   "totals": {
-   "360": 6533,
-   "390": 6398,
-   "768": 5777,
-   "1024": 5086,
-   "1440": 5053
+   "360": 6613,
+   "390": 6548,
+   "768": 5778,
+   "1024": 5009,
+   "1440": 4988
   }
  },
  {
@@ -16715,41 +16814,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -16758,11 +16857,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -16771,7 +16870,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -16784,7 +16883,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -16797,7 +16896,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -17310,11 +17409,11 @@
      ],
      [
       "li",
-      "Cohasset National Grid"
+      "Foxborough National Grid"
      ],
      [
       "a",
-      "Cohasset National Grid"
+      "Foxborough National Grid"
      ],
      [
       "li",
@@ -17326,11 +17425,11 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Cohasset National Grid"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Cohasset National Grid"
      ],
      [
       "p",
@@ -17993,11 +18092,11 @@
    }
   ],
   "totals": {
-   "360": 6193,
-   "390": 6101,
-   "768": 5527,
-   "1024": 4849,
-   "1440": 4816
+   "360": 6273,
+   "390": 6252,
+   "768": 5528,
+   "1024": 4772,
+   "1440": 4751
   }
  },
  {
@@ -18419,41 +18518,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -18462,11 +18561,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -18475,7 +18574,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -18488,7 +18587,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -18501,7 +18600,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -19014,11 +19113,11 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Newton Eversource"
      ],
      [
       "li",
@@ -19030,11 +19129,11 @@
      ],
      [
       "li",
-      "Newton Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Dover Eversource"
      ],
      [
       "p",
@@ -19697,11 +19796,11 @@
    }
   ],
   "totals": {
-   "360": 6167,
-   "390": 6027,
-   "768": 5500,
-   "1024": 4821,
-   "1440": 4788
+   "360": 6247,
+   "390": 6178,
+   "768": 5501,
+   "1024": 4744,
+   "1440": 4723
   }
  },
  {
@@ -20123,41 +20222,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -20166,11 +20265,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -20179,7 +20278,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -20192,7 +20291,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -20205,7 +20304,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -20718,14 +20817,6 @@
      ],
      [
       "li",
-      "Needham Eversource"
-     ],
-     [
-      "a",
-      "Needham Eversource"
-     ],
-     [
-      "li",
       "Lexington Eversource"
      ],
      [
@@ -20739,6 +20830,14 @@
      [
       "a",
       "Weston Eversource"
+     ],
+     [
+      "li",
+      "Needham Eversource"
+     ],
+     [
+      "a",
+      "Needham Eversource"
      ],
      [
       "p",
@@ -21401,11 +21500,11 @@
    }
   ],
   "totals": {
-   "360": 6141,
-   "390": 6027,
-   "768": 5500,
-   "1024": 4821,
-   "1440": 4788
+   "360": 6221,
+   "390": 6178,
+   "768": 5501,
+   "1024": 4744,
+   "1440": 4723
   }
  },
  {
@@ -21823,41 +21922,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -21866,11 +21965,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -21879,7 +21978,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -21892,7 +21991,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -21905,7 +22004,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -22442,19 +22541,19 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Foxborough National Grid"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Foxborough National Grid"
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -23117,11 +23216,11 @@
    }
   ],
   "totals": {
-   "360": 6457,
-   "390": 6296,
-   "768": 5698,
-   "1024": 5002,
-   "1440": 4969
+   "360": 6538,
+   "390": 6446,
+   "768": 5699,
+   "1024": 4925,
+   "1440": 4904
   }
  },
  {
@@ -23535,41 +23634,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -23578,11 +23677,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -23591,7 +23690,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -23604,7 +23703,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -23617,7 +23716,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -24138,19 +24237,19 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "li",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "p",
@@ -24813,11 +24912,11 @@
    }
   ],
   "totals": {
-   "360": 6163,
-   "390": 5997,
-   "768": 5500,
-   "1024": 4821,
-   "1440": 4788
+   "360": 6244,
+   "390": 6147,
+   "768": 5501,
+   "1024": 4744,
+   "1440": 4723
   }
  },
  {
@@ -25239,41 +25338,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -25282,11 +25381,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -25295,7 +25394,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -25308,7 +25407,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -25321,7 +25420,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -25842,19 +25941,19 @@
      ],
      [
       "li",
-      "Medford National Grid"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Medford National Grid"
+      "Lexington Eversource"
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Medford National Grid"
      ],
      [
       "a",
-      "Lexington Eversource"
+      "Medford National Grid"
      ],
      [
       "p",
@@ -26517,11 +26616,11 @@
    }
   ],
   "totals": {
-   "360": 6167,
-   "390": 6027,
-   "768": 5500,
-   "1024": 4821,
-   "1440": 4788
+   "360": 6247,
+   "390": 6178,
+   "768": 5501,
+   "1024": 4744,
+   "1440": 4723
   }
  },
  {
@@ -26935,41 +27034,41 @@
       "With solar"
      ],
      [
-      "svg",
-      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
-     ],
-     [
       "p",
       "Grid on, no solar. The utility powers your home and the battery stays charged and ready."
      ],
      [
-      "p",
-      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
+      "svg",
+      "Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-"
      ],
      [
       "p",
       "IN AN OUTAGE"
      ],
      [
-      "li",
+      "p",
       "The grid loses power."
      ],
      [
-      "li",
+      "p",
       "The gateway isolates your home from the grid."
      ],
      [
-      "li",
+      "p",
       "The loads your system was designed for stay on."
+     ],
+     [
+      "p",
+      "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ]
     ],
     "widths": {
      "360": {
-      "height": 796,
+      "height": 876,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -26978,11 +27077,11 @@
       "notes": []
      },
      "390": {
-      "height": 716,
+      "height": 866,
       "pattern": "diagram",
       "rails": [],
-      "gapL": 6,
-      "gapR": 6,
+      "gapL": 20,
+      "gapR": 20,
       "side": [
        0,
        0
@@ -26991,7 +27090,7 @@
       "notes": []
      },
      "768": {
-      "height": 712,
+      "height": 713,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -27004,7 +27103,7 @@
       "notes": []
      },
      "1024": {
-      "height": 712,
+      "height": 634,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -27017,7 +27116,7 @@
       "notes": []
      },
      "1440": {
-      "height": 691,
+      "height": 625,
       "pattern": "diagram",
       "rails": [],
       "gapL": 32,
@@ -27546,14 +27645,6 @@
      ],
      [
       "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
-     ],
-     [
-      "li",
       "Foxborough National Grid"
      ],
      [
@@ -27567,6 +27658,14 @@
      [
       "a",
       "Plainville National Grid"
+     ],
+     [
+      "li",
+      "Weston Eversource"
+     ],
+     [
+      "a",
+      "Weston Eversource"
      ],
      [
       "p",
@@ -28229,11 +28328,11 @@
    }
   ],
   "totals": {
-   "360": 6559,
-   "390": 6398,
-   "768": 5777,
-   "1024": 5086,
-   "1440": 5053
+   "360": 6640,
+   "390": 6548,
+   "768": 5778,
+   "1024": 5009,
+   "1440": 4988
   }
  }
 ]

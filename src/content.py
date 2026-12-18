@@ -52,16 +52,19 @@ STEPS = [
 ]
 
 # V2.1 ownership: three positive starting points, subject to design and load assessment.
+# Self-review rework (Drayton, Dec 18): each level carries a one-line promise and the loads it typically covers
+# (Dot's C_01 load icons). Wording for GG check.
+OWN_SUB = "Choose how much of your home stays powered. Every level is designed around your home and confirmed by a load assessment."
 LEVELS = [
-    ("Essential", "A short list of essentials, such as the refrigerator, lights, internet and heating controls."),
-    ("Expanded", "Essentials plus larger loads, such as a well pump, a sump pump or some cooling, where the design allows."),
-    ("Whole-Home", "Most of the home, depending on your panel, your largest loads and a load assessment."),
+    ("Essential", "The essentials stay on.", [("fridge", "Refrigerator"), ("bulb", "Lights"), ("wifi", "Internet"), ("heat", "Heating controls")]),
+    ("Expanded", "Essentials, plus bigger loads.", [("tier-1", "Everything in Essential"), ("well", "Well pump"), ("sump", "Sump pump"), ("heat", "Some cooling, where the design allows")]),
+    ("Whole-Home", "Most of your home, as usual.", [("tier-2", "Everything in Expanded"), ("panel", "Most circuits on your panel"), ("battery", "Sized to your largest loads")]),
 ]
 OWNERSHIP = [
-    "Every level is a system you own from installation.",
-    "Your written quote lists the equipment, the scope of work and the total.",
-    "Manufacturer warranties apply under their documented conditions.",
-    "If you sell your home, the warranty registration and any program enrollment may need to be checked.",
+    ("key", "Yours from installation", "Every level is a system you own outright from the day it is installed."),
+    ("doc", "One written quote", "The equipment, the scope of work and the total, in writing before you decide."),
+    ("shield", "Manufacturer warranties", "Coverage applies under each manufacturer's documented conditions."),
+    ("home", "If you sell your home", "The warranty registration and any program enrollment may need to be checked."),
 ]
 
 # V2.1: commitments grouped into four areas (accordions, one open). Unapproved items (weekly update, response time) stay out.
