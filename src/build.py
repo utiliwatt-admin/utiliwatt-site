@@ -314,22 +314,14 @@ def b04():
 <div class="wrap">
  <h2 id="h-sys">Explore battery systems.</h2>
  <p class="sub"><strong>kW</strong> is how much can run at the same time. <strong>kWh</strong> is how much energy is stored, which helps set how long it lasts.</p>
- {rail("brands", "Five manufacturers", "".join(cards), "br-g")}
+ <ul class="br-g" aria-label="Five manufacturers">{"".join(cards)}</ul>
  <div class="cmpbox" id="cmpbox" hidden>
   <h3>Your comparison</h3><p class="fine" id="cmp-note" aria-live="polite"></p>
   <div class="cmpt" id="cmpt"></div>
   <button type="button" class="btn ghost sm" id="cmp-clear">Clear comparison</button>
  </div>
- <p class="fine">Specifications from each manufacturer, checked {e(EQ.CHECKED)}. Battery figures are as published; some are usable energy at the stated depth of discharge. Your plan confirms the right equipment for your home.</p>
+ <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Your plan confirms the right equipment for your home.</p>
 </div></section>"""
-
-
-def rail(key, label, items, cls, shuffle=False, tag="ul"):
-    """Phone/tablet: a user-controlled horizontal swipe row (scroll-snap, no autoplay). Desktop (>=900px): the grid."""
-    return (f'<div class="rail-w" data-rail="{key}"><{tag} class="rail {cls}" id="rail-{key}" aria-label="{e(label)}" tabindex="0"'
-            f'{" data-shuffle" if shuffle else ""}>{items}</{tag}>'
-            f'<div class="rail-n" aria-hidden="true"><button type="button" class="rail-b" data-dir="-1" tabindex="-1">{icon("chev")}</button>'
-            f'<button type="button" class="rail-b" data-dir="1" tabindex="-1">{icon("chev")}</button></div></div>')
 
 
 SEASON_ICON = {"winter": "snow", "spring": "storm", "summer": "sun", "fall": "leaf"}
@@ -337,12 +329,14 @@ SEASON_ICON = {"winter": "snow", "spring": "storm", "summer": "sun", "fall": "le
 
 def b05(made):
     # Season photos withdrawn (no battery in scene; owner rule). Cards carry the content until Dot delivers conforming scenes.
-    cards = "".join(f'<li class="sea-c" data-sea="{k}">{icon(SEASON_ICON[k])}<h3>{v[0]}<span class="now-t">This season</span></h3><p>{v[1]}</p></li>'
+    cards = "".join(f'<li class="sea-c" id="sea-{k}" data-sea="{k}">{icon(SEASON_ICON[k])}<h3>{v[0]}<span class="now-t">This season</span></h3><p>{v[1]}</p></li>'
                     for k, v in C.SEASONS.items())
+    tabs = "".join(f'<button type="button" role="tab" id="st-{k}" aria-controls="sea-{k}" aria-selected="false" tabindex="-1">{v[0]}</button>' for k, v in C.SEASONS.items())
     return f"""<section class="blk alt" id="seasons" aria-labelledby="h-sea">
 <div class="wrap">
  <h2 id="h-sea">Ready for every Massachusetts season.</h2>
- {rail("seasons", "Seasons", cards, "sea-g")}
+ <div class="tabs sea-t" role="tablist" aria-label="Season">{tabs}</div>
+ <ul class="sea-g">{cards}</ul>
 </div></section>"""
 
 
@@ -370,7 +364,7 @@ def b08():
     return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
 <div class="wrap">
  <h2 id="h-steps">From your address to a working battery.</h2>
- {rail("steps", "Six steps", s, "steps", tag="ol")}
+ <ol class="steps">{s}</ol>
 </div></section>"""
 
 
@@ -398,9 +392,9 @@ def b09():
     return f"""<section class="blk alt" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
  <h2 id="h-inc">Massachusetts battery incentives.</h2>
- <p class="sub">Which program applies depends on your address and utility. These are separate programs, not a combined total.</p>
- {rail("programs", "Programs", "".join(cards), "pgs")}
- <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither. Program terms can change; nothing is guaranteed until the program confirms it.{pend("Wording for GG check")}</p>
+ <p class="sub">These are separate programs, not a combined total.</p>
+ <ul class="pgs">{"".join(cards)}</ul>
+ <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither.{pend("Wording for GG check")}</p>
 </div></section>"""
 
 
@@ -422,8 +416,7 @@ def b10():
 def b11(city=None):
     pool = [c for c in CITIES if city is None or c["slug"] in city["nearby"]]
     pre = "" if city is None else "../cities/"
-    chips = "".join(f'<li><a class="cc" href="{pre if city else "cities/"}{c["slug"]}.html"><span class="cc-n">{e(c["name"])}</span>'
-                    f'<span class="cc-u">{e(c["utility"])}</span>{icon("chev")}</a></li>' for c in pool)
+    chips = "".join(f'<li><a class="chip" href="{pre if city else "cities/"}{c["slug"]}.html">{e(c["name"])}</a></li>' for c in pool)
     allc = '<p class="chip-cta"><a href="../#communities">All communities</a></p>' if city else ""
     faq = []
     for i, (q, a) in enumerate(C.FAQ):
@@ -433,7 +426,7 @@ def b11(city=None):
     return f"""<section class="blk alt" id="communities" aria-labelledby="h-com">
 <div class="wrap">
  <h2 id="h-com">{e(F.AREAS_HEADING) if city is None else "Nearby communities"}</h2>
- {rail("cities", "Communities we serve", chips, "cc-g" + (" cc-3" if len(pool) > 6 else ""), shuffle=True)}{allc}
+ <ul class="chips" id="city-list" aria-label="Communities we serve" data-shuffle>{chips}</ul>{allc}
  <p class="chip-cta"><a href="#check" data-cta>Don&rsquo;t see yours? Check your address</a></p>
 </div></section>
 <section class="blk" id="faq" aria-labelledby="h-faq">
@@ -511,7 +504,7 @@ def b12(home="#"):
  <div><img src="assets/brand/utiliwatt-logo-white.svg" alt="UtiliWatt" width="150" height="36" loading="lazy"></div>
  <nav aria-label="Footer"><ul class="ft-l"><li><a href="#how-it-works">How it works</a></li><li><a href="{home}systems">Battery systems</a></li><li><a href="#incentives">Incentives</a></li><li><a href="#faq">Questions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></nav>
 </div>
-<div class="wrap ft-fine"><p>Incentive amounts depend on your address, utility and program rules, and are not guaranteed. Equipment specifications are the manufacturers'. Not affiliated with National Grid, Eversource or Mass Save.</p>
+<div class="wrap ft-fine"><p>Incentive amounts depend on your address, utility and program rules, and are not guaranteed. Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
 </footer>"""
 
@@ -591,9 +584,9 @@ def city_programs(c):
     return f"""<section class="blk alt" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
  <h2 id="h-inc">Battery incentives in {e(c["name"])}.</h2>
- <p class="sub">Which program applies depends on your exact address and utility. These are separate programs, not a combined total.</p>
+ <p class="sub">These are separate programs, not a combined total.</p>
  <ul class="pgs">{li}</ul>
- <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither. Program terms can change; nothing is guaranteed until the program confirms it.</p>
+ <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither.</p>
 </div></section>"""
 
 
@@ -699,6 +692,7 @@ def guard(htm, label):
             assert not re.search(pat, vis), "credential claimed without a document (%s) in %s" % (k, label)
     if not CR.any_filled():
         assert "cr-reg" not in htm.split("</style>")[-1] and "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
+    assert "rail" not in htm.split("</style>")[-1] and "scroll-snap" not in htm and "overflow-x:auto" not in htm, "owner, Dec 18: no side-scrolling patterns: " + label
     if MODE == "production":
         assert "fixtures/" not in htm and "STAGING" not in htm, label
 

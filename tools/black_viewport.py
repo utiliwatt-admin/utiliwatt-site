@@ -9,7 +9,7 @@ and measures how much of each frame is near-black (luma < 16, BT.601).
 Local only: every request that is not to 127.0.0.1 is aborted (Google Fonts etc.).
 Nothing is published or deployed.
 
-Usage:  python3 tools/black_viewport.py [--quick]
+Usage:  python3 tools/black_viewport.py [--quick | --report-only | --blank-control]
 Outputs: docs/black-viewport/results.json, docs/black-viewport/REPORT.md,
          docs/black-viewport/frames/*.png (flagged frames only),
          docs/black-viewport/shots/*.png (overlay-probe screenshots).
@@ -104,7 +104,7 @@ class Recorder:
 
     def summarise(self):
         flagged, maxb, maxd, maxband, uniform = [], 0.0, 0.0, 0.0, 0
-        saved = 0
+        saved = dark_saved = dark_heavy = 0
         for kind, items in (("frame", self.frames), ("shot", self.shots)):
             for i, (tag, data) in enumerate(items):
                 if data is None:
@@ -116,6 +116,11 @@ class Recorder:
                 maxb, maxd, maxband = max(maxb, m["black"]), max(maxd, m["dark"]), max(maxband, m["band"])
                 if m["std"] < 1.5:
                     uniform += 1
+                if m["dark"] >= FLAG_FRACTION:
+                    dark_heavy += 1
+                    if dark_saved < 1 and self.run_id.startswith("default_") and m["black"] < FLAG_FRACTION:
+                        Image.open(io.BytesIO(data)).save(FRAMES / ("%s_DARKNAVY_%s%03d.png" % (self.run_id, kind, i)))
+                        dark_saved += 1
                 if m["black"] >= FLAG_FRACTION:
                     name = None
                     if saved < MAX_SAVED_PER_RUN:
@@ -126,7 +131,7 @@ class Recorder:
         return {
             "frames": len(self.frames), "shots": len([s for s in self.shots if s[1] is not None]),
             "max_black": round(maxb, 4), "max_dark": round(maxd, 4), "max_black_band": round(maxband, 4),
-            "uniform_frames": uniform, "flagged": flagged,
+            "uniform_frames": uniform, "dark_heavy_frames": dark_heavy, "flagged": flagged,
         }
 
 
@@ -316,8 +321,10 @@ async def sc_anchors(page, cdp, vp, rec, ctx):
     return {"anchors": ids, "clicked": clicked}
 
 async def sc_restore(page, cdp, vp, rec, ctx):
-    info = {}
+    info = {"bfcache_not_used": []}
     base = ctx["base"]
+    cdp.on("Page.backForwardCacheNotUsed", lambda ev: info["bfcache_not_used"].append(
+        [r.get("reason") for r in ev.get("notRestoredExplanations", [])]))
     await page.mouse.wheel(0, 2500)
     await page.wait_for_timeout(300)
     await page.goto(base + "privacy-policy.html", wait_until="load")
@@ -367,7 +374,7 @@ async def sc_slow_media(page, cdp, vp, rec, ctx):
     await rec.shot(page, "slow media: fast down after partial load")
     await page.wait_for_timeout(1500)
     await rec.shot(page, "slow media: settled")
-    return {"page_height": H, "delayed_requests": ctx.get("routed", 0)}
+    return {"page_height": H}
 
 async def sc_decode(page, cdp, vp, rec, ctx):
     H = await page_height(page)
@@ -377,7 +384,7 @@ async def sc_decode(page, cdp, vp, rec, ctx):
     await page.wait_for_timeout(400)
     await rec.shot(page, "decode errors: top")
     broken = await page.evaluate("[...document.images].filter(i => i.complete && i.naturalWidth === 0).length")
-    return {"page_height": H, "corrupted_responses": ctx.get("routed", 0), "broken_images": broken}
+    return {"page_height": H, "broken_images": broken}
 
 async def sc_memory(page, cdp, vp, rec, ctx):
     H = await page_height(page)
@@ -677,10 +684,10 @@ async def main(quick=False):
                 if vname == "default":
                     results["env"]["browser_version"] = browser.version
                     pg = await browser.new_page()
-                    await pg.goto("chrome://gpu", wait_until="load")
-                    txt = await pg.evaluate("document.body.innerText")
-                    results["env"]["chrome_gpu_excerpt"] = "\n".join(
-                        l for l in txt.splitlines() if any(k in l for k in ("Compositing", "Rasterization", "WebGL:", "Skia Backend", "Video Decode", "GL_RENDERER", "Display type")))[:1200]
+                    await pg.goto("about:blank")
+                    results["env"]["webgl_renderer"] = await pg.evaluate("""() => { try { const g = document.createElement('canvas').getContext('webgl');
+                        if (!g) return 'no webgl'; const x = g.getExtension('WEBGL_debug_renderer_info');
+                        return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); } catch (e) { return String(e); } }""")
                     await pg.close()
                     for b in BUILDS:
                         ci = {"dir": BUILDS[b]}
@@ -748,19 +755,19 @@ def write_report(R):
              % (R["thresholds"]["black_luma"], int(R["thresholds"]["flag_fraction"] * 100), R["thresholds"]["dark_luma"]))
     L.append("- Screencast only delivers frames the compositor actually produced; a black flash shorter than one produced frame, or one that only exists on a physical display path, cannot be seen.")
     L.append("- Harness total run time: %ss.\n" % e.get("total_seconds"))
-    if e.get("chrome_gpu_excerpt"):
-        L.append("chrome://gpu excerpt (default launch):\n\n```\n%s\n```\n" % e["chrome_gpu_excerpt"])
+    L.append("- WebGL renderer reported by the default launch: `%s` (i.e. software GL, not a device GPU).\n" % e.get("webgl_renderer"))
     L.append("## Results: scenario x build x viewport\n")
     L.append("max black = highest near-black fraction in any frame or screenshot of the run; max dark = same for luma < 40; flagged = frames/screenshots >= 60% near-black.\n")
-    L.append("| variant | build | viewport | scenario | frames | shots | max black | max dark | flagged | error / note |")
-    L.append("|---|---|---|---|---:|---:|---:|---:|---:|---|")
+    L.append("dark-heavy = frames/screenshots where >= 60% of pixels have luma < 40 (brand navy / footer); these are NOT flagged as black but are listed because a mostly-navy screen may be what a user calls \"black\".\n")
+    L.append("| variant | build | viewport | scenario | frames | shots | max black | max dark | flagged | dark-heavy | error / note |")
+    L.append("|---|---|---|---|---:|---:|---:|---:|---:|---:|---|")
     for r in R["runs"]:
         note = r["error"] or (r["detail"].get("skipped", "") if isinstance(r["detail"], dict) else "")
         if r.get("crashed"):
             note = "PAGE CRASHED " + note
-        L.append("| %s | %s | %s | %s | %d | %d | %.3f | %.3f | %d | %s |" % (
+        L.append("| %s | %s | %s | %s | %d | %d | %.3f | %.3f | %d | %d | %s |" % (
             r["variant"], r["build"], r["viewport"], r["scenario"], r["frames"], r["shots"],
-            r["max_black"], r["max_dark"], len(r["flagged"]), (note or "")[:90].replace("|", "/")))
+            r["max_black"], r["max_dark"], len(r["flagged"]), r.get("dark_heavy_frames", 0), (note or "")[:90].replace("|", "/")))
     fl = [(r, f) for r in R["runs"] for f in r["flagged"]]
     L.append("\nTotal flagged frames: **%d** across %d runs.\n" % (len(fl), len(R["runs"])))
     if fl:
@@ -770,6 +777,23 @@ def write_report(R):
             L.append("| %s/%s/%s/%s | %s | %s | %.3f | %.3f | %s |" % (r["variant"], r["build"], r["viewport"], r["scenario"],
                      f["kind"], f["tag"], f["black"], f["dark"], f["file"] or "(not saved)"))
         L.append("")
+    if R.get("blank_frame_control"):
+        L.append("## Control: fully uniform (blank) frames\n")
+        L.append("Some runs contain a few frames that are one flat colour. This control re-runs the direction-change scenario with and without step screenshots.\n")
+        L.append("| build | viewport | step screenshots | rep | frames | blank frames (luma, t, during/right after a screenshot) |")
+        L.append("|---|---|---|---:|---:|---|")
+        for x in R["blank_frame_control"]:
+            L.append("| %s | %s | %s | %d | %d | %s |" % (x["build"], x["viewport"], "yes" if x["screenshots"] else "no", x["rep"], x["frames"],
+                     ", ".join("%s @%ss %s" % (int(f["mean_luma"]), f["t"], "yes" if f["during_or_right_after_screenshot"] else "NO") for f in x["blank_frames"]) or "none"))
+        L.append("")
+    L.append("## Restored tab / bfcache details\n")
+    for r in R["runs"]:
+        if r["scenario"] == "restored_tab" and isinstance(r["detail"], dict) and "final" in r["detail"]:
+            d = r["detail"]
+            L.append("- %s/%s/%s: pageshow.persisted sequence=%s; bfcache not used reasons=%s; visibility while other tab in front=%s (headless does not hide the page); freeze/resume errors=%s" % (
+                r["variant"], r["build"], r["viewport"], d["final"].get("ps"), d.get("bfcache_not_used") or "none reported",
+                d.get("visibility_while_background"), [x for x in (d.get("freeze"), d.get("resume")) if x] or "none"))
+    L.append("")
     L.append("## Static checks\n")
     for b, per in R["static"].items():
         L.append("### %s build\n" % b)
@@ -786,7 +810,7 @@ def write_report(R):
             L.append("- transformed layers taller than 3x viewport: " + (", ".join("`%s` (%dpx)" % (x["el"], x["h"]) for x in t["big_transformed_layers"]) or "none"))
             L.append("- dark full-viewport fixed overlays (bg luma < 40): " + ("; ".join("`%s` bg=%s luma=%s alpha=%s display=%s opacity=%s visible-now=%s" % (
                 x["el"], x["bg"], x["luma"], x["alpha"], x["display"], x["opacity"], x["currently_visible"]) for x in t["dark_overlays"]) or "none"))
-            L.append("- dark in-flow blocks >= 80%% of viewport: " + ("; ".join("`%s` bg=%s luma=%s %dx%d at y=%s" % (
+            L.append("- dark in-flow blocks >= 80% of viewport: " + ("; ".join("`%s` bg=%s luma=%s %dx%d at y=%s" % (
                 x["el"], x["bg"], x["luma"], x["w"], x["h"], x["top"]) for x in (t["dark_large_inflow"] + s["at_bottom_dark_inflow"])[:8]) or "none"))
             L.append("")
     L.append("## Overlay stuck-open probes (mobile 390x844)\n")
@@ -811,5 +835,64 @@ def write_report(R):
     (OUTDIR / "REPORT.md").write_text("\n".join(L) + "\n")
 
 
+async def blank_frame_control():
+    """Control experiment: are the fully uniform (all-white) frames real, or caused by page.screenshot()?
+    Runs the direction-change scenario with and without step screenshots and records when blank frames occur."""
+    out = []
+    async with async_playwright() as pw:
+        br = await pw.chromium.launch(executable_path=CHROME)
+        for b, d in BUILDS.items():
+            port = free_port()
+            srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", str(d)],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            time.sleep(0.8)
+            try:
+                for vpn, vp in VIEWPORTS.items():
+                    for shots in (True, False):
+                        for rep in range(2):
+                            c = await br.new_context(**vp)
+                            await install_routes(c, {"dir": d}, "none")
+                            p = await c.new_page()
+                            cdp = await c.new_cdp_session(p)
+                            await p.goto("http://127.0.0.1:%d/index.html" % port, wait_until="load")
+                            rec = Recorder("ctl")
+                            windows = []
+                            orig = rec.shot
+                            async def tshot(page, label, orig=orig, rec=rec, windows=windows, shots=shots):
+                                if not shots:
+                                    return
+                                a = time.time() - rec.t0
+                                await orig(page, label)
+                                windows.append((round(a, 3), round(time.time() - rec.t0, 3)))
+                            rec.shot = tshot
+                            await rec.start(cdp, vp)
+                            await p.mouse.move(100, 100)
+                            await sc_direction(p, cdp, vp, rec, {})
+                            await rec.stop()
+                            blank = []
+                            for i, (t, data) in enumerate(rec.frames):
+                                m = analyse_png_bytes(data)
+                                if m["std"] < 1.5:
+                                    near = any(w0 - 0.01 <= t <= w1 + 0.06 for w0, w1 in windows)
+                                    blank.append({"frame": i, "t": t, "mean_luma": m["mean"], "during_or_right_after_screenshot": near})
+                            out.append({"build": b, "viewport": vpn, "screenshots": shots, "rep": rep,
+                                        "frames": len(rec.frames), "blank_frames": blank, "screenshot_windows": windows})
+                            print(out[-1]["build"], vpn, "shots" if shots else "noshots", rep, len(rec.frames), blank, flush=True)
+                            await c.close()
+            finally:
+                srv.terminate()
+        await br.close()
+    R = json.loads((OUTDIR / "results.json").read_text())
+    R["blank_frame_control"] = out
+    (OUTDIR / "results.json").write_text(json.dumps(R, indent=1, default=str))
+    write_report(R)
+
+
 if __name__ == "__main__":
-    asyncio.run(main(quick="--quick" in sys.argv))
+    if "--blank-control" in sys.argv:  # run after a full run; merges into results.json
+        asyncio.run(blank_frame_control())
+        sys.exit(0)
+    if "--report-only" in sys.argv:   # rebuild REPORT.md from results.json (+ notes.md) without re-running
+        write_report(json.loads((OUTDIR / "results.json").read_text()))
+    else:
+        asyncio.run(main(quick="--quick" in sys.argv))

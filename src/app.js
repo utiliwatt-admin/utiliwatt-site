@@ -562,7 +562,25 @@
   }
   window.__uwSeason = nySeason;   // exposed for boundary tests
   (function () { var k = nySeason(); $$('.sea-c').forEach(function (c) { var on = c.dataset.sea === k; c.classList.toggle('now', on); if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
-    var now = $('.sea-c.now'), r = now && now.parentNode; if (r && r.scrollWidth > r.clientWidth) r.scrollLeft = now.offsetLeft - r.offsetLeft - parseFloat(getComputedStyle(r).paddingLeft || 0); })();
+    /* phone/tablet: tabs, the current season selected first (desktop shows all four; the tab row is hidden there) */
+    var tl = $('.sea-t'), g = $('.sea-g'); if (!tl || !g) return;
+    var tabs = $$('[role=tab]', tl);
+    function sel(t, focus) {
+      tabs.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).classList.toggle('sel', on); });
+      if (focus) t.focus();
+    }
+    g.classList.add('tabbed');
+    sel(document.getElementById('st-' + k) || tabs[0]);
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { sel(b); });
+      b.addEventListener('keydown', function (ev) {
+        var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (ev.key === 'Home') { ev.preventDefault(); sel(tabs[0], true); } else if (ev.key === 'End') { ev.preventDefault(); sel(tabs[tabs.length - 1], true); }
+        else if (d) { ev.preventDefault(); sel(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+  })();
 
   /* 04 brand cards expand in place */
   $$('.br-x').forEach(function (bt) {
@@ -574,24 +592,20 @@
     });
   });
 
-  /* swipe rails (phone/tablet): user-controlled only; random order where asked; no autoplay */
+  /* brand rows (phone/tablet): a tap anywhere on the row expands it, like its button */
+  $$('.br').forEach(function (c) {
+    c.addEventListener('click', function (ev) {
+      if (matchMedia('(min-width: 900px)').matches || ev.target.closest('button, a, input, label, .br-m')) return;
+      $('.br-x', c).click();
+    });
+  });
+
+  /* random order where asked (communities); nothing moves by itself */
   $$('[data-shuffle]').forEach(function (ul) {
     var li = [].slice.call(ul.children);
     for (var i = li.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = li[i]; li[i] = li[k]; li[k] = x; }
     li.forEach(function (n) { ul.appendChild(n); });
   });
-  $$('.rail-w').forEach(function (w) {
-    var ul = $('.rail', w);
-    $$('.rail-b', w).forEach(function (bt) {
-      bt.addEventListener('click', function () {
-        var c = ul.children[0]; var step = c ? c.getBoundingClientRect().width + 12 : ul.clientWidth * 0.8;
-        ul.scrollBy({left: step * (+bt.dataset.dir), behavior: 'smooth'});
-      });
-    });
-    function edge() { var b = $$('.rail-b', w); b[0].disabled = ul.scrollLeft < 4; b[1].disabled = ul.scrollLeft + ul.clientWidth > ul.scrollWidth - 4; }
-    ul.addEventListener('scroll', edge, {passive: true}); window.addEventListener('resize', edge); edge();
-  });
-
   /* expand in place: installation checklist (phone/tablet), extra FAQ */
   $$('.disc').forEach(function (bt) {
     bt.addEventListener('click', function () { var o = bt.getAttribute('aria-expanded') !== 'true'; bt.setAttribute('aria-expanded', String(o)); bt.parentNode.classList.toggle('open', o); });

@@ -1,5 +1,5 @@
 :root{--navy:#09283E;--green:#087C33;--green-d:#066528;--mist:#F4F7F5;--white:#fff;--ink:#0E1A24;--ink-2:#3E4C57;--line:#D5DDD8;--line-2:#E6ECE8;--warn:#8A4B00;--err:#B42318;--ok-bg:#E8F3EC;
---s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--gut:20px;--gap:32px;--r:14px;--r-s:10px;--bb:64px;
+--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--gut:20px;--gap:28px;--r:14px;--r-s:10px;--bb:64px;
 --fs-h1:clamp(36px,9.6vw,44px);--fs-h2:clamp(26px,6.6vw,30px);--fs-b:17px;--btn:52px;--t:180ms}
 @media(min-width:900px){:root{--gut:32px;--gap:60px;--fs-h1:clamp(52px,4.6vw,64px);--fs-h2:clamp(36px,3vw,42px);--fs-b:18px;--bb:0px}}
 *,*::before,*::after{box-sizing:border-box}
@@ -173,8 +173,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 @media(min-width:900px){.how{grid-template-columns:1fr 1.1fr;grid-template-areas:"h dg" "ctl dg" "cap dg";column-gap:56px;align-items:start}.how-h{grid-area:h}.dg-ctl{grid-area:ctl}.how-cap{grid-area:cap}.dg-box{grid-area:dg;margin-top:0;align-self:center}}
 .dg-box{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:var(--r);padding:12px}
 /* 04 equipment */
-.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1.5px solid var(--line)}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{display:flex;gap:4px;margin-top:20px;border-bottom:1.5px solid var(--line)}
 .tabs.nw button{flex:none;white-space:nowrap;padding:6px 10px}
 @media(max-width:380px){.tabs.nw button{padding:6px 8px;font-size:14px}}
 .tabs button{flex:1 1 auto;min-height:46px;padding:6px 8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1.5px;background:none;color:var(--ink-2);font-weight:700;font-size:15px;line-height:1.2;font-family:inherit;cursor:pointer}
@@ -281,18 +280,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 .cfacts dt{font-size:13px;color:var(--ink-2)}.cfacts dd{margin:2px 0 0;font-weight:700;color:var(--navy)}
 .inst-n{margin-top:16px;color:var(--ink-2);font-size:15.5px;line-height:1.55}
 
-/* ---- swipe rails: phone/tablet only (owner mobile directive). Desktop keeps the grid. No autoplay. */
-.rail{list-style:none;margin:20px calc(-1*var(--gut)) 0;padding:4px var(--gut) 14px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,340px);gap:12px;
- overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:thin;align-items:start}
-.rail{position:relative}.rail>li{scroll-snap-align:start;min-width:0;position:relative}
-.rail:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.rail-w{position:relative}
-.rail-n{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
-.rail-b{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
-.rail-b[data-dir="-1"] .ic{transform:rotate(180deg)}.rail-b:disabled{opacity:.35;cursor:default}
-@media(min-width:600px){.rail{grid-auto-columns:min(46%,340px)}}
-@media(min-width:900px){.rail{margin:20px 0 0;padding:0;grid-auto-flow:row;overflow:visible;scroll-snap-type:none;gap:16px}.rail-n{display:none}
- .br-g{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row dense}.cc-g{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 /* brand cards (light) */
 .br{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;height:100%}
 .br-p{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--mist);border-radius:calc(var(--r) - 4px)}
@@ -306,18 +293,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 .br-m .eq h4{font-size:16px;margin:0}
 .br-m .cmp{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700}
 @media(min-width:900px){.br.open{grid-column:1/-1}.br.open .br-m .eqs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px}.br.open .br-m .eq{border:1px solid var(--line);border-radius:var(--r);padding:14px}}
-/* city cards */
-.cc{display:flex;flex-direction:column;gap:2px;position:relative;min-height:76px;padding:14px 40px 14px 16px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:var(--navy);text-decoration:none;height:100%}
-.cc-n{font-weight:800;font-size:17px}.cc-u{font-size:14px;color:var(--ink-2)}
-.cc .ic{position:absolute;right:14px;top:50%;margin-top:-11px;color:var(--green)}
-.cc:hover,.cc:focus-visible{border-color:var(--green)}
-
-/* pass 2: desktop grid columns per rail (one place), phone/tablet cards keep the same look */
-.cc-3{grid-template-rows:repeat(3,1fr);align-items:stretch;grid-auto-columns:min(62%,240px)}
-@media(min-width:600px){.cc-3{grid-auto-columns:min(31%,240px)}}
-@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.ow{grid-template-columns:repeat(4,minmax(0,1fr))}
- .pgs{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-3{grid-template-rows:none}}
-@media(min-width:900px) and (max-width:1199px){.br-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .disc{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin-top:16px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;font-size:16px;cursor:pointer}
 .disc[aria-expanded=true] .ic{transform:rotate(180deg)}
 @media(max-width:899px){.inst-t:not(.open) .inst-b{display:none}.inst-b{margin-top:12px}}
@@ -325,8 +300,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 .faq:not(.all) .qa-x{display:none}
 .qa-more{margin-top:12px}
 
-/* pass 3: touch screens swipe; arrows only where a pointer needs them */
-@media(hover:none) and (pointer:coarse){.rail-n{display:none}.rail{padding-bottom:6px}}
 /* contact section: light, headline -> action -> contact card */
 .close{background:var(--mist);padding:var(--gap) 0;text-align:left}
 .close h2{color:var(--navy)}
@@ -345,3 +318,34 @@ input[aria-invalid=true]{border-color:var(--err)}
 /* prepared credential slots: render only when a real document value exists (credentials.py) */
 .cr-reg{display:flex;gap:8px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--ink-2)}.cr-reg .ic{color:var(--green);width:18px;height:18px;flex:none;margin-top:2px}
 .ft-cred{font-size:13px}
+
+/* ---- vertical patterns (owner, Dec 18): no side-scrolling anywhere; phone/tablet stack compactly, desktop keeps grids ---- */
+.br-g,.pgs,.steps,.sea-g{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+@media(min-width:900px){.br-g,.pgs,.steps,.sea-g{gap:16px}
+ .br-g{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row dense}.sea-g{grid-template-columns:repeat(4,1fr)}
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}.pgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px) and (max-width:1199px){.br-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* brands, phone/tablet: one compact row per brand (name, type, key figures) that expands in place */
+@media(max-width:899px){
+ .br{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 12px 14px 16px;height:auto;cursor:pointer}
+ .br:has(.br-p){grid-template-columns:64px 1fr auto}.br-p{grid-row:span 2;width:64px;align-self:center}
+ .br-h{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 8px}.br-h h3{font-size:18px}
+ .br-k{display:flex;flex-wrap:wrap;gap:0 10px;font-size:14px}.br-k>div{display:block;padding:0;border:0}.br-k>div:first-child,.br:not(.open) .br-k>div:last-child{display:none}
+ .br-k dt{font-size:14px;display:inline}.br-k dd{display:inline;margin-left:4px}
+ .br-x{grid-column:-2;grid-row:1/span 2;align-self:center;margin:0;width:44px;min-height:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+ .br-x span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .br-m{grid-column:1/-1}
+}
+/* seasons, phone/tablet: tabs, current season first selected; desktop: all four */
+.sea-t{margin-top:16px}.sea-t+.sea-g{margin-top:14px}
+@media(max-width:899px){.sea-g.tabbed .sea-c:not(.sel){display:none}.sea-c .now-t{display:none!important}}
+@media(min-width:900px){.sea-t{display:none}}
+/* steps: a light numbered list on phone/tablet, cards on desktop */
+@media(max-width:899px){.steps{gap:0}.steps li{flex-direction:row;gap:14px;background:none;border:0;border-radius:0;padding:8px 0;border-top:1px solid var(--line-2)}
+ .steps li:first-child{border-top:0;padding-top:2px}.steps .n{width:28px;height:28px;font-size:14px}.steps h3{font-size:16.5px}.steps p{font-size:14.5px;margin-top:2px}}
+/* communities: static chips (Master Plan Rev 2), random order */
+.chips{gap:8px}
+@media(max-width:599px){.chip{min-height:42px;padding:0 14px;font-size:14.5px}}
+/* programs, phone/tablet: labels above values so each fact uses the full width */
+@media(max-width:899px){.pg{padding:16px}.pg .amt{font-size:19px}.pg dl>div{display:block;padding:6px 0;font-size:14px;line-height:1.45}.pg dt{display:inline;font-weight:700;color:var(--navy)}.pg dt::after{content:": "}.pg dd{display:inline}}
+

@@ -125,6 +125,18 @@ with sync_playwright() as p:
     cur = pg.evaluate("__uwSeason(new Date())")
     ok("current season card marked", pg.evaluate("[...document.querySelectorAll('.sea-c.now')].map(c=>c.dataset.sea)") == [cur], cur)
     ok("no season photos served", pg.evaluate("document.querySelectorAll('.sea-img, img[src*=section-]').length") == 0)
+    # owner, Dec 18: no side-scrolling; phone/tablet use vertical patterns
+    ok("no horizontally scrollable element on phone", pg.evaluate("""[...document.querySelectorAll('body *')].filter(e => { const o = getComputedStyle(e).overflowX;
+        return (o === 'auto' || o === 'scroll') && e.scrollWidth > e.clientWidth + 1; }).length""") == 0)
+    ok("seasons: tabs on phone, current season selected, one card shown",
+       pg.get_attribute("#st-" + cur, "aria-selected") == "true" and pg.locator(".sea-c:visible").count() == 1 and pg.is_visible("#sea-" + cur))
+    other = [k for k in ("winter", "spring", "summer", "fall") if k != cur][0]
+    pg.click("#st-" + other); ok("season tab switches the card", pg.is_visible("#sea-" + other) and pg.is_hidden("#sea-" + cur))
+    pg.focus("#st-" + other); pg.keyboard.press("End"); ok("season tabs: End key selects the last tab", pg.get_attribute("#st-fall", "aria-selected") == "true")
+    pg.click("#st-" + cur)
+    pg.click("#br-1 .br-h h3"); ok("brand row: tapping the row expands it", pg.is_visible("#brm-1") and pg.get_attribute("#br-1 .br-x", "aria-expanded") == "true")
+    pg.click("#br-1 .br-h h3"); ok("brand row: tapping again collapses it", pg.is_hidden("#brm-1"))
+    ok("brand rows show type and stored energy collapsed", all(pg.is_visible("#br-%d .tag" % i) and pg.is_visible("#br-%d .br-k > div:nth-child(2)" % i) for i in range(5)))
 
     # diagram: four states, utility isolated in outage, no export
     pg.click("[data-dg=grid][data-v=off]"); pg.click("[data-dg=solar][data-v=on]"); pg.wait_for_timeout(400)
@@ -151,7 +163,11 @@ with sync_playwright() as p:
     pg.click("#qb-0"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-0", "aria-expanded") == "true" and pg.is_visible("#qa-0"))
     ok("faq shows six first", pg.locator(".qa:visible").count() == 6)
     pg.click(".qa-more"); ok("faq reveals the rest", pg.locator(".qa:visible").count() == len(pg.locator(".qa").all()))
-    ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
+    ok("cities in random order with all 15", pg.locator("#city-list .chip").count() == 15)
+    dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
+    ok("desktop: all four seasons, no tab row", dp.evaluate("[...document.querySelectorAll('.sea-c')].filter(e => getComputedStyle(e).display !== 'none').length") == 4 and dp.is_hidden(".sea-t"))
+    ok("desktop: five brand cards in one row", len(set(dp.evaluate("[...document.querySelectorAll('.br')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1)
+    dp.close()
     ok("contact card: one phone number, one e-mail, QR, vCard link", pg.evaluate("document.body.innerText.split('(781) 375-1507').length - 1") == 1
        and pg.evaluate("document.body.innerText.split('info@utiliwatt.com').length - 1") == 1 and pg.locator("#contact svg.qr").count() == 1
        and pg.get_attribute(".vc-add", "href") == "assets/utiliwatt.vcf")
