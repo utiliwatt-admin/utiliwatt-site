@@ -868,3 +868,9 @@ input[aria-invalid=true]{border-color:var(--err)}
  #trust .cm ul{grid-column:1/-1;margin-top:4px}
  #trust .cm li{font-size:14.5px}
 }
+/* S12 FAQ: the reading pane always runs the full height of the block (topics column included), whatever the number of questions in a topic */
+@media(min-width:900px){
+ .faq-g{align-items:stretch}
+ .faq{grid-template-rows:repeat(6,min-content) 1fr}
+ .qa-a{grid-row:1/-1}
+}

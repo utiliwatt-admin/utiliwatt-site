@@ -374,36 +374,36 @@ Content (18 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Weston Eversource
-- `a` Weston Eversource
 - `li` Foxborough National Grid
 - `a` Foxborough National Grid
 - `li` Needham Eversource
 - `a` Needham Eversource
-- `li` Medford National Grid
-- `a` Medford National Grid
-- `li` Winchester Eversource
-- `a` Winchester Eversource
 - `li` Cohasset National Grid
 - `a` Cohasset National Grid
 - `li` Malden National Grid
 - `a` Malden National Grid
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
-- `li` Lexington Eversource
-- `a` Lexington Eversource
-- `li` Lynn National Grid
-- `a` Lynn National Grid
-- `li` Nantucket National Grid
-- `a` Nantucket National Grid
+- `li` Worcester National Grid
+- `a` Worcester National Grid
 - `li` Newton Eversource
 - `a` Newton Eversource
-- `li` Plainville National Grid
-- `a` Plainville National Grid
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
+- `li` Lynn National Grid
+- `a` Lynn National Grid
+- `li` Winchester Eversource
+- `a` Winchester Eversource
+- `li` Medford National Grid
+- `a` Medford National Grid
+- `li` Nantucket National Grid
+- `a` Nantucket National Grid
 - `li` Dover Eversource
 - `a` Dover Eversource
+- `li` Lexington Eversource
+- `a` Lexington Eversource
+- `li` Weston Eversource
+- `a` Weston Eversource
+- `li` Plainville National Grid
+- `a` Plainville National Grid
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
