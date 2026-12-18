@@ -220,11 +220,11 @@ def b02():
                 for k, ic, lab in C.LOADS)
     return f"""<section class="blk" id="protect" aria-labelledby="h-protect">
 <div class="wrap">
- <h2 id="h-protect">Protect what matters most.</h2>
- <p class="sub">Tap what should stay on in an outage. Your choices carry into your plan.</p>
+ <div class="pr-h"><div class="sh"><h2 id="h-protect">Protect what matters most.</h2>
+ <p class="sub">Tap what should stay on in an outage. Your choices carry into your plan.</p></div>
+ <div class="pr-a"><p class="tg-count" id="tg-count" aria-live="polite">Nothing selected yet.</p>
+ <a class="btn primary to-wz" href="#check" data-cta>Plan my backup</a></div></div>
  <ul class="tgs" aria-label="What should stay on">{t}</ul>
- <p class="tg-count" id="tg-count" aria-live="polite">Nothing selected yet.</p>
- <a class="btn primary to-wz" href="#check" data-cta>Plan my backup</a>
 </div></section>"""
 
 
