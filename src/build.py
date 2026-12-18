@@ -741,6 +741,10 @@ def guard(htm, label):
     assert "RealWinter" not in htm and "Winter_" not in htm, "failed winter scene must not be served: " + label
     assert htm.count('class="br"') in (0, 5) and 'target="_blank"' not in htm.split('id="systems"')[-1].split("</section>")[0], "brand cards: five, no click-out: " + label
     assert htm.count("<form") == 1, "one form per landing document: " + label
+    hero = re.search(r'(?s)<section class="hero" id="top-hero".*?</section>', htm)
+    assert htm.count('autocomplete="street-address"') == 1 and hero and 'autocomplete="street-address"' in hero.group(0) and "<form" in hero.group(0), \
+        "Drayton, Dec 18: the hero form is the ONLY address check; elsewhere only slim buttons back to it: " + label
+    assert not re.search(r"(?i)find out what your home qualifies", htm), "the repeated check block must not return: " + label
     assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
     lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)

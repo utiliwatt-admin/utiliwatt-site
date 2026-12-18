@@ -202,6 +202,10 @@ with sync_playwright() as p:
     ok("comparison shows three", pg.locator("#cmpt .r").first.locator("span").count() == 3)
     pg.click("#br-0 .br-x"); ok("the same button collapses the models", pg.is_hidden("#brm-0") and pg.get_attribute("#br-0 .br-x", "aria-expanded") == "false")
     # faq + more
+    ok("one address check on the page, in the hero; every other check CTA is a slim link back to it (Drayton, Dec 18)",
+       pg.locator("form").count() == 1 and pg.locator("#top-hero form #addr").count() == 1 and pg.locator("input[autocomplete=street-address]").count() == 1
+       and pg.evaluate("[...document.querySelectorAll('a[href$=\"#check\"]')].every(a => a.offsetHeight < 80 && !a.querySelector('input,form'))")
+       and pg.evaluate("![...document.querySelectorAll('h1,h2,h3')].some(h => /qualifies for/i.test(h.textContent))"))
     ok("faq has 7 questions, none repeating another section; no topic chips (Drayton, Dec 18)", pg.locator(".qa").count() == 7 and pg.locator(".fls, .fl").count() == 0)
     pg.click("#qb-1"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-1", "aria-expanded") == "true" and pg.is_visible("#qa-1"))
     pg.click("#qb-2"); ok("faq: one open at a time", pg.is_hidden("#qa-1") and pg.is_visible("#qa-2"))
