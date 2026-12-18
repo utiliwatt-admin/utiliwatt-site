@@ -390,7 +390,8 @@ def b06(made):
 def b07():
     """V2.1 ownership: three positive starting points. Desktop three compact cards; phone three selectors, one description."""
     tabs = "".join(f'<button type="button" role="tab" id="lt-{i}" aria-controls="lv-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{e(t)}</button>' for i, (t, d) in enumerate(C.LEVELS))
-    cards = "".join(f'<div class="lv{" on" if i == 0 else ""}" id="lv-{i}" role="tabpanel" aria-labelledby="lt-{i}"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(C.LEVELS))
+    meter = lambda i: '<span class="lv-m" aria-hidden="true">' + "".join('<i class="f"></i>' if k <= i else "<i></i>" for k in range(len(C.LEVELS))) + "</span>"
+    cards = "".join(f'<div class="lv{" on" if i == 0 else ""}" id="lv-{i}" role="tabpanel" aria-labelledby="lt-{i}">{meter(i)}<h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(C.LEVELS))
     pts = "".join("<li>%s%s</li>" % (icon("check"), e(p)) for p in C.OWNERSHIP)
     return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
 <div class="wrap">

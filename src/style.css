@@ -720,3 +720,25 @@ input[aria-invalid=true]{border-color:var(--err)}
  #installation .rail-n{display:none!important}
  #installation .inst-t{margin-top:4px}
  #installation .ichk{grid-template-columns:1fr 1fr;column-gap:20px}}
+
+/* ---- S07 Ownership, AAA pass (Dec 18) ---- */
+#ownership .lv{padding:20px 22px 22px;border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(9,40,62,.04)}
+#ownership .lv h3{font-size:18px;letter-spacing:-.01em;margin-top:12px}
+#ownership .lv p{margin-top:6px;font-size:15px;line-height:1.55}
+/* a quiet level meter: one, two, three bars */
+#ownership .lv-m{display:flex;gap:4px}
+#ownership .lv-m i{width:22px;height:4px;border-radius:4px;background:var(--line)}
+#ownership .lv-m i.f{background:var(--green)}
+#ownership .own-l{margin-top:22px;gap:10px 40px}
+#ownership .own-l li{font-size:15.5px;line-height:1.5;color:var(--ink)}
+/* phone: the chosen level is the one outlined */
+@media(max-width:599px){#ownership .lv.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}}
+/* tablet and up: the three levels side by side, none pre-selected */
+@media(min-width:600px){
+ #ownership .lv-t{display:none}
+ #ownership .lvs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ #ownership .lv,#ownership .lv.on{grid-area:auto;visibility:visible;border-color:var(--line)}
+ #ownership .own-l{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){#ownership .lvs{gap:20px}}
+@media(min-width:600px) and (max-width:899px){#ownership .lv{padding:18px}#ownership .lv p{font-size:14.5px}}
+#ownership .lvs{margin-top:22px}#ownership .lv-t+.lvs{margin-top:14px}
