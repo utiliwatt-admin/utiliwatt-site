@@ -1,0 +1,26 @@
+/* V6.2 Panorama + the live treatment: soft white fade on the left, the full text block over it (preview) */
+.hero{background:#fff;color:var(--navy);--ih:144.95vw}
+
+@media(min-width:600px) and (max-width:899px){.hero{--ih:55.32vw}.hero-copy{min-height:calc(var(--ih)*.62 - 44px)}}
+.hero h1{color:var(--navy)}.hero .h1-g{color:var(--green)}
+.lead{color:var(--ink-2);text-shadow:none}
+.hero-img::after{display:none}
+.hero::after{background:linear-gradient(170deg,#fff 0,rgba(255,255,255,.94) calc(var(--ih)*.22),rgba(255,255,255,.6) calc(var(--ih)*.32),rgba(255,255,255,0) calc(var(--ih)*.42))}
+.hero>.wrap:last-of-type{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+.benefits{color:var(--ink-2)}.benefits li{color:var(--ink-2)}.benefits strong{color:var(--navy)}.benefits .ic{color:var(--green)}
+.wz{box-shadow:0 10px 32px rgba(9,40,62,.16);border:1px solid var(--line)}
+@media(min-width:900px){
+ .hero::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.95) 26%,rgba(255,255,255,.7) 38%,rgba(255,255,255,.25) 50%,rgba(255,255,255,0) 60%)}
+ .hero-img img{object-position:100% 50%}}
+
+.hero-meta a:last-child{white-space:nowrap}
+/* phone + tablet: the text block sits on white, the scene follows with a soft white fade at its top, the form starts below the battery */
+@media(max-width:899px){
+ .hero{display:flex;flex-direction:column}
+ .hero::after{display:none}
+ .hero-in{display:contents}
+ .hero-copy{order:1;min-height:0;padding:20px var(--gut) 0;position:relative;z-index:2}
+ .hero-img{order:2;position:relative;z-index:0;margin-top:-28px}
+ .hero-img::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,#fff 0,rgba(255,255,255,.85) 22%,rgba(255,255,255,0) 100%);z-index:1}
+ .wz{order:3;position:relative;z-index:2;margin:calc(var(--ih)*-.36) var(--gut) 0}
+ .hero>.wrap:last-of-type{order:4}}

@@ -49,6 +49,8 @@ a{color:var(--green-d)}
  .dnav{display:block;margin-left:auto}.dnav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
  .dnav a{color:var(--navy);font-weight:600;text-decoration:none;font-size:15px}.dnav a:hover{color:var(--green-d)}
  .dact{display:flex;gap:8px}.menu-b,.menu{display:none!important}}
+/* 900-1199: the V2.1 anchors stay on one line; the phone button shows its icon (the number stays its accessible name) */
+@media(min-width:900px) and (max-width:1199px){.dnav ul{gap:16px}.dnav a{font-size:14.5px;white-space:nowrap}.dact .btn{white-space:nowrap}.dact a[href^=tel]{font-size:0;padding:0 12px}.dact a[href^=tel] .ic{margin:0}}
 /* bottom bar (phone) */
 .bbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line-2);box-shadow:0 -2px 12px rgba(9,40,62,.06)}
 .bbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 14px;border-radius:12px;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none;color:var(--navy);border:1.5px solid var(--line)}
