@@ -63,7 +63,7 @@ LAYOUT = """(el) => {
   const gapL = Math.round(L - w.left), gapR = Math.round(w.right - R);
   const notes = [];
   if (kids.length && gapR - gapL > Math.max(24, 0.12 * w.width)) {
-    if (el.matches('.hero') && vw >= 900) notes.push('form column on the left by design: the right ' + gapR + 'px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)');
+    if (el.matches('.hero') && vw >= 900) notes.push('form column on the left by design: the right ' + gapR + 'px show the scene (house, family, battery); hero V6.2 Panorama full image, text and form on the left (Drayton, Dec 18)');
     else issues.push('content bunched left: ' + gapR + 'px unused on the right of the column');
   }
   if (kids.length && gapL - gapR > Math.max(24, 0.12 * w.width)) issues.push('content bunched right: ' + gapL + 'px unused on the left of the column');

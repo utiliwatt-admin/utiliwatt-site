@@ -336,11 +336,11 @@ def b04():
 </div></section>"""
 
 
-def rail(key, label, items, cls, shuffle=False, tag="ul"):
+def rail(key, label, items, cls, shuffle=False, tag="ul", fit=False):
     """Phone/tablet: a user-controlled carousel (native swipe with snap, edges that softly dissolve, a slim
     position bar; arrows only for a mouse). Nothing moves by itself. Desktop (>=900px): the same list is a grid."""
     return (f'<div class="rail-w" data-rail="{key}"><{tag} class="rail {cls}" id="rail-{key}" aria-label="{e(label)}"'
-            f'{" data-shuffle" if shuffle else ""}>{items}</{tag}>'
+            f'{" data-shuffle" if shuffle else ""}{" data-fit" if fit else ""}>{items}</{tag}>'
             f'<div class="rail-n"><span class="rail-p" aria-hidden="true"><i></i></span><span class="rail-c" aria-live="polite"></span>'
             f'<button type="button" class="rail-b" data-dir="-1" aria-label="Previous" aria-controls="rail-{key}">{icon("chev")}</button>'
             f'<button type="button" class="rail-b" data-dir="1" aria-label="Next" aria-controls="rail-{key}">{icon("chev")}</button></div></div>')
@@ -408,7 +408,7 @@ def b08():
     return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
 <div class="wrap">
  <div class="sh"><h2 id="h-steps">From your address to a working battery.</h2></div>
- {rail("steps", "Six stages", s, "steps", tag="ol")}
+ {rail("steps", "Six stages", s, "steps", tag="ol", fit=True)}
  <p class="fine">Each stage depends on your home, the permit office and your utility; none comes with a set date.</p>
 </div></section>"""
 
@@ -453,7 +453,7 @@ def b10():
     return f"""<section class="blk alt" id="trust" aria-labelledby="h-trust">
 <div class="wrap">
  <div class="sh"><h2 id="h-trust">Done properly, and on paper.</h2></div>
- {rail("commit", "Our commitments", "".join(cards), "cms")}{cred_line("trust", "cr-reg")}
+ {rail("commit", "Our commitments", "".join(cards), "cms", fit=True)}{cred_line("trust", "cr-reg")}
 </div></section>"""
 
 

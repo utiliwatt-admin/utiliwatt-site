@@ -761,3 +761,20 @@ input[aria-invalid=true]{border-color:var(--err)}
 #steps .steps>li>.n{order:0}#steps .steps>li>.who{order:1;margin:0 0 4px}#steps .steps>li>h3{order:2;min-height:0!important}#steps .steps>li>p:not(.who){order:3}
 #steps .fine{margin-top:20px}@media(min-width:900px){#steps .fine{margin-top:28px}}
 @media(max-width:599px){#rail-steps{align-items:start}}
+
+/* ---- S09 Commitments, AAA pass (Dec 18) ---- */
+#trust .cm h3{font-size:18px;letter-spacing:-.01em}
+#trust .cm li{font-size:15px;line-height:1.5}
+/* desktop: four open columns; full-height hairline dividers drawn on the row, so every divider has the same length */
+@media(min-width:900px){
+ #trust .cms{align-items:start;background:linear-gradient(var(--line),var(--line)) 25% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 75% 0/1px 100% no-repeat}
+ #trust .cm{border-left:0;padding:2px 28px}
+ #trust .cm:first-child{padding-left:0}#trust .cm:last-child{padding-right:0}}
+/* tablet: two by two, each row pairs commitments of similar length */
+@media(min-width:600px) and (max-width:899px){
+ #rail-commit{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;overflow:visible;margin:20px 0 0;padding:0;gap:16px;align-items:stretch;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
+ #trust .rail-n{display:none!important}}
+/* phone: one commitment per view, frames aligned to one height */
+@media(max-width:599px){#trust .cm{padding:20px 20px 22px}}
+@media(max-width:599px){.rail[data-fit]{align-items:start;transition:height .28s cubic-bezier(.2,.7,.2,1),--fl .45s cubic-bezier(.2,.7,.2,1),--fr .45s cubic-bezier(.2,.7,.2,1)}}
+@media(max-width:599px) and (prefers-reduced-motion:reduce){.rail[data-fit]{transition:none}}

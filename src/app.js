@@ -646,6 +646,12 @@
     if (bar && on) { var f = ul.clientWidth / ul.scrollWidth; bar.style.width = (f * 100) + '%'; bar.style.transform = 'translateX(' + ((x / max) * (1 / f - 1) * 100) + '%)'; }
     var cnt = $('.rail-c', w), kids = ul.children, n = kids.length;
     if (cnt && on && n) { var st = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : 1, i = Math.min(n, Math.round(x / st) + 1); if (cnt.__i !== i) { cnt.__i = i; cnt.textContent = i + ' of ' + n; } }
+    /* phone carousels of uneven cards fit their height to the card in view: no empty band, nothing stretched */
+    if (ul.hasAttribute('data-fit')) {
+      if (on && innerWidth < 600 && n) { var sp = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : 1, k = Math.min(n - 1, Math.max(0, Math.round(x / sp))), cs = getComputedStyle(ul);
+        var hh = kids[k].offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); if (ul.__h !== hh) { ul.__h = hh; ul.style.height = hh + 'px'; } }
+      else if (ul.__h) { ul.__h = 0; ul.style.height = ''; }
+    }
     /* brands on phone (one card per screen): moving to another brand closes the open one, so nothing is left expanded off screen */
     if (ul.id === 'rail-brands') { clearTimeout(ul.__t); ul.__t = setTimeout(function () {
       var o = $('#rail-brands .br.sel'); if (!o) return; var r = o.getBoundingClientRect();
