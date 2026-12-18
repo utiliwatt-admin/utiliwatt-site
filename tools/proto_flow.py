@@ -1,3 +1,4 @@
+import re
 """Functional browser test of the staging prototype (synthetic fixtures). usage: python3 proto_flow.py <outdir> <shotdir>
 Prints PASS/FAIL per check and exits 1 on any failure."""
 import http.server, threading, functools, sys, pathlib, json
@@ -125,26 +126,44 @@ with sync_playwright() as p:
     got = {k: pg.evaluate("(d)=>__uwSeason(new Date(d))", k) for k in cases}
     ok("season boundaries in America/New_York", got == cases, got)
     cur = pg.evaluate("__uwSeason(new Date())")
-    ok("current season card marked", pg.evaluate("[...document.querySelectorAll('.sea-c.now')].map(c=>c.dataset.sea)") == [cur], cur)
+    ok("current season marked and shown in the one frame", pg.evaluate("[...document.querySelectorAll('.sea-p.now')].map(c=>c.dataset.sea)") == [cur]
+       and pg.evaluate("[...document.querySelectorAll('.sea-p.on')].map(c=>c.dataset.sea)") == [cur] and pg.get_attribute("#st-" + cur, "aria-selected") == "true", cur)
+    # V2.1 seasons: one frame, four tabs, crossfade on user change, no height shift
+    h0 = pg.evaluate("document.getElementById('seasons').offsetHeight"); hs = []
+    for k in ("winter", "spring", "summer", "fall"):
+        pg.click("#st-" + k); pg.wait_for_timeout(260); hs.append(pg.evaluate("document.getElementById('seasons').offsetHeight"))
+        ok("season tab %s shows only its panel" % k, pg.evaluate("[...document.querySelectorAll('.sea-p')].filter(p => getComputedStyle(p).visibility === 'visible').map(p => p.dataset.sea)") == [k])
+    ok("season frame keeps one height", set(hs) == {h0}, (h0, hs))
+    ok("season crossfade 150-220 ms", 150 <= pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.sea-p')).transitionDuration) * 1000") <= 220)
+    pg.click("#st-" + cur)
     ok("no season photos served", pg.evaluate("document.querySelectorAll('.sea-img, img[src*=section-]').length") == 0)
     # owner, Dec 18 11:37: phone/tablet carousels; edges dissolve where more cards wait; user-controlled only
     rails = pg.evaluate("""[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]')).map(r => ({id: r.id, sc: r.scrollWidth > r.clientWidth, mask: getComputedStyle(r).maskImage || getComputedStyle(r).webkitMaskImage}))""")
-    ok("phone: brands, seasons, steps, programs and cities are carousels", {r["id"] for r in rails if r["sc"]} >= {"rail-brands", "rail-seasons", "rail-steps", "rail-programs", "rail-cities"}, rails)
+    ok("phone: brands, programs and cities are carousels; seasons and process are not", {r["id"] for r in rails if r["sc"]} >= {"rail-brands", "rail-programs", "rail-cities"}
+       and pg.locator("#rail-seasons, #rail-steps").count() == 0, rails)
+    ok("process is a short vertical list on phone", len(set(pg.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().x))"))) == 1
+       and pg.locator(".steps > li").count() == 6)
     ok("every carousel has the dissolving edge mask", all("gradient" in (r["mask"] or "") for r in rails), rails)
     ok("only carousels scroll sideways on phone", pg.evaluate("""[...document.querySelectorAll('body *')].filter(e => { const o = getComputedStyle(e).overflowX;
         return (o === 'auto' || o === 'scroll') && e.scrollWidth > e.clientWidth + 1 && !e.classList.contains('rail') && !e.closest('.tabs'); }).length""") == 0)
     fl = lambda rid: pg.evaluate("(id) => [getComputedStyle(document.getElementById(id)).getPropertyValue('--fl').trim(), getComputedStyle(document.getElementById(id)).getPropertyValue('--fr').trim()]", rid)
-    ok("at the start: no fade on the left, fade on the right", fl("rail-steps") == ["0px", "56px"], fl("rail-steps"))
-    x0 = pg.evaluate("document.getElementById('rail-steps').scrollLeft"); pg.wait_for_timeout(2500)
-    ok("nothing moves by itself", pg.evaluate("document.getElementById('rail-steps').scrollLeft") == x0)
-    bar0 = pg.evaluate("getComputedStyle(document.querySelector('[data-rail=steps] .rail-p i')).transform")
-    pg.evaluate("document.getElementById('rail-steps').scrollLeft = 300"); pg.wait_for_timeout(700)
-    ok("mid-carousel: both edges dissolve", fl("rail-steps") == ["56px", "56px"], fl("rail-steps"))
-    ok("position bar follows the swipe", pg.evaluate("getComputedStyle(document.querySelector('[data-rail=steps] .rail-p i')).transform") != bar0)
-    pg.evaluate("const r = document.getElementById('rail-steps'); r.scrollLeft = r.scrollWidth"); pg.wait_for_timeout(700)
-    ok("at the end: no fade on the right", fl("rail-steps")[1] == "0px", fl("rail-steps"))
-    ok("seasons carousel opens on the current season", pg.evaluate("(k) => { const r = document.getElementById('rail-seasons'), c = document.getElementById('sea-' + k); return Math.abs(c.getBoundingClientRect().left - r.getBoundingClientRect().left - 20) < 4; }", cur))
+    ok("at the start: no fade on the left, fade on the right", fl("rail-cities") == ["0px", "56px"], fl("rail-cities"))
+    x0 = pg.evaluate("document.getElementById('rail-cities').scrollLeft"); pg.wait_for_timeout(2500)
+    ok("nothing moves by itself", pg.evaluate("document.getElementById('rail-cities').scrollLeft") == x0)
+    bar0 = pg.evaluate("getComputedStyle(document.querySelector('[data-rail=cities] .rail-p i')).transform")
+    pg.evaluate("document.getElementById('rail-cities').scrollLeft = 300"); pg.wait_for_timeout(700)
+    ok("mid-carousel: both edges dissolve", fl("rail-cities") == ["56px", "56px"], fl("rail-cities"))
+    ok("position bar follows the swipe", pg.evaluate("getComputedStyle(document.querySelector('[data-rail=cities] .rail-p i')).transform") != bar0)
+    pg.evaluate("const r = document.getElementById('rail-cities'); r.scrollLeft = r.scrollWidth"); pg.wait_for_timeout(700)
+    ok("at the end: no fade on the right", fl("rail-cities")[1] == "0px", fl("rail-cities"))
+    pg.evaluate("document.getElementById('rail-cities').scrollLeft = 0"); pg.wait_for_timeout(300)
+    order = pg.evaluate("[...document.querySelectorAll('#rail-cities .cc-n')].map(e => e.textContent)")
+    pg.reload(); pg.wait_for_load_state("networkidle")
+    ok("city order stable within the session (reload)", pg.evaluate("[...document.querySelectorAll('#rail-cities .cc-n')].map(e => e.textContent)") == order)
+    ok("session storage holds only public town slugs", all(x.replace("-", "").isalpha() for x in json.loads(pg.evaluate("sessionStorage.getItem('uw.cc')"))))
     ok("cities carousel starts at its first card", pg.evaluate("document.getElementById('rail-cities').scrollLeft") == 0)
+    pg.click(".cc-all"); ok("See all cities shows all 15 without swiping", pg.evaluate("(() => { const r = document.getElementById('rail-cities'); return r.scrollWidth <= r.clientWidth + 1 && [...r.querySelectorAll('.cc')].every(c => { const b = c.getBoundingClientRect(); return b.width > 0 && b.right <= innerWidth; }); })()"))
+    pg.click(".cc-all")
     ok("brand cards show type, key figure and warranty", all(pg.is_visible("#br-%d .tag" % i) and pg.locator("#br-%d .br-k > div" % i).count() == 2 for i in range(5)))
 
     # diagram: four states, utility isolated in outage, no export
@@ -171,20 +190,28 @@ with sync_playwright() as p:
     ok("comparison shows three", pg.locator("#cmpt .r").first.locator("span").count() == 3)
     pg.click("#brm-0 .br-c"); ok("close button collapses the models", pg.is_hidden("#brm-0") and pg.get_attribute("#br-0 .br-x", "aria-expanded") == "false")
     # faq + more
+    ok("faq has 15 topics", pg.locator(".qa").count() == 15)
     pg.click("#qb-0"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-0", "aria-expanded") == "true" and pg.is_visible("#qa-0"))
-    ok("faq shows six first", pg.locator(".qa:visible").count() == 6)
-    pg.click(".qa-more"); ok("faq reveals the rest", pg.locator(".qa:visible").count() == len(pg.locator(".qa").all()))
+    pg.click("#qb-1"); ok("faq: one open at a time", pg.is_hidden("#qa-0") and pg.is_visible("#qa-1"))
+    for f, n in (("system", 6), ("install", 3), ("cost", 3), ("own", 3), ("all", 15)):
+        pg.click(".fl[data-f=%s]" % f); ok("faq filter %s shows %d" % (f, n), pg.locator(".qa:visible").count() == n)
     ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
     dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
     ok("desktop: grids, no carousel", dp.evaluate("[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]') && r.scrollWidth > r.clientWidth).length") == 0)
+    ok("desktop: installation shows both images side by side", len(set(dp.evaluate("[...document.querySelectorAll('.ip')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1 and dp.is_hidden("#installation .seg-t"))
+    ok("desktop: three ownership cards in a row, process 3 x 2", len(set(dp.evaluate("[...document.querySelectorAll('.lv')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
+       and len(set(dp.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 2)
     ok("desktop: five brand cards in one row", len(set(dp.evaluate("[...document.querySelectorAll('.br')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1)
     dp.close()
-    ok("contact card: one phone number, one e-mail, QR, vCard link", pg.evaluate("document.body.innerText.split('(781) 375-1507').length - 1") == 1
-       and pg.evaluate("document.body.innerText.split('info@utiliwatt.com').length - 1") == 1 and pg.locator("#contact svg.qr").count() == 1
+    ok("contact card and footer: one phone number and one e-mail each (V2.1), QR, vCard link", all(pg.evaluate("(s) => document.querySelector(s).innerText.split('(781) 375-1507').length - 1", x) == 1 and pg.evaluate("(s) => document.querySelector(s).innerText.split('info@utiliwatt.com').length - 1", x) == 1 for x in ("#contact", ".ft"))
+       and not re.search(r"\(857\)|857[-. ]\d{3}|\+1857", pg.evaluate("document.documentElement.outerHTML")) and pg.locator("#contact svg.qr").count() == 1
        and pg.get_attribute(".vc-add", "href") == "assets/utiliwatt.vcf")
     vcf = pg.evaluate("fetch('assets/utiliwatt.vcf').then(r => r.text())")
     ok("vCard download matches the QR payload", vcf == json.load(open(OUT.parent.parent / "src/vendor/contact-qr.json"))["payload"])
-    pg.click(".more"); ok("more commitments revealed", pg.locator("#cm-more li").count() == 5 and pg.is_visible("#cm-more"))
+    ok("commitments: four areas, written terms open", pg.locator(".ac").count() == 4 and pg.is_visible("#ac-terms") and pg.locator(".ac-p:visible").count() == 1)
+    pg.click("#acb-talk"); ok("commitments: one open at a time", pg.is_visible("#ac-talk") and pg.is_hidden("#ac-terms"))
+    pg.click("#it-wall"); ok("installation: Garage / Exterior control switches the one image", pg.evaluate("getComputedStyle(document.getElementById('ip-wall')).visibility") == "visible" and pg.evaluate("getComputedStyle(document.getElementById('ip-garage')).visibility") == "hidden")
+    pg.click("#lt-2"); ok("ownership: three selectors, one description", pg.locator(".lv").count() == 3 and pg.evaluate("[...document.querySelectorAll('.lv')].filter(e => getComputedStyle(e).visibility === 'visible').length") == 1)
     # menu + Escape restores focus
     pg.click("#menu-b"); pg.keyboard.press("Escape")
     ok("menu Escape restores focus", pg.evaluate("document.activeElement.id") == "menu-b")

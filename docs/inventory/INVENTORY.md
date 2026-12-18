@@ -7,22 +7,22 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 | Page | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| index.html | 8467 | 8331 | 7102 | 7052 | 6490 |
-| cities/bridgewater.html | 6453 | 6330 | 5196 | 5158 | 5071 |
-| cities/cohasset.html | 6040 | 5942 | 4976 | 4889 | 4861 |
-| cities/dover.html | 6014 | 5866 | 4976 | 4889 | 4787 |
-| cities/foxborough.html | 6092 | 5994 | 4976 | 4949 | 4861 |
-| cities/lexington.html | 6040 | 5948 | 5002 | 4917 | 4889 |
-| cities/lynn.html | 6422 | 6270 | 5222 | 5126 | 5025 |
-| cities/malden.html | 6396 | 6248 | 5222 | 5126 | 5099 |
-| cities/medford.html | 6396 | 6300 | 5222 | 5126 | 5099 |
-| cities/nantucket.html | 6145 | 6074 | 5002 | 4976 | 4889 |
-| cities/needham.html | 6096 | 5979 | 4976 | 4889 | 4861 |
-| cities/newton.html | 6070 | 5979 | 4976 | 4889 | 4861 |
-| cities/plainville.html | 6321 | 6199 | 5143 | 5043 | 5015 |
-| cities/weston.html | 6093 | 5948 | 4976 | 4889 | 4861 |
-| cities/winchester.html | 6096 | 5979 | 4976 | 4949 | 4861 |
-| cities/worcester.html | 6422 | 6300 | 5222 | 5126 | 5099 |
+| index.html | 10543 | 10311 | 8741 | 8386 | 7879 |
+| cities/bridgewater.html | 7537 | 7295 | 6071 | 5764 | 5674 |
+| cities/cohasset.html | 7125 | 6907 | 5852 | 5495 | 5464 |
+| cities/dover.html | 7098 | 6830 | 5852 | 5495 | 5390 |
+| cities/foxborough.html | 7177 | 6959 | 5852 | 5554 | 5464 |
+| cities/lexington.html | 7125 | 6913 | 5878 | 5522 | 5492 |
+| cities/lynn.html | 7507 | 7235 | 6098 | 5732 | 5628 |
+| cities/malden.html | 7481 | 7212 | 6098 | 5732 | 5701 |
+| cities/medford.html | 7481 | 7264 | 6098 | 5732 | 5701 |
+| cities/nantucket.html | 7229 | 7038 | 5878 | 5582 | 5492 |
+| cities/needham.html | 7181 | 6943 | 5852 | 5495 | 5464 |
+| cities/newton.html | 7155 | 6943 | 5852 | 5495 | 5464 |
+| cities/plainville.html | 7406 | 7163 | 6019 | 5649 | 5618 |
+| cities/weston.html | 7177 | 6913 | 5852 | 5495 | 5464 |
+| cities/winchester.html | 7181 | 6943 | 5852 | 5554 | 5464 |
+| cities/worcester.html | 7507 | 7264 | 6098 | 5732 | 5701 |
 
 ## Spacing audit
 
@@ -43,25 +43,22 @@ Justified exceptions (same on every page):
 | Pattern | static | static | static | static | static |
 | Height | 57 | 57 | 57 | 65 | 65 |
 
-Content (18 items):
+Content (15 items):
 
 - `img` [image] UtiliWatt <utiliwatt-logo.svg>
-- `li` How it works
-- `a` How it works
-- `li` Batteries
-- `a` Batteries
+- `li` Home Backup
+- `a` Home Backup
+- `li` How It Works
+- `a` How It Works
 - `li` Incentives
 - `a` Incentives
-- `li` Installation
-- `a` Installation
-- `li` Questions
-- `a` Questions
+- `li` Service Areas
+- `a` Service Areas
+- `li` FAQ
+- `a` FAQ
 - `a` Check My Incentives
-- `a` Call
-- `a` Text
+- `a` (781) 375-1507
 - `button` Menu
-- `li` Communities
-- `a` Communities
 - `button` Start over
 
 ### 2. top-hero — Power goes out. Your life goes on.
@@ -69,7 +66,7 @@ Content (18 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 1058 | 1049 | 811 | 742 | 749 |
+| Height | 1056 | 1048 | 831 | 742 | 749 |
 
 Content (18 items):
 
@@ -80,17 +77,17 @@ Content (18 items):
 - `label` Your home address
 - `input` [field] Street address, town
 - `p` Used only to check programs for your home.
-- `button` Check My Incentives
+- `button` Check My Home
 - `button` Use my location
 - `button` Back
 - `button` Continue
 - `p` Prefer to talk? Call or text us.
 - `a` Call
 - `a` text
-- `li` Automatic backup Switches on by itself when the grid goes down.
-- `li` Yours from day one When you buy, you own it outright from installation.
-- `li` With or without solar Works on its own or alongside compatible solar.
-- `li` Local Massachusetts support Based in East Bridgewater and Dedham.
+- `li` Automatic switch-over Takes over on its own in an outage, when the system is designed for it.
+- `li` Own your home backup system When you buy, you own it outright from installation.
+- `li` With or without solar Compatible systems work on their own or alongside solar.
+- `li` Local team Based in East Bridgewater and Dedham, MA.
 
 ### 3. protect — Protect what matters most.
 
@@ -122,16 +119,16 @@ Content (22 items):
 - `li` EV charging
 - `button` EV charging
 - `p` Nothing selected yet.
-- `a` Use these in my plan
+- `a` Plan my backup
 
 ### 4. how-it-works — How home backup works.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | diagram | diagram | diagram | diagram | diagram |
-| Height | 725 | 719 | 811 | 616 | 532 |
+| Height | 861 | 832 | 901 | 705 | 622 |
 
-Content (9 items):
+Content (12 items):
 
 - `h2` How home backup works.
 - `p` Choose a situation to see where the power comes from.
@@ -142,6 +139,9 @@ Content (9 items):
 - `svg` Home energy flow Arrows show the direction of power. An open switch indicates isolation from the grid. #dg{display:block;width:100%;height:auto} #dg .pv,#dg .isolated,#dg .using,#dg .charging{display:none} #dg[data-grid=
 - `p` Grid on, no solar. The utility powers your home and the battery stays charged and ready.
 - `p` The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery.
+- `li` The grid loses power.
+- `li` The gateway isolates your home from the grid.
+- `li` The loads your system was designed for stay on.
 
 ### 5. systems — Explore battery systems.
 
@@ -212,78 +212,140 @@ Content (55 items):
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| Pattern | carousel | carousel | carousel | grid | grid |
-| Height | 436 | 413 | 341 | 441 | 401 |
+| Pattern | tabs | tabs | tabs | tabs | tabs |
+| Height | 369 | 344 | 294 | 352 | 408 |
 
-Content (9 items):
+Content (13 items):
 
 - `h2` Ready for every Massachusetts season.
+- `button[tab]` Winter
+- `button[tab]` Spring
+- `button[tab]` Summer
+- `button[tab]` Fall
 - `h3` Winter This season
 - `p` Nor'easters and ice can take lines down for days. Backup keeps the heating system's controls and blower, the fridge and the lights on while the roads are cleared.
-- `h3` Spring
+- `h3` SpringThis season
 - `p` Heavy rain raises the water table. A sump pump that keeps running during an outage protects the basement when it matters most.
-- `h3` Summer
+- `h3` SummerThis season
 - `p` Thunderstorms and heat waves strain the grid. Backup keeps the essentials and the Wi-Fi going, and summer is also when battery programs pay for performance.
-- `h3` Fall
+- `h3` FallThis season
 - `p` Wind and falling branches bring early-season outages. A battery is ready before the first storm, with no fuel to store and no generator to start.
 
 ### 7. installation — Installed where it belongs, and done safely.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| Pattern | tabs + expand | tabs + expand | tabs + expand | tabs | tabs |
-| Height | 1004 | 1031 | 877 | 599 | 546 |
+| Pattern | tabs | tabs | tabs | static | static |
+| Height | 1289 | 1342 | 1089 | 883 | 812 |
 
-Content (16 items):
+Content (15 items):
 
 - `h2` Installed where it belongs, and done safely.
-- `button[tab]` Outside wall
 - `button[tab]` Garage
-- `button[tab]` Utility room
-- `img` [image] A battery and gateway on a shingled home’s gray exterior wall, above the lawn. <UtiliWatt_Exterior_Desktop_1672x941.webp>
-- `p` Some systems are rated for outdoor mounting. An exterior wall works when the manufacturer allows it, with room around the unit, away from windows and doors that open, and above areas where water collects.
+- `button[tab]` Exterior
 - `img` [image] A wall-mounted battery and gateway clear of the garage door and vehicle path. <UtiliWatt_Garage_Desktop_1672x941.webp>
+- `h3` Garage
 - `p` An attached garage is often the simplest place: protected from weather and close to the electrical panel. We plan the location around how you use the space, so your car can still move in and out and the doors open freely
-- `img` [image] A battery and gateway installed on a clear section of the utility room wall. <UtiliWatt_Technical_Desktop_1672x941.webp>
-- `p` When the manufacturer allows indoor installation, a clear section of basement or utility room wall near the electrical panel keeps the system out of the weather, with room left for service.
-- `button` What every installation follows
+- `img` [image] A battery and gateway on a shingled home’s gray exterior wall, above the lawn. <UtiliWatt_Exterior_Desktop_1672x941.webp>
+- `h3` Exterior
+- `p` Some systems are rated for outdoor mounting. An exterior wall works when the manufacturer allows it, with room around the unit, away from windows and doors that open, and above areas where water collects.
+- `h3` What every installation follows
 - `li` Access for service and the shutoff
 - `li` Room to park and open car doors
 - `li` Distance from openings, as the manufacturer requires
 - `li` A dry, well-drained spot
 - `p` Every location follows the manufacturer's installation requirements and local code. You never need to open electrical equipment yourself.
 
-### 8. steps — From your address to a working battery.
+### 8. ownership — Your system, your starting point.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| Pattern | carousel | carousel | carousel | grid | grid |
-| Height | 355 | 355 | 330 | 509 | 496 |
+| Pattern | tabs | tabs | tabs | static | static |
+| Height | 653 | 653 | 478 | 464 | 446 |
 
-Content (13 items):
+Content (15 items):
+
+- `h2` Your system, your starting point.
+- `p` Three ways to begin, each subject to design and a load assessment.
+- `button[tab]` Essential
+- `button[tab]` Expanded
+- `button[tab]` Whole-Home
+- `h3` Essential
+- `p` A short list of essentials, such as the refrigerator, lights, internet and heating controls.
+- `h3` Expanded
+- `p` Essentials plus larger loads, such as a well pump, a sump pump or some cooling, where the design allows.
+- `h3` Whole-Home
+- `p` Most of the home, depending on your panel, your largest loads and a load assessment.
+- `li` Every level is a system you own from installation.
+- `li` Your written quote lists the equipment, the scope of work and the total.
+- `li` Manufacturer warranties apply under their documented conditions.
+- `li` If you sell your home, the warranty registration and any program enrollment may need to be checked.
+
+### 9. steps — From your address to a working battery.
+
+| | 360 | 390 | 768 | 1024 | 1440 |
+|---|---|---|---|---|---|
+| Pattern | static | static | static | static | static |
+| Height | 936 | 870 | 663 | 604 | 566 |
+
+Content (14 items):
 
 - `h2` From your address to a working battery.
-- `h3` Check your home
-- `p` Your address shows which utility and programs apply.
-- `h3` Choose what stays on
-- `p` Pick the loads that matter to you.
-- `h3` Review your backup options
-- `p` See three configurations sized for your home.
-- `h3` Confirm your design and written proposal
-- `p` Design, equipment and total, together in one document.
-- `h3` Coordinate permits and licensed installation
-- `p` We schedule each visit with you.
-- `h3` Activate and receive support
-- `p` We turn it on with you.
+- `h3` Home details
+- `p` YOU Your address and what should stay on. No contact details needed to see a starting point.
+- `h3` Preliminary plan
+- `p` UTILIWATT A suggested backup level and the programs that may apply. A starting point, not a price or a load study.
+- `h3` Assessment and written price
+- `p` UTILIWATT We review your home and panel, then give you one written quote with the scope and the total.
+- `h3` Permit, installation and inspection
+- `p` INSTALLING CONTRACTOR The contractor files the permit and installs the system; the local inspector checks the work.
+- `h3` Utility approval and activation
+- `p` YOUR UTILITY Where applicable, the utility reviews the interconnection and approves the system before it is switched on.
+- `h3` Support and enrollment
+- `p` UTILIWATT We set up the app with you and help you enroll in the programs your home qualifies for.
+- `p` Each stage depends on your home, the permit office and your utility; none comes with a set date.
 
-### 9. incentives — Massachusetts battery incentives.
+### 10. trust — Done properly, and on paper.
+
+| | 360 | 390 | 768 | 1024 | 1440 |
+|---|---|---|---|---|---|
+| Pattern | static | static | static | static | static |
+| Height | 552 | 552 | 479 | 437 | 420 |
+
+Content (23 items):
+
+- `h2` Done properly, and on paper.
+- `h3` Communication
+- `button` Communication
+- `li` One named contact who keeps you updated
+- `li` Your project milestones come with dates
+- `li` A local number you can call or text
+- `h3` Program and ownership
+- `button` Program and ownership
+- `li` Clear answers on what incentives your address can and can't get
+- `li` Copies of every filing we make for you
+- `li` Your system is yours from installation
+- `li` Manufacturer warranties explained and organized for you
+- `h3` Written terms
+- `button` Written terms
+- `li` Your scope and total, including any fees, in one written quote
+- `li` Our commitments to you, in writing
+- `li` Time to review, with the quote's validity in writing
+- `h3` Installation and support
+- `button` Installation and support
+- `li` You'll know who your installer is before work starts
+- `li` Assessment, permit and inspection explained step by step
+- `li` App setup with you at activation
+- `li` We check in after activation and follow up on monitoring
+
+### 11. incentives — Massachusetts battery incentives.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | carousel | carousel | grid | grid | grid |
-| Height | 701 | 680 | 473 | 553 | 539 |
+| Height | 769 | 748 | 541 | 621 | 607 |
 
-Content (17 items):
+Content (18 items):
 
 - `h2` Massachusetts battery incentives.
 - `p` These are separate programs, not a combined total.
@@ -302,94 +364,70 @@ Content (17 items):
 - `dd` Electric customers of National Grid, Eversource or Cape Light Compact
 - `dd` Paid on the battery's average contribution during summer events
 - `p` Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither.
+- `a` Check My Incentives
 
-### 10. trust — Done properly, and on paper.
-
-| | 360 | 390 | 768 | 1024 | 1440 |
-|---|---|---|---|---|---|
-| Pattern | show more | show more | show more | show more | show more |
-| Height | 893 | 846 | 666 | 602 | 562 |
-
-Content (21 items):
-
-- `h2` Done properly, and on paper.
-- `h3` Licensed electrical work
-- `p` Licensed independent contractors install it. UtiliWatt sells, designs, coordinates and supports your system.
-- `h3` Permits and inspections
-- `p` Every installation is permitted and inspected.
-- `h3` Listed equipment
-- `p` Batteries and inverters from five established manufacturers.
-- `h3` Warranty support
-- `p` We help you register and use the manufacturer's warranty.
-- `h3` Our commitments to you
-- `li` One named contact who keeps you updated
-- `li` Your total, including any fees, in writing
-- `li` Clear answers on what incentives your address can and can't get
-- `li` Your project milestones come with dates
-- `li` Time to think it over, without pressure
-- `button` Show 5 more commitments
-- `li` We respond to your inquiry promptly.
-- `li` You'll know who your installer is before work starts.
-- `li` Copies of every filing we make for you.
-- `li` Your warranty documents, organized and handed over.
-- `li` We check in after activation and follow up on monitoring.
-
-### 11. communities — Some of the Communities We Serve
+### 12. communities — Some of the Communities We Serve
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| Pattern | carousel | carousel | carousel | grid | grid |
-| Height | 441 | 441 | 416 | 582 | 441 |
+| Pattern | carousel + show more | carousel + show more | carousel + show more | grid + show more | grid + show more |
+| Height | 493 | 493 | 468 | 582 | 441 |
 
-Content (33 items):
+Content (34 items):
 
 - `h2` Some of the Communities We Serve
-- `li` Malden National Grid
-- `a` Malden National Grid
-- `li` Lynn National Grid
-- `a` Lynn National Grid
+- `li` Winchester Eversource
+- `a` Winchester Eversource
 - `li` Medford National Grid
 - `a` Medford National Grid
 - `li` Nantucket National Grid
 - `a` Nantucket National Grid
-- `li` Lexington Eversource
-- `a` Lexington Eversource
-- `li` Dover Eversource
-- `a` Dover Eversource
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Winchester Eversource
-- `a` Winchester Eversource
-- `li` Needham Eversource
-- `a` Needham Eversource
 - `li` Bridgewater National Grid
 - `a` Bridgewater National Grid
+- `li` Malden National Grid
+- `a` Malden National Grid
+- `li` Lynn National Grid
+- `a` Lynn National Grid
+- `li` Worcester National Grid
+- `a` Worcester National Grid
 - `li` Newton Eversource
 - `a` Newton Eversource
+- `li` Weston Eversource
+- `a` Weston Eversource
+- `li` Needham Eversource
+- `a` Needham Eversource
+- `li` Plainville National Grid
+- `a` Plainville National Grid
 - `li` Cohasset National Grid
 - `a` Cohasset National Grid
 - `li` Foxborough National Grid
 - `a` Foxborough National Grid
-- `li` Plainville National Grid
-- `a` Plainville National Grid
-- `li` Weston Eversource
-- `a` Weston Eversource
+- `li` Lexington Eversource
+- `a` Lexington Eversource
+- `li` Dover Eversource
+- `a` Dover Eversource
+- `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
 
-### 12. faq — Straight answers.
+### 13. faq — Straight answers.
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| Pattern | accordion + show more | accordion + show more | accordion + show more | accordion + show more | accordion + show more |
-| Height | 531 | 521 | 506 | 576 | 583 |
+| Pattern | accordion | accordion | accordion | accordion | accordion |
+| Height | 1169 | 1082 | 1019 | 1089 | 1096 |
 
-Content (35 items):
+Content (51 items):
 
 - `h2` Straight answers.
+- `button` All
+- `button` System
+- `button` Installation
+- `button` Cost & incentives
+- `button` Ownership & privacy
 - `h3` How much does a home battery cost?
 - `button` How much does a home battery cost?
-- `p` It depends on the equipment, how many batteries you need and your home's wiring. We don't publish prices because every home is different. Your written proposal shows the full total before you decide.
+- `p` It depends on the equipment, how many batteries you need and your home's wiring. We don't publish prices because every home is different. Your written quote shows the full total before you decide.
 - `h3` How long will the battery run my home?
 - `button` How long will the battery run my home?
 - `p` That depends on what you keep on and how much energy the system stores. Your plan gives a realistic range for your home. No battery runs forever, and we won't say otherwise.
@@ -405,11 +443,23 @@ Content (35 items):
 - `h3` Can it back up my whole home?
 - `button` Can it back up my whole home?
 - `p` Sometimes. Whole-home backup takes more capacity and depends on your panel and largest loads. Many homeowners choose the essentials instead.
+- `h3` Which incentives can I get?
+- `button` Which incentives can I get?
+- `p` It depends on your exact address, your electric utility, your equipment and each program's current terms. Check your address on this page to see the programs that may apply; the program itself confirms eligibility.
+- `h3` Where can the battery be installed?
+- `button` Where can the battery be installed?
+- `p` Where the manufacturer and local code allow it, often a garage or a suitable exterior wall, with room for service and away from openings. We confirm the spot during the assessment.
+- `h3` Who installs the system?
+- `button` Who installs the system?
+- `p` An independent electrical contractor installs it under a permit, and the local inspector checks the work. UtiliWatt designs and coordinates your project, and you'll know who your installer is before work starts.
 - `h3` What happens if I sell my home?
 - `button` What happens if I sell my home?
-- `p` An owned system is part of the home, like other equipment you own. Talk with your real estate agent about how it's presented in the sale.
-- `h3` What should I ask before signing?
-- `button` What should I ask before signing?
+- `p` An owned system is part of the home, like other equipment you own. The warranty registration and any program enrollment may need to be checked, and your real estate agent can advise on how it's presented in the sale.
+- `h3` What warranty and support do I get?
+- `button` What warranty and support do I get?
+- `p` The manufacturer's warranty, under its documented terms. We help you register it, hand over the documents and check in after activation.
+- `h3` What should I ask any installer?
+- `button` What should I ask any installer?
 - `p` Ask for the total in writing, what's included, who installs it, what permits are needed and what the warranty covers. You'll get all of that from us.
 - `h3` Is financing available?
 - `button` Is financing available?
@@ -420,9 +470,8 @@ Content (35 items):
 - `h3` What do you do with my information?
 - `button` What do you do with my information?
 - `p` We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we
-- `button` Show 5 more questions
 
-### 13. contact — Ready to protect your home?
+### 14. contact — Ready to protect your home?
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
@@ -434,7 +483,7 @@ Content (16 items):
 - `h2` Ready to protect your home?
 - `p` Start with your address, or talk with us directly.
 - `a` Check My Incentives
-- `p` Scan to add our contact
+- `p` Scan to save UtiliWatt contact
 - `h3` UtiliWatt
 - `li` (781) 375-1507 · Text
 - `a` (781) 375-1507
@@ -446,31 +495,43 @@ Content (16 items):
 - `a` Instagram (opens in a new tab)
 - `a` Threads (opens in a new tab)
 - `a` TikTok (opens in a new tab)
-- `a` Add our contact
+- `a` Save UtiliWatt contact
 
-### 14. footer.ft
+### 15. footer.ft
 
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 394 | 394 | 302 | 169 | 169 |
+| Height | 466 | 466 | 410 | 241 | 241 |
 
-Content (15 items):
+Content (27 items):
 
 - `img` [image] UtiliWatt <utiliwatt-logo.svg>
-- `li` How it works
-- `a` How it works
-- `li` Battery systems
-- `a` Battery systems
+- `p` East Bridgewater and Dedham, MA
+- `p` (781) 375-1507 info@utiliwatt.com
+- `a` (781) 375-1507
+- `a` info@utiliwatt.com
+- `li` Home Backup
+- `a` Home Backup
+- `li` How It Works
+- `a` How It Works
 - `li` Incentives
 - `a` Incentives
-- `li` Questions
-- `a` Questions
-- `li` Privacy Policy
+- `li` Service Areas
+- `a` Service Areas
+- `li` FAQ
+- `a` FAQ
+- `li` Facebook (opens in a new tab)
+- `a` Facebook (opens in a new tab)
+- `li` Instagram (opens in a new tab)
+- `a` Instagram (opens in a new tab)
+- `li` Threads (opens in a new tab)
+- `a` Threads (opens in a new tab)
+- `li` TikTok (opens in a new tab)
+- `a` TikTok (opens in a new tab)
+- `p` Privacy Policy · Terms and Conditions · Not affiliated with National Grid, Eversource or Mass Save.
 - `a` Privacy Policy
-- `li` Terms and Conditions
 - `a` Terms and Conditions
-- `p` Incentive amounts depend on your address, utility and program rules, and are not guaranteed. Not affiliated with National Grid, Eversource or Mass Save.
 - `p` © 2026 UtiliWatt. All rights reserved.
 
 ## City pages

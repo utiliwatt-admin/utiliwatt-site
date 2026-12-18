@@ -23,7 +23,7 @@ with sync_playwright() as p:
     pg = ctx.new_page(); pg.goto(URL); pg.wait_for_load_state("networkidle")
     pg.add_style_tag(content=".ribbon{display:none!important}")
     cdp = ctx.new_cdp_session(pg)
-    for rid in ("rail-brands", "rail-seasons", "rail-steps", "rail-programs", "rail-cities"):
+    for rid in ("rail-brands", "rail-programs", "rail-cities"):   # V2.1: seasons are tabs, process is a vertical list
         pg.evaluate("(id) => window.scrollBy(0, document.getElementById(id).getBoundingClientRect().top - 220)", rid)
         pg.wait_for_timeout(500)
         box = pg.evaluate("(id) => { const b = document.getElementById(id).getBoundingClientRect(); return [b.left + b.width * 0.75, b.top + Math.min(b.height / 2, 90)]; }", rid)

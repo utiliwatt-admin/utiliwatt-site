@@ -515,9 +515,11 @@
   $$('[role=tablist]').forEach(function (tl) {
     var tabs = $$('[role=tab]', tl);
     function sel(t, focus) {
-      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      tabs.forEach(function (x) { var on = x === t, pn = document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        if (/\b(sea-p|ip|lv)\b/.test(pn.className)) pn.classList.toggle('on', on); else pn.hidden = !on; });   // one frame: panels share a cell, so the height never shifts
       if (focus) t.focus();
     }
+    tl.__sel = sel;
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { sel(t); });
       t.addEventListener('keydown', function (e) {
@@ -574,8 +576,10 @@
     return m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'fall';
   }
   window.__uwSeason = nySeason;   // exposed for boundary tests
-  (function () { var k = nySeason(); $$('.sea-c').forEach(function (c) { var on = c.dataset.sea === k; c.classList.toggle('now', on); if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
-    var now = $('.sea-c.now'); if (now) now.parentNode.dataset.start = [].indexOf.call(now.parentNode.children, now);
+  (function () {   // V2.1: the frame opens on the current Massachusetts season; the crossfade runs on user change only
+    var k = nySeason(), t = $('#st-' + k), tl = t && t.parentNode; if (!tl) return;
+    var pn = $('#sea-' + k); pn.classList.add('now');
+    tl.__sel(t); requestAnimationFrame(function () { requestAnimationFrame(function () { $('.sea-f').classList.add('ready'); }); });
   })();
 
   /* 04 brand cards: the brand's models open in place under the brands, one card per model (one brand at a time) */
@@ -591,10 +595,17 @@
   $$('.br-x').forEach(function (bt) { bt.addEventListener('click', function () { brandOpen(bt, bt.getAttribute('aria-expanded') !== 'true', true); }); });
   $$('.br-c').forEach(function (c) { c.addEventListener('click', function () { var bt = $('#br-' + c.dataset.close + ' .br-x'); brandOpen(bt, false); bt.focus(); }); });
 
-  /* random order where asked (communities); nothing moves by itself */
+  /* random order where asked (communities): once per session, stable on navigation, back and resize; nothing moves by itself.
+     sessionStorage holds only the order of public town slugs (no personal data). */
   $$('[data-shuffle]').forEach(function (ul) {
-    var li = [].slice.call(ul.children);
-    for (var i = li.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = li[i]; li[i] = li[k]; li[k] = x; }
+    var li = [].slice.call(ul.children), key = 'uw.cc', ord = null, slug = function (n) { var a = n.querySelector('a'); return a ? a.getAttribute('href').replace(/^.*\//, '').replace('.html', '') : ''; };
+    try { ord = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { ord = null; }
+    if (!ord || !ord.length) {
+      ord = li.map(slug);
+      for (var i = ord.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = ord[i]; ord[i] = ord[k]; ord[k] = x; }
+      try { if (ord.length >= 15) sessionStorage.setItem(key, JSON.stringify(ord)); } catch (e) {}
+    }
+    li.sort(function (a, b) { var x = ord.indexOf(slug(a)), y = ord.indexOf(slug(b)); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
     li.forEach(function (n) { ul.appendChild(n); });
     ul.scrollLeft = 0; requestAnimationFrame(function () { ul.scrollLeft = 0; });   // the browser re-snaps to the card that was first; start at the new first card
   });
@@ -627,15 +638,14 @@
   $$('.rail').forEach(function (ul) { if (!ul.closest('[hidden]')) railInit(ul); });
   var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { $$('.rail[data-on]').forEach(railState); }, 120); });
 
-  /* expand in place: installation checklist (phone/tablet), extra FAQ */
-  $$('.disc').forEach(function (bt) {
-    bt.addEventListener('click', function () { var o = bt.getAttribute('aria-expanded') !== 'true'; bt.setAttribute('aria-expanded', String(o)); bt.parentNode.classList.toggle('open', o); });
-  });
-  var qm = $('.qa-more');
-  if (qm) qm.addEventListener('click', function () {
-    var o = qm.getAttribute('aria-expanded') !== 'true', n = $$('.qa-x').length;
-    qm.setAttribute('aria-expanded', String(o)); $('#faq-l').classList.toggle('all', o);
-    qm.querySelector('span').textContent = o ? 'Show fewer questions' : 'Show ' + n + ' more questions';
+  /* cities: "See all cities" shows the same links without swiping */
+  var ccAll = $('.cc-all');
+  if (ccAll) ccAll.addEventListener('click', function () {
+    var o = ccAll.getAttribute('aria-expanded') !== 'true', w = $('#rail-cities').parentNode;
+    ccAll.setAttribute('aria-expanded', String(o)); w.classList.toggle('all', o);
+    ccAll.querySelector('span').textContent = o ? 'Show fewer' : 'See all cities';
+    ccAll.querySelector('use').setAttribute('href', o ? '#i-minus' : '#i-plus');
+    railState($('#rail-cities'));
   });
 
   /* 04 compare up to three */
@@ -654,17 +664,27 @@
     $('#cmp-clear').addEventListener('click', function () { $$('[data-cmp]').forEach(function (c) { c.checked = false; }); compare(); });
   }
 
-  /* 10 more commitments, 11 FAQ */
-  var more = $('.more');
-  if (more) more.addEventListener('click', function () {
-    var open = more.getAttribute('aria-expanded') !== 'true';
-    more.setAttribute('aria-expanded', String(open)); $('#cm-more').hidden = !open;
-    more.querySelector('span').textContent = open ? 'Show fewer commitments' : 'Show ' + $$('#cm-more li').length + ' more commitments';
-    more.querySelector('use').setAttribute('href', open ? '#i-minus' : '#i-plus');
-  });
-  $$('.qa button').forEach(function (b) {
-    b.addEventListener('click', function () { var open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open)); document.getElementById(b.getAttribute('aria-controls')).hidden = !open; });
-  });
+  /* 10 commitments and 11 FAQ: one open at a time. Answers are readable without JavaScript; they fold once JS runs. */
+  function oneOpen(btns, b, open) {
+    btns.forEach(function (x) { var on = open && x === b; x.setAttribute('aria-expanded', String(on)); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; var c = x.closest('.ac'); if (c) c.classList.toggle('open', on); });
+  }
+  var acB = $$('.ac-b');
+  acB.forEach(function (b) { b.addEventListener('click', function () { oneOpen(acB, b, b.getAttribute('aria-expanded') !== 'true'); }); });
+  var qaB = $$('.qa button');
+  qaB.forEach(function (b) { document.getElementById(b.getAttribute('aria-controls')).hidden = true; b.addEventListener('click', function () { oneOpen(qaB, b, b.getAttribute('aria-expanded') !== 'true'); }); });
+  function qaDeep() { var m = /^#q-(\d+)$/.exec(location.hash), q = m && document.getElementById('q-' + m[1]); if (q) { q.hidden = false; oneOpen(qaB, q.querySelector('button'), true); } }
+  qaDeep(); window.addEventListener('hashchange', qaDeep);
+  var fls = $('.fls');
+  if (fls) {
+    fls.hidden = false;
+    $$('.fl', fls).forEach(function (f) {
+      f.addEventListener('click', function () {
+        $$('.fl', fls).forEach(function (x) { x.setAttribute('aria-pressed', String(x === f)); });
+        $$('.qa').forEach(function (q) { q.hidden = !(f.dataset.f === 'all' || q.dataset.cat === f.dataset.f); });
+        oneOpen(qaB, null, false);
+      });
+    });
+  }
 
   /* 09 server-controlled expiry (build-time date is only the fallback) */
   function expired(p) { return p.expires && new Date() >= new Date(p.expires + 'T23:59:59-05:00'); }

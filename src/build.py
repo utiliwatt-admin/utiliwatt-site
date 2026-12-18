@@ -212,7 +212,7 @@ def wizard_step1():
  </div>
  <p class="hint" id="addr-hint">Used only to check programs for your home.</p>
  <div class="row1">
-  <button type="submit" class="btn primary cta-main" data-act="next">Check My Incentives</button>
+  <button type="submit" class="btn primary cta-main" data-act="next">Check My Home</button>
   <button type="button" class="btn ghost geo" id="geo">{icon("locate")}<span>Use my location</span></button>
  </div>
  <p class="geo-msg" id="geo-msg" aria-live="polite" hidden></p>
@@ -228,7 +228,7 @@ def b02():
  <p class="sub">Tap what should stay on in an outage. Your choices carry into your plan.</p>
  <ul class="tgs" aria-label="What should stay on">{t}</ul>
  <p class="tg-count" id="tg-count" aria-live="polite">Nothing selected yet.</p>
- <a class="btn primary to-wz" href="#check" data-cta>Use these in my plan</a>
+ <a class="btn primary to-wz" href="#check" data-cta>Plan my backup</a>
 </div></section>"""
 
 
@@ -239,7 +239,7 @@ def b03():
  <p class="sub">Choose a situation to see where the power comes from.</p></div>
  {D.controls()}
  <div class="dg-box">{D.svg()}</div>
- <div class="how-cap">{D.caption()}</div>
+ <div class="how-cap">{D.caption()}<ol class="how-s" aria-label="In an outage">{"".join("<li>%s</li>" % e(t) for t in C.HOW_STEPS)}</ol></div>
 </div></section>"""
 
 
@@ -342,13 +342,19 @@ SEASON_ICON = {"winter": "snow", "spring": "storm", "summer": "sun", "fall": "le
 
 
 def b05(made):
-    # Season photos withdrawn (no battery in scene; owner rule). Cards carry the content until Dot delivers conforming scenes.
-    cards = "".join(f'<li class="sea-c" id="sea-{k}" data-sea="{k}">{icon(SEASON_ICON[k])}<h3>{v[0]}<span class="now-t">This season</span></h3><p>{v[1]}</p></li>'
+    # V2.1: one seasonal frame with four small labelled tabs; panels share one grid cell so the height never shifts.
+    keys = list(C.SEASONS)
+    tabs = "".join(f'<button type="button" role="tab" id="st-{k}" aria-controls="sea-{k}" aria-selected="{"true" if k == keys[0] else "false"}" tabindex="{0 if k == keys[0] else -1}">{icon(SEASON_ICON[k])}<span>{v[0]}</span></button>'
+                   for k, v in C.SEASONS.items())
+    panes = "".join(f'<div class="sea-p{" on" if k == keys[0] else ""}" id="sea-{k}" role="tabpanel" aria-labelledby="st-{k}" data-sea="{k}"><h3>{v[0]}<span class="now-t">This season</span></h3><p>{v[1]}</p></div>'
                     for k, v in C.SEASONS.items())
     return f"""<section class="blk alt" id="seasons" aria-labelledby="h-sea">
-<div class="wrap">
+<div class="wrap narrow">
  <h2 id="h-sea">Ready for every Massachusetts season.</h2>
- {rail("seasons", "Seasons", cards, "sea-g")}
+ <div class="sea">
+  <div class="tabs sea-t" role="tablist" aria-label="Seasons" data-fade>{tabs}</div>
+  <div class="sea-f">{panes}</div>
+ </div>
 </div></section>"""
 
 
@@ -360,23 +366,38 @@ def b06(made):
     def panel(k):
         t, d = C.INSTALL[k]
         media = install_picture(k, alt[INSTALL_VIEW[k]]) + '<span class="ill">Illustrative scene</span>'
-        return f'<div role="tabpanel" id="ip-{k}" aria-labelledby="it-{k}" tabindex="0"{"" if k == keys[0] else " hidden"}><div class="in-media">{media}</div><p>{d}</p></div>'
+        return f'<div class="ip{" on" if k == keys[0] else ""}" role="tabpanel" id="ip-{k}" aria-labelledby="it-{k}" tabindex="0"><div class="in-media">{media}</div><h3>{t}</h3><p>{d}</p></div>'
     return f"""<section class="blk" id="installation" aria-labelledby="h-inst">
 <div class="wrap inst">
  <div class="inst-h"><h2 id="h-inst">Installed where it belongs, and done safely.</h2>
- <div class="tabs" role="tablist" aria-label="Installation location">{tabs}</div></div>
+ <div class="tabs seg-t" role="tablist" aria-label="Installation location">{tabs}</div></div>
  <div class="inst-p">{"".join(panel(k) for k in C.INSTALL)}</div>
- <div class="inst-t"><button type="button" class="disc" aria-expanded="false" aria-controls="inst-b"><span>What every installation follows</span>{icon("chev-d")}</button>
- <div class="inst-b" id="inst-b"><ul class="ticks">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div></div>
+ <div class="inst-t"><h3 class="h3">What every installation follows</h3><ul class="ticks">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div>
+</div></section>"""
+
+
+def b07():
+    """V2.1 ownership: three positive starting points. Desktop three compact cards; phone three selectors, one description."""
+    tabs = "".join(f'<button type="button" role="tab" id="lt-{i}" aria-controls="lv-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{e(t)}</button>' for i, (t, d) in enumerate(C.LEVELS))
+    cards = "".join(f'<div class="lv{" on" if i == 0 else ""}" id="lv-{i}" role="tabpanel" aria-labelledby="lt-{i}"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(C.LEVELS))
+    pts = "".join("<li>%s%s</li>" % (icon("check"), e(p)) for p in C.OWNERSHIP)
+    return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
+<div class="wrap">
+ <h2 id="h-own">Your system, your starting point.</h2>
+ <p class="sub">Three ways to begin, each subject to design and a load assessment.</p>
+ <div class="tabs seg-t lv-t" role="tablist" aria-label="Backup level">{tabs}</div>
+ <div class="lvs">{cards}</div>
+ <ul class="ticks own-l">{pts}</ul>
 </div></section>"""
 
 
 def b08():
-    s = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(C.STEPS, 1))
+    s = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><div><h3>{t}</h3><p><span class="who">{w}</span> {d}</p></div></li>' for i, (t, w, d) in enumerate(C.STEPS, 1))
     return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
 <div class="wrap">
  <h2 id="h-steps">From your address to a working battery.</h2>
- {rail("steps", "Six steps", s, "steps", tag="ol")}
+ <ol class="steps" aria-label="Six stages">{s}</ol>
+ <p class="fine">Each stage depends on your home, the permit office and your utility; none comes with a set date.</p>
 </div></section>"""
 
 
@@ -407,21 +428,21 @@ def b09():
  <p class="sub">These are separate programs, not a combined total.</p>
  {rail("programs", "Programs", "".join(cards), "pgs")}
  <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither.{pend("Wording for GG check")}</p>
+ <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
 </div></section>"""
 
 
 def b10():
-    cr = "".join(f'<li>{icon(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in C.CREDENTIALS)
-    cm = "".join(f'<li>{icon(i)}<span>{t}</span></li>' for t, i in C.COMMITMENTS)
-    more = "".join(f'<li>{icon("check")}<span>{t}</span></li>' for t in C.MORE_COMMITMENTS)
+    acc = []
+    for k, t, ic, items in C.COMMIT_GROUPS:
+        on = k == C.COMMIT_OPEN
+        li = "".join(f'<li>{icon("check")}<span>{e(x)}</span></li>' for x in items)
+        acc.append(f'<div class="ac{" open" if on else ""}" style="order:{len(acc)}"><h3><button type="button" class="ac-b" aria-expanded="{"true" if on else "false"}" aria-controls="ac-{k}" id="acb-{k}">{icon(ic)}<span>{e(t)}</span>{icon("chev-d")}</button></h3>'
+                   f'<div class="ac-p" id="ac-{k}" role="region" aria-labelledby="acb-{k}"{"" if on else " hidden"}><ul class="ticks">{li}</ul></div></div>')
     return f"""<section class="blk" id="trust" aria-labelledby="h-trust">
 <div class="wrap">
  <h2 id="h-trust">Done properly, and on paper.</h2>
- <ul class="creds">{cr}</ul>{cred_line("trust", "cr-reg")}
- <h3 class="h3">Our commitments to you{pend()}</h3>
- <ul class="cms">{cm}</ul>
- <button type="button" class="more" aria-expanded="false" aria-controls="cm-more">{icon("plus")}<span>Show {len(C.MORE_COMMITMENTS)} more commitments</span></button>
- <ul class="cms" id="cm-more" hidden>{more}</ul>
+ <div class="acs"><div class="ac-c">{acc[0]}{acc[2]}</div><div class="ac-c">{acc[1]}{acc[3]}</div></div>{cred_line("trust", "cr-reg")}
 </div></section>"""
 
 
@@ -431,22 +452,24 @@ def b11(city=None):
     chips = "".join(f'<li><a class="cc" href="{pre if city else "cities/"}{c["slug"]}.html"><span class="cc-n">{e(c["name"])}</span>'
                     f'<span class="cc-u">{e(c["utility"].split(" (")[0])}</span></a></li>' for c in pool)
     allc = '<p class="chip-cta"><a href="../#communities">All communities</a></p>' if city else ""
+    seeall = '<button type="button" class="more cc-all" aria-expanded="false" aria-controls="rail-cities">%s<span>See all cities</span></button>' % icon("plus") if len(pool) > 3 else ""
     faq = []
-    for i, (q, a) in enumerate(C.FAQ):
+    for i, (cat, q, a) in enumerate(C.FAQ):
         a = a or F.PRIVACY_FAQ
-        faq.append(f'<div class="qa{" qa-x" if i >= 6 else ""}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev-d")}</button></h3>'
-                   f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}" hidden><p>{e(a)}</p></div></div>')
+        faq.append(f'<div class="qa" data-cat="{cat}" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev-d")}</button></h3>'
+                   f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{e(a)}</p></div></div>')
+    filt = "".join(f'<button type="button" class="fl" aria-pressed="{"true" if k == "all" else "false"}" data-f="{k}">{e(t)}</button>' for k, t in [("all", "All")] + C.FAQ_FILTERS)
     return f"""<section class="blk alt" id="communities" aria-labelledby="h-com">
 <div class="wrap">
  <h2 id="h-com">{e(F.AREAS_HEADING) if city is None else "Nearby communities"}</h2>
- {rail("cities", "Communities we serve", chips, "cc-g" + (" cc-3" if len(pool) > 6 else ""), shuffle=True)}{allc}
+ {rail("cities", "Communities we serve", chips, "cc-g" + (" cc-3" if len(pool) > 6 else ""), shuffle=True)}{seeall}{allc}
  <p class="chip-cta"><a href="#check" data-cta>Don&rsquo;t see yours? Check your address</a></p>
 </div></section>
 <section class="blk" id="faq" aria-labelledby="h-faq">
 <div class="wrap narrow">
  <h2 id="h-faq">Straight answers.</h2>
+ <div class="fls" role="group" aria-label="Filter questions" hidden>{filt}</div>
  <div class="faq" id="faq-l">{"".join(faq)}</div>
- {f'<button type="button" class="more qa-more" aria-expanded="false" aria-controls="faq-l">{icon("plus")}<span>Show {len(faq) - 6} more questions</span></button>' if len(faq) > 6 else ""}
 </div></section>"""
 
 
@@ -502,37 +525,45 @@ def b12(home="#"):
  <p class="sub">Start with your address, or talk with us directly.</p>
  <a class="btn primary lg to-wz" href="#check" data-cta>Check My Incentives</a></div>
  <div class="vc" aria-labelledby="vc-h">
-  <div class="vc-qr">{qr_svg()}<p>Scan to add our contact</p></div>
+  <div class="vc-qr">{qr_svg()}<p>Scan to save UtiliWatt contact</p></div>
   <div class="vc-b"><h3 id="vc-h">UtiliWatt</h3>
    <ul class="vc-l">
     <li>{icon("phone")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a> &middot; <a href="sms:{F.PHONE_TEL}">Text</a></span></li>
     <li>{icon("mail")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li>
     <li>{icon("people")}<span>@utiliwatt on {soc}</span></li>
    </ul>
-   <a class="btn ghost sm vc-add" href="assets/utiliwatt.vcf" download="UtiliWatt.vcf" type="text/vcard">{icon("plus")}Add our contact</a>
+   <a class="btn ghost sm vc-add" href="assets/utiliwatt.vcf" download="UtiliWatt.vcf" type="text/vcard">{icon("plus")}Save UtiliWatt contact</a>
   </div>
  </div>
 </div></section>
 <footer class="ft"><div class="wrap ft-g">
- <div><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy"></div>
- <nav aria-label="Footer"><ul class="ft-l"><li><a href="#how-it-works">How it works</a></li><li><a href="{home}systems">Battery systems</a></li><li><a href="#incentives">Incentives</a></li><li><a href="#faq">Questions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></nav>
+ <div class="ft-b"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy">
+  <p>{e(F.bases_and())}, MA</p>
+  <p><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a><br><a href="mailto:{F.EMAIL}">{F.EMAIL}</a></p></div>
+ <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}</ul></nav>
+ <ul class="ft-s" aria-label="UtiliWatt on social media">{"".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{n}<span class="sr"> (opens in a new tab)</span></a></li>' for n, u in sorted(F.SOCIAL, key=lambda x: ["Facebook", "Instagram", "Threads", "TikTok"].index(x[0])))}</ul>
 </div>
-<div class="wrap ft-fine"><p>Incentive amounts depend on your address, utility and program rules, and are not guaranteed. Not affiliated with National Grid, Eversource or Mass Save.</p>
+<div class="wrap ft-fine"><p><a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a> &middot; Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
 </footer>"""
 
 
+def NAV(home):
+    # V2.1 anchors: Home Backup / How It Works / Incentives / Service Areas / FAQ
+    return [(home + "systems", "Home Backup"), ("#how-it-works", "How It Works"), ("#incentives", "Incentives"), ("#communities", "Service Areas"), ("#faq", "FAQ")]
+
+
 def header(home="#"):
-    nav = [("#how-it-works", "How it works"), (home + "systems", "Batteries"), ("#incentives", "Incentives"), (home + "installation", "Installation"), ("#faq", "Questions")]
+    nav = NAV(home)
     links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in nav)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="hd" id="hd"><div class="wrap hd-in">
  <a class="logo" href="./" aria-label="UtiliWatt home"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32"></a>
  <nav class="dnav" aria-label="Main"><ul>{links}</ul></nav>
- <div class="dact"><a class="btn primary sm" href="#check" data-cta>Check My Incentives</a><a class="btn ghost sm" href="tel:{F.PHONE_TEL}">{icon("phone")}Call</a><a class="btn ghost sm" href="sms:{F.PHONE_TEL}">{icon("text")}Text</a></div>
+ <div class="dact"><a class="btn primary sm" href="#check" data-cta>Check My Incentives</a><a class="btn ghost sm" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></div>
  <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu">{icon("menu")}<span>Menu</span></button>
 </div>
-<div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{links}<li><a href="{home}communities">Communities</a></li></ul></nav>
+<div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{links}</ul></nav>
 <button type="button" class="btn ghost restart" data-restart>{icon("restart")}Start over</button></div>
 </header>
 <nav class="bbar" aria-label="Quick actions">
@@ -638,7 +669,7 @@ def page(made, city=None):
         title = "UtiliWatt — Home Battery Backup in Massachusetts"
         desc = "Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar. Check the incentives for your address."
         ogd = "Power goes out. Your life goes on. Automatic home battery backup for Massachusetts homeowners."
-        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b08(), b09(), b10(), b11()])
+        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b10(), b09(), b11()])
         foot, hdr = b12(), header()
     htm = f"""<!doctype html>
 <html lang="en" class="{MODE}">
