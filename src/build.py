@@ -176,7 +176,7 @@ def b01(made, h1="Power goes out. Your life goes on.",
 {hero_picture()}
 <div class="wrap hero-in">
  <div class="hero-copy">
-  <h1 id="h1">{e(h1)}</h1>
+  <h1 id="h1">{e(h1).replace(". ", ".<br>", 1)}</h1>
   <p class="lead">{e(lead)}</p>
  </div>
  <div class="wz" id="check" tabindex="-1" aria-labelledby="wz-h">
@@ -193,7 +193,7 @@ def b01(made, h1="Power goes out. Your life goes on.",
     <button type="submit" class="btn primary" data-act="next">Continue</button>
    </div>
   </form>
-  <p class="hero-meta">{icon("phone")}<span>Prefer to talk? <a class="tel" href="tel:{F.PHONE_TEL}">Call</a> or <a class="tel" href="sms:{F.PHONE_TEL}">text</a> us.</span></p>
+  <p class="hero-meta">{icon("phone")}<span>Prefer to talk? <a class="tel" href="tel:{F.PHONE_TEL}">Call</a> or <a class="tel" href="sms:{F.PHONE_TEL}">text</a> <a class="tel" href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a></span></p>
  </div>
 </div>
 <div class="wrap"><ul class="benefits" aria-label="Why UtiliWatt">{ben}</ul></div>
@@ -212,7 +212,7 @@ def wizard_step1():
  </div>
  <p class="hint" id="addr-hint">Used only to check programs for your home.</p>
  <div class="row1">
-  <button type="submit" class="btn primary cta-main" data-act="next">Check My Home</button>
+  <button type="submit" class="btn primary cta-main" data-act="next">Check My Incentives</button>
   <button type="button" class="btn ghost geo" id="geo">{icon("locate")}<span>Use my location</span></button>
  </div>
  <p class="geo-msg" id="geo-msg" aria-live="polite" hidden></p>
