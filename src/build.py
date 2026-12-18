@@ -235,7 +235,7 @@ def b03():
  <p class="sub">Choose a situation to see where the power comes from.</p></div>
  {D.controls()}
  <div class="dg-box">{D.svg()}</div>
- <div class="how-cap">{D.caption()}<ol class="how-s" aria-label="In an outage">{"".join("<li>%s</li>" % e(t) for t in C.HOW_STEPS)}</ol></div>
+ <div class="how-cap">{D.caption()}<div class="how-o"><p class="how-sl" id="how-sl">In an outage</p><ol class="how-s" aria-labelledby="how-sl">{"".join("<li>%s</li>" % e(t) for t in C.HOW_STEPS)}</ol></div></div>
 </div></section>"""
 
 

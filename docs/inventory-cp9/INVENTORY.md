@@ -7,22 +7,22 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 | Page | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| index.html | 9531 | 9378 | 8342 | 7714 | 6924 |
-| cities/bridgewater.html | 6601 | 6465 | 5796 | 4957 | 4913 |
-| cities/cohasset.html | 6123 | 6008 | 5546 | 4720 | 4676 |
-| cities/dover.html | 6096 | 5951 | 5546 | 4720 | 4676 |
-| cities/foxborough.html | 6152 | 6059 | 5546 | 4720 | 4676 |
-| cities/lexington.html | 6123 | 6034 | 5572 | 4748 | 4704 |
-| cities/lynn.html | 6571 | 6405 | 5822 | 4985 | 4941 |
-| cities/malden.html | 6545 | 6382 | 5822 | 4985 | 4941 |
-| cities/medford.html | 6545 | 6435 | 5822 | 4985 | 4941 |
-| cities/nantucket.html | 6205 | 6138 | 5572 | 4748 | 4704 |
-| cities/needham.html | 6179 | 6064 | 5546 | 4720 | 4676 |
-| cities/newton.html | 6153 | 6064 | 5546 | 4720 | 4676 |
-| cities/plainville.html | 6469 | 6333 | 5743 | 4902 | 4857 |
-| cities/weston.html | 6175 | 6034 | 5546 | 4720 | 4676 |
-| cities/winchester.html | 6179 | 6064 | 5546 | 4720 | 4676 |
-| cities/worcester.html | 6571 | 6435 | 5822 | 4985 | 4941 |
+| index.html | 9519 | 9341 | 8376 | 7881 | 7114 |
+| cities/bridgewater.html | 6589 | 6428 | 5808 | 5058 | 5025 |
+| cities/cohasset.html | 6110 | 5971 | 5558 | 4821 | 4788 |
+| cities/dover.html | 6084 | 5915 | 5558 | 4821 | 4788 |
+| cities/foxborough.html | 6140 | 6022 | 5558 | 4821 | 4788 |
+| cities/lexington.html | 6110 | 5997 | 5585 | 4849 | 4816 |
+| cities/lynn.html | 6559 | 6368 | 5835 | 5086 | 5053 |
+| cities/malden.html | 6533 | 6345 | 5835 | 5086 | 5053 |
+| cities/medford.html | 6533 | 6398 | 5835 | 5086 | 5053 |
+| cities/nantucket.html | 6193 | 6101 | 5585 | 4849 | 4816 |
+| cities/needham.html | 6167 | 6027 | 5558 | 4821 | 4788 |
+| cities/newton.html | 6141 | 6027 | 5558 | 4821 | 4788 |
+| cities/plainville.html | 6457 | 6296 | 5756 | 5002 | 4969 |
+| cities/weston.html | 6163 | 5997 | 5558 | 4821 | 4788 |
+| cities/winchester.html | 6167 | 6027 | 5558 | 4821 | 4788 |
+| cities/worcester.html | 6559 | 6398 | 5835 | 5086 | 5053 |
 
 ## Spacing audit
 
@@ -127,9 +127,9 @@ Content (22 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | diagram | diagram | diagram | diagram | diagram |
-| Height | 807 | 752 | 699 | 712 | 691 |
+| Height | 796 | 716 | 712 | 712 | 691 |
 
-Content (12 items):
+Content (13 items):
 
 - `h2` How home backup works.
 - `p` Choose a situation to see where the power comes from.
@@ -140,6 +140,7 @@ Content (12 items):
 - `svg` Home energy flow Grid on, no solar. The utility powers your home and the battery stays charged and ready. #dg{display:block;width:100%;height:auto;overflow:visible} #dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-
 - `p` Grid on, no solar. The utility powers your home and the battery stays charged and ready.
 - `p` The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery.
+- `p` IN AN OUTAGE
 - `li` The grid loses power.
 - `li` The gateway isolates your home from the grid.
 - `li` The loads your system was designed for stay on.
@@ -212,7 +213,7 @@ Content (53 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | tabs | tabs | tabs | tabs | tabs |
-| Height | 395 | 371 | 321 | 348 | 322 |
+| Height | 395 | 371 | 321 | 393 | 400 |
 
 Content (13 items):
 
@@ -311,7 +312,7 @@ Content (18 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | carousel | carousel | grid | grid | grid |
-| Height | 501 | 501 | 734 | 577 | 541 |
+| Height | 501 | 501 | 734 | 679 | 654 |
 
 Content (19 items):
 
@@ -340,7 +341,7 @@ Content (19 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | carousel | carousel | grid | grid | grid |
-| Height | 857 | 810 | 592 | 652 | 659 |
+| Height | 857 | 810 | 614 | 673 | 659 |
 
 Content (18 items):
 
@@ -373,36 +374,36 @@ Content (18 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
-- `li` Dover Eversource
-- `a` Dover Eversource
-- `li` Medford National Grid
-- `a` Medford National Grid
-- `li` Malden National Grid
-- `a` Malden National Grid
-- `li` Winchester Eversource
-- `a` Winchester Eversource
-- `li` Plainville National Grid
-- `a` Plainville National Grid
-- `li` Lexington Eversource
-- `a` Lexington Eversource
+- `li` Worcester National Grid
+- `a` Worcester National Grid
+- `li` Weston Eversource
+- `a` Weston Eversource
 - `li` Foxborough National Grid
 - `a` Foxborough National Grid
 - `li` Needham Eversource
 - `a` Needham Eversource
-- `li` Weston Eversource
-- `a` Weston Eversource
+- `li` Medford National Grid
+- `a` Medford National Grid
+- `li` Winchester Eversource
+- `a` Winchester Eversource
+- `li` Cohasset National Grid
+- `a` Cohasset National Grid
+- `li` Malden National Grid
+- `a` Malden National Grid
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
+- `li` Lexington Eversource
+- `a` Lexington Eversource
+- `li` Lynn National Grid
+- `a` Lynn National Grid
 - `li` Nantucket National Grid
 - `a` Nantucket National Grid
 - `li` Newton Eversource
 - `a` Newton Eversource
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
-- `li` Lynn National Grid
-- `a` Lynn National Grid
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Cohasset National Grid
-- `a` Cohasset National Grid
+- `li` Plainville National Grid
+- `a` Plainville National Grid
+- `li` Dover Eversource
+- `a` Dover Eversource
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
@@ -493,7 +494,7 @@ Content (11 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 426 | 426 | 374 | 207 | 207 |
+| Height | 425 | 425 | 373 | 206 | 206 |
 
 Content (19 items):
 

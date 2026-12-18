@@ -806,3 +806,65 @@ input[aria-invalid=true]{border-color:var(--err)}
 #communities .chip-cta{margin-top:18px}
 @media(max-width:599px){.cc{padding:11px 30px 11px 14px}.cc::after{right:13px}}
 @media(min-width:600px) and (max-width:899px){.rail-w.all .cc-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Self-review: Seasons. Heading on top like every other section; desktop frame becomes a master-detail (vertical tabs beside the panel), no dead half-column */
+@media(min-width:900px){
+ #seasons .sea-g{display:block}
+ #seasons .sea{margin-top:22px;display:grid;grid-template-columns:248px minmax(0,1fr)}
+ #seasons .sea-t{grid-template-columns:none;grid-auto-rows:min-content;align-content:start;gap:4px;padding:10px;border-bottom:0;border-right:1px solid var(--line-2)}
+ #seasons .sea-t button{justify-content:flex-start;min-height:46px;padding:0 16px;font-size:15px;gap:10px}
+ #seasons .sea-f{padding:30px 40px;align-content:center}
+ #seasons .sea-p{gap:22px;align-items:center}
+ #seasons .sea-i .ic{width:58px;height:58px;padding:14px;border-radius:16px}
+ #seasons .sea-p h3{font-size:21px}
+ #seasons .sea-p p{margin-top:6px;font-size:17px;line-height:1.6;max-width:58ch}
+}
+/* Self-review: How it works. The outage sequence gets a visible label; below 900 the order is caption, sequence, footnote and nothing is reserved */
+#how-it-works .dg-cap{overflow:hidden;transition:height .28s cubic-bezier(.2,.7,.2,1)}
+.how-sl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d)}
+#how-it-works .how-o .how-s{margin-top:8px;padding:0 0 0 22px;border-top:0}
+@media(max-width:899px){
+ #how-it-works .how-cap{display:flex;flex-direction:column}
+ #how-it-works .how-o{order:1;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+ #how-it-works .how-cap .fine{order:2;margin-top:16px}
+}
+@media(min-width:900px){
+ #how-it-works .how-o{grid-column:2;grid-row:1/span 2}
+}
+/* Self-review: Commitments desktop. Four open columns of uneven length left dead space under two of them;
+   now a balanced two-by-two of cards (rows pair 3+3 and 4+4 commitments), icon beside the content */
+@media(min-width:900px){
+ #trust .cms{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px;background:none;align-items:stretch}
+ #trust .cm,#trust .cm:first-child,#trust .cm:last-child{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:20px;row-gap:10px;align-content:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 30px 28px}
+ #trust .cm-i{grid-row:1/span 2}
+ #trust .cm h3{grid-column:2;align-self:center;min-height:44px;display:flex;align-items:center}
+ #trust .cm ul{grid-column:2;gap:10px}
+}
+/* Self-review: Incentives. Each detail row (Where / Paid on / Source) now shares its row line across both cards,
+   so neither card ends with an empty band */
+@media(min-width:600px){
+ #incentives .pg{grid-row:span 6}
+ #incentives .pg dl{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-top:14px}
+ #incentives .pg .pg-pend{grid-row:6}
+}
+/* Self-review: Protect. On the centred tiles (phone, desktop) the empty corner circle crowded the icons; it now appears only once a tile is chosen */
+@media(max-width:599px),(min-width:900px){
+ #protect .tg-s{transition:opacity .18s ease,transform .18s ease}
+ #protect .tg[aria-pressed=false] .tg-s{opacity:0;transform:scale(.6)}
+}
+@media(prefers-reduced-motion:reduce){#protect .tg-s{transition:none}}
+/* Self-review: FAQ. Desktop answer pane runs the full height of the question list (a reading pane, not a floating box); phone topic chips stay on one line */
+@media(min-width:900px){
+ .qa-a{align-self:stretch}
+ .qa-a p{height:100%;box-sizing:border-box;padding:26px 30px;background:var(--mist);border:0;border-left:3px solid var(--green);border-radius:0 14px 14px 0;font-size:17px;line-height:1.65}
+}
+@media(max-width:599px){.fl{white-space:nowrap;font-size:13px;padding:0 11px;gap:6px}}
+/* Self-review: Footer. Social icons align to the text edge; the divider keeps to the content width */
+.ft .soc{margin-left:-7px}
+@media(min-width:900px){.ft .soc{margin:0 -7px 0 0}}
+.ft-fine{border-top:0;background:linear-gradient(var(--line-2),var(--line-2)) var(--gut) 0/calc(100% - 2*var(--gut)) 1px no-repeat}
+@media(min-width:900px) and (max-width:1199px){
+ #trust .cm,#trust .cm:first-child,#trust .cm:last-child{column-gap:16px;padding:24px 26px 26px}
+ #trust .cm-i{grid-row:auto}
+ #trust .cm ul{grid-column:1/-1;margin-top:4px}
+ #trust .cm li{font-size:14.5px}
+}

@@ -490,6 +490,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -504,7 +508,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -517,7 +521,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -530,7 +534,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -988,7 +992,7 @@
       "notes": []
      },
      "1024": {
-      "height": 348,
+      "height": 393,
       "pattern": "tabs",
       "rails": [],
       "gapL": 32,
@@ -1001,7 +1005,7 @@
       "notes": []
      },
      "1440": {
-      "height": 322,
+      "height": 400,
       "pattern": "tabs",
       "rails": [],
       "gapL": 32,
@@ -1631,7 +1635,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -1651,7 +1655,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -1791,7 +1795,7 @@
       "notes": []
      },
      "768": {
-      "height": 592,
+      "height": 614,
       "pattern": "grid",
       "rails": [
        {
@@ -1811,7 +1815,7 @@
       "notes": []
      },
      "1024": {
-      "height": 652,
+      "height": 673,
       "pattern": "grid",
       "rails": [
        {
@@ -1862,51 +1866,19 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Worcester National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Worcester National Grid"
      ],
      [
       "li",
-      "Medford National Grid"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Medford National Grid"
-     ],
-     [
-      "li",
-      "Malden National Grid"
-     ],
-     [
-      "a",
-      "Malden National Grid"
-     ],
-     [
-      "li",
-      "Winchester Eversource"
-     ],
-     [
-      "a",
-      "Winchester Eversource"
-     ],
-     [
-      "li",
-      "Plainville National Grid"
-     ],
-     [
-      "a",
-      "Plainville National Grid"
-     ],
-     [
-      "li",
-      "Lexington Eversource"
-     ],
-     [
-      "a",
-      "Lexington Eversource"
+      "Weston Eversource"
      ],
      [
       "li",
@@ -1926,11 +1898,59 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Medford National Grid"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Medford National Grid"
+     ],
+     [
+      "li",
+      "Winchester Eversource"
+     ],
+     [
+      "a",
+      "Winchester Eversource"
+     ],
+     [
+      "li",
+      "Cohasset National Grid"
+     ],
+     [
+      "a",
+      "Cohasset National Grid"
+     ],
+     [
+      "li",
+      "Malden National Grid"
+     ],
+     [
+      "a",
+      "Malden National Grid"
+     ],
+     [
+      "li",
+      "Bridgewater National Grid"
+     ],
+     [
+      "a",
+      "Bridgewater National Grid"
+     ],
+     [
+      "li",
+      "Lexington Eversource"
+     ],
+     [
+      "a",
+      "Lexington Eversource"
+     ],
+     [
+      "li",
+      "Lynn National Grid"
+     ],
+     [
+      "a",
+      "Lynn National Grid"
      ],
      [
       "li",
@@ -1950,35 +1970,19 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Plainville National Grid"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Plainville National Grid"
      ],
      [
       "li",
-      "Lynn National Grid"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Lynn National Grid"
-     ],
-     [
-      "li",
-      "Worcester National Grid"
-     ],
-     [
-      "a",
-      "Worcester National Grid"
-     ],
-     [
-      "li",
-      "Cohasset National Grid"
-     ],
-     [
-      "a",
-      "Cohasset National Grid"
+      "Dover Eversource"
      ],
      [
       "button",
@@ -2569,10 +2573,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -2582,10 +2586,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -2595,10 +2599,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -2608,11 +2612,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -2621,11 +2625,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -2637,11 +2641,11 @@
    }
   ],
   "totals": {
-   "360": 9531,
-   "390": 9378,
-   "768": 8342,
-   "1024": 7714,
-   "1440": 6924
+   "360": 9519,
+   "390": 9341,
+   "768": 8376,
+   "1024": 7881,
+   "1440": 7114
   }
  },
  {
@@ -3075,6 +3079,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -3089,7 +3097,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -3102,7 +3110,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -3115,7 +3123,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -3619,7 +3627,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -3639,7 +3647,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -3670,14 +3678,6 @@
      ],
      [
       "li",
-      "Cohasset National Grid"
-     ],
-     [
-      "a",
-      "Cohasset National Grid"
-     ],
-     [
-      "li",
       "Plainville National Grid"
      ],
      [
@@ -3691,6 +3691,14 @@
      [
       "a",
       "Foxborough National Grid"
+     ],
+     [
+      "li",
+      "Cohasset National Grid"
+     ],
+     [
+      "a",
+      "Cohasset National Grid"
      ],
      [
       "p",
@@ -4285,10 +4293,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -4298,10 +4306,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -4311,10 +4319,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -4324,11 +4332,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -4337,11 +4345,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -4353,11 +4361,11 @@
    }
   ],
   "totals": {
-   "360": 6601,
-   "390": 6465,
-   "768": 5796,
-   "1024": 4957,
-   "1440": 4913
+   "360": 6589,
+   "390": 6428,
+   "768": 5808,
+   "1024": 5058,
+   "1440": 5025
   }
  },
  {
@@ -4783,6 +4791,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -4797,7 +4809,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -4810,7 +4822,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -4823,7 +4835,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -5311,7 +5323,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -5331,7 +5343,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -5362,19 +5374,19 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "li",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "li",
@@ -5977,10 +5989,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -5990,10 +6002,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -6003,10 +6015,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -6016,11 +6028,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -6029,11 +6041,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -6045,11 +6057,11 @@
    }
   ],
   "totals": {
-   "360": 6123,
-   "390": 6008,
-   "768": 5546,
-   "1024": 4720,
-   "1440": 4676
+   "360": 6110,
+   "390": 5971,
+   "768": 5558,
+   "1024": 4821,
+   "1440": 4788
   }
  },
  {
@@ -6475,6 +6487,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -6489,7 +6505,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -6502,7 +6518,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -6515,7 +6531,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -7003,7 +7019,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -7023,7 +7039,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -7054,11 +7070,11 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Weston Eversource"
      ],
      [
       "li",
@@ -7070,11 +7086,11 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Foxborough National Grid"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Foxborough National Grid"
      ],
      [
       "p",
@@ -7669,10 +7685,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -7682,10 +7698,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -7695,10 +7711,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -7708,11 +7724,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -7721,11 +7737,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -7737,11 +7753,11 @@
    }
   ],
   "totals": {
-   "360": 6096,
-   "390": 5951,
-   "768": 5546,
-   "1024": 4720,
-   "1440": 4676
+   "360": 6084,
+   "390": 5915,
+   "768": 5558,
+   "1024": 4821,
+   "1440": 4788
   }
  },
  {
@@ -8175,6 +8191,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -8189,7 +8209,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -8202,7 +8222,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -8215,7 +8235,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -8703,7 +8723,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -8723,7 +8743,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -8762,19 +8782,19 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "p",
@@ -9369,10 +9389,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -9382,10 +9402,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -9395,10 +9415,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -9408,11 +9428,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -9421,11 +9441,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -9437,11 +9457,11 @@
    }
   ],
   "totals": {
-   "360": 6152,
-   "390": 6059,
-   "768": 5546,
-   "1024": 4720,
-   "1440": 4676
+   "360": 6140,
+   "390": 6022,
+   "768": 5558,
+   "1024": 4821,
+   "1440": 4788
   }
  },
  {
@@ -9867,6 +9887,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -9881,7 +9905,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -9894,7 +9918,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -9907,7 +9931,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -10395,7 +10419,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -10415,7 +10439,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -11061,10 +11085,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -11074,10 +11098,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -11087,10 +11111,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -11100,11 +11124,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -11113,11 +11137,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -11129,11 +11153,11 @@
    }
   ],
   "totals": {
-   "360": 6123,
-   "390": 6034,
-   "768": 5572,
-   "1024": 4748,
-   "1440": 4704
+   "360": 6110,
+   "390": 5997,
+   "768": 5585,
+   "1024": 4849,
+   "1440": 4816
   }
  },
  {
@@ -11559,6 +11583,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -11573,7 +11601,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -11586,7 +11614,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -11599,7 +11627,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -12103,7 +12131,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -12123,7 +12151,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -12154,19 +12182,19 @@
      ],
      [
       "li",
-      "Winchester Eversource"
+      "Malden National Grid"
      ],
      [
       "a",
-      "Winchester Eversource"
+      "Malden National Grid"
      ],
      [
       "li",
-      "Malden National Grid"
+      "Winchester Eversource"
      ],
      [
       "a",
-      "Malden National Grid"
+      "Winchester Eversource"
      ],
      [
       "li",
@@ -12769,10 +12797,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -12782,10 +12810,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -12795,10 +12823,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -12808,11 +12836,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -12821,11 +12849,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -12837,11 +12865,11 @@
    }
   ],
   "totals": {
-   "360": 6571,
-   "390": 6405,
-   "768": 5822,
-   "1024": 4985,
-   "1440": 4941
+   "360": 6559,
+   "390": 6368,
+   "768": 5835,
+   "1024": 5086,
+   "1440": 5053
   }
  },
  {
@@ -13267,6 +13295,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -13281,7 +13313,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -13294,7 +13326,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -13307,7 +13339,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -13811,7 +13843,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -13831,7 +13863,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -14477,10 +14509,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -14490,10 +14522,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -14503,10 +14535,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -14516,11 +14548,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -14529,11 +14561,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -14545,11 +14577,11 @@
    }
   ],
   "totals": {
-   "360": 6545,
-   "390": 6382,
-   "768": 5822,
-   "1024": 4985,
-   "1440": 4941
+   "360": 6533,
+   "390": 6345,
+   "768": 5835,
+   "1024": 5086,
+   "1440": 5053
   }
  },
  {
@@ -14975,6 +15007,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -14989,7 +15025,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -15002,7 +15038,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -15015,7 +15051,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -15519,7 +15555,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -15539,7 +15575,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -15570,11 +15606,11 @@
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Malden National Grid"
      ],
      [
       "a",
-      "Lexington Eversource"
+      "Malden National Grid"
      ],
      [
       "li",
@@ -15586,11 +15622,11 @@
      ],
      [
       "li",
-      "Malden National Grid"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Malden National Grid"
+      "Lexington Eversource"
      ],
      [
       "p",
@@ -16185,10 +16221,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -16198,10 +16234,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -16211,10 +16247,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -16224,11 +16260,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -16237,11 +16273,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -16253,11 +16289,11 @@
    }
   ],
   "totals": {
-   "360": 6545,
-   "390": 6435,
-   "768": 5822,
-   "1024": 4985,
-   "1440": 4941
+   "360": 6533,
+   "390": 6398,
+   "768": 5835,
+   "1024": 5086,
+   "1440": 5053
   }
  },
  {
@@ -16691,6 +16727,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -16705,7 +16745,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -16718,7 +16758,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -16731,7 +16771,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -17219,7 +17259,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -17239,7 +17279,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -17270,6 +17310,14 @@
      ],
      [
       "li",
+      "Cohasset National Grid"
+     ],
+     [
+      "a",
+      "Cohasset National Grid"
+     ],
+     [
+      "li",
       "Foxborough National Grid"
      ],
      [
@@ -17283,14 +17331,6 @@
      [
       "a",
       "Bridgewater National Grid"
-     ],
-     [
-      "li",
-      "Cohasset National Grid"
-     ],
-     [
-      "a",
-      "Cohasset National Grid"
      ],
      [
       "p",
@@ -17885,10 +17925,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -17898,10 +17938,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -17911,10 +17951,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -17924,11 +17964,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -17937,11 +17977,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -17953,11 +17993,11 @@
    }
   ],
   "totals": {
-   "360": 6205,
-   "390": 6138,
-   "768": 5572,
-   "1024": 4748,
-   "1440": 4704
+   "360": 6193,
+   "390": 6101,
+   "768": 5585,
+   "1024": 4849,
+   "1440": 4816
   }
  },
  {
@@ -18391,6 +18431,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -18405,7 +18449,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -18418,7 +18462,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -18431,7 +18475,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -18919,7 +18963,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -18939,7 +18983,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -18970,11 +19014,11 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Dover Eversource"
      ],
      [
       "li",
@@ -18986,11 +19030,11 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Weston Eversource"
      ],
      [
       "p",
@@ -19585,10 +19629,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -19598,10 +19642,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -19611,10 +19655,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -19624,11 +19668,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -19637,11 +19681,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -19653,11 +19697,11 @@
    }
   ],
   "totals": {
-   "360": 6179,
-   "390": 6064,
-   "768": 5546,
-   "1024": 4720,
-   "1440": 4676
+   "360": 6167,
+   "390": 6027,
+   "768": 5558,
+   "1024": 4821,
+   "1440": 4788
   }
  },
  {
@@ -20091,6 +20135,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -20105,7 +20153,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -20118,7 +20166,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -20131,7 +20179,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -20619,7 +20667,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -20639,7 +20687,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -20670,6 +20718,14 @@
      ],
      [
       "li",
+      "Weston Eversource"
+     ],
+     [
+      "a",
+      "Weston Eversource"
+     ],
+     [
+      "li",
       "Lexington Eversource"
      ],
      [
@@ -20683,14 +20739,6 @@
      [
       "a",
       "Needham Eversource"
-     ],
-     [
-      "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
      ],
      [
       "p",
@@ -21285,10 +21333,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -21298,10 +21346,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -21311,10 +21359,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -21324,11 +21372,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -21337,11 +21385,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -21353,11 +21401,11 @@
    }
   ],
   "totals": {
-   "360": 6153,
-   "390": 6064,
-   "768": 5546,
-   "1024": 4720,
-   "1440": 4676
+   "360": 6141,
+   "390": 6027,
+   "768": 5558,
+   "1024": 4821,
+   "1440": 4788
   }
  },
  {
@@ -21787,6 +21835,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -21801,7 +21853,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -21814,7 +21866,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -21827,7 +21879,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -22331,7 +22383,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -22351,7 +22403,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -22382,14 +22434,6 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
-     ],
-     [
-      "a",
-      "Bridgewater National Grid"
-     ],
-     [
-      "li",
       "Dover Eversource"
      ],
      [
@@ -22403,6 +22447,14 @@
      [
       "a",
       "Foxborough National Grid"
+     ],
+     [
+      "li",
+      "Bridgewater National Grid"
+     ],
+     [
+      "a",
+      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -22997,10 +23049,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -23010,10 +23062,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -23023,10 +23075,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -23036,11 +23088,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -23049,11 +23101,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -23065,11 +23117,11 @@
    }
   ],
   "totals": {
-   "360": 6469,
-   "390": 6333,
-   "768": 5743,
-   "1024": 4902,
-   "1440": 4857
+   "360": 6457,
+   "390": 6296,
+   "768": 5756,
+   "1024": 5002,
+   "1440": 4969
   }
  },
  {
@@ -23495,6 +23547,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -23509,7 +23565,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -23522,7 +23578,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -23535,7 +23591,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -24023,7 +24079,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -24043,7 +24099,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -24074,19 +24130,19 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Newton Eversource"
      ],
      [
       "li",
-      "Newton Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Needham Eversource"
      ],
      [
       "li",
@@ -24689,10 +24745,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -24702,10 +24758,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -24715,10 +24771,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -24728,11 +24784,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -24741,11 +24797,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -24757,11 +24813,11 @@
    }
   ],
   "totals": {
-   "360": 6175,
-   "390": 6034,
-   "768": 5546,
-   "1024": 4720,
-   "1440": 4676
+   "360": 6163,
+   "390": 5997,
+   "768": 5558,
+   "1024": 4821,
+   "1440": 4788
   }
  },
  {
@@ -25195,6 +25251,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -25209,7 +25269,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -25222,7 +25282,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -25235,7 +25295,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -25723,7 +25783,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -25743,7 +25803,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -26389,10 +26449,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -26402,10 +26462,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -26415,10 +26475,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -26428,11 +26488,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -26441,11 +26501,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -26457,11 +26517,11 @@
    }
   ],
   "totals": {
-   "360": 6179,
-   "390": 6064,
-   "768": 5546,
-   "1024": 4720,
-   "1440": 4676
+   "360": 6167,
+   "390": 6027,
+   "768": 5558,
+   "1024": 4821,
+   "1440": 4788
   }
  },
  {
@@ -26887,6 +26947,10 @@
       "The solar views assume compatible solar and controls with enough sunlight. Actual backup depends on your system design and the energy stored in the battery."
      ],
      [
+      "p",
+      "IN AN OUTAGE"
+     ],
+     [
       "li",
       "The grid loses power."
      ],
@@ -26901,7 +26965,7 @@
     ],
     "widths": {
      "360": {
-      "height": 807,
+      "height": 796,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -26914,7 +26978,7 @@
       "notes": []
      },
      "390": {
-      "height": 752,
+      "height": 716,
       "pattern": "diagram",
       "rails": [],
       "gapL": 6,
@@ -26927,7 +26991,7 @@
       "notes": []
      },
      "768": {
-      "height": 699,
+      "height": 712,
       "pattern": "diagram",
       "rails": [],
       "gapL": 20,
@@ -27431,7 +27495,7 @@
       "notes": []
      },
      "1024": {
-      "height": 577,
+      "height": 679,
       "pattern": "grid",
       "rails": [
        {
@@ -27451,7 +27515,7 @@
       "notes": []
      },
      "1440": {
-      "height": 541,
+      "height": 654,
       "pattern": "grid",
       "rails": [
        {
@@ -27482,11 +27546,11 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Weston Eversource"
      ],
      [
       "li",
@@ -27498,11 +27562,11 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Foxborough National Grid"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Foxborough National Grid"
      ],
      [
       "p",
@@ -28097,10 +28161,10 @@
     ],
     "widths": {
      "360": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -28110,10 +28174,10 @@
       "notes": []
      },
      "390": {
-      "height": 426,
+      "height": 425,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -28123,10 +28187,10 @@
       "notes": []
      },
      "768": {
-      "height": 374,
+      "height": 373,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
+      "gapL": 13,
       "gapR": 20,
       "side": [
        0,
@@ -28136,11 +28200,11 @@
       "notes": []
      },
      "1024": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        0,
        0
@@ -28149,11 +28213,11 @@
       "notes": []
      },
      "1440": {
-      "height": 207,
+      "height": 206,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
-      "gapR": 32,
+      "gapR": 25,
       "side": [
        100,
        100
@@ -28165,11 +28229,11 @@
    }
   ],
   "totals": {
-   "360": 6571,
-   "390": 6435,
-   "768": 5822,
-   "1024": 4985,
-   "1440": 4941
+   "360": 6559,
+   "390": 6398,
+   "768": 5835,
+   "1024": 5086,
+   "1440": 5053
   }
  }
 ]

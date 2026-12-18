@@ -530,10 +530,15 @@
       if (focus) t.focus();
     }
     tl.__sel = sel;
+    if (tl.classList.contains('sea-t')) {   // desktop seasons: the tabs stand as a vertical list beside the panel
+      var mq = matchMedia('(min-width:900px)'), ori = function () { tl.setAttribute('aria-orientation', mq.matches ? 'vertical' : 'horizontal'); };
+      ori(); mq.addEventListener ? mq.addEventListener('change', ori) : mq.addListener(ori);
+    }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { sel(t); });
       t.addEventListener('keydown', function (e) {
-        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        var v = tl.getAttribute('aria-orientation') === 'vertical', nx = v ? 'ArrowDown' : 'ArrowRight', pv = v ? 'ArrowUp' : 'ArrowLeft';
+        var j = e.key === nx ? i + 1 : e.key === pv ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
         if (j === null) return; e.preventDefault(); sel(tabs[(j + tabs.length) % tabs.length], true);
       });
     });
@@ -560,7 +565,13 @@
     radios(g, function (b) {
       dg.setAttribute('data-' + b.dataset.dg, b.dataset.v);
       var st = CFG.dg[dg.getAttribute('data-grid') + '|' + dg.getAttribute('data-solar')];
+      var h0 = cap.offsetHeight;
       cap.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]);
+      if (innerWidth < 900 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {   // phone/tablet: the caption takes its own height, eased (user-triggered only)
+        cap.style.height = ''; var h1 = cap.offsetHeight;
+        if (h1 !== h0) { cap.style.height = h0 + 'px'; cap.getBoundingClientRect(); cap.style.height = h1 + 'px';
+          clearTimeout(cap.__t); cap.__t = setTimeout(function () { cap.style.height = ''; }, 320); }
+      }
       dg.querySelector('desc').textContent = st[0] + '. ' + st[1];
       dg.classList.remove('run');
       dg.getBoundingClientRect();
@@ -571,6 +582,7 @@
   /* the caption keeps exactly the height of its longest text at the current width: no jump, no reserved blank */
   function capFit() {
     if (!cap || !CFG.dg) return;
+    if (innerWidth < 900) { cap.style.minHeight = ''; return; }   // below 900 nothing is reserved: no blank under short captions
     var probe = cap.cloneNode(false); probe.removeAttribute('id'); probe.setAttribute('aria-hidden', 'true');
     probe.style.cssText = 'position:absolute;visibility:hidden;left:0;right:0;min-height:0;margin:0';
     cap.parentNode.appendChild(probe); probe.style.width = cap.getBoundingClientRect().width + 'px';

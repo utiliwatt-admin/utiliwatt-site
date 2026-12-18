@@ -212,9 +212,9 @@ with sync_playwright() as p:
     dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
     ok("desktop: grids, no carousel", dp.evaluate("[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]') && r.scrollWidth > r.clientWidth).length") == 0)
     ok("desktop: installation shows both images side by side", len(set(dp.evaluate("[...document.querySelectorAll('.ip')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1 and dp.locator(".ip").count() == 2)
-    ok("desktop: three ownership cards in a row, process one six-stage row, four commitment panels in a row", len(set(dp.evaluate("[...document.querySelectorAll('.lv')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
+    ok("desktop: three ownership cards in a row, process one six-stage row, four commitment panels two by two (self-review Dec 18: balanced rows replace four uneven columns)", len(set(dp.evaluate("[...document.querySelectorAll('.lv')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and len(set(dp.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
-       and len(set(dp.evaluate("[...document.querySelectorAll('.cm')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1)
+       and dp.evaluate("(() => { const r = [...document.querySelectorAll('.cm')].map(e => e.getBoundingClientRect()); const ys = new Set(r.map(b => Math.round(b.y))), xs = new Set(r.map(b => Math.round(b.x))); return r.length === 4 && ys.size === 2 && xs.size === 2 && Math.round(r[0].height) === Math.round(r[1].height) && Math.round(r[2].height) === Math.round(r[3].height); })()"))
     dp.click("#qb-3"); ok("desktop faq: list beside one answer panel; an open answer stays open", dp.is_visible("#qa-3") and dp.locator(".qa-a:visible").count() == 1
        and dp.evaluate("document.getElementById('qa-3').getBoundingClientRect().left > document.getElementById('qb-3').getBoundingClientRect().right"))
     dp.click("#qb-3"); ok("desktop faq: clicking the open question keeps its answer", dp.is_visible("#qa-3"))
