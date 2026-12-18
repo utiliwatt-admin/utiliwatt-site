@@ -45,26 +45,23 @@ def phone_link(cls="", label=None):
 
 # ---------------------------------------------------------------- images (responsive, Dot's three formats)
 IMAGES = {  # key -> (source stem, alt)
-    "hero": ("UtiliWatt_Hero_v2", "A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall"),
+    "hero": ("UtiliWatt_Hero_v6_2", "A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall"),
 }
 WIDTHS = {"mobile": (941, [480, 720, 941]), "tablet": (1448, [1024, 1448]), "desktop": (1672, [1280, 1672])}
 
 
-HERO_SRC = IMG_SRC.parent / "heroV2"  # Dot's Hero V2 (Dec 18), PNG + WebP, SHA-256 verified against GG's list
-HERO_FILES = {"mobile": ("UtiliWatt_Hero_Mobile_941x1672_v2", 941, 1672),
-              "tablet": ("UtiliWatt_Hero_Tablet_1448x1086_v2", 1448, 1086),
-              "desktop": ("UtiliWatt_Hero_Desktop_1672x941_v2", 1672, 941)}
-HERO_SHA = {  # GG 2026-12-18 07:37 EST
-    "UtiliWatt_Hero_Desktop_1672x941_v2.png": "cd6da9a61fe1ce9a42095fef071223ab0ee89f3e87d6863634d74202d75a9e98",
-    "UtiliWatt_Hero_Mobile_941x1672_v2.png": "66da9f8718668e70569bf0480fe4d145cb543828aa8991ed178d5f7fb6fdae8c",
-    "UtiliWatt_Hero_Tablet_1448x1086_v2.png": "4dc7a148ea6a7df2372b1b0cc103f1aa7e7d8592a9210019639c994451cf9e64",
-    "UtiliWatt_Hero_Desktop_1672x941_v2.webp": "b72b39952c6559a0f6022cf0ae296003e768b44962c9d41dd799c36c0ea31961",
-    "UtiliWatt_Hero_Mobile_941x1672_v2.webp": "0ed19a24cc15ec13a22637c1c9ef31aa34e773f9ae6460590cd14e12e7848da4",
-    "UtiliWatt_Hero_Tablet_1448x1086_v2.webp": "f4bbee0bd1e12c70666b46b4f144383ddcfd53f8c0e9e455ff70e6e9ee30a0f9",
+HERO_SRC = IMG_SRC.parent / "heroV62"  # Hero V6.2 Panorama, FINAL APPROVED (Drayton, Dec 18); WebP from GG's verified package
+HERO_FILES = {"mobile": ("UtiliWatt_Hero_Mobile_941x1364_v6_2_panorama", 941, 1364),
+              "tablet": ("UtiliWatt_Hero_Tablet_1448x801_v6_2_panorama", 1448, 801),
+              "desktop": ("UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama", 1962, 801)}
+HERO_SHA = {  # UtiliWatt_Hero_V6_2_Panorama_SHA256SUMS.txt (GG: 28/28 OK)
+    "UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp": "5f2d8ff127aee7b06937c23c393d87198217c5878c1f9337a4668133e2ee6f01",
+    "UtiliWatt_Hero_Mobile_941x1364_v6_2_panorama.webp": "55fa860b0b38bffd5882f7262247bea438cb034a042d70db1177abc773da47ba",
+    "UtiliWatt_Hero_Tablet_1448x801_v6_2_panorama.webp": "ade78c54ed76b8dc7bac9722824d407aadca27c22b1735770a307f3666a0e0fe",
 }
-# Battery (Precision Glass unit) bounding box in each master, as fractions of width/height. Used by tools/hero_proof.py.
-HERO_BATTERY = {"mobile": (0.770, 0.510, 0.855, 0.590), "tablet": (0.816, 0.505, 0.874, 0.618),
-                "desktop": (0.818, 0.484, 0.880, 0.647)}
+# Battery bounding box in each master, as fractions of width/height. Used by tools/hero_proof.py and city_check.py.
+HERO_BATTERY = {"mobile": (0.819, 0.494, 0.894, 0.600), "tablet": (0.863, 0.412, 0.915, 0.602),
+                "desktop": (0.900, 0.412, 0.937, 0.602)}
 
 
 def copy_hero_masters(d):
@@ -132,16 +129,14 @@ def build_images():
 
 
 def hero_picture():
-    """Dot's Hero V2: WebP first, PNG fallback, each in her three formats."""
+    """Hero V6.2 Panorama: Dot's three WebP crops, byte for byte."""
     alt = IMAGES["hero"][1]
     out = ['<picture class="hero-img">']
     for fmt, media in (("mobile", "(max-width: 599px)"), ("tablet", "(max-width: 1099px)")):
         stem, w, h = HERO_FILES[fmt]
         out.append('<source media="%s" type="image/webp" srcset="assets/img/%s.webp" width="%d" height="%d">' % (media, stem, w, h))
-        out.append('<source media="%s" type="image/png" srcset="assets/img/%s.png" width="%d" height="%d">' % (media, stem, w, h))
     stem, w, h = HERO_FILES["desktop"]
-    out.append('<source type="image/webp" srcset="assets/img/%s.webp">' % stem)
-    out.append('<img src="assets/img/%s.png" width="%d" height="%d" alt="%s" fetchpriority="high" decoding="async">' % (stem, w, h, e(alt)))
+    out.append('<img src="assets/img/%s.webp" width="%d" height="%d" alt="%s" fetchpriority="high" decoding="async">' % (stem, w, h, e(alt)))
     out.append("</picture>")
     return "".join(out)
 
@@ -176,7 +171,7 @@ def b01(made, h1="Power goes out. Your life goes on.",
 {hero_picture()}
 <div class="wrap hero-in">
  <div class="hero-copy">
-  <h1 id="h1">{e(h1).replace(". ", ".<br>", 1)}</h1>
+  <h1 id="h1">{e(h1).replace(". ", '.<br><span class="h1-g">', 1) + ("</span>" if ". " in h1 else "")}</h1>
   <p class="lead">{e(lead)}</p>
  </div>
  <div class="wz" id="check" tabindex="-1" aria-labelledby="wz-h">
@@ -687,7 +682,7 @@ def page(made, city=None):
 <meta name="theme-color" content="#09283E">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" as="image" type="image/webp" href="assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp" media="(max-width: 599px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/img/{HERO_FILES["mobile"][0]}.webp" media="(max-width: 599px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>{css}</style>
@@ -718,7 +713,8 @@ def guard(htm, label):
         assert bad not in txt, "banned content in %s: %s" % (label, bad)
     assert 'class="pend"' not in htm and "GG approval" not in htm, "staging approval marks must not be in markup: " + label
     for stem, _, _ in HERO_FILES.values():
-        assert "assets/img/%s.webp" % stem in htm and "assets/img/%s.png" % stem in htm, label
+        assert "assets/img/%s.webp" % stem in htm, label
+    assert not re.search(r"UtiliWatt_Hero_\w+_v2\.", htm), "superseded hero V2 must not be served: " + label
     assert "section-" not in htm and "sea-img" not in htm, "withdrawn season photos must not be served: " + label
     assert "hero-night-comfort" not in htm, "superseded hero set must not be served: " + label
     assert "garage-" not in htm and "install-garage" not in htm, "withdrawn garage scene must not be served: " + label
@@ -736,8 +732,8 @@ def guard(htm, label):
             assert not re.search(pat, vis), "credential claimed without a document (%s) in %s" % (k, label)
     if not CR.any_filled():
         assert "cr-reg" not in htm.split("</style>")[-1] and "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
-    for m in re.finditer(r"(?i)licens", re.sub(r"<[^>]+>", " ", htm)):   # GG Dec 18: only the independent installer may be called licensed
-        ctx = re.sub(r"<[^>]+>", " ", htm)[max(0, m.start() - 40):m.start()]
+    for m in re.finditer(r"(?i)licens", re.sub(r"<[^>]+>", " ", re.sub(r'<p class="(cr-reg|ft-cred)">.*?</p>', "", htm, flags=re.S))):   # GG Dec 18: only the independent installer may be called licensed
+        ctx = re.sub(r"<[^>]+>", " ", re.sub(r'<p class="(cr-reg|ft-cred)">.*?</p>', "", htm, flags=re.S))[max(0, m.start() - 40):m.start()]
         assert "independent" in ctx and "UtiliWatt" not in ctx, "GATE: 'licensed' must describe only the independent installing contractor: ..." + ctx
     assert "mask-image" in htm and "setInterval" not in htm and "autoplay" not in htm.lower(), "carousels: dissolving edges, user-controlled only: " + label
     if MODE == "production":

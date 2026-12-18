@@ -141,7 +141,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -169,7 +169,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -185,7 +185,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -194,6 +194,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -214,11 +218,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1082,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -227,11 +231,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1035,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -240,11 +244,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 902,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -253,7 +257,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -264,11 +268,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 749,
+      "height": 751,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -279,7 +283,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -1769,6 +1773,14 @@
      ],
      [
       "li",
+      "Newton Eversource"
+     ],
+     [
+      "a",
+      "Newton Eversource"
+     ],
+     [
+      "li",
       "Winchester Eversource"
      ],
      [
@@ -1777,19 +1789,35 @@
      ],
      [
       "li",
-      "Medford National Grid"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Medford National Grid"
+      "Lexington Eversource"
      ],
      [
       "li",
-      "Nantucket National Grid"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Nantucket National Grid"
+      "Weston Eversource"
+     ],
+     [
+      "li",
+      "Foxborough National Grid"
+     ],
+     [
+      "a",
+      "Foxborough National Grid"
+     ],
+     [
+      "li",
+      "Worcester National Grid"
+     ],
+     [
+      "a",
+      "Worcester National Grid"
      ],
      [
       "li",
@@ -1809,51 +1837,27 @@
      ],
      [
       "li",
-      "Lynn National Grid"
-     ],
-     [
-      "a",
-      "Lynn National Grid"
-     ],
-     [
-      "li",
-      "Worcester National Grid"
-     ],
-     [
-      "a",
-      "Worcester National Grid"
-     ],
-     [
-      "li",
-      "Newton Eversource"
-     ],
-     [
-      "a",
-      "Newton Eversource"
-     ],
-     [
-      "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
-     ],
-     [
-      "li",
-      "Needham Eversource"
-     ],
-     [
-      "a",
-      "Needham Eversource"
-     ],
-     [
-      "li",
       "Plainville National Grid"
      ],
      [
       "a",
       "Plainville National Grid"
+     ],
+     [
+      "li",
+      "Dover Eversource"
+     ],
+     [
+      "a",
+      "Dover Eversource"
+     ],
+     [
+      "li",
+      "Medford National Grid"
+     ],
+     [
+      "a",
+      "Medford National Grid"
      ],
      [
       "li",
@@ -1865,27 +1869,27 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Needham Eversource"
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Nantucket National Grid"
      ],
      [
       "a",
-      "Lexington Eversource"
+      "Nantucket National Grid"
      ],
      [
       "li",
-      "Dover Eversource"
+      "Lynn National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Lynn National Grid"
      ],
      [
       "button",
@@ -2209,7 +2213,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -2600,11 +2604,11 @@
    }
   ],
   "totals": {
-   "360": 10543,
-   "390": 10311,
-   "768": 8741,
-   "1024": 8386,
-   "1440": 7879
+   "360": 10569,
+   "390": 10299,
+   "768": 8813,
+   "1024": 8388,
+   "1440": 7881
   }
  },
  {
@@ -2749,7 +2753,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -2777,7 +2781,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -2793,7 +2797,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -2802,6 +2806,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -2822,11 +2830,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1123,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -2835,11 +2843,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -2848,11 +2856,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -2861,7 +2869,7 @@
       "notes": []
      },
      "1024": {
-      "height": 802,
+      "height": 804,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -2872,11 +2880,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -2887,7 +2895,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -3907,7 +3915,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -4298,11 +4306,11 @@
    }
   ],
   "totals": {
-   "360": 7537,
-   "390": 7295,
-   "768": 6071,
-   "1024": 5764,
-   "1440": 5674
+   "360": 7604,
+   "390": 7325,
+   "768": 6193,
+   "1024": 5766,
+   "1440": 5676
   }
  },
  {
@@ -4447,7 +4455,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -4475,7 +4483,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -4491,7 +4499,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -4500,6 +4508,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -4520,11 +4532,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1123,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -4533,11 +4545,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -4546,11 +4558,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -4559,7 +4571,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -4570,11 +4582,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -4585,7 +4597,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -5233,11 +5245,11 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "li",
@@ -5249,11 +5261,11 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Needham Eversource"
      ],
      [
       "p",
@@ -5581,7 +5593,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -5972,11 +5984,11 @@
    }
   ],
   "totals": {
-   "360": 7125,
-   "390": 6907,
-   "768": 5852,
-   "1024": 5495,
-   "1440": 5464
+   "360": 7192,
+   "390": 6937,
+   "768": 5974,
+   "1024": 5497,
+   "1440": 5466
   }
  },
  {
@@ -6121,7 +6133,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -6149,7 +6161,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -6165,7 +6177,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -6174,6 +6186,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -6194,11 +6210,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1055,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -6207,11 +6223,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1035,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -6220,11 +6236,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 902,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -6233,7 +6249,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -6244,11 +6260,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 749,
+      "height": 751,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -6259,7 +6275,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -6915,19 +6931,19 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Needham Eversource"
      ],
      [
       "li",
-      "Needham Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Weston Eversource"
      ],
      [
       "p",
@@ -7255,7 +7271,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -7646,11 +7662,11 @@
    }
   ],
   "totals": {
-   "360": 7098,
-   "390": 6830,
-   "768": 5852,
-   "1024": 5495,
-   "1440": 5390
+   "360": 7097,
+   "390": 6818,
+   "768": 5923,
+   "1024": 5497,
+   "1440": 5392
   }
  },
  {
@@ -7795,7 +7811,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -7823,7 +7839,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -7839,7 +7855,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -7848,6 +7864,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -7868,11 +7888,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1123,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -7881,11 +7901,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -7894,11 +7914,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -7907,7 +7927,7 @@
       "notes": []
      },
      "1024": {
-      "height": 802,
+      "height": 804,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -7918,11 +7938,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -7933,7 +7953,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -8589,14 +8609,6 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
-     ],
-     [
-      "a",
-      "Bridgewater National Grid"
-     ],
-     [
-      "li",
       "Plainville National Grid"
      ],
      [
@@ -8610,6 +8622,14 @@
      [
       "a",
       "Dover Eversource"
+     ],
+     [
+      "li",
+      "Bridgewater National Grid"
+     ],
+     [
+      "a",
+      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -8937,7 +8957,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -9328,11 +9348,11 @@
    }
   ],
   "totals": {
-   "360": 7177,
-   "390": 6959,
-   "768": 5852,
-   "1024": 5554,
-   "1440": 5464
+   "360": 7244,
+   "390": 6989,
+   "768": 5974,
+   "1024": 5556,
+   "1440": 5466
   }
  },
  {
@@ -9477,7 +9497,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -9505,7 +9525,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -9521,7 +9541,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -9530,6 +9550,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -9550,11 +9574,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1123,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -9563,11 +9587,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -9576,11 +9600,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -9589,7 +9613,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -9600,11 +9624,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -9615,7 +9639,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -10263,11 +10287,11 @@
      ],
      [
       "li",
-      "Newton Eversource"
+      "Winchester Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Winchester Eversource"
      ],
      [
       "li",
@@ -10279,11 +10303,11 @@
      ],
      [
       "li",
-      "Winchester Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Winchester Eversource"
+      "Newton Eversource"
      ],
      [
       "p",
@@ -10611,7 +10635,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -11002,11 +11026,11 @@
    }
   ],
   "totals": {
-   "360": 7125,
-   "390": 6913,
-   "768": 5878,
-   "1024": 5522,
-   "1440": 5492
+   "360": 7192,
+   "390": 6943,
+   "768": 6000,
+   "1024": 5524,
+   "1440": 5494
   }
  },
  {
@@ -11151,7 +11175,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -11179,7 +11203,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -11195,7 +11219,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -11204,6 +11228,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -11224,11 +11252,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1055,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -11237,11 +11265,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1035,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -11250,11 +11278,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 902,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -11263,7 +11291,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -11274,11 +11302,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 749,
+      "height": 751,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -11289,7 +11317,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -11953,19 +11981,19 @@
      ],
      [
       "li",
-      "Malden National Grid"
+      "Medford National Grid"
      ],
      [
       "a",
-      "Malden National Grid"
+      "Medford National Grid"
      ],
      [
       "li",
-      "Medford National Grid"
+      "Malden National Grid"
      ],
      [
       "a",
-      "Medford National Grid"
+      "Malden National Grid"
      ],
      [
       "li",
@@ -12301,7 +12329,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -12692,11 +12720,11 @@
    }
   ],
   "totals": {
-   "360": 7507,
-   "390": 7235,
-   "768": 6098,
-   "1024": 5732,
-   "1440": 5628
+   "360": 7506,
+   "390": 7222,
+   "768": 6169,
+   "1024": 5734,
+   "1440": 5630
   }
  },
  {
@@ -12841,7 +12869,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -12869,7 +12897,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -12885,7 +12913,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -12894,6 +12922,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -12914,11 +12946,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1055,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -12927,11 +12959,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1035,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -12940,11 +12972,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 902,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -12953,7 +12985,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -12964,11 +12996,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -12979,7 +13011,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -13991,7 +14023,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -14382,11 +14414,11 @@
    }
   ],
   "totals": {
-   "360": 7481,
-   "390": 7212,
-   "768": 6098,
-   "1024": 5732,
-   "1440": 5701
+   "360": 7480,
+   "390": 7199,
+   "768": 6169,
+   "1024": 5734,
+   "1440": 5703
   }
  },
  {
@@ -14531,7 +14563,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -14559,7 +14591,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -14575,7 +14607,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -14584,6 +14616,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -14604,11 +14640,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1096,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -14617,11 +14653,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -14630,11 +14666,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -14643,7 +14679,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -14654,11 +14690,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -14669,7 +14705,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -15333,11 +15369,11 @@
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Malden National Grid"
      ],
      [
       "a",
-      "Lexington Eversource"
+      "Malden National Grid"
      ],
      [
       "li",
@@ -15349,11 +15385,11 @@
      ],
      [
       "li",
-      "Malden National Grid"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Malden National Grid"
+      "Lexington Eversource"
      ],
      [
       "p",
@@ -15681,7 +15717,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -16072,11 +16108,11 @@
    }
   ],
   "totals": {
-   "360": 7481,
-   "390": 7264,
-   "768": 6098,
-   "1024": 5732,
-   "1440": 5701
+   "360": 7521,
+   "390": 7295,
+   "768": 6220,
+   "1024": 5734,
+   "1440": 5703
   }
  },
  {
@@ -16221,7 +16257,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -16249,7 +16285,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -16265,7 +16301,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -16274,6 +16310,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -16294,11 +16334,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1123,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -16307,11 +16347,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -16320,11 +16360,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -16333,7 +16373,7 @@
       "notes": []
      },
      "1024": {
-      "height": 802,
+      "height": 804,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -16344,11 +16384,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -16359,7 +16399,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -17015,14 +17055,6 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
-     ],
-     [
-      "a",
-      "Bridgewater National Grid"
-     ],
-     [
-      "li",
       "Cohasset National Grid"
      ],
      [
@@ -17036,6 +17068,14 @@
      [
       "a",
       "Foxborough National Grid"
+     ],
+     [
+      "li",
+      "Bridgewater National Grid"
+     ],
+     [
+      "a",
+      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -17363,7 +17403,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -17754,11 +17794,11 @@
    }
   ],
   "totals": {
-   "360": 7229,
-   "390": 7038,
-   "768": 5878,
-   "1024": 5582,
-   "1440": 5492
+   "360": 7297,
+   "390": 7068,
+   "768": 6000,
+   "1024": 5584,
+   "1440": 5494
   }
  },
  {
@@ -17903,7 +17943,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -17931,7 +17971,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -17947,7 +17987,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -17956,6 +17996,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -17976,11 +18020,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1123,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -17989,11 +18033,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -18002,11 +18046,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -18015,7 +18059,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -18026,11 +18070,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -18041,7 +18085,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -18697,19 +18741,19 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Newton Eversource"
      ],
      [
       "li",
-      "Newton Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Dover Eversource"
      ],
      [
       "li",
@@ -19045,7 +19089,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -19436,11 +19480,11 @@
    }
   ],
   "totals": {
-   "360": 7181,
-   "390": 6943,
-   "768": 5852,
-   "1024": 5495,
-   "1440": 5464
+   "360": 7248,
+   "390": 6974,
+   "768": 5974,
+   "1024": 5497,
+   "1440": 5466
   }
  },
  {
@@ -19585,7 +19629,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -19613,7 +19657,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -19629,7 +19673,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -19638,6 +19682,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -19658,11 +19706,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1096,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -19671,11 +19719,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -19684,11 +19732,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -19697,7 +19745,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -19708,11 +19756,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -19723,7 +19771,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -20379,6 +20427,14 @@
      ],
      [
       "li",
+      "Lexington Eversource"
+     ],
+     [
+      "a",
+      "Lexington Eversource"
+     ],
+     [
+      "li",
       "Needham Eversource"
      ],
      [
@@ -20392,14 +20448,6 @@
      [
       "a",
       "Weston Eversource"
-     ],
-     [
-      "li",
-      "Lexington Eversource"
-     ],
-     [
-      "a",
-      "Lexington Eversource"
      ],
      [
       "p",
@@ -20727,7 +20775,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -21118,11 +21166,11 @@
    }
   ],
   "totals": {
-   "360": 7155,
-   "390": 6943,
-   "768": 5852,
-   "1024": 5495,
-   "1440": 5464
+   "360": 7195,
+   "390": 6974,
+   "768": 5974,
+   "1024": 5497,
+   "1440": 5466
   }
  },
  {
@@ -21267,7 +21315,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -21295,7 +21343,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -21311,7 +21359,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -21320,6 +21368,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -21340,11 +21392,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1096,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -21353,11 +21405,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -21366,11 +21418,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -21379,7 +21431,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -21390,11 +21442,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -21405,7 +21457,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -22073,14 +22125,6 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
-     ],
-     [
-      "a",
-      "Foxborough National Grid"
-     ],
-     [
-      "li",
       "Dover Eversource"
      ],
      [
@@ -22094,6 +22138,14 @@
      [
       "a",
       "Bridgewater National Grid"
+     ],
+     [
+      "li",
+      "Foxborough National Grid"
+     ],
+     [
+      "a",
+      "Foxborough National Grid"
      ],
      [
       "p",
@@ -22421,7 +22473,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -22812,11 +22864,11 @@
    }
   ],
   "totals": {
-   "360": 7406,
-   "390": 7163,
-   "768": 6019,
-   "1024": 5649,
-   "1440": 5618
+   "360": 7446,
+   "390": 7194,
+   "768": 6141,
+   "1024": 5651,
+   "1440": 5620
   }
  },
  {
@@ -22961,7 +23013,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -22989,7 +23041,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -23005,7 +23057,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -23014,6 +23066,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -23034,11 +23090,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1096,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -23047,11 +23103,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -23060,11 +23116,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -23073,7 +23129,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -23084,11 +23140,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -23099,7 +23155,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -23755,19 +23811,19 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "li",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "p",
@@ -24095,7 +24151,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -24486,11 +24542,11 @@
    }
   ],
   "totals": {
-   "360": 7177,
-   "390": 6913,
-   "768": 5852,
-   "1024": 5495,
-   "1440": 5464
+   "360": 7217,
+   "390": 6943,
+   "768": 5974,
+   "1024": 5497,
+   "1440": 5466
   }
  },
  {
@@ -24635,7 +24691,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -24663,7 +24719,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -24679,7 +24735,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -24688,6 +24744,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -24708,11 +24768,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1123,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -24721,11 +24781,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -24734,11 +24794,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -24747,7 +24807,7 @@
       "notes": []
      },
      "1024": {
-      "height": 802,
+      "height": 804,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -24758,11 +24818,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -24773,7 +24833,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -25429,6 +25489,14 @@
      ],
      [
       "li",
+      "Medford National Grid"
+     ],
+     [
+      "a",
+      "Medford National Grid"
+     ],
+     [
+      "li",
       "Malden National Grid"
      ],
      [
@@ -25442,14 +25510,6 @@
      [
       "a",
       "Lexington Eversource"
-     ],
-     [
-      "li",
-      "Medford National Grid"
-     ],
-     [
-      "a",
-      "Medford National Grid"
      ],
      [
       "p",
@@ -25777,7 +25837,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -26168,11 +26228,11 @@
    }
   ],
   "totals": {
-   "360": 7181,
-   "390": 6943,
-   "768": 5852,
-   "1024": 5554,
-   "1440": 5464
+   "360": 7248,
+   "390": 6974,
+   "768": 5974,
+   "1024": 5556,
+   "1440": 5466
   }
  },
  {
@@ -26317,7 +26377,7 @@
     "content": [
      [
       "img",
-      "[image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>"
+      "[image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>"
      ],
      [
       "h1",
@@ -26345,7 +26405,7 @@
      ],
      [
       "button",
-      "Check My Home"
+      "Check My Incentives"
      ],
      [
       "button",
@@ -26361,7 +26421,7 @@
      ],
      [
       "p",
-      "Prefer to talk? Call or text us."
+      "Prefer to talk? Call or text (781) 375-1507"
      ],
      [
       "a",
@@ -26370,6 +26430,10 @@
      [
       "a",
       "text"
+     ],
+     [
+      "a",
+      "(781) 375-1507"
      ],
      [
       "li",
@@ -26390,11 +26454,11 @@
     ],
     "widths": {
      "360": {
-      "height": 1056,
+      "height": 1123,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -26403,11 +26467,11 @@
       "notes": []
      },
      "390": {
-      "height": 1048,
+      "height": 1078,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -26416,11 +26480,11 @@
       "notes": []
      },
      "768": {
-      "height": 831,
+      "height": 953,
       "pattern": "static",
       "rails": [],
-      "gapL": 20,
-      "gapR": 20,
+      "gapL": 0,
+      "gapR": 0,
       "side": [
        0,
        0
@@ -26429,7 +26493,7 @@
       "notes": []
      },
      "1024": {
-      "height": 742,
+      "height": 744,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -26440,11 +26504,11 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      },
      "1440": {
-      "height": 822,
+      "height": 824,
       "pattern": "static",
       "rails": [],
       "gapL": 32,
@@ -26455,7 +26519,7 @@
       ],
       "issues": [],
       "notes": [
-       "form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4"
+       "form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)"
       ]
      }
     }
@@ -27127,19 +27191,19 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Plainville National Grid"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Plainville National Grid"
      ],
      [
       "li",
-      "Plainville National Grid"
+      "Foxborough National Grid"
      ],
      [
       "a",
-      "Plainville National Grid"
+      "Foxborough National Grid"
      ],
      [
       "p",
@@ -27467,7 +27531,7 @@
      ],
      [
       "p",
-      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we"
+      "We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti"
      ]
     ],
     "widths": {
@@ -27858,11 +27922,11 @@
    }
   ],
   "totals": {
-   "360": 7507,
-   "390": 7264,
-   "768": 6098,
-   "1024": 5732,
-   "1440": 5701
+   "360": 7574,
+   "390": 7295,
+   "768": 6220,
+   "1024": 5734,
+   "1440": 5703
   }
  }
 ]

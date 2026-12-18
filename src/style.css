@@ -428,3 +428,33 @@ input[aria-invalid=true]{border-color:var(--err)}
 .ft-s{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px}
 .ft-s li{padding:6px 0}
 @media(min-width:900px){.ft-g{grid-template-columns:auto 1fr auto;align-items:start}.ft-l{justify-content:center}}
+
+/* ---------------- Hero V6.2 Panorama ---------------- */
+/* V6.2 Panorama + the live treatment: soft white fade on the left, the full text block over it (Drayton, Dec 18) */
+.hero{background:#fff;color:var(--navy);--ih:144.95vw}
+
+@media(min-width:600px) and (max-width:899px){.hero{--ih:55.32vw}}
+/* phone: the scene shows in a square frame (sky trimmed from the top), house, family and battery whole; keeps the CTA in the first screen */
+@media(max-width:599px){.hero{--ih:100vw}.hero .wz{margin-top:calc(var(--ih)*-.4)}.hero-img img{aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 72%}}
+.hero h1{color:var(--navy)}.hero .h1-g{color:var(--green)}
+.lead{color:var(--ink-2);text-shadow:none}
+.hero-img::after{display:none}
+.hero::after{background:linear-gradient(170deg,#fff 0,rgba(255,255,255,.94) calc(var(--ih)*.22),rgba(255,255,255,.6) calc(var(--ih)*.32),rgba(255,255,255,0) calc(var(--ih)*.42))}
+.hero>.wrap:last-of-type{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+.benefits{color:var(--ink-2)}.benefits li{color:var(--ink-2)}.benefits strong{color:var(--navy)}.benefits .ic{color:var(--green)}
+.wz{box-shadow:0 10px 32px rgba(9,40,62,.16);border:1px solid var(--line)}
+@media(min-width:900px){
+ .hero::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.95) 26%,rgba(255,255,255,.7) 38%,rgba(255,255,255,.25) 50%,rgba(255,255,255,0) 60%)}
+ .hero-img img{object-position:100% 50%}}
+
+.hero-meta a:last-child{white-space:nowrap}
+/* phone + tablet: the text block sits on white, the scene follows with a soft white fade at its top, the form starts below the battery */
+@media(max-width:899px){
+ .hero{display:flex;flex-direction:column}
+ .hero::after{display:none}
+ .hero-in{display:contents}
+ .hero-copy{order:1;min-height:0;padding:20px var(--gut) 0;position:relative;z-index:2}
+ .hero-img{order:2;position:relative;z-index:0;margin-top:-28px}
+ .hero-img::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,#fff 0,rgba(255,255,255,.85) 22%,rgba(255,255,255,0) 100%);z-index:1}
+ .wz{order:3;position:relative;z-index:2;margin:calc(var(--ih)*-.36) var(--gut) 0}
+ .hero>.wrap:last-of-type{order:4}}

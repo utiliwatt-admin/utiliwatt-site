@@ -7,22 +7,22 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 | Page | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| index.html | 10543 | 10311 | 8741 | 8386 | 7879 |
-| cities/bridgewater.html | 7537 | 7295 | 6071 | 5764 | 5674 |
-| cities/cohasset.html | 7125 | 6907 | 5852 | 5495 | 5464 |
-| cities/dover.html | 7098 | 6830 | 5852 | 5495 | 5390 |
-| cities/foxborough.html | 7177 | 6959 | 5852 | 5554 | 5464 |
-| cities/lexington.html | 7125 | 6913 | 5878 | 5522 | 5492 |
-| cities/lynn.html | 7507 | 7235 | 6098 | 5732 | 5628 |
-| cities/malden.html | 7481 | 7212 | 6098 | 5732 | 5701 |
-| cities/medford.html | 7481 | 7264 | 6098 | 5732 | 5701 |
-| cities/nantucket.html | 7229 | 7038 | 5878 | 5582 | 5492 |
-| cities/needham.html | 7181 | 6943 | 5852 | 5495 | 5464 |
-| cities/newton.html | 7155 | 6943 | 5852 | 5495 | 5464 |
-| cities/plainville.html | 7406 | 7163 | 6019 | 5649 | 5618 |
-| cities/weston.html | 7177 | 6913 | 5852 | 5495 | 5464 |
-| cities/winchester.html | 7181 | 6943 | 5852 | 5554 | 5464 |
-| cities/worcester.html | 7507 | 7264 | 6098 | 5732 | 5701 |
+| index.html | 10569 | 10299 | 8813 | 8388 | 7881 |
+| cities/bridgewater.html | 7604 | 7325 | 6193 | 5766 | 5676 |
+| cities/cohasset.html | 7192 | 6937 | 5974 | 5497 | 5466 |
+| cities/dover.html | 7097 | 6818 | 5923 | 5497 | 5392 |
+| cities/foxborough.html | 7244 | 6989 | 5974 | 5556 | 5466 |
+| cities/lexington.html | 7192 | 6943 | 6000 | 5524 | 5494 |
+| cities/lynn.html | 7506 | 7222 | 6169 | 5734 | 5630 |
+| cities/malden.html | 7480 | 7199 | 6169 | 5734 | 5703 |
+| cities/medford.html | 7521 | 7295 | 6220 | 5734 | 5703 |
+| cities/nantucket.html | 7297 | 7068 | 6000 | 5584 | 5494 |
+| cities/needham.html | 7248 | 6974 | 5974 | 5497 | 5466 |
+| cities/newton.html | 7195 | 6974 | 5974 | 5497 | 5466 |
+| cities/plainville.html | 7446 | 7194 | 6141 | 5651 | 5620 |
+| cities/weston.html | 7217 | 6943 | 5974 | 5497 | 5466 |
+| cities/winchester.html | 7248 | 6974 | 5974 | 5556 | 5466 |
+| cities/worcester.html | 7574 | 7295 | 6220 | 5734 | 5703 |
 
 ## Spacing audit
 
@@ -31,8 +31,8 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 Justified exceptions (same on every page):
 
-- top-hero · 1024px: form column on the left by design: the right 452px show the scene (house, family, battery); hero on hold for V4
-- top-hero · 1440px: form column on the left by design: the right 668px show the scene (house, family, battery); hero on hold for V4
+- top-hero · 1024px: form column on the left by design: the right 452px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)
+- top-hero · 1440px: form column on the left by design: the right 668px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)
 
 ## Home page, section by section
 
@@ -66,24 +66,25 @@ Content (15 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 1056 | 1048 | 831 | 742 | 749 |
+| Height | 1082 | 1035 | 902 | 744 | 751 |
 
-Content (18 items):
+Content (19 items):
 
-- `img` [image] A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall <UtiliWatt_Hero_Desktop_1672x941_v2.png>
+- `img` [image] A New England shingle home at dusk by the water, the family relaxing inside, with a UtiliWatt battery on the side wall <UtiliWatt_Hero_Desktop_1962x801_v6_2_panorama.webp>
 - `h1` Power goes out. Your life goes on.
 - `p` Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar.
 - `p` Step 1 of 6 · Your home
 - `label` Your home address
 - `input` [field] Street address, town
 - `p` Used only to check programs for your home.
-- `button` Check My Home
+- `button` Check My Incentives
 - `button` Use my location
 - `button` Back
 - `button` Continue
-- `p` Prefer to talk? Call or text us.
+- `p` Prefer to talk? Call or text (781) 375-1507
 - `a` Call
 - `a` text
+- `a` (781) 375-1507
 - `li` Automatic switch-over Takes over on its own in an outage, when the system is designed for it.
 - `li` Own your home backup system When you buy, you own it outright from installation.
 - `li` With or without solar Compatible systems work on their own or alongside solar.
@@ -376,36 +377,36 @@ Content (18 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
+- `li` Newton Eversource
+- `a` Newton Eversource
 - `li` Winchester Eversource
 - `a` Winchester Eversource
-- `li` Medford National Grid
-- `a` Medford National Grid
-- `li` Nantucket National Grid
-- `a` Nantucket National Grid
+- `li` Lexington Eversource
+- `a` Lexington Eversource
+- `li` Weston Eversource
+- `a` Weston Eversource
+- `li` Foxborough National Grid
+- `a` Foxborough National Grid
+- `li` Worcester National Grid
+- `a` Worcester National Grid
 - `li` Bridgewater National Grid
 - `a` Bridgewater National Grid
 - `li` Malden National Grid
 - `a` Malden National Grid
-- `li` Lynn National Grid
-- `a` Lynn National Grid
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Newton Eversource
-- `a` Newton Eversource
-- `li` Weston Eversource
-- `a` Weston Eversource
-- `li` Needham Eversource
-- `a` Needham Eversource
 - `li` Plainville National Grid
 - `a` Plainville National Grid
-- `li` Cohasset National Grid
-- `a` Cohasset National Grid
-- `li` Foxborough National Grid
-- `a` Foxborough National Grid
-- `li` Lexington Eversource
-- `a` Lexington Eversource
 - `li` Dover Eversource
 - `a` Dover Eversource
+- `li` Medford National Grid
+- `a` Medford National Grid
+- `li` Cohasset National Grid
+- `a` Cohasset National Grid
+- `li` Needham Eversource
+- `a` Needham Eversource
+- `li` Nantucket National Grid
+- `a` Nantucket National Grid
+- `li` Lynn National Grid
+- `a` Lynn National Grid
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
@@ -469,7 +470,7 @@ Content (51 items):
 - `p` Very little. The system monitors itself, and software updates usually arrive automatically. We help if anything needs attention.
 - `h3` What do you do with my information?
 - `button` What do you do with my information?
-- `p` We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the licensed contractor who installs your system, or with your utility when we
+- `p` We use it to prepare your plan and contact you about it. We never sell it. We share it only as our Privacy Policy describes, for example with the independent licensed contractor who installs your system, or with your uti
 
 ### 14. contact — Ready to protect your home?
 

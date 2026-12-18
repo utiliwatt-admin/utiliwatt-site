@@ -41,7 +41,8 @@ CONTENT = """(el) => {
 # per-width layout facts + spacing audit for one region
 LAYOUT = """(el) => {
   const vw = innerWidth, r = el.getBoundingClientRect();
-  const wrap = el.querySelector(':scope > .wrap, :scope > div > .wrap') || el.querySelector('.wrap') || el;
+  let wrap = el.querySelector(':scope > .wrap, :scope > div > .wrap') || el.querySelector('.wrap') || el;
+  if (getComputedStyle(wrap).display === 'contents') wrap = el;   // phone/tablet hero: the wrap dissolves so copy, scene and form can stack
   const w = wrap.getBoundingClientRect();
   const vis = n => { const s = getComputedStyle(n); const b = n.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0 && !n.closest('[hidden]'); };
   const rails = [...el.querySelectorAll('.rail')].filter(vis).map(x => ({id: x.id, carousel: x.scrollWidth > x.clientWidth + 2, items: x.children.length,
@@ -62,7 +63,7 @@ LAYOUT = """(el) => {
   const gapL = Math.round(L - w.left), gapR = Math.round(w.right - R);
   const notes = [];
   if (kids.length && gapR - gapL > Math.max(24, 0.12 * w.width)) {
-    if (el.matches('.hero') && vw >= 900) notes.push('form column on the left by design: the right ' + gapR + 'px show the scene (house, family, battery); hero on hold for V4');
+    if (el.matches('.hero') && vw >= 900) notes.push('form column on the left by design: the right ' + gapR + 'px show the scene (house, family, battery); hero V6.2 Panorama with the white fade on the left (Drayton, Dec 18)');
     else issues.push('content bunched left: ' + gapR + 'px unused on the right of the column');
   }
   if (kids.length && gapL - gapR > Math.max(24, 0.12 * w.width)) issues.push('content bunched right: ' + gapL + 'px unused on the left of the column');
