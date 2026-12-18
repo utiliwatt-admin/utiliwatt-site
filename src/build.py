@@ -91,7 +91,8 @@ def copy_c03(d):
     for name, h in want.items():
         got = hashlib.sha256((C03 / name).read_bytes()).hexdigest()
         assert got == h, "C_03 hash mismatch: " + name
-        shutil.copyfile(C03 / name, d / name)
+        if any("_%s_%s_" % (INSTALL_VIEW[k], dev) in name for k in C.INSTALL for dev in ("Tablet", "Desktop")):   # serve only what the page uses
+            shutil.copyfile(C03 / name, d / name)
     return alt
 
 
@@ -99,7 +100,7 @@ def install_picture(k, alt):
     v = INSTALL_VIEW[k]
     f = lambda dev: "UtiliWatt_%s_%s_%dx%d.webp" % ((v, dev) + INSTALL_SIZES[dev])
     out = ['<picture class="in-img">']
-    for dev, media in (("Mobile", "(max-width: 599px)"), ("Tablet", "(max-width: 1099px)")):
+    for dev, media in (("Tablet", "(max-width: 1099px)"),):   # cp9: the 4:3 view serves phone and tablet cards (no tall portrait frame)
         out.append('<source media="%s" type="image/webp" srcset="assets/img/%s" width="%d" height="%d">' % ((media, f(dev)) + INSTALL_SIZES[dev]))
     out.append('<img src="assets/img/%s" width="1672" height="941" alt="%s" loading="lazy" decoding="async">' % (f("Desktop"), e(alt)))
     out.append("</picture>")
@@ -109,7 +110,7 @@ def install_picture(k, alt):
 def build_images():
     from PIL import Image
     d = OUT / "assets" / "img"; d.mkdir(parents=True, exist_ok=True)
-    made = {"_hero_proof": copy_hero_masters(d), "_c03_alt": copy_c03(d)}
+    made = {"_hero_proof": copy_hero_masters(d), "_c03_alt": copy_c03(d), "_brands": brand_photos(d)}
     for key, (stem, _) in IMAGES.items():
         if key == "hero":
             continue
@@ -239,7 +240,10 @@ def b03():
 
 
 BRANDS = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]
-BRAND_PHOTOS = IMG_SRC.parent / "brands"   # Dot's per-brand product shots: <slug>.webp, all the same size. Not delivered yet.
+BRAND_PHOTOS = pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/brand5/x")   # Dot's UtiliWatt_5_Brand_Cards_GG_REVIEW (verified 20/20)
+BRAND_FILES = {"FranklinWH": "UtiliWatt_01_FranklinWH_aPower2_aGate_1200x900.webp", "Enphase": "UtiliWatt_02_Enphase_IQ_Battery_10C_5P_1200x900.webp",
+               "EG4": "UtiliWatt_03_EG4_WallMount_314Ah_All_Weather_1200x900.webp", "Sol-Ark": "UtiliWatt_04_Sol-Ark_15K_Pytes_V5_Bank_1200x900.webp",
+               "Tesla": "UtiliWatt_05_Tesla_Powerwall_3_1200x900.webp"}
 
 
 def _span(vals):
@@ -255,46 +259,59 @@ def _span(vals):
     return " \u00b7 ".join(u)
 
 
-def brand_photos():
+def brand_photos(copy_to=None):
+    """All five or none. Each file must match Dot's SHA256SUMS; served byte for byte (no re-encode)."""
     from PIL import Image
-    have = {b: BRAND_PHOTOS / ("%s.webp" % b.lower().replace("-", "")) for b in BRANDS}
-    have = {b: p for b, p in have.items() if p.exists()}
-    if len(have) != len(BRANDS):
-        return {}          # all five, or none: no empty frames, no mixed cards
-    sizes = {Image.open(p).size for p in have.values()}
-    assert len(sizes) == 1, "brand photos must share one size: %s" % sizes
+    sums = {}
+    if (BRAND_PHOTOS / "SHA256SUMS").exists():
+        for ln in (BRAND_PHOTOS / "SHA256SUMS").read_text().splitlines():
+            if ln.strip():
+                h, n = ln.split(None, 1); sums[n.strip().lstrip("*").split("/")[-1]] = h
+    have = {}
+    for b, n in BRAND_FILES.items():
+        p = BRAND_PHOTOS / "WebP" / n
+        if not p.exists():
+            return {}
+        assert sums.get(n) == hashlib.sha256(p.read_bytes()).hexdigest(), "brand photo hash mismatch: " + n
+        have[b] = (p, Image.open(p).size)
+    assert len({v[1] for v in have.values()}) == 1, "brand photos must share one size"
+    if copy_to:
+        for b, (p, _) in have.items():
+            shutil.copyfile(p, copy_to / ("brand-%s.webp" % b.lower().replace("-", "")))
     return have
 
 
 def b04():
+    """cp9: one card per brand with Dot's verified photo; the card itself expands in place to list its models."""
     rows = EQ.comparison()
     by = {b: [r for r in rows if r["brand"] == b] for b in BRANDS}
     order_ok = {"FranklinWH": ["aPower 2"], "Enphase": ["IQ Battery 10C", "IQ Battery 5P"],
                 "EG4": ["WallMount 314Ah Indoor", "WallMount 314Ah All Weather", "PowerPro WallMount All Weather 280Ah"],
                 "Sol-Ark": ["15K-2P Limitless", "12K-2P-LL Limitless"], "Tesla": ["Powerwall 3"]}
     photos = brand_photos()
-    cards, panels = [], []
+    short = lambda v: re.split(r" at | on |, ", v)[0]   # the brand card keeps the headline figure; compare carries the full wording
+    cards = []
     for i, b in enumerate(BRANDS):
         items = sorted(by[b], key=lambda r: order_ok[b].index(r["model"]))
         assert [r["model"] for r in items] == order_ok[b], (b, [r["model"] for r in items])
         cat = "Inverter only: needs a battery bank" if b == "Sol-Ark" else ("Battery only: needs a hybrid inverter" if b == "EG4" else "Battery system")
+        common = len({r["needs"] for r in items}) == 1
         models = []
         for r in items:
             name = "%s %s" % (r["brand"], r["model"])
-            models.append(f"""<li class="eq">
- <h4>{e(r["model"])}</h4>
- <div class="eq-s"><div><span>Stored energy</span><b>{e(r["kwh"])}</b></div><div><span>Continuous power</span><b>{e(r["kw"])}</b></div></div>
- <dl class="eq-d">
-  <div><dt>Warranty</dt><dd>{e(r["warranty"])}</dd></div>
-  <div><dt>Also needs</dt><dd>{e(r["needs"])}</dd></div>
-  <div><dt>Existing solar</dt><dd>{e(r["solar"])}</dd></div>
- </dl>
- <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"> Compare</label>
+            kw = r["kw"] if "(" in r["kw"] else short(r["kw"])
+            needs = "" if common else f'<p class="eq-n">Also needs {e(r["needs"])}</p>'
+            models.append(f"""<li class="eq"><div class="eq-r"><h4>{e(r["model"])}</h4>
+ <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"><span>Compare</span></label></div>
+ <p class="eq-s"><span>{e(short(r["kwh"]))}</span><span>{e(kw)}</span></p>{needs}
  <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>
 </li>""")
+        if common:
+            models.append(f'<li class="eq-c">Also needs {e(items[0]["needs"])}</li>')
         n = len(items)
-        photo = (f'<img class="br-p" src="assets/img/brand-{b.lower().replace("-", "")}.webp" alt="{e(b)} equipment" width="480" height="360" loading="lazy" decoding="async">' if photos else "")
-        short = lambda v: re.split(r" at | on |, ", v)[0]   # the brand card keeps the headline figure; the model card carries the full wording
+        slug = b.lower().replace("-", "")
+        w, h = photos[b][1] if photos else (0, 0)
+        photo = (f'<div class="br-f"><img class="br-p" src="assets/img/brand-{slug}.webp" alt="{e(b)} equipment" width="{w}" height="{h}" loading="lazy" decoding="async"></div>' if photos else "")
         key = ("Power", short(_span([r["kw"] for r in items]))) if b == "Sol-Ark" else ("Stored energy", short(_span([r["kwh"] for r in items])))
         cards.append(f"""<li class="br" id="br-{i}">{photo}
  <div class="br-h"><h3>{e(b)}</h3><span class="tag">{cat}</span></div>
@@ -303,23 +320,19 @@ def b04():
   <div><dt>Warranty</dt><dd>{e(short(_span([r["warranty"] for r in items])))}</dd></div>
  </dl>
  <button type="button" class="br-x" aria-expanded="false" aria-controls="brm-{i}"><span>{"See the model" if n == 1 else "See all %d models" % n}</span>{icon("chev-d")}</button>
+ <div class="br-m" id="brm-{i}" role="region" aria-label="{e(b)} {"model" if n == 1 else "models"}" hidden><ul class="eqs">{"".join(models)}</ul></div>
 </li>""")
-        panels.append(f"""<div class="br-m" id="brm-{i}" role="region" aria-label="{e(b)} models" hidden>
- <div class="br-mh"><h3>{e(b)} {"model" if n == 1 else "models"}</h3><button type="button" class="br-c" data-close="{i}">{icon("close")}<span>Close</span></button></div>
- {rail("models-%d" % i, "%s models" % b, "".join(models), "eqs")}
-</div>""")
     return f"""<section class="blk" id="systems" aria-labelledby="h-sys">
 <div class="wrap">
- <h2 id="h-sys">Explore battery systems.</h2>
- <p class="sub"><strong>kW</strong> is how much can run at the same time. <strong>kWh</strong> is how much energy is stored, which helps set how long it lasts.</p>
+ <div class="sh"><h2 id="h-sys">Explore battery systems.</h2>
+ <p class="sub"><strong>kW</strong> is how much can run at the same time. <strong>kWh</strong> is how much energy is stored, which helps set how long it lasts.</p></div>
  {rail("brands", "Five manufacturers", "".join(cards), "br-g")}
- <div class="br-ms">{"".join(panels)}</div>
  <div class="cmpbox" id="cmpbox" hidden>
   <h3>Your comparison</h3><p class="fine" id="cmp-note" aria-live="polite"></p>
   <div class="cmpt" id="cmpt"></div>
   <button type="button" class="btn ghost sm" id="cmp-clear">Clear comparison</button>
  </div>
- <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Your plan confirms the right equipment for your home.</p>
+ <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Product images are illustrative and not to scale. Your plan confirms the right equipment for your home.</p>
 </div></section>"""
 
 
@@ -353,21 +366,24 @@ def b05(made):
 </div></section>"""
 
 
+INSTALL_ICON = ["wrench", "car", "door", "drop"]   # same order as content.INSTALL_POINTS
+
+
 def b06(made):
-    keys = list(C.INSTALL)                       # first tab is the default
+    """cp9: the two placements as image cards (phone: a carousel) beside one checklist; no tabs, nothing hidden."""
     alt = made["_c03_alt"]
-    tabs = "".join(f'<button type="button" role="tab" id="it-{k}" aria-controls="ip-{k}" aria-selected="{"true" if k == keys[0] else "false"}" tabindex="{0 if k == keys[0] else -1}">{v[0]}</button>' for k, v in C.INSTALL.items())
-    pts = "".join("<li>%s%s</li>" % (icon("check"), p) for p in C.INSTALL_POINTS)
-    def panel(k):
+    assert len(C.INSTALL_POINTS) == len(INSTALL_ICON)
+    def card(k):
         t, d = C.INSTALL[k]
-        media = install_picture(k, alt[INSTALL_VIEW[k]]) + '<span class="ill">Illustrative scene</span>'
-        return f'<div class="ip{" on" if k == keys[0] else ""}" role="tabpanel" id="ip-{k}" aria-labelledby="it-{k}" tabindex="0"><div class="in-media">{media}</div><h3>{t}</h3><p>{d}</p></div>'
+        return f'<li class="ip" id="ip-{k}"><div class="in-media">{install_picture(k, alt[INSTALL_VIEW[k]])}<span class="ill">Illustrative scene</span></div><div class="ip-t"><h3>{t}</h3><p>{d}</p></div></li>'
+    pts = "".join("<li>%s<span>%s</span></li>" % (icon(ic, "ic ib"), e(p)) for ic, p in zip(INSTALL_ICON, C.INSTALL_POINTS))
     return f"""<section class="blk" id="installation" aria-labelledby="h-inst">
 <div class="wrap inst">
- <div class="inst-h"><h2 id="h-inst">Installed where it belongs, and done safely.</h2>
- <div class="tabs seg-t" role="tablist" aria-label="Installation location">{tabs}</div></div>
- <div class="inst-p">{"".join(panel(k) for k in C.INSTALL)}</div>
- <div class="inst-t"><h3 class="h3">What every installation follows</h3><ul class="ticks">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div>
+ <div class="sh"><h2 id="h-inst">Installed where it belongs, and done safely.</h2></div>
+ <div class="inst-g">
+  {rail("install", "Installation locations", "".join(card(k) for k in C.INSTALL), "ips")}
+  <div class="inst-t"><h3>What every installation follows</h3><ul class="ichk">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div>
+ </div>
 </div></section>"""
 
 
@@ -387,11 +403,11 @@ def b07():
 
 
 def b08():
-    s = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><div><h3>{t}</h3><p><span class="who">{w}</span> {d}</p></div></li>' for i, (t, w, d) in enumerate(C.STEPS, 1))
+    s = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><h3>{t}</h3><p class="who">{w}</p><p>{d}</p></li>' for i, (t, w, d) in enumerate(C.STEPS, 1))
     return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
 <div class="wrap">
- <h2 id="h-steps">From your address to a working battery.</h2>
- <ol class="steps" aria-label="Six stages">{s}</ol>
+ <div class="sh"><h2 id="h-steps">From your address to a working battery.</h2></div>
+ {rail("steps", "Six stages", s, "steps", tag="ol")}
  <p class="fine">Each stage depends on your home, the permit office and your utility; none comes with a set date.</p>
 </div></section>"""
 
@@ -417,7 +433,7 @@ def b09():
  <div><dt>Source</dt><dd><a href="{e(p["source"])}" rel="noopener" target="_blank">{e(p["src_label"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["verified"])}</dd></div></dl>
  <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
 </li>""" for p in programs())
-    return f"""<section class="blk alt" id="incentives" aria-labelledby="h-inc">
+    return f"""<section class="blk" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
  <h2 id="h-inc">Massachusetts battery incentives.</h2>
  <p class="sub">These are separate programs, not a combined total.</p>
@@ -428,16 +444,15 @@ def b09():
 
 
 def b10():
-    acc = []
+    """cp9: four commitment panels, everything visible (phone: a carousel)."""
+    cards = []
     for k, t, ic, items in C.COMMIT_GROUPS:
-        on = k == C.COMMIT_OPEN
         li = "".join(f'<li>{icon("check")}<span>{e(x)}</span></li>' for x in items)
-        acc.append(f'<div class="ac{" open" if on else ""}" style="order:{len(acc)}"><h3><button type="button" class="ac-b" aria-expanded="{"true" if on else "false"}" aria-controls="ac-{k}" id="acb-{k}">{icon(ic)}<span>{e(t)}</span>{icon("chev-d")}</button></h3>'
-                   f'<div class="ac-p" id="ac-{k}" role="region" aria-labelledby="acb-{k}"{"" if on else " hidden"}><ul class="ticks">{li}</ul></div></div>')
-    return f"""<section class="blk" id="trust" aria-labelledby="h-trust">
+        cards.append(f'<li class="cm" id="cm-{k}"><span class="cm-i">{icon(ic)}</span><h3>{e(t)}</h3><ul>{li}</ul></li>')
+    return f"""<section class="blk alt" id="trust" aria-labelledby="h-trust">
 <div class="wrap">
- <h2 id="h-trust">Done properly, and on paper.</h2>
- <div class="acs"><div class="ac-c">{acc[0]}{acc[2]}</div><div class="ac-c">{acc[1]}{acc[3]}</div></div>{cred_line("trust", "cr-reg")}
+ <div class="sh"><h2 id="h-trust">Done properly, and on paper.</h2></div>
+ {rail("commit", "Our commitments", "".join(cards), "cms")}{cred_line("trust", "cr-reg")}
 </div></section>"""
 
 
@@ -448,22 +463,28 @@ def b11(city=None):
                     f'<span class="cc-u">{e(c["utility"].split(" (")[0])}</span></a></li>' for c in pool)
     allc = '<p class="chip-cta"><a href="../#communities">All communities</a></p>' if city else ""
     seeall = '<button type="button" class="more cc-all" aria-expanded="false" aria-controls="rail-cities">%s<span>See all cities</span></button>' % icon("plus") if len(pool) > 3 else ""
-    faq = []
-    for i, (cat, q, a) in enumerate(C.FAQ):
-        a = a or F.PRIVACY_FAQ
-        faq.append(f'<div class="qa" data-cat="{cat}" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev-d")}</button></h3>'
-                   f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{e(a)}</p></div></div>')
-    filt = "".join(f'<button type="button" class="fl" aria-pressed="{"true" if k == "all" else "false"}" data-f="{k}">{e(t)}</button>' for k, t in [("all", "All")] + C.FAQ_FILTERS)
     return f"""<section class="blk alt" id="communities" aria-labelledby="h-com">
 <div class="wrap">
  <h2 id="h-com">{e(F.AREAS_HEADING) if city is None else "Nearby communities"}</h2>
  {rail("cities", "Communities we serve", chips, "cc-g" + (" cc-3" if len(pool) > 6 else ""), shuffle=True)}{seeall}{allc}
  <p class="chip-cta"><a href="#check" data-cta>Don&rsquo;t see yours? Check your address</a></p>
 </div></section>
-<section class="blk" id="faq" aria-labelledby="h-faq">
-<div class="wrap narrow">
- <h2 id="h-faq">Straight answers.</h2>
- <div class="fls" role="group" aria-label="Filter questions" hidden>{filt}</div>
+""" + faq_block()
+
+
+def faq_block():
+    """cp9: category tabs + question list + one answer panel (desktop master-detail); phone: chips + short accordion."""
+    cats = C.FAQ_FILTERS
+    faq = []
+    for i, (cat, q, a) in enumerate(C.FAQ):
+        a = a or F.PRIVACY_FAQ
+        faq.append(f'<div class="qa" data-cat="{cat}" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev")}</button></h3>'
+                   f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{e(a)}</p></div></div>')
+    filt = "".join(f'<button type="button" class="fl" aria-pressed="{"true" if j == 0 else "false"}" data-f="{k}">{e(t)}<span class="fl-n">{sum(1 for c, _, _ in C.FAQ if c == k)}</span></button>' for j, (k, t) in enumerate(cats))
+    return f"""<section class="blk" id="faq" aria-labelledby="h-faq">
+<div class="wrap faq-g">
+ <div class="faq-h"><h2 id="h-faq">Straight answers.</h2>
+ <div class="fls" role="group" aria-label="Question topics" hidden>{filt}</div></div>
  <div class="faq" id="faq-l">{"".join(faq)}</div>
 </div></section>"""
 
@@ -509,40 +530,45 @@ def qr_svg():
             f'<rect width="100%" height="100%" fill="#fff"/><path fill="#09283E" d="{d}"/></svg>')
 
 
+SOCIAL_ORDER = ["Facebook", "Instagram", "Threads", "TikTok"]
+
+
+def social_icons(cls):
+    s = sorted(F.SOCIAL, key=lambda x: SOCIAL_ORDER.index(x[0]))
+    return f'<ul class="{cls}" aria-label="UtiliWatt on social media">' + "".join(
+        f'<li><a href="{e(u)}" rel="noopener" target="_blank" aria-label="UtiliWatt on {n} (opens in a new tab)" title="{n}">{icon(n.lower())}</a></li>' for n, u in s) + "</ul>"
+
+
 def b12(home="#"):
     vcard()
-    links = [f'<a href="{e(u)}" rel="noopener" target="_blank">{n}<span class="sr"> (opens in a new tab)</span></a>'
-             for n, u in sorted(F.SOCIAL, key=lambda x: ["Facebook", "Instagram", "Threads", "TikTok"].index(x[0]))]
-    soc = ", ".join(links[:-1]) + " and " + links[-1]
     return f"""<section class="close" id="contact" aria-labelledby="h-close">
-<div class="wrap cl-g">
- <div class="cl-t"><h2 id="h-close">Ready to protect your home?</h2>
- <p class="sub">Start with your address, or talk with us directly.</p>
- <a class="btn primary lg to-wz" href="#check" data-cta>Check My Incentives</a></div>
- <div class="vc" aria-labelledby="vc-h">
-  <div class="vc-qr">{qr_svg()}<p>Scan to save UtiliWatt contact</p></div>
-  <div class="vc-b"><h3 id="vc-h">UtiliWatt</h3>
+<div class="wrap">
+ <div class="vc">
+  <div class="vc-t"><h2 id="h-close">Ready to protect your home?</h2>
+  <p class="sub">Start with your address, or talk with us directly.</p>
+  <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a></div>
+  <div class="vc-b" aria-labelledby="vc-h"><h3 id="vc-h">UtiliWatt</h3>
    <ul class="vc-l">
-    <li>{icon("phone")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a> &middot; <a href="sms:{F.PHONE_TEL}">Text</a></span></li>
-    <li>{icon("mail")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li>
-    <li>{icon("people")}<span>@utiliwatt on {soc}</span></li>
+    <li>{icon("phone", "ic ib")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a><small>Call, or <a href="sms:{F.PHONE_TEL}">Text</a></small></span></li>
+    <li>{icon("mail", "ic ib")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li>
    </ul>
-   <a class="btn ghost sm vc-add" href="assets/utiliwatt.vcf" download="UtiliWatt.vcf" type="text/vcard">{icon("plus")}Save UtiliWatt contact</a>
+   {social_icons("soc")}
   </div>
+  <div class="vc-qr"><div class="qr-f">{qr_svg()}</div>
+   <p>Scan to save our contact</p>
+   <a class="btn ghost sm vc-add" href="assets/utiliwatt.vcf" download="UtiliWatt.vcf" type="text/vcard">{icon("user-plus")}Save contact</a></div>
  </div>
 </div></section>
 <footer class="ft"><div class="wrap ft-g">
  <div class="ft-b"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy">
   <p>{e(F.bases_and())}, MA</p>
-  <p><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a><br><a href="mailto:{F.EMAIL}">{F.EMAIL}</a></p></div>
+  <p><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a> &middot; <a href="mailto:{F.EMAIL}">{F.EMAIL}</a></p></div>
  <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}</ul></nav>
- <ul class="ft-s" aria-label="UtiliWatt on social media">{"".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{n}<span class="sr"> (opens in a new tab)</span></a></li>' for n, u in sorted(F.SOCIAL, key=lambda x: ["Facebook", "Instagram", "Threads", "TikTok"].index(x[0])))}</ul>
+ {social_icons("soc ft-s")}
 </div>
 <div class="wrap ft-fine"><p><a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a> &middot; Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
 </footer>"""
-
-
 def NAV(home):
     # V2.1 anchors: Home Backup / How It Works / Incentives / Service Areas / FAQ
     return [(home + "systems", "Home Backup"), ("#how-it-works", "How It Works"), ("#incentives", "Incentives"), ("#communities", "Service Areas"), ("#faq", "FAQ")]
@@ -620,7 +646,7 @@ def city_programs(c):
  <div><dt>Source</dt><dd><a href="{e(p["src"])}" rel="noopener" target="_blank">{e(p["lab"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["vd"])}</dd></div></dl>
  <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
 </li>""" for p in cards)
-    return f"""<section class="blk alt" id="incentives" aria-labelledby="h-inc">
+    return f"""<section class="blk" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
  <h2 id="h-inc">Battery incentives in {e(c["name"])}.</h2>
  <p class="sub">These are separate programs, not a combined total.</p>

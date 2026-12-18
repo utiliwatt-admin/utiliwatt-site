@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="dg" viewBox="0 0 960 336" role="img" aria-labelledby="uw-title uw-desc" data-grid="on" data-solar="off">
+<title id="uw-title">Home energy flow</title>
+<desc id="uw-desc">Grid on, no solar. The utility powers your home and the battery stays charged and ready.</desc>
+<style>
+#dg{display:block;width:100%;height:auto;overflow:visible}
+#dg .ln{fill:none;stroke:#09283E;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#dg .ac{fill:none;stroke:#087C33;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#dg .wire{fill:none;stroke:#B9C7D2;stroke-width:3;stroke-linecap:round}
+#dg .pv,#dg .isolated,#dg .using,#dg .charging{display:none}
+#dg[data-grid="off"] .connected,#dg[data-solar="on"] .night,#dg[data-solar="on"] .mains,#dg[data-grid="off"] .mains,#dg[data-grid="off"] .waiting,#dg[data-solar="on"] .waiting{display:none}
+#dg[data-solar="on"] .pv,#dg[data-solar="on"] .charging,#dg[data-grid="off"] .isolated,#dg[data-grid="off"][data-solar="off"] .using{display:inline}
+#dg #uw-tower{transition:opacity .3s}
+#dg[data-grid="off"] #uw-tower{opacity:.38}
+#dg .flow{fill:none;stroke:#087C33;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:.1 11}
+#dg .arr{fill:none;stroke:#087C33;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#dg .isolated .ln{stroke:#9A4A00}
+#dg text{font-family:inherit;text-anchor:middle;font-size:24px;font-weight:700;fill:#09283E}
+#dg .status text{font-size:19px;font-weight:600;fill:#087C33}
+#dg .status text.isolated,#dg .status text.waiting{fill:#4B6273}
+#dg .status text.isolated{fill:#9A4A00}
+@media(max-width:599px){#dg text{font-size:38px}#dg .status text{font-size:29px}#dg #uw-labels{transform:translateY(8px)}#dg .status{transform:translateY(14px)}#dg .ln,#dg .ac,#dg .wire{stroke-width:4.5}#dg .flow{stroke-width:5.5;stroke-dasharray:.1 14}#dg .arr{stroke-width:4.5}}
+@keyframes uw-current{to{stroke-dashoffset:-88}}
+@media(prefers-reduced-motion:no-preference){#dg.run .flow{animation:uw-current 1.4s linear 3}}
+</style>
+<g id="uw-ground"><path class="wire" d="M40 236H920" stroke-dasharray=".1 9"/></g>
+<g id="uw-tower">
+<path class="ln" d="M100 236 124 64h12l24 172M110 160h40M106 196h48M117 112h26M112 160l36 36M148 160l-36 36M119 112l29 48M141 112l-29 48"/>
+<path class="ln" d="M88 82h84M98 100h64"/>
+<path class="ac" d="M88 82v8M172 82v8M98 100v8M162 100v8"/>
+</g>
+<g id="uw-sky">
+<g class="night"><path class="ln" d="M716 46a22 22 0 1 0 24 30 24 24 0 0 1-24-30z"/></g>
+<g class="pv"><circle class="ln" cx="726" cy="62" r="17"/><path class="ac" d="M726 28v8M726 88v8M692 62h8M752 62h8M702 38l6 6M744 80l6 6M702 86l6-6M744 44l6-6"/></g>
+</g>
+<g id="uw-home">
+<path class="ln" d="M370 130 480 54l110 76M392 116V236h176V116"/>
+<path class="ln" d="M456 236v-58h48v58"/>
+<rect class="ln" x="410" y="150" width="30" height="30" rx="2"/><rect class="ln" x="520" y="150" width="30" height="30" rx="2"/>
+<path class="ac" d="M410 165h30M425 150v30M520 165h30M535 150v30"/>
+</g>
+<g id="uw-rooftop" class="pv">
+<path class="ln" d="M497 76l60 41-14 10-60-41z"/><path class="ac" d="M512 86l-14 10M527 96l-14 10M542 107l-14 10"/>
+<path class="flow" d="M520 128V176"/><path class="arr" d="m512 166 8 10 8-10"/>
+</g>
+<g id="uw-equipment">
+<rect class="ln" x="760" y="104" width="66" height="132" rx="10"/><path class="ln" d="M778 98h30"/>
+<path class="ac" d="m797 140-13 22h16l-13 22"/><path class="ac" d="M774 214h38"/>
+<rect class="ln" x="846" y="126" width="48" height="62" rx="7"/><path class="ac" d="M858 146h24M858 158h16"/>
+<path class="ln" d="M870 188v20q0 8-8 8h-36"/>
+</g>
+<g id="uw-lines">
+<path class="wire" d="M150 190h88M298 190h94M568 190h192"/>
+<g class="connected"><path class="ln" d="M238 190h60"/><circle class="ln" cx="238" cy="190" r="3.5"/><circle class="ln" cx="298" cy="190" r="3.5"/></g>
+<g class="isolated"><path class="ln" d="M238 190l46-26"/><circle class="ln" cx="238" cy="190" r="3.5"/><circle class="ln" cx="298" cy="190" r="3.5"/></g>
+</g>
+<g id="uw-directions">
+<g class="mains"><path class="flow" d="M150 190H390"/><path class="arr" d="m338 180 10 10-10 10"/></g>
+<g class="using"><path class="flow" d="M758 190H570"/><path class="arr" d="m652 180-10 10 10 10"/></g>
+<g class="charging"><path class="flow" d="M570 190H758"/><path class="arr" d="m682 180 10 10-10 10"/></g>
+</g>
+<g id="uw-labels">
+<text x="130" y="274">Grid</text><text x="480" y="274">Home</text><text x="820" y="274">Battery</text>
+<g class="status"><text x="130" y="302" class="connected">Connected</text><text x="130" y="302" class="isolated">Isolated</text><text x="480" y="302">Powered</text><text x="820" y="302" class="waiting">Ready</text><text x="820" y="302" class="charging">Charging</text><text x="820" y="302" class="using">In use</text></g>
+</g>
+</svg>

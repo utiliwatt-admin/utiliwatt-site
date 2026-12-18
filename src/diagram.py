@@ -21,9 +21,9 @@ QUALIFIER = ("The solar views assume compatible solar and controls with enough s
 
 
 def svg():
-    """Dot's C_02 layered illustration (GG Brand Book PASS, Dec 18), inline, root id dg, no class dg."""
+    """cp9: light line drawing on the page ground (C_01 line language; replaces the dark C_02 square). Root id dg."""
     import pathlib
-    return (pathlib.Path(__file__).parent / "vendor" / "Energy.svg").read_text().strip()
+    return (pathlib.Path(__file__).parent / "vendor" / "energy-light.svg").read_text().strip()
 
 
 def controls():
