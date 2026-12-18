@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en" data-season-mode="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UtiliWatt — Home Battery Backup in Massachusetts</title>
+<meta name="description" content="Home battery backup for Massachusetts homes. It switches on automatically and it's yours from day 1. Incentives checked for your exact address. Call __PHONE__.">
+<link rel="canonical" href="https://utiliwatt.com/">
+<!-- Lead delivery: put the lead service URL here (HTTPS POST, JSON uw.lead.v1). Empty = the visitor sends the plan to us by text or email from their own phone. -->
+<meta name="uw-lead-endpoint" content="">
+<meta name="theme-color" content="#09283E">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UtiliWatt">
+<meta property="og:title" content="UtiliWatt — Home Battery Backup in Massachusetts">
+<meta property="og:description" content="Power goes out. Your life goes on. Home battery backup for Massachusetts homes, yours from day 1.">
+<meta property="og:url" content="https://utiliwatt.com/">
+<meta property="og:image" content="https://utiliwatt.com/assets/img/og-social-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UtiliWatt home battery backup, Massachusetts"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Brand mark set (chrome.icon_links). Provisional until the official brand package arrives -->
+__ICON_LINKS__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<script>
+/* Season switch (S03): runs before paint so only one hero image is requested.
+   data-season-mode: auto | default | christmas. auto = christmas from Dec 1 to Jan 6. ?season= overrides for review. */
+(function(){var d=document.documentElement,m=location.search.match(/[?&]season=(default|christmas)/),mode=d.getAttribute('data-season-mode'),n=new Date(),mo=n.getMonth(),da=n.getDate(),s;
+if(m){s=m[1]}else if(mode==='auto'){s=((mo===11&&da>=1)||(mo===0&&da<=6))?'christmas':'default'}else{s=mode}
+d.setAttribute('data-season',s);if(/[?&]slots=1/.test(location.search))d.className+=' show-slots';d.className+=' js';})();
+</script>
+<style>
+:root{
+  --navy:#09283E;--navy-2:#0E3350;--navy-deep:#061C2C;--green:#087C33;--green-2:#066A2B;--green-soft:#E8F3EC;--green-line:#BFDCC9;
+  --ink:#10222F;--ink-2:#2B4152;--muted:#566A79;--line:#DCE4E1;--bg:#FFFFFF;--mist:#F3F6F5;--amber:#FDF1D6;--amber-ink:#6E4B00;--amber-line:#EBD49B;
+  --r1:10px;--r2:16px;--r3:24px;--shadow:0 1px 2px rgba(9,40,62,.06),0 8px 24px rgba(9,40,62,.08);
+  --gut:16px;--hh:60px;--maxw:1180px;--bottom:0px;
+}
+@media (min-width:600px){:root{--gut:24px;--hh:68px}}
+@media (min-width:1024px){:root{--gut:32px;--hh:76px}}
+@media (max-width:819px){:root{--bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;padding-bottom:var(--bottom);overflow-wrap:break-word}
+img,svg{display:block;max-width:100%}
+a{color:var(--green)}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.015em;color:var(--navy)}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2E8BFF;outline-offset:2px;border-radius:6px}
+[id]{scroll-margin-top:calc(var(--hh) + 12px)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{top:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;line-height:1.2;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--green-2)}
+.btn-line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-line:hover{background:var(--mist)}
+.btn-light{background:#fff;color:var(--navy)}.btn-light:hover{background:#EAF1EE}
+.btn-ghost-w{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}.btn-ghost-w:hover{background:rgba(255,255,255,.08)}
+.link{font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+
+__CHROME_CSS__
+
+/* Section scaffolding */
+section{padding:var(--sec) 0}
+.tone-mist{background:var(--mist)}
+.tone-navy{background:var(--navy);color:#DCE8EF}.tone-navy h2,.tone-navy h3{color:#fff}
+.tone-green{background:var(--green-soft)}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.tone-navy .kicker{color:#7FD6A0}
+h2.t{font-size:clamp(1.6rem,4.4vw,2.35rem);max-width:22ch}
+.lede{margin-top:12px;font-size:1.06rem;color:var(--muted);max-width:60ch}
+.tone-navy .lede{color:#B9CCD8}
+.promise{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--green-soft);color:var(--ink);font-size:.95rem;max-width:62ch}
+.promise::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.tone-navy .promise{background:rgba(255,255,255,.07);color:#E3EEF4}
+.sec-cta{margin-top:24px}
+.slot-tag{display:none}
+.show-slots .slot-tag{display:block;position:absolute;left:10px;top:10px;z-index:2;background:rgba(6,28,44,.85);color:#F2CD6B;font:700 11px/1.2 ui-monospace,monospace;padding:5px 8px;border-radius:6px}
+
+/* HERO S03 */
+.hero{padding:var(--sec-h) 0 var(--sec);background:linear-gradient(180deg,#fff 0%,#fff 55%,var(--mist) 100%)}
+.hero-grid{display:grid;gap:22px}
+.hero .kicker{margin-bottom:8px}
+.hero h1{font-size:clamp(2.05rem,8.4vw,2.5rem);font-weight:800;letter-spacing:-.025em;max-width:16ch}
+.hero h1 .accent{color:var(--green);display:block}
+.hero .sub{margin-top:12px;font-size:1.05rem;color:var(--ink-2);max-width:44ch}
+.cap{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);padding:14px;max-width:540px}
+.cap label.small{display:block;font-size:.85rem;font-weight:700;color:var(--ink-2);margin:0 0 6px 2px}
+.cap-row{display:grid;gap:8px}
+.cap input[type=text],.cap input[type=tel],.cap input[type=email],.field{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #C9D5D1;border-radius:12px;background:#fff;font-size:16px}
+.cap input:focus,.field:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(8,124,51,.18)}
+.cap .btn{width:100%}
+.cap .micro{margin-top:8px;font-size:.84rem;color:var(--muted)}
+.cap .alt{margin-top:6px;font-size:.84rem}
+.cap .alt button{background:none;border:0;padding:0;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.proof{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--ink-2);max-width:540px}
+.proof span{display:inline-flex;align-items:center;gap:6px}
+.proof span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.proof a{color:inherit;font-weight:800}
+/* Images (Drayton 17/12): one file per screen size, composed for that size. Each box below has
+   EXACTLY the aspect ratio of the file served at that size, so CSS never crops or squeezes. */
+.pic{display:block;width:100%;height:100%}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-media{position:relative;margin:0;border-radius:var(--r3);overflow:hidden;width:100%;background:#0b2236}
+[data-season=christmas] .hero-media .hm-main,html:not([data-season=christmas]) .hero-media .hm-x{display:none}
+/* each season's picture has its own per-size files; each box below = that file's exact ratio */
+.hero-media .hm-main{aspect-ratio:941/1672}.hero-media .hm-x{aspect-ratio:753/941}
+@media (min-width:600px){.hero-media .hm-main{aspect-ratio:1448/1086}.hero-media .hm-x{aspect-ratio:1255/941}}
+@media (min-width:1024px){.hero-media{align-self:center}.hero-media .hm-main{aspect-ratio:1672/941}.hero-media .hm-x{aspect-ratio:847/941}}
+@media (min-width:600px){.cap-row{grid-template-columns:1fr auto}.cap .btn{width:auto}}
+@media (min-width:600px) and (max-width:1023px){.hero{padding-top:var(--sec-h)}.hero h1{font-size:2.6rem}}
+@media (min-width:1024px){
+  .hero{padding:var(--sec-h) 0 var(--sec)}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:stretch}
+  /* Dot's desktop hero is a wide scene: the picture runs to the right edge of the screen (half-bleed).
+     Only its width grows; its height follows the file's own ratio, so nothing is cropped. */
+  .hero{container-type:inline-size}
+  .hero-media{width:calc(100% + (100cqw - min(100cqw, var(--maxw))) / 2 + var(--gut));border-radius:var(--r3) 0 0 var(--r3)}
+  .hero h1{font-size:clamp(3rem,4.3vw,3.75rem)}
+  .hero .sub{font-size:1.15rem}
+  .hero-copy{padding:12px 0}
+}
+/* Planner screens inside the card */
+.pl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pl-step{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.pl-dots{display:flex;gap:4px}.pl-dots i{width:18px;height:4px;border-radius:2px;background:var(--line)}.pl-dots i.on{background:var(--green)}
+.pl h3{font-size:1.2rem;outline:none}
+.pl .hint{margin-top:4px;font-size:.9rem;color:var(--muted)}
+.taps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (min-width:480px){.taps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tap{display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;text-align:left;font-weight:700;font-size:.92rem;line-height:1.25;cursor:pointer;color:var(--ink)}
+.tap svg{flex:none;width:20px;height:20px;color:var(--green)}
+.tap[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.tap:hover{border-color:#A9C9B5}
+.q{margin-top:14px}
+.q legend{font-weight:800;font-size:.95rem;padding:0;margin-bottom:6px;color:var(--navy)}
+.q fieldset{border:0;margin:0;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:.9rem;background:#fff}
+.seg input:checked+span{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.seg input:focus-visible+span{outline:3px solid #2E8BFF;outline-offset:2px}
+.pl-nav{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pl-nav .grow{flex:1}
+.pl-nav .back{background:none;border:0;color:var(--ink-2);font-weight:700;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.alert{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FFF4E5;border:1px solid #F2C98A;color:#5C3B00;font-size:.92rem}
+.alert a{color:#5C3B00;font-weight:800}
+.result{margin-top:10px;padding:14px;border-radius:12px;background:var(--mist);border:1px solid var(--line)}
+.result h4{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
+.result p+p{margin-top:8px}
+.result .fine{font-size:.8rem;color:var(--muted);font-style:italic}
+.result ul{margin:8px 0 0;padding-left:18px}
+.plan-sum{margin-top:10px;font-size:.93rem}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.8rem;color:var(--muted);line-height:1.45}
+.consent input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:var(--green)}
+.form-grid{display:grid;gap:10px;margin-top:12px}
+@media (min-width:480px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+.form-grid label{font-size:.85rem;font-weight:700;color:var(--ink-2)}
+.form-grid .field{margin-top:4px}
+.hp{position:absolute;left:-9999px}
+.demo{display:inline-block;margin-top:10px;font-size:.75rem;font-weight:800;color:var(--amber-ink);background:var(--amber);border:1px solid var(--amber-line);padding:4px 8px;border-radius:6px}
+.done-choices{display:grid;gap:8px;margin-top:12px}
+.done-choices[hidden]{display:none}
+@media (min-width:480px){.done-choices{grid-template-columns:1fr 1fr}}
+
+/* Deadline S04 */
+.deadline{background:var(--amber);border-top:1px solid var(--amber-line);border-bottom:1px solid var(--amber-line);color:var(--amber-ink);padding:var(--strip) 0;font-size:.95rem}
+.deadline .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.deadline p{flex:1 1 420px}
+.deadline a{color:var(--amber-ink);font-weight:800;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.deadline .days{font-weight:800}
+
+/* Confidence S05 */
+.conf{padding:var(--sec-h) 0}
+.conf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.conf ul{grid-auto-rows:1fr}@media (max-width:599px){.conf strong{min-height:2.5em}}
+.conf li{display:flex;flex-direction:column;gap:6px;padding:14px;background:#fff;border-radius:var(--r2);border:1px solid var(--line)}
+.conf svg{width:26px;height:26px;color:var(--green)}
+.conf strong{color:var(--navy);font-size:.98rem;line-height:1.25}
+.conf span{font-size:.88rem;color:var(--muted);line-height:1.45}
+@media (min-width:900px){.conf ul{grid-template-columns:repeat(4,minmax(0,1fr))}.conf li{padding:18px}}
+
+/* What stays on S06 */
+.stay{margin-top:24px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut));padding-left:var(--gut);padding-right:var(--gut);scrollbar-width:thin;overscroll-behavior-x:contain}
+.stay{scroll-padding-inline:var(--gut)}
+.stay .card{scroll-snap-align:start}
+@media (min-width:600px){.stay{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:24px 0 0;padding:0}}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:18px}
+.stay .card{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.stay .card:hover{border-color:#A9C9B5}
+.stay .card[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#FBFEFC}
+.stay .card[aria-pressed=true] .pick{background:var(--green);border-color:var(--green)}
+.stay .card[aria-pressed=true] .pick::after{opacity:1}
+.stay svg.ic{width:28px;height:28px;color:var(--green)}
+.stay h3{font-size:1.05rem}
+.stay p{font-size:.9rem;color:var(--muted);line-height:1.5}
+.pick{position:absolute;right:14px;top:14px;width:22px;height:22px;border-radius:50%;border:1.5px solid #B8C8C2;background:#fff}
+.pick::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;opacity:0}
+.swipe-hint{font-size:.82rem;color:var(--muted);margin-top:2px}
+@media (min-width:600px){.swipe-hint{display:none}}
+.stay-foot{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:22px}
+.stay-foot .note{font-size:.92rem;color:var(--ink-2);max-width:56ch}
+
+/* Outage S07 */
+.outage-grid{display:grid;gap:26px;margin-top:26px}
+.diagram{position:relative;background:var(--navy-2);border-radius:var(--r3);padding:18px;border:1px solid rgba(255,255,255,.08)}
+.og-seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border-radius:12px;padding:4px;margin-bottom:14px;min-width:240px}
+.og-seg button{position:relative;z-index:1;min-height:44px;padding:0 18px;border:0;background:transparent;color:#C9D9E3;font:inherit;font-weight:700;cursor:pointer;border-radius:9px;transition:color .24s ease}
+.og-seg button[aria-checked=true]{color:var(--navy)}
+.og-seg button:focus-visible{outline:3px solid #7FD6A0;outline-offset:2px}
+.og-thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.og-seg[data-v=down] .og-thumb{transform:translateX(100%)}
+.dg{display:block;width:100%;height:auto}
+.dg *{transition:opacity .45s ease}
+@keyframes dg-flow{to{stroke-dashoffset:-28}}
+.dg-p{opacity:0;animation:dg-flow 1.2s linear infinite}
+.dg[data-state=on] .dg-p-g{opacity:1}
+.dg[data-state=down] .dg-p-b{opacity:1}
+.dg[data-state=on] .dg-cut,.dg[data-state=on] .dg-s-down,.dg[data-state=down] .dg-s-on{opacity:0}
+.dg[data-state=down] .dg-grid{opacity:.25}
+.dg[data-state=down] .dg-wire-g{stroke-dasharray:4 8;opacity:.25}
+.dg-win rect{fill:rgba(244,247,245,.16)}
+.dg[data-state=down] .dg-lvl{opacity:.7}
+.dg[data-state=down] .dg-wire-b{opacity:.8}
+.dg[data-state=on] .dg-led{animation:none}
+@media (prefers-reduced-motion:reduce){.dg-p{animation:none;stroke-dasharray:none}.dg *{transition:none}.og-thumb{transition:none}}
+.timeline li{transition:opacity .35s ease}
+.outage-grid[data-state=on] .timeline li{opacity:.55}
+.outage-grid[data-state=on] .timeline li:first-child{opacity:1}
+.dg .on-grid,.dg .off-grid{transition:opacity .35s ease}
+.dg-status{margin:0 0 6px;font-size:.95rem;font-weight:700;color:#C9D9E3;min-height:1.5em}
+.outage-grid[data-state=on] .dg-s-down,.outage-grid[data-state=down] .dg-s-on{display:none}
+.outage-grid[data-state=down] .dg-status{color:#7FD6A0}
+@media (max-width:599px){.dg text{font-size:24px}.dg-status{min-height:3em}}
+.cap-note{margin-top:10px;font-size:.8rem;color:#9FB6C4;font-style:italic}
+.timeline{list-style:none;margin:0;padding:0;counter-reset:t}
+.timeline li{position:relative;padding:0 0 22px 46px}
+.timeline li::before{counter-increment:t;content:counter(t);content:counter(t) / "";position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.timeline li::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:rgba(255,255,255,.18)}
+.timeline li:last-child::after{display:none}
+.timeline strong{display:block;color:#fff;font-size:1.08rem}
+.timeline span{color:#B9CCD8;font-size:.95rem}
+@media (min-width:900px){.outage-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:44px}}
+
+/* Phone carousels (QA #12): dots + arrows, shown only while the row scrolls sideways */
+.car-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.car-ctl[hidden]{display:none}
+.car-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;font-size:1.3rem;line-height:1}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-btn:focus-visible,.car-dot:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.car-dots{display:flex;gap:2px}
+.car-dot{width:24px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.car-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#C5D3DB;transition:width .2s,background .2s}
+.car-dot[aria-current=true]::before{width:22px;border-radius:4px;background:var(--green)}
+/* Seasons S08 */
+.seasons{margin-top:24px;display:grid;gap:12px;transition:opacity .25s ease}
+.seasons.is-swap{opacity:0}
+.season{position:relative;padding:0;overflow:hidden;display:grid;grid-template-columns:84px 1fr;align-items:stretch;transition:box-shadow .25s ease,transform .25s ease}
+.season .ph{position:relative;background-size:cover;background-position:center;min-height:84px}
+.season[data-s=winter] .ph{background-image:linear-gradient(160deg,#DDE8F0,#B9CCDA)}
+.season[data-s=spring] .ph{background-image:linear-gradient(160deg,#E3F0E6,#BFD9C6)}
+.season[data-s=summer] .ph{background-image:linear-gradient(160deg,#FBEFD6,#F1D29C)}
+.season[data-s=fall] .ph{background-image:linear-gradient(160deg,#F6E3D6,#E2B99C)}
+.season .ph svg{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;color:var(--navy);opacity:.6}
+.season .bd{padding:14px 16px}
+.season h3{font-size:1.02rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.season p{margin-top:4px;font-size:.9rem;color:var(--ink-2)}
+.season .q2{margin-top:6px;font-size:.78rem;color:var(--muted)}
+.s-pick{position:absolute;inset:0;z-index:2;opacity:0;cursor:pointer;border:0;background:none;font-size:0;width:100%}
+.s-pick:focus-visible{opacity:1;outline:3px solid #087C3366;outline-offset:-3px}
+.season:not(.is-feat):hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(9,40,62,.10)}
+.season.is-feat{order:-1;grid-template-columns:1fr;box-shadow:0 14px 34px rgba(9,40,62,.12)}
+.season.is-feat .s-pick{display:none}
+.season.is-feat .ph{aspect-ratio:16/8;min-height:0}
+.season.is-feat .ph svg{width:72px;height:72px;margin:-36px 0 0 -36px;opacity:.7;animation:s-drift 7s ease-in-out infinite}
+.season.is-feat .bd{padding:20px 22px 22px}
+.season.is-feat h3{font-size:1.35rem}
+.season.is-feat p{font-size:1rem}
+@keyframes s-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.seasons,.season{transition:none}.season.is-feat .ph svg{animation:none}}
+.now{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--green);color:#fff;padding:3px 7px;border-radius:6px}
+.now[hidden]{display:none}
+.s-back{margin-top:14px}.s-back[hidden]{display:none}
+.s-back .link{background:none;border:0;padding:0;min-height:44px;font:inherit;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:900px){.seasons{grid-template-columns:1.55fr 1fr}.season.is-feat{grid-column:1;grid-row:1/span 3;grid-template-rows:1fr auto}.season:not(.is-feat){grid-column:2}.season.is-feat .ph{aspect-ratio:auto;min-height:220px}}
+
+/* Installation S09 */
+.inst-opts{display:grid;gap:16px;margin-top:24px;align-items:start}
+.inst{padding:0;overflow:hidden}
+.inst .ph{position:relative;aspect-ratio:1/1;overflow:hidden;margin:0;background:var(--mist)}
+@media (min-width:600px){.inst .ph{aspect-ratio:4/3}}
+@media (min-width:1024px){.inst .ph{aspect-ratio:3/2}}
+.inst h3{font-size:1.15rem;padding:16px 18px 0}
+.inst p{margin-top:6px;color:var(--ink-2);font-size:.95rem;padding:0 18px 18px}
+.iclr{margin-top:16px;display:grid;gap:18px;padding:20px}
+.iclr-fig{background:#F4F7F5;border-radius:12px;padding:12px}
+.iclr-svg{display:block;width:100%;height:auto;max-height:340px}
+.iclr-txt h3{font-size:1.1rem}
+.iclr-list{margin:10px 0 0;padding:0;list-style:none;counter-reset:c}
+.iclr-list li{position:relative;padding:7px 0 7px 34px;font-size:.93rem;color:var(--ink-2)}
+.iclr-list li b{color:var(--ink)}
+.iclr-list li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:.75rem;font-weight:800;display:grid;place-items:center}
+.iclr-note{margin-top:10px;font-size:.8rem;color:var(--muted)}
+.checks-wrap{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:20px}
+.checks-h{font-size:1.1rem}
+.checks-grid{display:grid;gap:14px;margin-top:12px}
+.cg h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:800;margin:0 0 4px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:8px 0 8px 28px;font-size:.93rem;border-bottom:1px solid var(--mist)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23087C33' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.checks-more{margin-top:10px}.checks-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media (min-width:700px){.inst-opts{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.iclr{grid-template-columns:1.1fr 1fr;align-items:center;padding:24px}.checks-grid{grid-template-columns:repeat(3,1fr);gap:24px}}
+
+/* Ownership S10 */
+.own-grid{display:grid;gap:22px;margin-top:26px}
+.product{position:relative;margin:0;border-radius:var(--r3);overflow:hidden;aspect-ratio:6/5;border:1px solid var(--line);background:var(--mist)}
+@media (min-width:600px){.product{aspect-ratio:8/5}}
+@media (min-width:1024px){.product{aspect-ratio:5/4}}
+.vs{display:grid;gap:12px}
+.vs .col{border-radius:var(--r2);padding:16px 18px;border:1px solid var(--line);background:#fff}
+.vs .col.us{border-color:var(--green-line);background:#FBFEFC;box-shadow:inset 4px 0 0 var(--green)}
+.vs h3{font-size:1.05rem;margin-bottom:6px}
+.vs dl{margin:0}
+.vs dt{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.vs dd{margin:2px 0 0;font-size:.95rem}
+.vs .col.them dd{color:var(--ink-2)}
+.vs-note{font-size:.82rem;color:var(--muted);margin-top:8px}
+@media (min-width:600px){.vs{grid-template-columns:1fr 1fr}.vs-note{grid-column:1/-1}}
+@media (min-width:1024px){.own-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:40px}}
+.levels{display:grid;gap:12px;margin-top:34px}
+.levels .card h3{font-size:1.08rem}
+.levels .card p{margin-top:6px;font-size:.93rem;color:var(--ink-2)}
+.levels .card .by{margin-top:10px;font-size:.82rem;color:var(--muted)}
+.lvl-bar{display:flex;gap:4px;margin-bottom:12px}.lvl-bar i{height:6px;flex:1;border-radius:3px;background:var(--line)}.lvl-bar i.f{background:var(--green)}
+@media (min-width:760px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.equip{margin-top:18px;font-size:.95rem;color:var(--ink-2);max-width:70ch}
+
+/* How S11 */
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 24px 54px}
+.steps li::before{counter-increment:s;content:counter(s);content:counter(s) / "";position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:1.08rem}
+.steps p{margin-top:4px;font-size:.95rem;color:var(--ink-2);max-width:60ch}
+@media (min-width:1100px){
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+  .steps li{padding:52px 0 0}
+  .steps li::after{left:44px;right:-12px;top:17px;bottom:auto;width:auto;height:2px}
+}
+.how-promises{display:grid;gap:10px;margin-top:6px}
+@media (min-width:900px){.how-promises{grid-template-columns:1fr 1fr}.how-promises .promise{max-width:none}}
+
+/* Incentives S12 */
+.inc-grid{display:grid;gap:22px;margin-top:24px}
+.inc-facts{display:grid;gap:12px}
+.fact{background:#fff;border:1px solid var(--green-line);border-radius:var(--r2);padding:16px 18px}
+.fact .big{font-size:clamp(1.35rem,4.6vw,1.7rem);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.fact p{margin-top:6px;font-size:.92rem;color:var(--ink-2)}
+.fact .lab{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.fact{position:relative;display:flex;flex-direction:column;padding:20px 20px 18px;box-shadow:0 10px 26px rgba(9,40,62,.07)}
+.fact .big{font-size:clamp(2rem,6.4vw,2.5rem);margin-top:10px;line-height:1.05}
+.fact .sub{margin-top:4px;font-size:1rem;font-weight:700;color:var(--navy)}
+.fact-cs{border-color:var(--green);box-shadow:0 12px 30px rgba(8,124,51,.13)}
+.chips{list-style:none;margin:auto 0 0;padding:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:.76rem;font-weight:700;color:var(--navy);background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.kwnote{margin-top:12px;background:#fff;border:1px dashed var(--green-line);border-radius:var(--r2);padding:12px 16px;font-size:.92rem;color:var(--ink-2)}
+#incentives .promise{margin-top:12px}
+.inc-card{background:#fff;border-radius:var(--r2);border:1px solid var(--line);padding:18px;box-shadow:var(--shadow);align-self:start}
+.inc-card h3{font-size:1.1rem}
+.inc-card p{margin-top:6px;font-size:.92rem;color:var(--muted)}
+.inc-card form{display:grid;gap:8px;margin-top:12px}
+.inc-card .btn{width:100%}
+.fine{font-size:.8rem;color:var(--muted);margin-top:14px;max-width:80ch}
+@media (min-width:900px){.inc-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:36px}.inc-facts{grid-template-columns:1fr 1fr}}
+
+/* Safety S13 */
+.cred{display:grid;gap:12px;margin-top:24px}
+.cred .card{display:flex;gap:14px;align-items:flex-start}
+.cred svg{flex:none;width:28px;height:28px;color:var(--green)}
+.cred h3{font-size:1.02rem}
+.cred p{margin-top:3px;font-size:.92rem;color:var(--ink-2)}
+@media (min-width:700px){.cred{grid-template-columns:1fr 1fr}}
+
+/* Commitments S14 */
+.commit{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0 28px;counter-reset:c}
+.commit li{counter-increment:c;display:grid;align-content:start;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+.commit li::before{content:counter(c,decimal-leading-zero);content:counter(c,decimal-leading-zero) / "";font-weight:800;color:#7FD6A0;font-size:.9rem;padding-top:2px}
+.commit strong{color:#fff;font-size:1rem;line-height:1.35}
+.commit span{grid-column:2;color:#B9CCD8;font-size:.9rem;line-height:1.5}
+.commit a{color:#CFE9D9;white-space:nowrap}
+@media (min-width:700px){.commit{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.commit{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Areas S15 */
+.areas{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.areas a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;text-decoration:none;font-size:.95rem;line-height:1.2}
+.areas a::after{content:"›";color:var(--green);font-size:1.2rem;line-height:1}
+.areas a:hover{border-color:var(--green);background:#FBFEFC}
+@media (min-width:600px){.areas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.areas{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.areas-cta{margin-top:18px;font-weight:700}.areas-cta a{display:inline-flex;align-items:center;min-height:44px}
+.base{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;color:var(--navy);font-size:.95rem}
+
+/* FAQ S16 */
+.faq{max-width:780px;margin-top:22px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 2px;cursor:pointer;font-weight:700;color:var(--navy);font-size:1.02rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq .a{padding:0 2px 16px;color:var(--ink-2);max-width:70ch}
+.faq .a p+p{margin-top:8px}
+
+/* Final CTA S17 */
+.final-grid{display:grid;gap:26px;margin-top:6px}
+.final h2{font-size:clamp(1.7rem,5vw,2.4rem);color:#fff}
+.final .lede{color:#B9CCD8}
+.final form.addr{display:grid;gap:8px;margin-top:18px;max-width:520px}
+.final form.addr .field{border-color:transparent}
+.final .short{box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.final .short .field{border:1.5px solid #B9C9C4;background-color:#F4F7F5}
+.final .short .field:focus{background-color:#fff;border-color:var(--green)}
+.final .short .field::placeholder{color:#7A8D96}
+.sh-head{display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid #DDE6E2}
+.sh-ic{flex:none;width:42px;height:42px;border-radius:12px;background:#E6F2EA;color:var(--green);display:grid;place-items:center}.sh-ic svg{width:21px;height:21px}
+.final .short .form-grid{padding-top:4px}
+.final .short .consent{padding-top:12px;border-top:1px solid #DDE6E2;margin-top:14px}
+.final .short .pl-nav .btn{width:100%;justify-content:center}
+.pl-step{display:inline-flex;align-items:center;gap:6px}.pl-step svg{width:16px;height:16px}
+.tap>span{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media (max-width:479px){.tap{padding:10px;gap:7px;font-size:.88rem}.tap svg{width:18px;height:18px}}
+@media (max-width:359px){.taps{grid-template-columns:1fr}}
+.taps{grid-auto-rows:1fr}
+.inc-result{margin-top:14px;outline:none}.inc-result[hidden]{display:none}.inc-next{margin-top:12px}.inc-next .btn{width:100%;justify-content:center}
+.sf-done{margin-top:14px;padding:14px 16px;border-radius:12px;display:grid;gap:4px;font-size:.92rem;outline:none}.sf-done[hidden]{display:none}
+.sf-done.ok{background:#E6F2EA;border:1px solid #9CCBAE;color:#0A5A26}.sf-done.manual{background:#F4F7F5;border:1px solid #C9D5D1;color:var(--ink)}
+.sf-done strong{font-size:1rem;color:var(--navy)}.sf-done.ok strong{color:#0A5A26}.sf-done span{line-height:1.45}
+.sf-act{display:grid;gap:8px;margin-top:8px}@media (min-width:400px){.sf-act{grid-template-columns:1fr 1fr}}
+.final .short .full .clr,.final .short .full>.field{margin-bottom:calc(.86rem * 1.4 + 4px)}
+.final .btns{display:grid;gap:8px;margin-top:14px;max-width:520px}
+.final .short{background:#fff;color:var(--ink);border-radius:var(--r2);padding:18px}
+.final .short h3{font-size:1.1rem;color:var(--navy)}
+.final .short p.s{font-size:.9rem;color:var(--muted);margin-top:4px}
+@media (min-width:600px){.final form.addr{grid-template-columns:1fr auto}.final .btns{grid-template-columns:repeat(3,auto);justify-content:start}}
+@media (min-width:960px){.final-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:start}}
+
+
+
+/* ---- Form design system (Lot 3, owner form directive 17/12): one look for every form ---- */
+.cap,.inc-card{border-radius:20px;box-shadow:0 12px 32px #09283E1F}
+.cap{padding:20px}
+.cap input[type=text],.cap input[type=tel],.cap input[type=email],.cap select,.field{min-height:56px;font-size:17px}
+.cap input:focus,.cap select:focus,.field:focus{outline:3px solid #087C3366;outline-offset:2px;border-color:#087C33;box-shadow:none}
+.cap .btn,.inc-card .btn,.addr .btn{min-height:56px}
+.btn[aria-busy=true]{opacity:.8;cursor:progress}
+.ferr-slot{font-size:.86rem;min-height:calc(1.4em + 4px)}
+.ferr-slot .ferr{margin:0;padding-top:4px;font-size:1em}
+.ferr-slot.is-addr{min-height:calc(1.4em + 4px)}
+@media (max-width:359px){.ferr-slot{font-size:.8rem}.inc-card{padding:16px 14px}}
+#s1 .pl-head{margin-bottom:6px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"UtiliWatt","url":"https://utiliwatt.com/","telephone":"__PHONE_LD__","email":"__EMAIL__","description":"Home battery backup for Massachusetts homes. Equipment you own from day 1; installation performed by licensed independent contractors.","address":{"@type":"PostalAddress","addressLocality":"East Bridgewater","addressRegion":"MA","addressCountry":"US"},"areaServed":["Massachusetts","Medford","Bridgewater","Malden","Lynn","Plainville","Worcester","Foxborough","Nantucket","Weston","Dover","Winchester","Cohasset","Needham","Lexington","Newton"].map?null:null}
+</script>
+__FAQLD__
+</head>
+<body id="top">
+<a class="skip" href="#check">Skip to the address check</a>
+
+<!-- S02 HEADER (chrome.py) -->
+__CHROME_HEADER__
+
+<main>
+<!-- S03 HERO + CAPTURE (planner lives in this card, COUNCIL-1 A) -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Home battery backup · Massachusetts</p>
+      <h1 id="h1">Power goes out. <span class="accent">Your life goes on.</span></h1>
+      <p class="sub">Home battery backup for Massachusetts homes. It switches on automatically, and it's yours from day 1.</p>
+
+      <div class="cap pl" id="check" aria-live="polite">
+        <!-- Screen 1: address -->
+        <form class="pl-s" data-s="1" id="s1" action="#check" novalidate>
+          <div class="pl-head"><span class="pl-step">__I_PIN__Step 1 of 6</span><span class="pl-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <label class="small" for="addr" id="addrLabel">Enter your home address</label>
+          <div class="cap-row">
+            <input type="text" id="addr" name="address" placeholder="e.g. 12 Main St, Medford" autocomplete="street-address" autocapitalize="words" spellcheck="false" enterkeyhint="go" required data-rule="address" data-msg-empty="Add your street and town so we can check it.">
+            <button class="btn" type="submit">Check My Home</button>
+          </div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="micro">Incentives depend on your exact address. We check yours, not an average for your ZIP code.</p>
+          <p class="alt"><button type="button" id="zipToggle">Prefer to use your ZIP code?</button></p>
+        </form>
+
+        <!-- Screen 2: why -->
+        <div class="pl-s" data-s="2" hidden>
+          <div class="pl-head"><span class="pl-step">__I_WHY__Step 2 of 6</span><span class="pl-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="result elig-now" id="eligNow" hidden aria-live="polite"></div>
+          <h3 tabindex="-1">Why do you want backup?</h3>
+          <p class="hint">Tap all that apply.</p>
+          <div class="taps" data-group="why">
+            <button type="button" class="tap" aria-pressed="false" data-v="Storms and outages">__I_STORM__<span>Storms &amp; outages</span></button>
+            <button type="button" class="tap" aria-pressed="false" data-v="Medical equipment" data-medical>__I_MED__<span>Medical equipment</span></button>
+            <button type="button" class="tap" aria-pressed="false" data-v="Sump or well pump">__I_PUMP__<span>Sump or well pump</span></button>
+            <button type="button" class="tap" aria-pressed="false" data-v="Work from home">__I_LAPTOP__<span>Work from home</span></button>
+            <button type="button" class="tap" aria-pressed="false" data-v="Comfort">__I_THERMO__<span>Comfort</span></button>
+            <button type="button" class="tap" aria-pressed="false" data-v="Save money">__I_SAVE__<span>Save money</span></button>
+            <button type="button" class="tap" aria-pressed="false" data-v="Other">__I_MORE__<span>Other</span></button>
+          </div>
+          <p class="alert" id="medAlert" hidden>If someone at home relies on medical equipment, call us first: <a href="tel:__TEL__">__PHONE__</a>. A battery can be part of the plan, but it shouldn't be the only backup. Also tell your electric company, so it can note that your home relies on medical equipment. You can keep going here too.</p>
+          <div class="pl-nav"><button type="button" class="back" data-go="1">Back</button><span class="grow"></span><button type="button" class="btn" data-go="3" data-skip>Skip</button></div>
+        </div>
+
+        <!-- Screen 3: stays on -->
+        <div class="pl-s" data-s="3" hidden>
+          <div class="pl-head"><span class="pl-step">__I_PLUG__Step 3 of 6</span><span class="pl-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+          <h3 tabindex="-1">What has to stay on?</h3>
+          <p class="hint">This shapes your plan and the size of the system.</p>
+          <div class="taps" data-group="stay" id="stayTaps"></div>
+          <div class="pl-nav"><button type="button" class="back" data-go="2">Back</button><span class="grow"></span><button type="button" class="btn" data-go="4" data-skip>Skip</button></div>
+        </div>
+
+        <!-- Screen 4: quick taps -->
+        <div class="pl-s" data-s="4" hidden>
+          <div class="pl-head"><span class="pl-step">__I_LIST__Step 4 of 6</span><span class="pl-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <h3 tabindex="-1">Three quick questions</h3>
+          <div class="q"><fieldset><legend>Do you own this home?</legend><div class="seg">
+            <label><input type="radio" name="own" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="own" value="no"><span>No, I rent</span></label></div></fieldset></div>
+          <div class="q"><fieldset><legend>Your electric company</legend><div class="seg" id="utilSeg">
+            <label><input type="radio" name="util" value="National Grid"><span>National Grid</span></label>
+            <label><input type="radio" name="util" value="Eversource"><span>Eversource</span></label>
+            <label><input type="radio" name="util" value="Municipal light plant"><span>Town light plant</span></label>
+            <label><input type="radio" name="util" value="Unitil"><span>Unitil</span></label>
+            <label><input type="radio" name="util" value="Not sure"><span>Not sure</span></label></div></fieldset></div>
+          <div class="q"><fieldset><legend>Solar panels?</legend><div class="seg">
+            <label><input type="radio" name="solar" value="have"><span>I have solar</span></label>
+            <label><input type="radio" name="solar" value="no"><span>No solar</span></label>
+            <label><input type="radio" name="solar" value="planning"><span>Planning to add</span></label></div></fieldset></div>
+          <p class="alert" id="renterNote" hidden>Thanks for being upfront. The owner has to approve a battery, so we can send you a short summary to share with them. No pressure either way.</p>
+          <div class="pl-nav"><button type="button" class="back" data-go="3">Back</button><span class="grow"></span><button type="button" class="btn" data-go="5">See my result</button></div>
+        </div>
+
+        <!-- Screen 5: result before contact -->
+        <div class="pl-s" data-s="5" hidden>
+          <div class="pl-head"><span class="pl-step">__I_FIND__Step 5 of 6</span><span class="pl-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+          <h3 tabindex="-1">Here's what we found</h3>
+          <div class="result" id="result"></div>
+          <div class="plan-sum" id="planSum"></div>
+          <div class="pl-nav"><button type="button" class="back" data-go="4">Back</button><span class="grow"></span><button type="button" class="btn" data-go="6">Send my home backup plan</button></div>
+        </div>
+
+        <!-- Screen 6: contact -->
+        <form class="pl-s" data-s="6" id="s6" hidden novalidate>
+          <div class="pl-head"><span class="pl-step">__I_SEND__Step 6 of 6</span><span class="pl-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <h3 tabindex="-1">Where should we send your plan?</h3>
+          <p class="hint">A person on our team reviews your address before anyone calls you.</p>
+          <div class="form-grid">
+            <div><label for="fname">First name</label><input class="field" id="fname" name="first_name" type="text" placeholder="Your first name" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next" required data-rule="name" data-msg-empty="Please enter your first name."></div>
+            <div><label for="mob">Mobile number</label><input class="field" id="mob" name="mobile" type="tel" placeholder="(781) 555-0123" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" maxlength="16" required data-rule="phone" data-msg-empty="Please enter your mobile number."></div>
+            <div class="full"><label for="em">Email <span style="font-weight:500">(optional)</span></label><input class="field" id="em" name="email" type="email" placeholder="you@example.com" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-rule="email"></div>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent_auto" value="yes"><span><strong>Optional:</strong> Yes, UtiliWatt may contact me about my home backup plan using automated calls and texts at the mobile number I provided, including messages from its automated assistant. Message and data rates may apply; message frequency varies. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. View our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span></label>
+          <div class="pl-nav"><button type="button" class="back" data-go="5">Back</button><span class="grow"></span><button type="submit" class="btn">Send my home backup plan</button></div>
+          <p class="micro" style="margin-top:8px;font-size:.84rem;color:var(--muted)">__PRIVACY_SHORT__</p>
+        </form>
+
+        <!-- Screen 7: confirmation -->
+        <div class="pl-s" data-s="7" hidden>
+          <h3 tabindex="-1" id="doneHead">Got it<span id="cName"></span>. Here's what happens next.</h3>
+          <p class="hint" id="nextLine"></p>
+          <div class="done-choices" id="doneSend" hidden>
+            <a class="btn" id="sendSms" href="sms:__TEL__">Text my plan to us</a>
+            <a class="btn btn-line" id="sendMail" href="mailto:__EMAIL__">Email my plan</a>
+          </div>
+          <div class="done-choices" id="doneSent">
+            <a class="btn" href="tel:__TEL__">Call us now</a>
+            <a class="btn btn-line" href="sms:__TEL__">Text us</a>
+          </div>
+          <p class="micro" style="margin-top:12px;font-size:.9rem;color:var(--ink-2)">To speed things up, text a photo of your electrical panel and a recent electric bill to <a href="sms:__TEL__">__PHONE__</a>.</p>
+        </div>
+      </div>
+
+      <p class="proof"><span>Local team in __BASES__, MA</span><span>Call or text <a href="tel:__TEL__">__PHONE__</a></span><span>See your plan before we ask for your phone number</span></p>
+    </div>
+
+    <figure class="hero-media">
+      __PIC:hero-main:hm-main:eager:A Massachusetts home at night with the lights on and the family at dinner__
+      __PIC:hero-christmas:hm-x:eager:A Massachusetts home on a snowy winter evening, every window lit__
+    </figure>
+  </div>
+</section>
+
+<!-- S04 DEADLINE (date-gated, hides on Jan 1, 2027) -->
+<div class="deadline" id="deadline" data-deadline="__DEADLINE_ISO__">
+  <div class="wrap">
+    <p>In select National Grid areas, rebates up to $7,500 require starting the interconnection process by <strong>__DEADLINE_TXT__</strong><span class="days" id="daysLeft"></span>. Sending a form doesn't start that process, so it pays to start early. <em>Subject to verification; program conditions apply.</em></p>
+    <a href="#check" class="js-check">Check my address →</a>
+  </div>
+</div>
+
+<!-- S05 CONFIDENCE -->
+<section class="conf tone-mist" aria-label="Why homeowners choose UtiliWatt">
+  <div class="wrap"><ul>
+    <li>__I_BOLT__<strong>Switches on by itself</strong><span>When the grid drops, the battery takes over. Nothing to start or plug in.</span></li>
+    <li data-commitment="10">__I_KEY__<strong>Yours from day 1</strong><span>You buy it. No rental, no lease.</span></li>
+    <li>__I_SUN__<strong>Solar or no solar</strong><span>Battery-only is welcome, and so is solar from another company.</span></li>
+    <li>__I_PIN__<strong>Massachusetts local</strong><span>Based in __BASES__. We handle your utility and program paperwork for you.</span></li>
+  </ul></div>
+</section>
+
+<!-- S06 WHAT STAYS ON -->
+<section id="home-backup" aria-labelledby="h-stay">
+  <div class="wrap">
+    <p class="kicker">Home backup</p>
+    <h2 class="t" id="h-stay">Protect what matters most.</h2>
+    <p class="lede">Pick what has to keep running in an outage. We design the system around your list, not the other way around.</p>
+    <p class="swipe-hint" data-device-only="phone">Swipe to see all nine →</p>
+    <div class="stay" id="stayCards" data-carousel="Backup options"></div>
+    <div class="stay-foot">
+      <p class="note promise"  style="margin-top:0">A battery holds a set amount of energy. Your plan tells you what stays on and roughly for how long, starting with the essentials.</p>
+      <a class="btn js-check" href="#check" id="stayGo">Plan my backup</a>
+    </div>
+  </div>
+</section>
+
+<section id="how-backup-works" aria-labelledby="h-flow"><div class="wrap"><p class="kicker">Home backup</p><h2 class="t" id="h-flow">How Home Backup Works</h2>__FLOW__</div></section>
+
+__COMPARE__
+
+__CALC__
+
+<!-- S07 OUTAGE -->
+<section id="outage" class="tone-navy" aria-labelledby="h-out">
+  <div class="wrap">
+    <p class="kicker">During an outage</p>
+    <h2 class="t" id="h-out">What actually happens when the power goes out.</h2>
+    <div class="outage-grid" data-state="on">
+      <div class="diagram">
+        <div class="og-seg" role="radiogroup" aria-label="Show the grid state" data-v="on">
+          <button type="button" role="radio" aria-checked="true" tabindex="0" data-state="on">Grid on</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="down">Outage</button>
+          <span class="og-thumb" aria-hidden="true"></span>
+        </div>
+        <p class="dg-status" aria-live="polite"><span class="dg-s-on">Grid on: the battery is charged and standing by.</span><span class="dg-s-down">Outage: the battery powers your home. Nothing goes back to the grid.</span></p>
+        __DIAGRAM__
+        <p class="cap-note">Illustration only. Actual backup capability depends on system design and stored energy.</p>
+      </div>
+      <ol class="timeline">
+        <li><strong>The grid goes down.</strong><span>A nor'easter, ice on the lines, a summer storm. The street goes dark.</span></li>
+        <li><strong>Your battery takes over on its own.</strong><span>No cords, no fuel, no trip to the garage with a flashlight.</span></li>
+        <li><strong>Your home keeps going.</strong><span>Heat, the fridge, Wi-Fi and lights stay on: the things you chose.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- S08 SEASONS -->
+<section id="seasons" aria-labelledby="h-sea">
+  <div class="wrap">
+    <p class="kicker">All year</p>
+    <h2 class="t" id="h-sea">Ready for every Massachusetts season.</h2>
+    <div class="seasons" id="seasonsGrid">
+      <article class="card season" data-s="winter"><button type="button" class="s-pick" aria-pressed="false" aria-controls="seasonsGrid">Show Winter</button><div class="ph">__I_SNOW__</div><div class="bd"><h3>Winter <span class="now" hidden>This season</span></h3><p>Nor'easters and ice storms. Keep the furnace fan running, the fridge cold and the pipes from freezing.</p></div></article>
+      <article class="card season" data-s="spring"><button type="button" class="s-pick" aria-pressed="false" aria-controls="seasonsGrid">Show Spring</button><div class="ph">__I_RAIN__</div><div class="bd"><h3>Spring <span class="now" hidden>This season</span></h3><p>Heavy rain on top of snowmelt. Keep the sump pump going when the basement needs it most.</p></div></article>
+      <article class="card season" data-s="summer"><button type="button" class="s-pick" aria-pressed="false" aria-controls="seasonsGrid">Show Summer</button><div class="ph">__I_SUN__</div><div class="bd"><h3>Summer <span class="now" hidden>This season</span></h3><p>Heat waves and afternoon thunderstorms. Keep cooling and Wi-Fi on. In ConnectedSolutions areas, the battery can also earn performance payments during summer events.</p><p class="q2">Where available · subject to verification</p></div></article>
+      <article class="card season" data-s="fall"><button type="button" class="s-pick" aria-pressed="false" aria-controls="seasonsGrid">Show Fall</button><div class="ph">__I_LEAF__</div><div class="bd"><h3>Fall <span class="now" hidden>This season</span></h3><p>The tail end of tropical storms, and early snow on trees still full of leaves. Get set up before the first big one.</p></div></article>
+    </div>
+    <p class="s-back" hidden><button type="button" class="link" id="seasonBack">Back to this season</button></p>
+  </div>
+</section>
+
+<!-- S09 INSTALLATION -->
+<section id="installation" class="tone-mist" aria-labelledby="h-inst">
+  <div class="wrap">
+    <p class="kicker">Installation</p>
+    <h2 class="t" id="h-inst">Installed where it belongs, and done safely.</h2>
+    <p class="lede">Most batteries go in the garage or on an outside wall. We plan the spot around your home, your car and your local code.</p>
+    <div class="inst-opts">
+      <article class="card inst" data-k="garage"><figure class="ph">__PIC:install-garage::lazy:White home battery and matching gateway mounted on a garage wall__</figure><h3>In the garage</h3><p>On a side wall, clear of where the car parks and the doors swing.</p></article>
+      <article class="card inst" data-k="exterior"><figure class="ph">__PIC:install-exterior::lazy:White home battery and matching gateway mounted on the outside wall of a house__</figure><h3>On an outside wall</h3><p>When the garage isn't the right spot, mounted to the manufacturer's outdoor rating.</p></article>
+    </div>
+    <div class="iclr card">
+      <div class="iclr-fig"><svg class="iclr-svg" viewBox="0 0 400 300" role="img" aria-labelledby="iclrT"><title id="iclrT">Plan view of a garage: the battery and gateway sit on a side wall next to the main panel, outside the car path and away from the doors.</title><defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v10" stroke="#09283E" stroke-width="1" opacity=".18"/></pattern></defs><g fill="none" stroke="#09283E" stroke-linecap="round" stroke-linejoin="round"><path d="M90 270H40V30h230M310 30h50v240h-50" stroke-width="2.2"/><path d="M270 30a40 40 0 0 0 40 40" stroke-width="1" stroke-dasharray="3 4"/><path d="M310 30v40" stroke-width="1.2"/><path d="M90 270h220" stroke-width="1" stroke-dasharray="6 6" opacity=".5"/><rect x="112" y="62" width="176" height="208" rx="10" fill="url(#hatch)" stroke-width="1.2" stroke-dasharray="5 5" opacity=".9"/><path d="M160 110h80a14 14 0 0 1 14 14v100a14 14 0 0 1-14 14h-80a14 14 0 0 1-14-14V124a14 14 0 0 1 14-14z" stroke-width="1.4" opacity=".55"/><rect x="44" y="64" width="12" height="30" rx="2" stroke-width="1.6"/><path d="M56 79h8v60" stroke-width="1" opacity=".6"/><rect x="44" y="132" width="18" height="60" rx="4" fill="#E6F4EA" stroke="#087C33" stroke-width="2"/><rect x="44" y="198" width="14" height="24" rx="3" stroke="#087C33" stroke-width="1.6"/></g><g font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700" fill="#09283E" text-anchor="middle"><text x="200" y="292">Garage door</text><text x="200" y="96" opacity=".7">Car path</text></g><g class="ic-pin"><circle cx="82" cy="162" r="11" fill="#09283E"/><text x="82" y="166" fill="#fff" font-size="12" font-weight="800" text-anchor="middle" font-family="Manrope,system-ui,sans-serif">1</text></g><g class="ic-pin"><circle cx="200" cy="180" r="11" fill="#09283E"/><text x="200" y="184" fill="#fff" font-size="12" font-weight="800" text-anchor="middle" font-family="Manrope,system-ui,sans-serif">2</text></g><g class="ic-pin"><circle cx="288" cy="52" r="11" fill="#09283E"/><text x="288" y="56" fill="#fff" font-size="12" font-weight="800" text-anchor="middle" font-family="Manrope,system-ui,sans-serif">3</text></g><g class="ic-pin"><circle cx="82" cy="112" r="11" fill="#09283E"/><text x="82" y="116" fill="#fff" font-size="12" font-weight="800" text-anchor="middle" font-family="Manrope,system-ui,sans-serif">4</text></g><g class="ic-pin"><circle cx="82" cy="236" r="11" fill="#09283E"/><text x="82" y="240" fill="#fff" font-size="12" font-weight="800" text-anchor="middle" font-family="Manrope,system-ui,sans-serif">5</text></g></svg></div>
+      <div class="iclr-txt">
+        <h3>How we place it in a garage</h3>
+        <ol class="iclr-list">
+          <li><b>Battery and gateway</b> on a side wall, outside the car path.</li>
+          <li><b>The car path</b> stays clear, door to wall.</li>
+          <li><b>Clearance from doors and windows</b>, per the manufacturer and local code.</li>
+          <li><b>Next to your main panel</b>, so the wiring runs stay short.</li>
+          <li><b>Mounted up off the floor</b>, away from where water collects, per the manufacturer and local code.</li>
+        </ol>
+        <p class="iclr-note">Illustration only. Exact clearances come from the manufacturer's manual and the codes for your home.</p>
+      </div>
+    </div>
+    <div class="checks-wrap" data-commitment="12">
+      <h3 class="checks-h">What we check before anything goes on a wall</h3>
+      <div class="checks-grid">
+        <div class="cg"><h4>Location</h4><ul class="checks">
+          <li>A spot that meets the manufacturer's installation requirements and the electrical and fire codes that apply.</li>
+          <li>Close to your main electrical panel, so the wiring runs stay short.</li>
+          <li>Never in bedrooms or living spaces.</li>
+        </ul></div>
+        <div class="cg"><h4>Clearances and environment</h4><ul class="checks">
+          <li>Proper clearance from doors, windows and where the car parks.</li>
+          <li>Room around the unit for air to move, as the manufacturer specifies.</li>
+          <li>Mounted up off the floor, away from spots where water collects.</li>
+        </ul></div>
+        <div class="cg"><h4>Permits and people</h4><ul class="checks">
+          <li>An electrical permit and an inspection on every job.</li>
+          <li>Equipment listed to recognized safety standards.</li>
+          <li>Installation performed by licensed independent contractors. You know their name and license before install day.</li>
+        </ul></div>
+      </div>
+      <p class="checks-more"><a class="link" href="#safety">How we keep it safe &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- S10 OWNERSHIP + SOLUTIONS -->
+<section id="ownership" aria-labelledby="h-own">
+  <div class="wrap">
+    <p class="kicker">Ownership</p>
+    <h2 class="t" id="h-own">Your power. Your property.</h2>
+    <p class="lede">__OWN_LINE__</p>
+    <div class="own-grid">
+      <figure class="product">__PIC:product-set::lazy:White UtiliWatt home battery and matching white gateway on a wall__</figure>
+      <div>
+        <div class="vs">
+          <div class="col us"><h3>Owning your battery</h3><dl>
+            <dt>Who owns it</dt><dd>You, from day 1</dd>
+            <dt>Program incentives</dt><dd>Paid to you, under program rules</dd>
+            <dt>Monthly rental fee</dt><dd>None</dd>
+            <dt>If you sell the house</dt><dd>It goes with the home, as your asset</dd>
+            <dt>After 10 years</dt><dd>Nothing changes. It's still yours.</dd></dl></div>
+          <div class="col them"><h3>A typical 10-year rental plan <span class="not-ours">(not offered by UtiliWatt)</span></h3><dl>
+            <dt>Who owns it</dt><dd>The provider, for the whole term</dd>
+            <dt>Program incentives</dt><dd>Usually kept by the provider</dd>
+            <dt>Monthly rental fee</dt><dd>Yes, for about 10 years</dd>
+            <dt>If you sell the house</dt><dd>Transfer, buy out or removal, per the contract</dd>
+            <dt>After 10 years</dt><dd>Renew, buy or remove, per the agreement</dd></dl></div>
+          <p class="vs-note">Rental terms vary by provider. The right column shows the typical structure of 10-year battery subscription plans offered in Massachusetts.</p>
+        </div>
+        <p class="promise" data-commitment="8">The incentive payments are yours. We don't take a cut. If a manufacturer's program keeps a share, you'll see it in writing before you decide.</p>
+        <p class="promise" data-commitment="4">You get one written price for your home after we look at your panel. No bait prices, no "starting at", no monthly teaser.</p>
+      </div>
+    </div>
+    <div class="levels" aria-label="Backup levels">
+      <article class="card"><div class="lvl-bar" aria-hidden="true"><i class="f"></i><i></i><i></i></div><h3>Essential Backup</h3><p>The circuits you can't do without: heat, fridge, lights, Wi-Fi, sump pump.</p></article>
+      <article class="card"><div class="lvl-bar" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></div><h3>Expanded Home Comfort</h3><p>The essentials plus more of the house, often including heating or cooling.</p></article>
+      <article class="card"><div class="lvl-bar" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></div><h3>Whole-Home Backup</h3><p>The full panel, with enough battery for how your household actually lives.</p></article>
+    </div>
+    <p class="by levels-by">Each level is designed around your home after a professional assessment.</p>
+    <p class="equip">We recommend the battery that fits your home. <a class="link" href="#batteries">See the batteries side by side</a>.</p>
+  </div>
+</section>
+
+<!-- S11 HOW IT WORKS -->
+<section id="how-it-works" class="tone-mist" aria-labelledby="h-how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2 class="t" id="h-how">From your address to a working battery.</h2>
+    <ol class="steps">
+      <li><h3>Tell us about your home</h3><p>Your address and what has to stay on. About a minute. You see right away what we know about incentives where you live.</p></li>
+      <li><h3>Get your plan</h3><p>What stays on, the kind of system that fits, and the incentives for your address, in writing.</p></li>
+      <li><h3>Assessment and one written price</h3><p>Someone looks at your electrical panel and the scope. Then you get one private, written price.</p></li>
+      <li><h3>Permit, installation, inspection</h3><p>We file the permit. Licensed independent contractors install your system, and it is inspected.</p></li>
+      <li><h3>Utility approval and switch-on</h3><p>We handle the utility paperwork and program enrollment. Your system switches on once the utility approves it.</p></li>
+      <li><h3>Support after it's on</h3><p>Support under your service agreement, from the same local number.</p></li>
+    </ol>
+    <div class="how-promises">
+      <p class="promise" data-commitment="3">Every step above is dated in your project updates: the day it happened and what comes next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S12 INCENTIVES -->
+<section id="incentives" class="tone-green" aria-labelledby="h-inc">
+  <div class="wrap">
+    <p class="kicker">Incentives</p>
+    <h2 class="t" id="h-inc">Your address decides which incentives you can get.</h2>
+    <p class="lede">Massachusetts programs pay battery owners, and the amount depends on where you live and which utility serves you. We check your exact address.</p>
+    <div class="inc-grid">
+      <div>
+        <div class="inc-facts">
+          <div class="fact fact-cs"><p class="lab">Select National Grid areas · ConnectedSolutions+</p><p class="big">Up to $7,500 rebate</p><p class="sub">+ up to $300/kW per summer</p><p>In selected areas such as parts of Bridgewater and Medford. Subject to verification.</p><ul class="chips"><li>Source: National Grid</li><li>Deadline in select areas: __DEADLINE_TXT__</li></ul></div>
+          <div class="fact"><p class="lab">Most Massachusetts homes · ConnectedSolutions</p><p class="big">$275/kW</p><p class="sub">per summer · rate locked for your first five summers</p><p>For National Grid, Eversource and Cape Light Compact customers, paid on your battery's average performance during summer events.</p><ul class="chips"><li>Source: Mass Save</li></ul></div>
+        </div>
+        <p class="kwnote" id="kwNote">__KW_EXAMPLE__</p>
+        <p class="promise">We check incentives for your exact address and show you the official source and the date we checked. We never call any of it guaranteed.</p>
+        <p class="promise" data-commitment="7">No pressure tactics: no pop-ups over the page, no countdowns that reset. The only deadline we mention is the program's real one.</p>
+      </div>
+      <div class="inc-card">
+        <h3>Check my incentives</h3>
+        <p>Start with your address. You'll see what we found before we ask for anything else.</p>
+        <form id="incForm" action="#check" novalidate><label class="sr" for="incAddr">Home address</label><input class="field" id="incAddr" name="address" type="text" placeholder="e.g. 12 Main St, Medford" autocomplete="street-address" autocapitalize="words" spellcheck="false" enterkeyhint="go" data-rule="address"><button class="btn" type="submit">Check my incentives</button></form>
+        <div class="result inc-result" id="incResult" hidden aria-live="polite" tabindex="-1"></div>
+      </div>
+    </div>
+__HEAT__
+    <p class="fine">Programs are offered in select areas · amounts are "up to" · subject to verification with your utility · program conditions and deadlines apply. Sources: National Grid ConnectedSolutions and ConnectedSolutions+ program pages, verified Dec 16, 2026; Mass Save Battery storage page, verified Dec 17, 2026. Sending a form doesn't start interconnection.</p>
+  </div>
+</section>
+
+<!-- S13 SAFETY & CREDENTIALS -->
+<section id="safety" aria-labelledby="h-safe">
+  <div class="wrap">
+    <p class="kicker">Safety &amp; credentials</p>
+    <h2 class="t" id="h-safe">Done properly, and on paper.</h2>
+    <div class="cred">
+      <div class="card">__I_SHIELD__<div><h3>Licensed electrical work</h3><p>Installation performed by licensed independent contractors, never by unlicensed crews.</p></div></div>
+      <div class="card">__I_DOC__<div><h3>Permits and inspection</h3><p>Every installation is permitted and inspected before it's switched on.</p></div></div>
+      <div class="card">__I_BADGE__<div><h3>Listed equipment</h3><p>Only equipment listed to recognized safety standards, installed to the manufacturer's requirements.</p></div></div>
+      <div class="card" data-commitment="14">__I_CHAT__<div><h3>Warranty and support</h3><p>The manufacturer's warranty is explained to you in writing. After activation you have one local number, and we handle warranty claims with you.</p></div></div>
+    </div>
+    <!-- HIC # appears here and in the footer only when the owner confirms the number (C1). -->
+  </div>
+</section>
+
+<!-- S14 COMMITMENTS -->
+<section id="commitments" class="tone-navy" aria-labelledby="h-com">
+  <div class="wrap">
+    <p class="kicker">What you can hold us to</p>
+    <h2 class="t" id="h-com">Sixteen commitments, in writing.</h2>
+    <p class="lede">We're a newer company, so we'd rather show you exactly how we work than ask you to take our word for it.</p>
+    <ol class="commit">
+      <li data-fm="1"><strong>One named contact.</strong><span>One named project contact from the day you sign to the day your system switches on, and a written update from us every week, even when the update is “no change.”</span></li>
+      <li data-fm="2"><strong>An answer in one business day.</strong><span>Questions get an answer within one business day. If we don't know yet, we tell you that, and when we will.</span></li>
+      <li data-fm="3"><strong>Every step, dated.</strong><span>You see every step of your project (permit, installation, inspection, utility approval) with the date each one happened and what comes next.</span></li>
+      <li data-fm="4"><strong>One written price.</strong><span>One written price before you sign: the equipment, the total, and every fee. If a cost isn't in your proposal, you don't pay it.</span></li>
+      <li data-fm="5"><strong>No lease, no escalator.</strong><span>No lease. No PPA. No annual escalator. You buy your system. The price in your contract is the price.</span></li>
+      <li data-fm="6"><strong>Promises in writing.</strong><span>Everything we promise you is in your written proposal. If it's not in writing, it isn't part of the deal, and we'll put it in writing before you sign.</span></li>
+      <li data-fm="7"><strong>Time to think it over.</strong><span>Your written quote states how long it stays valid, so you can take the time you need. No door-knocking, no sign-today pricing.</span></li>
+      <li data-fm="8"><strong>Incentives stay with you.</strong><span>Your incentives are yours. ConnectedSolutions payments and any other incentive you qualify for belong to you, the homeowner, not to us.</span></li>
+      <li data-fm="9"><strong>A copy of every filing.</strong><span>We prepare and file your program paperwork with you, and you get a copy of every filing, so your incentives never live only in our inbox.</span></li>
+      <li data-fm="10"><strong>__OWN_SHORT__.</strong><span>__OWN_LINE__ Nothing to transfer when you sell your home.</span></li>
+      <li data-fm="11"><strong>Warranties in your name.</strong><span>Your equipment and its manufacturer warranties are in your name. Your system never depends on our company to keep working.</span></li>
+      <li data-fm="12"><strong>You know who installs.</strong><span>Your installation is performed by licensed, insured Massachusetts contractors, and you know their name, their license, and exactly what's being installed before install day.</span></li>
+      <li data-fm="13"><strong>Monitoring that works.</strong><span>Before the installer leaves, your monitoring app is set up and working. We check in on your system with you at 30 and 90 days after switch-on.</span></li>
+      <li data-fm="14"><strong>One number after switch-on.</strong><span>After switch-on, you still have one number to call: ours. We coordinate your service and stay on it until it's resolved.</span></li>
+      <li data-fm="15"><strong>Only real words.</strong><span>We will never publish a review, rating or testimonial that isn't real. When customers review us, you'll read their own words, unedited.</span></li>
+      <li data-fm="16"><strong>Local and reachable.</strong><span>Call or text <a href="tel:__TEL__">__PHONE__</a>. A Massachusetts company, answered by the people running your project.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- S15 SERVICE AREAS -->
+<section id="areas" aria-labelledby="h-areas">
+  <div class="wrap">
+    <h2 class="t" id="h-areas">__AREAS_HEADING__</h2>
+    __AREAS_LIST__
+    <p class="areas-cta"><a class="link js-check" href="#check" id="areasCheck">__AREAS_CTA__</a></p>
+  </div>
+</section>
+
+__REVIEWS__
+<!-- S16 FAQ -->
+<section id="faq" class="tone-mist" aria-labelledby="h-faq">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2 class="t" id="h-faq">Straight answers.</h2>
+    <div class="faq">__FAQ__</div>
+  </div>
+</section>
+
+<!-- S17 FINAL CTA -->
+<section id="contact" class="tone-navy final" aria-labelledby="h-fin">
+  <div class="wrap final-grid">
+    <div>
+      <h2 id="h-fin">Find out what your home qualifies for.</h2>
+      <p class="lede">Start with your address, or just call. A real person on our team checks your address and gets back to you.</p>
+      <form class="addr" id="finForm" action="#check" novalidate><label class="sr" for="finAddr">Home address</label><input class="field" id="finAddr" name="address" type="text" placeholder="e.g. 12 Main St, Medford" autocomplete="street-address" autocapitalize="words" spellcheck="false" enterkeyhint="go" data-rule="address"><button class="btn" type="submit">Check My Home</button></form>
+      <div class="btns">
+        <a class="btn btn-light" href="tel:__TEL__">Call __PHONE__</a>
+        <a class="btn btn-ghost-w" href="sms:__TEL__">Text us</a>
+        <a class="btn btn-ghost-w" href="mailto:__EMAIL__">Email</a>
+      </div>
+      __SOCIAL__
+    </div>
+    <form class="short" id="shortForm" novalidate>
+      <div class="sh-head"><span class="sh-ic">__I_PHONE__</span><div><h3>Rather we call you?</h3>
+      <p class="s">Leave your name and number. We'll call during business hours.</p></div></div>
+      <div class="form-grid">
+        <div class="full"><label for="sfName">First name</label><input class="field" id="sfName" name="given-name" type="text" placeholder="Your first name" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next"></div>
+        <div><label for="sfMob">Mobile</label><input class="field" id="sfMob" name="mobile" type="tel" placeholder="(781) 555-0123" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" maxlength="16" required data-rule="phone" data-msg-empty="Please enter your mobile number."></div>
+        <div><label for="sfZip">ZIP code</label><input class="field" id="sfZip" name="zip" type="text" placeholder="e.g. 02155" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" maxlength="5" enterkeyhint="send" data-rule="zip"></div>
+      </div>
+      <label class="consent"><input type="checkbox"><span><strong>Optional:</strong> Yes, UtiliWatt may contact me about my home backup plan using automated calls and texts at the mobile number I provided, including messages from its automated assistant. Message and data rates may apply; message frequency varies. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. View our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span></label>
+      <div class="pl-nav"><button class="btn" type="submit">Call me back</button></div>
+      <div class="sf-done" id="sfDone" hidden role="status" tabindex="-1"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- S18 FOOTER -->
+<!-- S18 FOOTER + S19 BOTTOM BAR (chrome.py) -->
+__CHROME_FOOTER__
+
+<script>
+__JS__
+</script>
+</body>
+</html>

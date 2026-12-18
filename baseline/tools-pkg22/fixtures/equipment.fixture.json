@@ -1,0 +1,17 @@
+{
+  "schema": "uw.equipment.v1",
+  "_how_to": "TEST FIXTURE ONLY - fake brands so the calculator can be tested before GG's real database exists. Never copy into data/.",
+  "batteries": [
+    {"id": "fx-a", "tier": "good",   "brand": "FIXTURE", "model": "Alpha 10",  "kwh_per_unit": 10, "kw_continuous_per_unit": 5,  "kw_peak_per_unit": 7,  "max_units": 2, "chemistry": "LFP", "warranty_years": 10, "whole_home_capable": false, "price_internal": 98765, "cost_internal": "XQZ-SECRET-COST"},
+    {"id": "fx-b", "tier": "better", "brand": "FIXTURE", "model": "Bravo 13",  "kwh_per_unit": 13.5, "kw_continuous_per_unit": 11.5, "kw_peak_per_unit": 15, "max_units": 3, "chemistry": "LFP", "warranty_years": 10, "whole_home_capable": true, "price_internal": 87654},
+    {"id": "fx-c", "tier": "best",   "brand": "FIXTURE", "model": "Charlie 16","kwh_per_unit": 16, "kw_continuous_per_unit": 12, "kw_peak_per_unit": 18, "max_units": 4, "chemistry": "LFP", "warranty_years": 15, "whole_home_capable": true, "price_internal": 76543, "margin": "QQMARGINQQ"}
+  ],
+  "existing_options": {"inverter_brands": ["FX Inverter One", "FX Inverter Two"], "panel_brands": ["FX Panel One"]},
+  "loads": {"approved": true, "essentials_default": ["fridge", "lights", "internet"], "items": [
+    {"id": "fridge", "label": "Refrigerator and freezer", "kwh_day": 1.5, "kw_peak": 0.8},
+    {"id": "lights", "label": "Lights and outlets", "kwh_day": 3.0, "kw_peak": 0.6},
+    {"id": "internet", "label": "Wi-Fi and phone charging", "kwh_day": 0.6, "kw_peak": 0.1},
+    {"id": "heat", "label": "Heating system (furnace or boiler)", "kwh_day": 4.0, "kw_peak": 1.2},
+    {"id": "well", "label": "Well pump", "kwh_day": 2.0, "kw_peak": 2.5}
+  ]}
+}
