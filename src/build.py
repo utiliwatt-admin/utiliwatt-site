@@ -179,7 +179,7 @@ def b01(made, h1="Power goes out. Your life goes on.",
   <p class="lead">{e(lead)}</p>
  </div>
  <div class="wz" id="check" tabindex="-1" aria-labelledby="wz-h">
-  <h2 class="sr" id="wz-h">Check my incentives</h2>
+  <h2 class="sr" id="wz-h">Check My Incentives</h2>
   <form id="uwf" class="wz-form" novalidate autocomplete="on">
    <div class="wz-top" hidden>
     <ol class="prog" aria-label="Progress"></ol>
@@ -192,8 +192,7 @@ def b01(made, h1="Power goes out. Your life goes on.",
     <button type="submit" class="btn primary" data-act="next">Continue</button>
    </div>
   </form>
-  <p class="hero-meta">{icon("phone")}<span>Prefer to talk? Call or text {phone_link("tel")}</span></p>
-  <p class="hero-base">Based in {F.bases_and()}, Massachusetts.</p>
+  <p class="hero-meta">{icon("phone")}<span>Prefer to talk? <a class="tel" href="tel:{F.PHONE_TEL}">Call</a> or <a class="tel" href="sms:{F.PHONE_TEL}">text</a> us.</span></p>
  </div>
 </div>
 <div class="wrap"><ul class="benefits" aria-label="Why UtiliWatt">{ben}</ul></div>
@@ -365,24 +364,12 @@ def b06(made):
 </div></section>"""
 
 
-def b07():
-    rows = "".join(f'<li class="ow-r"><h3>{e(t)}</h3><div class="ow-c ow-y"><span class="ow-k">When you own</span>{e(y)}</div></li>'
-                   for t, y in C.OWNERSHIP)
-    return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
-<div class="wrap">
- <h2 id="h-own">Your power. Your property.</h2>
- <p class="sub">{e(C.OWN_SUB)}</p>
- {rail("ownership", "What ownership means", rows, "ow")}
-</div></section>"""
-
-
 def b08():
     s = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(C.STEPS, 1))
     return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
 <div class="wrap">
  <h2 id="h-steps">From your address to a working battery.</h2>
  {rail("steps", "Six steps", s, "steps", tag="ol")}
- <a class="btn primary to-wz" href="#check" data-cta>Start with your address</a>
 </div></section>"""
 
 
@@ -413,7 +400,6 @@ def b09():
  <p class="sub">Which program applies depends on your address and utility. These are separate programs, not a combined total.</p>
  {rail("programs", "Programs", "".join(cards), "pgs")}
  <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither. Program terms can change; nothing is guaranteed until the program confirms it.{pend("Wording for GG check")}</p>
- <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
 </div></section>"""
 
 
@@ -457,18 +443,63 @@ def b11(city=None):
 </div></section>"""
 
 
+QR = json.loads((HERE / "vendor" / "contact-qr.json").read_text())
+
+
+def vcard():
+    """The one vCard: what the QR encodes and what 'Add our contact' downloads (same bytes)."""
+    soc = dict((n.lower(), u) for n, u in F.SOCIAL)
+    lines = ["BEGIN:VCARD", "VERSION:3.0", "N:;;;;", "FN:UtiliWatt", "ORG:UtiliWatt", "X-ABShowAs:COMPANY",
+             "TEL;TYPE=WORK,VOICE:" + F.PHONE_TEL, "EMAIL;TYPE=WORK:" + F.EMAIL, "URL:https://utiliwatt.com"]
+    lines += ["X-SOCIALPROFILE;TYPE=%s:%s" % (k, soc[k]) for k in ("facebook", "instagram", "threads", "tiktok")]
+    v = "\r\n".join(lines + ["END:VCARD"]) + "\r\n"
+    assert v == QR["payload"], "contact QR is stale: re-encode src/vendor/contact-qr.json from vcard() and run tools/qr_verify.py"
+    return v
+
+
+def qr_svg():
+    m, n, q = QR["modules"], QR["size"], 4
+    d = []
+    for y, row in enumerate(m):
+        x = 0
+        while x < n:
+            if row[x] == "1":
+                k = x
+                while k < n and row[k] == "1":
+                    k += 1
+                d.append("M%d %dh%dv1H%dz" % (x + q, y + q, k - x, x + q)); x = k
+            else:
+                x += 1
+    d = "".join(d)
+    return (f'<svg class="qr" viewBox="0 0 {n + 2 * q} {n + 2 * q}" role="img" aria-label="QR code that adds UtiliWatt to your contacts" shape-rendering="crispEdges">'
+            f'<rect width="100%" height="100%" fill="#fff"/><path fill="#09283E" d="{d}"/></svg>')
+
+
 def b12(home="#"):
-    soc = "".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{n}<span class="sr"> (opens in a new tab)</span></a></li>' for n, u in F.SOCIAL)
-    return f"""<section class="close" aria-labelledby="h-close">
-<div class="wrap"><h2 id="h-close">Ready to protect your home?</h2>
-<a class="btn primary lg to-wz" href="#check" data-cta>Check My Incentives</a></div></section>
+    vcard()
+    links = [f'<a href="{e(u)}" rel="noopener" target="_blank">{n}<span class="sr"> (opens in a new tab)</span></a>'
+             for n, u in sorted(F.SOCIAL, key=lambda x: ["Facebook", "Instagram", "Threads", "TikTok"].index(x[0]))]
+    soc = ", ".join(links[:-1]) + " and " + links[-1]
+    return f"""<section class="close" id="contact" aria-labelledby="h-close">
+<div class="wrap cl-g">
+ <div class="cl-t"><h2 id="h-close">Ready to protect your home?</h2>
+ <p class="sub">Start with your address, or talk with us directly.</p>
+ <a class="btn primary lg to-wz" href="#check" data-cta>Check My Incentives</a></div>
+ <div class="vc" aria-labelledby="vc-h">
+  <div class="vc-qr">{qr_svg()}<p>Scan to add our contact</p></div>
+  <div class="vc-b"><h3 id="vc-h">UtiliWatt</h3>
+   <ul class="vc-l">
+    <li>{icon("phone")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a> &middot; <a href="sms:{F.PHONE_TEL}">Text</a></span></li>
+    <li>{icon("mail")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li>
+    <li>{icon("people")}<span>@utiliwatt on {soc}</span></li>
+   </ul>
+   <a class="btn ghost sm vc-add" href="assets/utiliwatt.vcf" download="UtiliWatt.vcf" type="text/vcard">{icon("plus")}Add our contact</a>
+  </div>
+ </div>
+</div></section>
 <footer class="ft"><div class="wrap ft-g">
- <div><img src="assets/brand/utiliwatt-logo-white.svg" alt="UtiliWatt" width="150" height="36" loading="lazy">
- <p>Home battery backup for Massachusetts homeowners. UtiliWatt sells, designs, coordinates and supports your system; licensed independent contractors install it.</p>
- <p>Based in {F.bases_and()}, Massachusetts.</p></div>
- <div><h2 class="ft-h">Contact</h2><ul class="ft-l"><li>{phone_link("", "Call " + F.PHONE_TXT)}</li><li><a href="sms:{F.PHONE_TEL}">Text {F.PHONE_TXT}</a></li><li><a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li></ul>
- <ul class="ft-s" aria-label="Social profiles">{soc}</ul></div>
- <div><h2 class="ft-h">Explore</h2><ul class="ft-l"><li><a href="#how-it-works">How it works</a></li><li><a href="{home}systems">Battery systems</a></li><li><a href="#incentives">Incentives</a></li><li><a href="#faq">Questions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></div>
+ <div><img src="assets/brand/utiliwatt-logo-white.svg" alt="UtiliWatt" width="150" height="36" loading="lazy"></div>
+ <nav aria-label="Footer"><ul class="ft-l"><li><a href="#how-it-works">How it works</a></li><li><a href="{home}systems">Battery systems</a></li><li><a href="#incentives">Incentives</a></li><li><a href="#faq">Questions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></nav>
 </div>
 <div class="wrap ft-fine"><p>Incentive amounts depend on your address, utility and program rules, and are not guaranteed. Equipment specifications are the manufacturers'. Not affiliated with National Grid, Eversource or Mass Save.</p>
 <p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
@@ -500,16 +531,23 @@ def _date(iso):
     return datetime.date(y, m, d).strftime("%b %-d, %Y")
 
 
+SAID_ELSEWHERE = ("simplest place",)   # installation block already says it
+
+
 def city_local(c):
-    rs = "".join(f'<li>{icon("check")}<span>{e(r)}</span></li>' for r in c["reasons"])
-    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c.get("facts", []))
+    """One local paragraph + the utility and recorded facts. Sentences that repeat a listed fact or another block are dropped."""
+    facts = c.get("facts", [])
+    vals = [v.replace("about ", "") for _, v in facts]
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", c["local"]) if x.strip()]
+    keep = [x for x in sents if not any(v in x for v in vals) and not any(k in x for k in SAID_ELSEWHERE)]
+    local = f'<p>{e(" ".join(keep))}</p>' if keep else ""
+    fl = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in facts)
     return f"""<section class="blk" id="local" aria-labelledby="h-local">
 <div class="wrap narrow">
- <h2 id="h-local">Battery backup in {e(c["name"])}.</h2>
+ <h2 id="h-local">About {e(c["name"])}.</h2>
  <p class="sub">{e(c["intro"])}</p>
- <ul class="ticks">{rs}</ul>
- <p>{e(c["local"])}</p>
- <dl class="cfacts"><div><dt>Electric utility</dt><dd>{e(c["utility"])}</dd></div>{facts}</dl>
+ {local}
+ <dl class="cfacts"><div><dt>Electric utility</dt><dd>{e(c["utility"])}</dd></div>{fl}</dl>
 </div></section>"""
 
 
@@ -546,7 +584,6 @@ def city_programs(c):
  <p class="sub">Which program applies depends on your exact address and utility. These are separate programs, not a combined total.</p>
  <ul class="pgs">{li}</ul>
  <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither. Program terms can change; nothing is guaranteed until the program confirms it.</p>
- <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
 </div></section>"""
 
 
@@ -580,7 +617,7 @@ def page(made, city=None):
         title = "UtiliWatt — Home Battery Backup in Massachusetts"
         desc = "Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar. Check the incentives for your address."
         ogd = "Power goes out. Your life goes on. Automatic home battery backup for Massachusetts homeowners."
-        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b09(), b10(), b11()])
+        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b08(), b09(), b10(), b11()])
         foot, hdr = b12(), header()
     htm = f"""<!doctype html>
 <html lang="en" class="{MODE}">
@@ -658,6 +695,7 @@ def main():
     import json as _j
     (OUT / "assets" / "img" / "hero-proof.json").write_text(_j.dumps({"sha256": made["_hero_proof"], "battery_box": HERO_BATTERY, "files": HERO_FILES}, indent=1)) if MODE == "staging" else None
     shutil.copy2(HERE / "app.js", OUT / "assets" / "app.js")
+    (OUT / "assets" / "utiliwatt.vcf").write_bytes(vcard().encode("utf-8"))
     if MODE == "staging":
         shutil.copytree(HERE / "fixtures", OUT / "fixtures")
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")

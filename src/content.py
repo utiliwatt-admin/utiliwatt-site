@@ -4,7 +4,7 @@ approval="GG" and is listed in the handoff report; staging shows a small 'GG app
 
 BENEFITS = [
     ("bolt", "Automatic backup", "Switches on by itself when the grid goes down."),
-    ("key", "Yours from day one", "When you buy, the system is yours from installation."),
+    ("key", "Yours from day one", "When you buy, you own it outright from installation."),
     ("sun", "With or without solar", "Works on its own or alongside compatible solar."),
     ("pin", "Local Massachusetts support", "Based in East Bridgewater and Dedham."),
 ]
@@ -34,30 +34,23 @@ INSTALL = {  # tab key -> (label, text). Views are Dot's C_03 set (GG Brand Book
     "garage": ('Garage', 'An attached garage is often the simplest place: protected from weather and close to the electrical panel. We plan the location around how you use the space, so your car can still move in and out and the doors open freely.'),
     "technical": ('Utility room', 'When the manufacturer allows indoor installation, a clear section of basement or utility room wall near the electrical panel keeps the system out of the weather, with room left for service.'),
 }
-INSTALL_NOTE = "Every location follows the manufacturer's installation requirements and local code. Licensed independent contractors do the electrical work, pull the permits and arrange the inspection. You never need to open electrical equipment yourself."
+INSTALL_NOTE = "Every location follows the manufacturer's installation requirements and local code. You never need to open electrical equipment yourself."
 
 INSTALL_POINTS = ["Access for service and the shutoff", "Room to park and open car doors", "Distance from openings, as the manufacturer requires",
-                  "A dry, well-drained spot", "Permits and inspection before the system turns on"]
+                  "A dry, well-drained spot"]
 
-OWN_SUB = "When you buy your system, it belongs to you from the day it's installed."
-OWNERSHIP = [  # (topic, what ownership means for a buyer)
-    ("Who owns the system", "You do, from the day it's installed."),
-    ("Program incentives", "Paid to the enrolled owner, under program rules."),
-    ("Selling your home", "Owned equipment is part of the home, and part of the sale discussion with your buyer."),
-    ("Your paperwork", "Warranty documents and program filings, organized and handed over to you."),
-]
 
 STEPS = [
     ("Check your home", "Your address shows which utility and programs apply."),
     ("Choose what stays on", "Pick the loads that matter to you."),
     ("Review your backup options", "See three configurations sized for your home."),
-    ("Confirm your design and written proposal", "Everything in writing before you sign."),
-    ("Coordinate permits and licensed installation", "Licensed independent contractors do the work."),
-    ("Activate and receive support", "We turn it on with you and stay in touch."),
+    ("Confirm your design and written proposal", "Design, equipment and total, together in one document."),
+    ("Coordinate permits and licensed installation", "We schedule each visit with you."),
+    ("Activate and receive support", "We turn it on with you."),
 ]
 
 CREDENTIALS = [
-    ("permit", "Licensed electrical work", "Installation is done by licensed independent contractors."),
+    ("permit", "Licensed electrical work", "Licensed independent contractors install it. UtiliWatt sells, designs, coordinates and supports your system."),
     ("doc", "Permits and inspections", "Every installation is permitted and inspected."),
     ("listed", "Listed equipment", "Batteries and inverters from five established manufacturers."),
     ("shield", "Warranty support", "We help you register and use the manufacturer's warranty."),
@@ -65,22 +58,16 @@ CREDENTIALS = [
 COMMITMENTS = [
     ("One named contact who keeps you updated", "people"),
     ("Your total, including any fees, in writing", "doc"),
-    ("The system is yours from the day it's installed", "key"),
     ("Clear answers on what incentives your address can and can't get", "info"),
-    ("Local support from East Bridgewater and Dedham", "pin"),
+    ("Your project milestones come with dates", "calendar"),
+    ("Time to think it over, without pressure", "clock"),
 ]
 MORE_COMMITMENTS = [
     "We respond to your inquiry promptly.",
-    "Your project milestones come with dates.",
-    "Payment terms explained clearly before you sign.",
-    "Every promise we make is in writing.",
-    "Time to think it over, without pressure.",
+    "You'll know who your installer is before work starts.",
     "Copies of every filing we make for you.",
     "Your warranty documents, organized and handed over.",
-    "You'll know who your installer is before work starts.",
     "We check in after activation and follow up on monitoring.",
-    "Ongoing service coordination when you need it.",
-    "Only genuine reviews, never placeholders.",
 ]
 
 FAQ = [
@@ -90,11 +77,7 @@ FAQ = [
     ("Can it run my heating or air conditioning?", "Often, yes, with the right system. Heating controls and blowers are common choices. Large heat pumps and central air need more power, so we size for them on purpose."),
     ("How many batteries do I need?", "It depends on the loads you choose and how long you want them to run. The check on this page gives a starting point, and a professional review confirms it."),
     ("Can it back up my whole home?", "Sometimes. Whole-home backup takes more capacity and depends on your panel and largest loads. Many homeowners choose the essentials instead."),
-    ("What incentives can I get?", "That depends on your address and utility. Massachusetts programs pay battery owners, and some areas have extra rebates. We check your exact address. Nothing is guaranteed until the program confirms it."),
-    ("Where is the battery installed?", "Usually in a garage or on an outside wall, following the manufacturer's requirements and local code. We plan it with you."),
-    ("Who installs it?", "Licensed independent contractors do the installation and electrical work. UtiliWatt sells, designs, coordinates and supports your system."),
     ("What happens if I sell my home?", "An owned system is part of the home, like other equipment you own. Talk with your real estate agent about how it's presented in the sale."),
-    ("What about warranty and support?", "Each manufacturer's warranty applies, with its own terms. We help you register it and coordinate service when you need it."),
     ("What should I ask before signing?", "Ask for the total in writing, what's included, who installs it, what permits are needed and what the warranty covers. You'll get all of that from us."),
     ("Is financing available?", "Ask us. We'll explain your options honestly, including what any loan means for ownership."),
     ("Does a battery need maintenance?", "Very little. The system monitors itself, and software updates usually arrive automatically. We help if anything needs attention."),

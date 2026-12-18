@@ -493,8 +493,12 @@
       render(); $('#check').scrollIntoView(); $('#addr').focus(); say('Started over. Your answers were cleared.');
     } else if (dlgFrom) dlgFrom.focus();
   });
+  function closeDlg(restore) { if (dlg.hidden) return; dlg.hidden = true; if (restore && dlgFrom) dlgFrom.focus(); }
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(true); });          // backdrop tap
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDlg(true); });  // Escape wherever focus is
+  window.addEventListener('hashchange', function () { closeDlg(false); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { closeDlg(false); closeMenu(false); } });  // bfcache restore
   dlg.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { dlg.hidden = true; if (dlgFrom) dlgFrom.focus(); }
     if (e.key === 'Tab') { var b = $$('button', dlg); var i = b.indexOf(document.activeElement); if (e.shiftKey && i === 0) { e.preventDefault(); b[b.length - 1].focus(); } else if (!e.shiftKey && i === b.length - 1) { e.preventDefault(); b[0].focus(); } }
   });
 
@@ -504,6 +508,7 @@
   mb.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; mb.setAttribute('aria-expanded', String(open)); mb.querySelector('span').textContent = open ? 'Close' : 'Menu'; if (open) menu.querySelector('a').focus(); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) closeMenu(true); });
+  window.addEventListener('hashchange', function () { closeMenu(false); });
 
   /* ------------------------------------------------------------------ tabs (equipment, installation) */
   $$('[role=tablist]').forEach(function (tl) {

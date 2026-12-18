@@ -96,6 +96,10 @@ with sync_playwright() as p:
     # start over is confirmed
     pg.click(".receipt [data-restart]"); ok("start over asks to confirm", pg.is_visible("#dlg-restart"))
     pg.click("[data-dlg=no]"); ok("cancel keeps receipt", pg.evaluate("!!__uw.state().receipt"))
+    pg.click(".receipt [data-restart]"); pg.evaluate("document.activeElement.blur()"); pg.keyboard.press("Escape")
+    ok("dialog closes on Escape after focus left it", pg.is_hidden("#dlg-restart") and pg.evaluate("!!__uw.state().receipt"))
+    pg.click(".receipt [data-restart]"); pg.mouse.click(5, 5)
+    ok("dialog closes on backdrop tap", pg.is_hidden("#dlg-restart") and pg.evaluate("!!__uw.state().receipt"))
     pg.click(".receipt [data-restart]"); pg.click("[data-dlg=yes]"); pg.wait_for_timeout(200)
     ok("confirmed start over resets", pg.evaluate("__uw.state().step") == 1 and pg.evaluate("__uw.state().loads.length") == 0 and pg.is_visible("#addr"))
 
@@ -148,7 +152,12 @@ with sync_playwright() as p:
     ok("faq shows six first", pg.locator(".qa:visible").count() == 6)
     pg.click(".qa-more"); ok("faq reveals the rest", pg.locator(".qa:visible").count() == len(pg.locator(".qa").all()))
     ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
-    pg.click(".more"); ok("11 more commitments revealed", pg.locator("#cm-more li").count() == 11 and pg.is_visible("#cm-more"))
+    ok("contact card: one phone number, one e-mail, QR, vCard link", pg.evaluate("document.body.innerText.split('(781) 375-1507').length - 1") == 1
+       and pg.evaluate("document.body.innerText.split('info@utiliwatt.com').length - 1") == 1 and pg.locator("#contact svg.qr").count() == 1
+       and pg.get_attribute(".vc-add", "href") == "assets/utiliwatt.vcf")
+    vcf = pg.evaluate("fetch('assets/utiliwatt.vcf').then(r => r.text())")
+    ok("vCard download matches the QR payload", vcf == json.load(open(OUT.parent.parent / "src/vendor/contact-qr.json"))["payload"])
+    pg.click(".more"); ok("more commitments revealed", pg.locator("#cm-more li").count() == 5 and pg.is_visible("#cm-more"))
     # menu + Escape restores focus
     pg.click("#menu-b"); pg.keyboard.press("Escape")
     ok("menu Escape restores focus", pg.evaluate("document.activeElement.id") == "menu-b")
