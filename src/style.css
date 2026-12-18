@@ -874,3 +874,12 @@ input[aria-invalid=true]{border-color:var(--err)}
  .faq{grid-template-rows:repeat(6,min-content) 1fr}
  .qa-a{grid-row:1/-1}
 }
+/* S13 Contact: no orphaned last word in the heading or the lead */
+#contact .vc-t h2{text-wrap:balance}
+#contact .vc-t p{text-wrap:pretty}
+/* S14 Footer: tablet no longer stacks four rows; brand left, socials right on one line, the link row beneath */
+@media(min-width:600px) and (max-width:899px){
+ .ft-g{grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:24px}
+ .ft-g>nav{grid-column:1/-1;grid-row:2}
+ .ft .soc{grid-column:2;grid-row:1;margin:0 -7px 0 0}
+}

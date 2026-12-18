@@ -1874,11 +1874,27 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Lynn National Grid"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Lynn National Grid"
+     ],
+     [
+      "li",
+      "Plainville National Grid"
+     ],
+     [
+      "a",
+      "Plainville National Grid"
+     ],
+     [
+      "li",
+      "Lexington Eversource"
+     ],
+     [
+      "a",
+      "Lexington Eversource"
      ],
      [
       "li",
@@ -1887,14 +1903,6 @@
      [
       "a",
       "Cohasset National Grid"
-     ],
-     [
-      "li",
-      "Malden National Grid"
-     ],
-     [
-      "a",
-      "Malden National Grid"
      ],
      [
       "li",
@@ -1914,6 +1922,14 @@
      ],
      [
       "li",
+      "Dover Eversource"
+     ],
+     [
+      "a",
+      "Dover Eversource"
+     ],
+     [
+      "li",
       "Bridgewater National Grid"
      ],
      [
@@ -1922,19 +1938,19 @@
      ],
      [
       "li",
-      "Lynn National Grid"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Lynn National Grid"
+      "Needham Eversource"
      ],
      [
       "li",
-      "Winchester Eversource"
+      "Malden National Grid"
      ],
      [
       "a",
-      "Winchester Eversource"
+      "Malden National Grid"
      ],
      [
       "li",
@@ -1946,27 +1962,11 @@
      ],
      [
       "li",
-      "Nantucket National Grid"
+      "Winchester Eversource"
      ],
      [
       "a",
-      "Nantucket National Grid"
-     ],
-     [
-      "li",
-      "Dover Eversource"
-     ],
-     [
-      "a",
-      "Dover Eversource"
-     ],
-     [
-      "li",
-      "Lexington Eversource"
-     ],
-     [
-      "a",
-      "Lexington Eversource"
+      "Winchester Eversource"
      ],
      [
       "li",
@@ -1978,11 +1978,11 @@
      ],
      [
       "li",
-      "Plainville National Grid"
+      "Nantucket National Grid"
      ],
      [
       "a",
-      "Plainville National Grid"
+      "Nantucket National Grid"
      ],
      [
       "button",
@@ -2395,7 +2395,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -2403,7 +2403,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -2599,11 +2599,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -2643,7 +2643,7 @@
   "totals": {
    "360": 9519,
    "390": 9341,
-   "768": 8376,
+   "768": 8318,
    "1024": 7881,
    "1440": 7114
   }
@@ -4115,7 +4115,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -4123,7 +4123,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -4319,11 +4319,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -4363,7 +4363,7 @@
   "totals": {
    "360": 6589,
    "390": 6428,
-   "768": 5808,
+   "768": 5750,
    "1024": 5058,
    "1440": 5025
   }
@@ -5382,19 +5382,19 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "li",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "p",
@@ -5811,7 +5811,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -5819,7 +5819,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -6015,11 +6015,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -6059,7 +6059,7 @@
   "totals": {
    "360": 6110,
    "390": 5971,
-   "768": 5558,
+   "768": 5500,
    "1024": 4821,
    "1440": 4788
   }
@@ -7070,6 +7070,14 @@
      ],
      [
       "li",
+      "Weston Eversource"
+     ],
+     [
+      "a",
+      "Weston Eversource"
+     ],
+     [
+      "li",
       "Foxborough National Grid"
      ],
      [
@@ -7083,14 +7091,6 @@
      [
       "a",
       "Needham Eversource"
-     ],
-     [
-      "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
      ],
      [
       "p",
@@ -7507,7 +7507,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -7515,7 +7515,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -7711,11 +7711,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -7755,7 +7755,7 @@
   "totals": {
    "360": 6084,
    "390": 5915,
-   "768": 5558,
+   "768": 5500,
    "1024": 4821,
    "1440": 4788
   }
@@ -8774,11 +8774,11 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "li",
@@ -8790,11 +8790,11 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -9211,7 +9211,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -9219,7 +9219,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -9415,11 +9415,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -9459,7 +9459,7 @@
   "totals": {
    "360": 6140,
    "390": 6022,
-   "768": 5558,
+   "768": 5500,
    "1024": 4821,
    "1440": 4788
   }
@@ -10478,19 +10478,19 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Newton Eversource"
      ],
      [
       "li",
-      "Newton Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Weston Eversource"
      ],
      [
       "p",
@@ -10907,7 +10907,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -10915,7 +10915,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -11111,11 +11111,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -11155,7 +11155,7 @@
   "totals": {
    "360": 6110,
    "390": 5997,
-   "768": 5585,
+   "768": 5527,
    "1024": 4849,
    "1440": 4816
   }
@@ -12619,7 +12619,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -12627,7 +12627,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -12823,11 +12823,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -12867,7 +12867,7 @@
   "totals": {
    "360": 6559,
    "390": 6368,
-   "768": 5835,
+   "768": 5777,
    "1024": 5086,
    "1440": 5053
   }
@@ -14331,7 +14331,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -14339,7 +14339,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -14535,11 +14535,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -14579,7 +14579,7 @@
   "totals": {
    "360": 6533,
    "390": 6345,
-   "768": 5835,
+   "768": 5777,
    "1024": 5086,
    "1440": 5053
   }
@@ -15606,19 +15606,19 @@
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Malden National Grid"
      ],
      [
       "a",
-      "Lexington Eversource"
+      "Malden National Grid"
      ],
      [
       "li",
-      "Malden National Grid"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Malden National Grid"
+      "Lexington Eversource"
      ],
      [
       "li",
@@ -16043,7 +16043,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -16051,7 +16051,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -16247,11 +16247,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -16291,7 +16291,7 @@
   "totals": {
    "360": 6533,
    "390": 6398,
-   "768": 5835,
+   "768": 5777,
    "1024": 5086,
    "1440": 5053
   }
@@ -17310,14 +17310,6 @@
      ],
      [
       "li",
-      "Foxborough National Grid"
-     ],
-     [
-      "a",
-      "Foxborough National Grid"
-     ],
-     [
-      "li",
       "Cohasset National Grid"
      ],
      [
@@ -17331,6 +17323,14 @@
      [
       "a",
       "Bridgewater National Grid"
+     ],
+     [
+      "li",
+      "Foxborough National Grid"
+     ],
+     [
+      "a",
+      "Foxborough National Grid"
      ],
      [
       "p",
@@ -17747,7 +17747,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -17755,7 +17755,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -17951,11 +17951,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -17995,7 +17995,7 @@
   "totals": {
    "360": 6193,
    "390": 6101,
-   "768": 5585,
+   "768": 5527,
    "1024": 4849,
    "1440": 4816
   }
@@ -19022,19 +19022,19 @@
      ],
      [
       "li",
-      "Newton Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Weston Eversource"
      ],
      [
       "li",
-      "Weston Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Newton Eversource"
      ],
      [
       "p",
@@ -19451,7 +19451,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -19459,7 +19459,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -19655,11 +19655,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -19699,7 +19699,7 @@
   "totals": {
    "360": 6167,
    "390": 6027,
-   "768": 5558,
+   "768": 5500,
    "1024": 4821,
    "1440": 4788
   }
@@ -20718,14 +20718,6 @@
      ],
      [
       "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
-     ],
-     [
-      "li",
       "Needham Eversource"
      ],
      [
@@ -20739,6 +20731,14 @@
      [
       "a",
       "Lexington Eversource"
+     ],
+     [
+      "li",
+      "Weston Eversource"
+     ],
+     [
+      "a",
+      "Weston Eversource"
      ],
      [
       "p",
@@ -21155,7 +21155,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -21163,7 +21163,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -21359,11 +21359,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -21403,7 +21403,7 @@
   "totals": {
    "360": 6141,
    "390": 6027,
-   "768": 5558,
+   "768": 5500,
    "1024": 4821,
    "1440": 4788
   }
@@ -22434,19 +22434,19 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Dover Eversource"
      ],
      [
       "li",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Bridgewater National Grid"
      ],
      [
       "li",
@@ -22871,7 +22871,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -22879,7 +22879,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -23075,11 +23075,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -23119,7 +23119,7 @@
   "totals": {
    "360": 6457,
    "390": 6296,
-   "768": 5756,
+   "768": 5698,
    "1024": 5002,
    "1440": 4969
   }
@@ -24130,11 +24130,11 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Newton Eversource"
      ],
      [
       "li",
@@ -24146,11 +24146,11 @@
      ],
      [
       "li",
-      "Newton Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Dover Eversource"
      ],
      [
       "p",
@@ -24567,7 +24567,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -24575,7 +24575,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -24771,11 +24771,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -24815,7 +24815,7 @@
   "totals": {
    "360": 6163,
    "390": 5997,
-   "768": 5558,
+   "768": 5500,
    "1024": 4821,
    "1440": 4788
   }
@@ -25834,14 +25834,6 @@
      ],
      [
       "li",
-      "Lexington Eversource"
-     ],
-     [
-      "a",
-      "Lexington Eversource"
-     ],
-     [
-      "li",
       "Malden National Grid"
      ],
      [
@@ -25855,6 +25847,14 @@
      [
       "a",
       "Medford National Grid"
+     ],
+     [
+      "li",
+      "Lexington Eversource"
+     ],
+     [
+      "a",
+      "Lexington Eversource"
      ],
      [
       "p",
@@ -26271,7 +26271,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -26279,7 +26279,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -26475,11 +26475,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -26519,7 +26519,7 @@
   "totals": {
    "360": 6167,
    "390": 6027,
-   "768": 5558,
+   "768": 5500,
    "1024": 4821,
    "1440": 4788
   }
@@ -27546,6 +27546,14 @@
      ],
      [
       "li",
+      "Weston Eversource"
+     ],
+     [
+      "a",
+      "Weston Eversource"
+     ],
+     [
+      "li",
       "Foxborough National Grid"
      ],
      [
@@ -27559,14 +27567,6 @@
      [
       "a",
       "Plainville National Grid"
-     ],
-     [
-      "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
      ],
      [
       "p",
@@ -27983,7 +27983,7 @@
      ],
      [
       "li",
-      "(781) 375-1507 Call, or Text"
+      "(781) 375-1507 Call or text"
      ],
      [
       "a",
@@ -27991,7 +27991,7 @@
      ],
      [
       "a",
-      "Text"
+      "text"
      ],
      [
       "li",
@@ -28187,11 +28187,11 @@
       "notes": []
      },
      "768": {
-      "height": 373,
+      "height": 315,
       "pattern": "static",
       "rails": [],
-      "gapL": 13,
-      "gapR": 20,
+      "gapL": 20,
+      "gapR": 13,
       "side": [
        0,
        0
@@ -28231,7 +28231,7 @@
   "totals": {
    "360": 6559,
    "390": 6398,
-   "768": 5835,
+   "768": 5777,
    "1024": 5086,
    "1440": 5053
   }

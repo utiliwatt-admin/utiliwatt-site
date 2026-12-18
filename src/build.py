@@ -550,7 +550,7 @@ def b12(home="#"):
   <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a></div>
   <div class="vc-b" aria-labelledby="vc-h"><h3 id="vc-h">UtiliWatt</h3>
    <ul class="vc-l">
-    <li>{icon("phone", "ic ib")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a><small>Call, or <a href="sms:{F.PHONE_TEL}">Text</a></small></span></li>
+    <li>{icon("phone", "ic ib")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a><small>Call or <a href="sms:{F.PHONE_TEL}">text</a></small></span></li>
     <li>{icon("mail", "ic ib")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li>
    </ul>
    {social_icons("soc")}

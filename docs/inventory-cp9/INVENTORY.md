@@ -7,22 +7,22 @@ Every section, in page order, with every piece of content inside it, the pattern
 
 | Page | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
-| index.html | 9519 | 9341 | 8376 | 7881 | 7114 |
-| cities/bridgewater.html | 6589 | 6428 | 5808 | 5058 | 5025 |
-| cities/cohasset.html | 6110 | 5971 | 5558 | 4821 | 4788 |
-| cities/dover.html | 6084 | 5915 | 5558 | 4821 | 4788 |
-| cities/foxborough.html | 6140 | 6022 | 5558 | 4821 | 4788 |
-| cities/lexington.html | 6110 | 5997 | 5585 | 4849 | 4816 |
-| cities/lynn.html | 6559 | 6368 | 5835 | 5086 | 5053 |
-| cities/malden.html | 6533 | 6345 | 5835 | 5086 | 5053 |
-| cities/medford.html | 6533 | 6398 | 5835 | 5086 | 5053 |
-| cities/nantucket.html | 6193 | 6101 | 5585 | 4849 | 4816 |
-| cities/needham.html | 6167 | 6027 | 5558 | 4821 | 4788 |
-| cities/newton.html | 6141 | 6027 | 5558 | 4821 | 4788 |
-| cities/plainville.html | 6457 | 6296 | 5756 | 5002 | 4969 |
-| cities/weston.html | 6163 | 5997 | 5558 | 4821 | 4788 |
-| cities/winchester.html | 6167 | 6027 | 5558 | 4821 | 4788 |
-| cities/worcester.html | 6559 | 6398 | 5835 | 5086 | 5053 |
+| index.html | 9519 | 9341 | 8318 | 7881 | 7114 |
+| cities/bridgewater.html | 6589 | 6428 | 5750 | 5058 | 5025 |
+| cities/cohasset.html | 6110 | 5971 | 5500 | 4821 | 4788 |
+| cities/dover.html | 6084 | 5915 | 5500 | 4821 | 4788 |
+| cities/foxborough.html | 6140 | 6022 | 5500 | 4821 | 4788 |
+| cities/lexington.html | 6110 | 5997 | 5527 | 4849 | 4816 |
+| cities/lynn.html | 6559 | 6368 | 5777 | 5086 | 5053 |
+| cities/malden.html | 6533 | 6345 | 5777 | 5086 | 5053 |
+| cities/medford.html | 6533 | 6398 | 5777 | 5086 | 5053 |
+| cities/nantucket.html | 6193 | 6101 | 5527 | 4849 | 4816 |
+| cities/needham.html | 6167 | 6027 | 5500 | 4821 | 4788 |
+| cities/newton.html | 6141 | 6027 | 5500 | 4821 | 4788 |
+| cities/plainville.html | 6457 | 6296 | 5698 | 5002 | 4969 |
+| cities/weston.html | 6163 | 5997 | 5500 | 4821 | 4788 |
+| cities/winchester.html | 6167 | 6027 | 5500 | 4821 | 4788 |
+| cities/worcester.html | 6559 | 6398 | 5777 | 5086 | 5053 |
 
 ## Spacing audit
 
@@ -376,34 +376,34 @@ Content (34 items):
 - `h2` Some of the Communities We Serve
 - `li` Foxborough National Grid
 - `a` Foxborough National Grid
-- `li` Needham Eversource
-- `a` Needham Eversource
+- `li` Lynn National Grid
+- `a` Lynn National Grid
+- `li` Plainville National Grid
+- `a` Plainville National Grid
+- `li` Lexington Eversource
+- `a` Lexington Eversource
 - `li` Cohasset National Grid
 - `a` Cohasset National Grid
-- `li` Malden National Grid
-- `a` Malden National Grid
 - `li` Worcester National Grid
 - `a` Worcester National Grid
 - `li` Newton Eversource
 - `a` Newton Eversource
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
-- `li` Lynn National Grid
-- `a` Lynn National Grid
-- `li` Winchester Eversource
-- `a` Winchester Eversource
-- `li` Medford National Grid
-- `a` Medford National Grid
-- `li` Nantucket National Grid
-- `a` Nantucket National Grid
 - `li` Dover Eversource
 - `a` Dover Eversource
-- `li` Lexington Eversource
-- `a` Lexington Eversource
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
+- `li` Needham Eversource
+- `a` Needham Eversource
+- `li` Malden National Grid
+- `a` Malden National Grid
+- `li` Medford National Grid
+- `a` Medford National Grid
+- `li` Winchester Eversource
+- `a` Winchester Eversource
 - `li` Weston Eversource
 - `a` Weston Eversource
-- `li` Plainville National Grid
-- `a` Plainville National Grid
+- `li` Nantucket National Grid
+- `a` Nantucket National Grid
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
@@ -481,9 +481,9 @@ Content (11 items):
 - `p` Start with your address, or talk with us directly.
 - `a` Check My Incentives
 - `h3` UTILIWATT
-- `li` (781) 375-1507 Call, or Text
+- `li` (781) 375-1507 Call or text
 - `a` (781) 375-1507
-- `a` Text
+- `a` text
 - `li` info@utiliwatt.com
 - `a` info@utiliwatt.com
 - `p` Add our contact
@@ -494,7 +494,7 @@ Content (11 items):
 | | 360 | 390 | 768 | 1024 | 1440 |
 |---|---|---|---|---|---|
 | Pattern | static | static | static | static | static |
-| Height | 425 | 425 | 373 | 206 | 206 |
+| Height | 425 | 425 | 315 | 206 | 206 |
 
 Content (19 items):
 
