@@ -546,15 +546,13 @@
     });
   });
 
-  /* 05 seasons: America/New_York month, manual choice wins and is kept */
-  var seaPick = radios($('.sea-seg'), function (b) { showSeason(b.dataset.season); });
-  function showSeason(k, auto) { $$('.sea').forEach(function (f) { f.hidden = f.dataset.sea !== k; }); if (!auto) { S.season = k; save(); } }
+  /* 05 seasons: four cards; the current America/New_York season is marked "This season" */
   function nySeason(d) {
     var m = +new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', month: 'numeric'}).format(d || new Date());
     return m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'fall';
   }
   window.__uwSeason = nySeason;   // exposed for boundary tests
-  (function () { var k = S.season || nySeason(); var b = $('.sea-seg [data-season="' + k + '"]'); $$('.sea-seg button').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); showSeason(k, true); })();
+  (function () { var k = nySeason(); $$('.sea-c').forEach(function (c) { var on = c.dataset.sea === k; c.classList.toggle('now', on); if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); }); })();
 
   /* 04 compare up to three */
   var cmpBox = $('#cmpbox'), cmpT = $('#cmpt'), cmpNote = $('#cmp-note');

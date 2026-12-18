@@ -14,14 +14,14 @@
   true,
   [
    {
-    "t": 490,
-    "b": 626.28125,
+    "t": 489.796875,
+    "b": 626.078125,
     "l": 40,
     "r": 350
    },
    {
-    "t": 667.96875,
-    "b": 719.96875,
+    "t": 729.765625,
+    "b": 781.765625,
     "l": 40,
     "r": 350
    }
@@ -206,7 +206,12 @@
   }
  ],
  [
-  "manual season kept (no override)",
+  "current season card marked",
+  true,
+  "winter"
+ ],
+ [
+  "no season photos served",
   true,
   ""
  ],
@@ -254,6 +259,16 @@
   "menu Escape restores focus",
   true,
   ""
+ ],
+ [
+  "exactly one animated energy graphic",
+  true,
+  {
+   "graphics": 1,
+   "hosts": [
+    "svg.dg"
+   ]
+  }
  ],
  [
   "no runtime errors",

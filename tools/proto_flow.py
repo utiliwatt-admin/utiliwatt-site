@@ -118,8 +118,9 @@ with sync_playwright() as p:
              "2027-06-01T04:00:00Z": "summer", "2027-09-01T04:00:00Z": "fall", "2027-08-31T23:00:00Z": "summer"}
     got = {k: pg.evaluate("(d)=>__uwSeason(new Date(d))", k) for k in cases}
     ok("season boundaries in America/New_York", got == cases, got)
-    pg.click(".sea-seg [data-season=summer]"); pg.reload(); pg.wait_for_load_state("networkidle")
-    ok("manual season kept (no override)", pg.get_attribute(".sea-seg [data-season=summer]", "aria-checked") == "true" and pg.is_visible(".sea[data-sea=summer]"))
+    cur = pg.evaluate("__uwSeason(new Date())")
+    ok("current season card marked", pg.evaluate("[...document.querySelectorAll('.sea-c.now')].map(c=>c.dataset.sea)") == [cur], cur)
+    ok("no season photos served", pg.evaluate("document.querySelectorAll('.sea-img, img[src*=section-]').length") == 0)
 
     # diagram: four states, utility isolated in outage, no export
     pg.click("[data-dg=grid][data-v=off]"); pg.click("[data-dg=solar][data-v=on]"); pg.wait_for_timeout(400)
@@ -141,6 +142,15 @@ with sync_playwright() as p:
     # menu + Escape restores focus
     pg.click("#menu-b"); pg.keyboard.press("Escape")
     ok("menu Escape restores focus", pg.evaluate("document.activeElement.id") == "menu-b")
+    # exactly ONE animated energy graphic (owner rule): scroll the whole page so every lazy animation can start, then count
+    pg.evaluate("window.scrollTo(0, 0)")
+    for y in range(0, pg.evaluate("document.body.scrollHeight"), 600):
+        pg.evaluate("y => window.scrollTo(0, y)", y); pg.wait_for_timeout(60)
+    an = pg.evaluate("""() => { const hosts = new Set(document.getAnimations().filter(a => a instanceof CSSAnimation).map(a => {
+        const t = a.effect && a.effect.target; const g = t && t.closest && t.closest('svg, [class]'); const s = t && t.closest && t.closest('svg.dg');
+        return s ? 'svg.dg' : (t ? (t.className && t.className.baseVal !== undefined ? t.className.baseVal : t.className) || t.tagName : 'none'); }));
+        return {graphics: document.querySelectorAll('svg.dg').length, hosts: [...hosts]}; }""")
+    ok("exactly one animated energy graphic", an["graphics"] == 1 and an["hosts"] in (["svg.dg"], []), an)
     ok("no runtime errors", not errs, errs)
     ctx.close(); b.close()
 

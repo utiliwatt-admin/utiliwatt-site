@@ -38,30 +38,39 @@ def phone_link(cls="", label=None):
 
 # ---------------------------------------------------------------- images (responsive, Dot's three formats)
 IMAGES = {  # key -> (source stem, alt)
-    "hero": ("hero-night-comfort", "A Massachusetts colonial home at night with warm lights on inside"),
-    "winter": ("section-winter-v3", "A New England home in winter snow with its lights on"),
-    "spring": ("section-spring-v3", "A shingled Cape house in spring rain with flowering trees"),
-    "summer": ("section-summer-v3", "A New England home on a summer evening with an open patio door"),
-    "fall": ("section-fall-v3", "A white colonial home in fall with red and orange maple leaves"),
+    "hero": ("UtiliWatt_Hero_v2", "A New England home on a rainy fall evening, the family at dinner inside, with a UtiliWatt battery installed on the outside wall"),
     "garage": ("install-garage-v2", "Illustrative scene: a battery and gateway mounted on a clean garage wall"),
     "wall": ("install-exterior-v2", "Illustrative scene: a battery mounted on the outside wall of a home"),
 }
 WIDTHS = {"mobile": (941, [480, 720, 941]), "tablet": (1448, [1024, 1448]), "desktop": (1672, [1280, 1672])}
 
 
-HERO_PNG = IMG_SRC.parent / "nightpng"  # Dot's PNG masters (Drive folder 1E2d2OcyLR29JbSiSOAGdSVIcjgCmZBo0)
-HERO_DIMS = {"mobile": (941, 1672), "tablet": (1448, 1086), "desktop": (1672, 941)}
+HERO_SRC = IMG_SRC.parent / "heroV2"  # Dot's Hero V2 (Dec 18), PNG + WebP, SHA-256 verified against GG's list
+HERO_FILES = {"mobile": ("UtiliWatt_Hero_Mobile_941x1672_v2", 941, 1672),
+              "tablet": ("UtiliWatt_Hero_Tablet_1448x1086_v2", 1448, 1086),
+              "desktop": ("UtiliWatt_Hero_Desktop_1672x941_v2", 1672, 941)}
+HERO_SHA = {  # GG 2026-12-18 07:37 EST
+    "UtiliWatt_Hero_Desktop_1672x941_v2.png": "cd6da9a61fe1ce9a42095fef071223ab0ee89f3e87d6863634d74202d75a9e98",
+    "UtiliWatt_Hero_Mobile_941x1672_v2.png": "66da9f8718668e70569bf0480fe4d145cb543828aa8991ed178d5f7fb6fdae8c",
+    "UtiliWatt_Hero_Tablet_1448x1086_v2.png": "4dc7a148ea6a7df2372b1b0cc103f1aa7e7d8592a9210019639c994451cf9e64",
+    "UtiliWatt_Hero_Desktop_1672x941_v2.webp": "b72b39952c6559a0f6022cf0ae296003e768b44962c9d41dd799c36c0ea31961",
+    "UtiliWatt_Hero_Mobile_941x1672_v2.webp": "0ed19a24cc15ec13a22637c1c9ef31aa34e773f9ae6460590cd14e12e7848da4",
+    "UtiliWatt_Hero_Tablet_1448x1086_v2.webp": "f4bbee0bd1e12c70666b46b4f144383ddcfd53f8c0e9e455ff70e6e9ee30a0f9",
+}
+# Battery (Precision Glass unit) bounding box in each master, as fractions of width/height. Used by tools/hero_proof.py.
+HERO_BATTERY = {"mobile": (0.770, 0.510, 0.855, 0.590), "tablet": (0.816, 0.505, 0.874, 0.618),
+                "desktop": (0.818, 0.484, 0.880, 0.647)}
 
 
 def copy_hero_masters(d):
-    """Hero = Dot's exact files, byte for byte (no resize, no re-encode). Returns {fmt: sha256} for the proof."""
+    """Hero = Dot's exact files, byte for byte (no resize, no re-encode). Refuses any file whose SHA-256 differs."""
     import hashlib
     proof = {}
-    for fmt in HERO_DIMS:
-        for ext, base in (("webp", IMG_SRC), ("png", HERO_PNG)):
-            name = "hero-night-comfort-%s.%s" % (fmt, ext)
-            shutil.copyfile(base / name, d / name)
-            proof[name] = hashlib.sha256((d / name).read_bytes()).hexdigest()
+    for name, want in HERO_SHA.items():
+        got = hashlib.sha256((HERO_SRC / name).read_bytes()).hexdigest()
+        assert got == want, "hero master hash mismatch: " + name
+        shutil.copyfile(HERO_SRC / name, d / name)
+        proof[name] = got
     return proof
 
 
@@ -88,15 +97,16 @@ def build_images():
 
 
 def hero_picture():
-    """Dot's Hero V2 Night Comfort masters: WebP first, PNG fallback, each in her three formats."""
+    """Dot's Hero V2: WebP first, PNG fallback, each in her three formats."""
     alt = IMAGES["hero"][1]
     out = ['<picture class="hero-img">']
     for fmt, media in (("mobile", "(max-width: 599px)"), ("tablet", "(max-width: 1099px)")):
-        out.append('<source media="%s" type="image/webp" srcset="assets/img/hero-night-comfort-%s.webp">' % (media, fmt))
-        out.append('<source media="%s" type="image/png" srcset="assets/img/hero-night-comfort-%s.png">' % (media, fmt))
-    out.append('<source type="image/webp" srcset="assets/img/hero-night-comfort-desktop.webp">')
-    w, h = HERO_DIMS["desktop"]
-    out.append('<img src="assets/img/hero-night-comfort-desktop.png" width="%d" height="%d" alt="%s" fetchpriority="high" decoding="async">' % (w, h, e(alt)))
+        stem, w, h = HERO_FILES[fmt]
+        out.append('<source media="%s" type="image/webp" srcset="assets/img/%s.webp" width="%d" height="%d">' % (media, stem, w, h))
+        out.append('<source media="%s" type="image/png" srcset="assets/img/%s.png" width="%d" height="%d">' % (media, stem, w, h))
+    stem, w, h = HERO_FILES["desktop"]
+    out.append('<source type="image/webp" srcset="assets/img/%s.webp">' % stem)
+    out.append('<img src="assets/img/%s.png" width="%d" height="%d" alt="%s" fetchpriority="high" decoding="async">' % (stem, w, h, e(alt)))
     out.append("</picture>")
     return "".join(out)
 
@@ -167,8 +177,8 @@ def wizard_step1():
  </div>
  <p class="hint" id="addr-hint">Used only to check programs for your home.</p>
  <div class="row1">
-  <button type="button" class="btn ghost geo" id="geo">{icon("locate")}<span>Use my location</span></button>
   <button type="submit" class="btn primary cta-main" data-act="next">Check My Incentives</button>
+  <button type="button" class="btn ghost geo" id="geo">{icon("locate")}<span>Use my location</span></button>
  </div>
  <p class="geo-msg" id="geo-msg" aria-live="polite" hidden></p>
 </div>"""
@@ -245,15 +255,17 @@ def b04():
 </div></section>"""
 
 
+SEASON_ICON = {"winter": "snow", "spring": "storm", "summer": "sun", "fall": "leaf"}
+
+
 def b05(made):
-    btn = "".join(f'<button type="button" role="radio" aria-checked="{"true" if k == "winter" else "false"}" data-season="{k}">{v[0]}</button>' for k, v in C.SEASONS.items())
-    figs = "".join(f'<figure class="sea" data-sea="{k}"{"" if k == "winter" else " hidden"}>{picture(made, k, "sea-img")}<figcaption><strong>{v[0]}.</strong> {v[1]}</figcaption></figure>'
-                   for k, v in C.SEASONS.items())
+    # Season photos withdrawn (no battery in scene; owner rule). Cards carry the content until Dot delivers conforming scenes.
+    cards = "".join(f'<li class="sea-c" data-sea="{k}">{icon(SEASON_ICON[k])}<h3>{v[0]}<span class="now-t">This season</span></h3><p>{v[1]}</p></li>'
+                    for k, v in C.SEASONS.items())
     return f"""<section class="blk alt" id="seasons" aria-labelledby="h-sea">
 <div class="wrap">
  <h2 id="h-sea">Ready for every Massachusetts season.</h2>
- <div class="seg sea-seg" role="radiogroup" aria-label="Season">{btn}</div>
- {figs}
+ <ul class="sea-g">{cards}</ul>
 </div></section>"""
 
 
@@ -429,7 +441,7 @@ def page(made):
 <meta name="theme-color" content="#09283E">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" as="image" type="image/webp" href="assets/img/hero-night-comfort-mobile.webp" media="(max-width: 599px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/img/UtiliWatt_Hero_Mobile_941x1672_v2.webp" media="(max-width: 599px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>{css}</style>
@@ -473,7 +485,7 @@ def main():
         (shutil.copytree if s.is_dir() else shutil.copy2)(s, OUT / p)
     made = build_images()
     import json as _j
-    (OUT / "assets" / "img" / "hero-proof.json").write_text(_j.dumps(made["_hero_proof"], indent=1)) if MODE == "staging" else None
+    (OUT / "assets" / "img" / "hero-proof.json").write_text(_j.dumps({"sha256": made["_hero_proof"], "battery_box": HERO_BATTERY, "files": HERO_FILES}, indent=1)) if MODE == "staging" else None
     shutil.copy2(HERE / "app.js", OUT / "assets" / "app.js")
     if MODE == "staging":
         shutil.copytree(HERE / "fixtures", OUT / "fixtures")
@@ -486,8 +498,10 @@ def main():
         assert bad not in htm, "banned content in page: " + bad
     assert 'class="pend"' not in htm and "GG approval" not in htm, "staging approval marks must not be in markup"
     assert (OUT / "assets/img/og-social-1200x630.png").exists(), "og:image file missing"
-    for fmt in HERO_DIMS:
-        assert "assets/img/hero-night-comfort-%s.webp" % fmt in htm and "assets/img/hero-night-comfort-%s.png" % fmt in htm
+    for stem, _, _ in HERO_FILES.values():
+        assert "assets/img/%s.webp" % stem in htm and "assets/img/%s.png" % stem in htm
+    assert "section-" not in htm and "sea-img" not in htm, "withdrawn season photos must not be served"
+    assert "hero-night-comfort" not in htm, "superseded hero set must not be served"
     if MODE == "production":
         assert "fixtures/" not in htm and "STAGING" not in htm and 'class="pend"' not in htm
     (OUT / "index.html").write_text(htm)
