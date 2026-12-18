@@ -5,7 +5,7 @@ production  -> out/production/ refuses to build unless UW_API_BASE (https, Codex
                API mode = live. (Nothing is deployed from here: GG publishes.)
 
 Facts come from the baseline single sources (baseline/src-pkg22: facts, cities, equipment). Nothing factual is typed here."""
-import os, sys, json, html, shutil, pathlib, hashlib, datetime
+import os, sys, re, json, html, shutil, pathlib, hashlib, datetime
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 BASE_SRC = ROOT / "baseline" / "src-pkg22"
@@ -13,19 +13,25 @@ sys.path.insert(0, str(BASE_SRC))
 os.environ.setdefault("UW_EQUIPMENT", str(pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/site/data/equipment-database.gg.json")))
 import facts as F            # noqa: E402  (baseline single source)
 from cities import CITIES    # noqa: E402
+assert (ROOT / "baseline" / "data" / "towns-matrix-351.gg.json").exists(), "GG 351-town matrix missing: city data would build without sources"
+assert all(c.get("src_date") for c in CITIES), "city overlay from GG's matrix did not apply"
 import equipment as EQ       # noqa: E402
 sys.path.insert(0, str(HERE))
 import content as C          # noqa: E402
 from icons import sprite, icon   # noqa: E402
 import diagram as D          # noqa: E402
 
-MODE = (sys.argv[1] if len(sys.argv) > 1 else "staging")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+OPTS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+MODE = (ARGS[0] if ARGS else "staging")
 assert MODE in ("staging", "production"), MODE
+CITY_MODE = OPTS.get("cities", "pkg21")   # pkg21 = keep the live city pages untouched; v2 = new pattern (after owner approval)
+assert CITY_MODE in ("pkg21", "v2"), CITY_MODE
 API_BASE = os.environ.get("UW_API_BASE", "")
 if MODE == "production":
     if not API_BASE.startswith("https://"):
         raise SystemExit("production build refused: UW_API_BASE (Codex, https) is not set. Fixtures never ship.")
-OUT = ROOT / "out" / MODE
+OUT = pathlib.Path(OPTS["out"]).resolve() if "out" in OPTS else ROOT / "out" / MODE
 IMG_SRC = pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/official/v3")
 LIVE = ROOT / "baseline" / "pkg21-live"
 e = html.escape
@@ -134,14 +140,15 @@ def pend(note="GG approval"):
     return ''  # GG gate cp1: no staging marks in markup; approvals are tracked in the checkpoint report
 
 
-def b01(made):
+def b01(made, h1="Power goes out. Your life goes on.",
+        lead="Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar."):
     ben = "".join('<li>%s<span><strong>%s</strong> %s</span></li>' % (icon(i), t, d) for i, t, d in C.BENEFITS)
     return f"""<section class="hero" id="top-hero" aria-labelledby="h1">
 {hero_picture()}
 <div class="wrap hero-in">
  <div class="hero-copy">
-  <h1 id="h1">Power goes out. Your life goes on.</h1>
-  <p class="lead">Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar.</p>
+  <h1 id="h1">{e(h1)}</h1>
+  <p class="lead">{e(lead)}</p>
  </div>
  <div class="wz" id="check" tabindex="-1" aria-labelledby="wz-h">
   <h2 class="sr" id="wz-h">Check my incentives</h2>
@@ -357,8 +364,12 @@ def b10():
 </div></section>"""
 
 
-def b11():
-    chips = "".join(f'<li><a class="chip" href="cities/{c["slug"]}.html">{e(c["name"])}</a></li>' for c in CITIES)
+def b11(city=None):
+    pool = [c for c in CITIES if city is None or c["slug"] in city["nearby"]]
+    pre = "" if city is None else "../cities/"
+    chips = "".join(f'<li><a class="chip" href="{pre if city else "cities/"}{c["slug"]}.html">{e(c["name"])}</a></li>' for c in pool)
+    if city:
+        chips += '<li><a class="chip" href="../#communities">All communities</a></li>' 
     faq = []
     for i, (q, a) in enumerate(C.FAQ):
         a = a or F.PRIVACY_FAQ
@@ -366,7 +377,7 @@ def b11():
                    f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}" hidden><p>{e(a)}</p></div></div>')
     return f"""<section class="blk alt" id="communities" aria-labelledby="h-com">
 <div class="wrap">
- <h2 id="h-com">{e(F.AREAS_HEADING)}</h2>
+ <h2 id="h-com">{e(F.AREAS_HEADING) if city is None else "Nearby communities"}</h2>
  <ul class="chips">{chips}</ul>
  <p class="chip-cta"><a href="#check" data-cta>Don&rsquo;t see yours? Check your address</a></p>
 </div></section>
@@ -377,7 +388,7 @@ def b11():
 </div></section>"""
 
 
-def b12():
+def b12(home="#"):
     soc = "".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{n}<span class="sr"> (opens in a new tab)</span></a></li>' for n, u in F.SOCIAL)
     return f"""<section class="close" aria-labelledby="h-close">
 <div class="wrap"><h2 id="h-close">Ready to protect your home?</h2>
@@ -388,15 +399,15 @@ def b12():
  <p>Based in {F.bases_and()}, Massachusetts.</p></div>
  <div><h2 class="ft-h">Contact</h2><ul class="ft-l"><li>{phone_link("", "Call " + F.PHONE_TXT)}</li><li><a href="sms:{F.PHONE_TEL}">Text {F.PHONE_TXT}</a></li><li><a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li></ul>
  <ul class="ft-s" aria-label="Social profiles">{soc}</ul></div>
- <div><h2 class="ft-h">Explore</h2><ul class="ft-l"><li><a href="#how-it-works">How it works</a></li><li><a href="#systems">Battery systems</a></li><li><a href="#incentives">Incentives</a></li><li><a href="#faq">Questions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></div>
+ <div><h2 class="ft-h">Explore</h2><ul class="ft-l"><li><a href="#how-it-works">How it works</a></li><li><a href="{home}systems">Battery systems</a></li><li><a href="#incentives">Incentives</a></li><li><a href="#faq">Questions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></div>
 </div>
 <div class="wrap ft-fine"><p>Incentive amounts depend on your address, utility and program rules, and are not guaranteed. Equipment specifications are the manufacturers'. Not affiliated with National Grid, Eversource or Mass Save.</p>
 <p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
 </footer>"""
 
 
-def header():
-    nav = [("#how-it-works", "How it works"), ("#systems", "Batteries"), ("#incentives", "Incentives"), ("#installation", "Installation"), ("#faq", "Questions")]
+def header(home="#"):
+    nav = [("#how-it-works", "How it works"), (home + "systems", "Batteries"), ("#incentives", "Incentives"), (home + "installation", "Installation"), ("#faq", "Questions")]
     links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in nav)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="hd" id="hd"><div class="wrap hd-in">
@@ -405,7 +416,7 @@ def header():
  <div class="dact"><a class="btn primary sm" href="#check" data-cta>Check My Incentives</a><a class="btn ghost sm" href="tel:{F.PHONE_TEL}">{icon("phone")}Call</a><a class="btn ghost sm" href="sms:{F.PHONE_TEL}">{icon("text")}Text</a></div>
  <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu">{icon("menu")}<span>Menu</span></button>
 </div>
-<div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{links}<li><a href="#communities">Communities</a></li></ul></nav>
+<div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{links}<li><a href="{home}communities">Communities</a></li></ul></nav>
 <button type="button" class="btn ghost restart" data-restart>{icon("restart")}Start over</button></div>
 </header>
 <nav class="bbar" aria-label="Quick actions">
@@ -415,29 +426,106 @@ def header():
 </nav>"""
 
 
-def page(made):
+def _date(iso):
+    y, m, d = map(int, iso.split("-"))
+    return datetime.date(y, m, d).strftime("%b %-d, %Y")
+
+
+def city_local(c):
+    rs = "".join(f'<li>{icon("check")}<span>{e(r)}</span></li>' for r in c["reasons"])
+    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c.get("facts", []))
+    return f"""<section class="blk" id="local" aria-labelledby="h-local">
+<div class="wrap narrow">
+ <h2 id="h-local">Battery backup in {e(c["name"])}.</h2>
+ <p class="sub">{e(c["intro"])}</p>
+ <ul class="ticks">{rs}</ul>
+ <p>{e(c["local"])}</p>
+ <dl class="cfacts"><div><dt>Electric utility</dt><dd>{e(c["utility"])}</dd></div>{facts}</dl>
+</div></section>"""
+
+
+def city_programs(c):
+    """The city's program cards, from the city record (GG 351-town matrix overlay). Held or unverified: no figure."""
+    src = c.get("src_url"); vd = _date(c["src_date"]) if c.get("src_date") else F.VERIFIED
+    util = c["utility"].split(" (")[0]
+    base = programs()[1]
+    cards = []
+    if c["program"] == "csplus":
+        if c.get("pending") or c.get("hold") or not c.get("up"):
+            amt, basis = "Current rate confirmed for your address", "Summer performance payments; we confirm the current terms before any numbers"
+        else:
+            amt = "Up to %s rebate, plus up to %s/kW per summer" % (c["up"], c["rate"])
+            basis = "Rebate per the program; summer payments on the battery's average performance during events"
+        dl = ('<div><dt>Deadline</dt><dd>Interconnection process must start by %s in select areas</dd></div>' % e(F.DEADLINE_TXT)) if c.get("deadline_quoted") else ""
+        cards.append(dict(id="csplus", name="ConnectedSolutions+", amt=amt, geo="Selected %s areas of %s" % (util, c["name"]), basis=basis, dl=dl,
+                          src=src, lab=util, vd=vd, exp=F.DEADLINE_ISO if c.get("deadline_quoted") else None))
+        geo2 = "%s addresses outside the selected areas" % c["name"]
+        if not (c.get("hold") or c.get("pending")):   # owner hold / unverified: no figures of any kind on the page
+          cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo=geo2, basis=base["basis"], dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
+    else:
+        cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo="%s electric customers in %s" % (util, c["name"]), basis=base["basis"], dl="",
+                          src=src or base["source"], lab=util, vd=vd, exp=None))
+    li = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["exp"]) if p["exp"] else ""}>
+ <h3>{e(p["name"])}</h3><p class="amt">{e(p["amt"])}</p>
+ <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Paid on</dt><dd>{e(p["basis"])}</dd></div>{p["dl"]}
+ <div><dt>Source</dt><dd><a href="{e(p["src"])}" rel="noopener" target="_blank">{e(p["lab"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["vd"])}</dd></div></dl>
+ <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
+</li>""" for p in cards)
+    return f"""<section class="blk alt" id="incentives" aria-labelledby="h-inc">
+<div class="wrap">
+ <h2 id="h-inc">Battery incentives in {e(c["name"])}.</h2>
+ <p class="sub">Which program applies depends on your exact address and utility. These are separate programs, not a combined total.</p>
+ <ul class="pgs">{li}</ul>
+ <p class="fine">Interconnection starts when your installer files with the utility; program enrollment comes after installation. Sending an inquiry on this website does neither. Program terms can change; nothing is guaranteed until the program confirms it.</p>
+ <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
+</div></section>"""
+
+
+def relink_city(htm):
+    """City pages live one folder down: point shared files at the site root."""
+    htm = re.sub(r'(?<=["\s,])(assets/|favicon\.ico|apple-touch-icon\.png|site\.webmanifest|privacy-policy\.html|terms\.html)', r"../\1", htm)
+    return htm.replace('href="./"', 'href="../"')
+
+
+def page(made, city=None):
     css = (HERE / "style.css").read_text()
-    js_cfg = {"mode": "fixture" if MODE == "staging" else "live", "api": API_BASE or "/v1", "build": MODE,
+    js_cfg = {"mode": "fixture" if MODE == "staging" else "live", "api": API_BASE or "/v1", "build": MODE, "root": "../" if city else "",
               "loads": [[k, lab] for k, _, lab in C.LOADS], "dg": D.states_json(), "seasons": list(C.SEASONS),
               "contact": {"tel": F.PHONE_TEL, "txt": F.PHONE_TXT, "email": F.EMAIL}}
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" else ""
     ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
-    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "UtiliWatt", "url": "https://utiliwatt.com/",
-          "telephone": F.PHONE_LD, "email": F.EMAIL, "address": F.bases_schema(), "areaServed": "Massachusetts",
+    url = "https://utiliwatt.com/" + ("cities/%s.html" % city["slug"] if city else "")
+    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "UtiliWatt", "url": url,
+          "telephone": F.PHONE_LD, "email": F.EMAIL, "address": F.bases_schema(),
+          "areaServed": ({"@type": "City", "name": city["name"] + ", MA"} if city else "Massachusetts"),
           "sameAs": [u for _, u in F.SOCIAL]}
-    return f"""<!doctype html>
+    if city:
+        title = "Home Battery Backup in %s, MA — UtiliWatt" % city["name"]
+        desc = "Home battery backup for %s homes. Check the incentives for your address and keep the essentials running in an outage. Call %s." % (city["name"], F.PHONE_TXT)
+        ogd = desc
+        body = "\n".join([b01(made, h1="Home battery backup in %s." % city["name"],
+                                lead="Power goes out. Your life goes on. Automatic battery backup for %s homes, with or without solar." % city["name"]),
+                           city_local(city), b03(), city_programs(city), b08(), b10(), b11(city)])
+        foot, hdr = b12(home="../#"), header(home="../#")
+    else:
+        title = "UtiliWatt — Home Battery Backup in Massachusetts"
+        desc = "Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar. Check the incentives for your address."
+        ogd = "Power goes out. Your life goes on. Automatic home battery backup for Massachusetts homeowners."
+        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b09(), b10(), b11()])
+        foot, hdr = b12(), header()
+    htm = f"""<!doctype html>
 <html lang="en" class="{MODE}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UtiliWatt — Home Battery Backup in Massachusetts</title>
-<meta name="description" content="Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar. Check the incentives for your address.">
-<link rel="canonical" href="https://utiliwatt.com/">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
 {robots}
 <meta property="og:type" content="website"><meta property="og:site_name" content="UtiliWatt">
-<meta property="og:title" content="UtiliWatt — Home Battery Backup in Massachusetts">
-<meta property="og:description" content="Power goes out. Your life goes on. Automatic home battery backup for Massachusetts homeowners.">
-<meta property="og:url" content="https://utiliwatt.com/"><meta property="og:image" content="https://utiliwatt.com/assets/img/og-social-1200x630.png">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(ogd)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="https://utiliwatt.com/assets/img/og-social-1200x630.png">
 <meta name="theme-color" content="#09283E">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -450,21 +538,11 @@ def page(made):
 <body>
 {sprite()}
 {ribbon}
-{header()}
+{hdr}
 <main id="main" tabindex="-1">
-{b01(made)}
-{b02()}
-{b03()}
-{b04()}
-{b05(made)}
-{b06(made)}
-{b07()}
-{b08()}
-{b09()}
-{b10()}
-{b11()}
+{body}
 </main>
-{b12()}
+{foot}
 <div class="dlg" id="dlg-restart" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d" hidden>
  <div class="dlg-in"><h2 id="dlg-t">Start over?</h2><p id="dlg-d">This clears your address and answers on this device. You can't undo it.</p>
  <div class="row1"><button type="button" class="btn ghost" data-dlg="no">Keep my answers</button><button type="button" class="btn danger" data-dlg="yes">Start over</button></div></div>
@@ -472,6 +550,22 @@ def page(made):
 <script>window.UW={json.dumps(js_cfg)};window.UW.programs={json.dumps(programs())};</script>
 <script src="assets/app.js" defer></script>
 </body></html>"""
+    return relink_city(htm) if city else htm
+
+
+def guard(htm, label):
+    EQ.leak_guard(htm)
+    for bad in ("857", "BYD", "LinkedIn", "YouTube", "Nextdoor", "$400"):
+        assert bad not in htm, "banned content in %s: %s" % (label, bad)
+    assert 'class="pend"' not in htm and "GG approval" not in htm, "staging approval marks must not be in markup: " + label
+    for stem, _, _ in HERO_FILES.values():
+        assert "assets/img/%s.webp" % stem in htm and "assets/img/%s.png" % stem in htm, label
+    assert "section-" not in htm and "sea-img" not in htm, "withdrawn season photos must not be served: " + label
+    assert "hero-night-comfort" not in htm, "superseded hero set must not be served: " + label
+    assert htm.count('<svg class="dg"') == 1, "exactly one animated energy graphic: " + label
+    assert htm.count("<form") == 1, "one form per landing document: " + label
+    if MODE == "production":
+        assert "fixtures/" not in htm and "STAGING" not in htm, label
 
 
 def main():
@@ -479,7 +573,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "assets" / "img").mkdir(parents=True)
     # Preserve baseline routes untouched (15 city URLs, support documents) until the pattern is approved for propagation.
-    for p in ["cities", "privacy-policy.html", "terms.html", "404.html", "favicon.ico", "favicon.svg", "apple-touch-icon.png",
+    for p in (["cities"] if CITY_MODE == "pkg21" else []) + ["privacy-policy.html", "terms.html", "404.html", "favicon.ico", "favicon.svg", "apple-touch-icon.png",
               "icon-192.png", "icon-512.png", "site.webmanifest", "assets/brand", "assets/img/og-social-1200x630.png"]:
         s = LIVE / p
         (shutil.copytree if s.is_dir() else shutil.copy2)(s, OUT / p)
@@ -493,18 +587,18 @@ def main():
     else:
         assert not (OUT / "fixtures").exists()
     htm = page(made)
-    EQ.leak_guard(htm)
-    for bad in ("857", "BYD", "LinkedIn", "YouTube", "Nextdoor", "$400"):
-        assert bad not in htm, "banned content in page: " + bad
-    assert 'class="pend"' not in htm and "GG approval" not in htm, "staging approval marks must not be in markup"
+    guard(htm, "index")
     assert (OUT / "assets/img/og-social-1200x630.png").exists(), "og:image file missing"
-    for stem, _, _ in HERO_FILES.values():
-        assert "assets/img/%s.webp" % stem in htm and "assets/img/%s.png" % stem in htm
-    assert "section-" not in htm and "sea-img" not in htm, "withdrawn season photos must not be served"
-    assert "hero-night-comfort" not in htm, "superseded hero set must not be served"
-    if MODE == "production":
-        assert "fixtures/" not in htm and "STAGING" not in htm and 'class="pend"' not in htm
     (OUT / "index.html").write_text(htm)
+    if CITY_MODE == "v2":
+        (OUT / "cities").mkdir()
+        for c in CITIES:
+            ch = page(made, c)
+            guard(ch, c["slug"])
+            if c.get("hold") or c.get("pending"):
+                assert not re.search(r"\$\d", ch.split('id="incentives"')[1].split("</section>")[0]), "held/pending city shows a figure: " + c["slug"]
+            (OUT / "cities" / ("%s.html" % c["slug"])).write_text(ch)
+        print("cities", CITY_MODE, len(CITIES), "pages")
     print("built", MODE, OUT / "index.html", len(htm.encode()), "bytes", hashlib.sha256(htm.encode()).hexdigest()[:16])
 
 

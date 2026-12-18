@@ -27,7 +27,7 @@
     var fx = null;
     function fixtures() {
       if (fx) return Promise.resolve(fx);
-      return fetch('fixtures/v1.json', {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error('fixtures'); return r.json(); }).then(function (j) { fx = j; return j; });
+      return fetch((window.UW.root || '') + 'fixtures/v1.json', {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error('fixtures'); return r.json(); }).then(function (j) { fx = j; return j; });
     }
     function wait(ms, signal) {
       return new Promise(function (res, rej) {
@@ -565,12 +565,14 @@
     cmpT.style.setProperty('--n', on.length || 1);
     cmpT.innerHTML = rows.map(function (r) { return '<div class="r">' + (r[0] ? '<span class="k">' + r[0] + '</span>' : '') + on.map(function (x) { return '<span' + (r[2] ? ' class="h"' : '') + '>' + esc(x[r[1]]) + '</span>'; }).join('') + '</div>'; }).join('');
   }
-  document.addEventListener('change', function (e) { if (e.target.matches('[data-cmp]')) compare(); });
-  $('#cmp-clear').addEventListener('click', function () { $$('[data-cmp]').forEach(function (c) { c.checked = false; }); compare(); });
+  if (cmpBox) {   // block 04 exists on the homepage only
+    document.addEventListener('change', function (e) { if (e.target.matches('[data-cmp]')) compare(); });
+    $('#cmp-clear').addEventListener('click', function () { $$('[data-cmp]').forEach(function (c) { c.checked = false; }); compare(); });
+  }
 
   /* 10 more commitments, 11 FAQ */
   var more = $('.more');
-  more.addEventListener('click', function () {
+  if (more) more.addEventListener('click', function () {
     var open = more.getAttribute('aria-expanded') !== 'true';
     more.setAttribute('aria-expanded', String(open)); $('#cm-more').hidden = !open;
     more.querySelector('span').textContent = open ? 'Show fewer commitments' : 'Show ' + $$('#cm-more li').length + ' more commitments';

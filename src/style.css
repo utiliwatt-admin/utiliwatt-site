@@ -310,3 +310,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 .dlg-in{background:#fff;border-radius:var(--r);padding:24px;max-width:420px;width:100%}
 .dlg-in p{margin-top:8px;color:var(--ink-2)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* city pages */
+.cfacts{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.cfacts dt{font-size:13px;color:var(--ink-2)}.cfacts dd{margin:2px 0 0;font-weight:700;color:var(--navy)}
