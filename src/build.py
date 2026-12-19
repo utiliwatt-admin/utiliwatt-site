@@ -697,7 +697,9 @@ LEGAL_DOCS = {"privacy-policy.html": ("Privacy Policy", "t-own"), "terms.html": 
 def _support_chrome(htm):
     """Header and footer point back to the home page's sections; the menu keeps no 'Start over' (no answers live here)."""
     htm = re.sub(r'(<a [^>]*?href=")#(?!main")', r'\1index.html#', htm)
-    return htm.replace('<button type="button" class="btn ghost restart" data-restart>%sStart over</button>' % icon("restart"), "")
+    out = htm.replace('<button type="button" class="btn ghost restart" data-restart><span class="ri">%s</span><span>Start over</span></button>' % icon("restart"), "")
+    assert "data-restart" not in out, "support pages carry no Start over"
+    return out
 
 
 def _legal_words(h):
@@ -825,10 +827,10 @@ def header(home="#"):
  <a class="logo" href="./" aria-label="UtiliWatt home"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32"></a>
  <nav class="dnav" aria-label="Main"><ul>{links}</ul></nav>
  <div class="dact"><a class="btn primary sm" href="#check" data-cta>Check My Incentives</a><a class="btn ghost sm" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></div>
- <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu"><span>Menu</span><i class="mb-i" aria-hidden="true">{icon("menu")}{icon("close")}</i></button>
+ <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i class="mb-l" aria-hidden="true"><b></b><b></b></i></button>
 </div>
 <div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{mlinks}</ul></nav>
-<button type="button" class="btn ghost restart" data-restart>{icon("restart")}Start over</button></div>
+<button type="button" class="btn ghost restart" data-restart><span class="ri">{icon("restart")}</span><span>Start over</span></button></div>
 </header>
 <nav class="bbar" aria-label="Quick actions">
  <a class="bb-main" href="#check" data-cta>{icon("bolt")}<span>Check My Incentives</span></a>

@@ -1750,3 +1750,46 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 @media (max-width:599px){.gs{margin:0 8px}.gs:last-child{padding-bottom:10px}.gs-n{min-height:0}}
 .gs-n{overflow-wrap:anywhere}
 @media (max-width:599px){.cmp-hl{gap:4px;margin-bottom:10px}.cmp-hl li{padding:6px 10px;gap:8px;border-radius:10px}.hl-i{width:24px;height:24px;border-radius:7px}.hl-i .ic{width:14px;height:14px}.cmp-hl em{font-size:9.5px}.cmp-hl strong{font-size:12.5px}}
+/* ---- Dec 19 (Drayton): one icon language for UI chrome — a thin outlined circle on white, navy line + green
+   accent, never a green fill. Menu button: two lines (green one shorter) that turn into an X. ---- */
+#hd .menu-b{position:relative;width:46px;height:46px;min-height:0;padding:0;gap:0;justify-content:center;border:1.5px solid var(--line);border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(9,40,62,.06);transition:border-color var(--t),box-shadow var(--t),transform var(--t)}
+#hd .menu-b:hover{border-color:var(--navy);box-shadow:0 6px 16px -8px rgba(9,40,62,.35)}
+#hd .menu-b:active{transform:scale(.96)}
+#hd .menu-b[aria-expanded=true]{background:#fff;border-color:var(--navy)}
+#hd .mb-l{position:relative;display:block;width:20px;height:14px}
+#hd .mb-l b{position:absolute;left:0;height:2.2px;border-radius:2px;transition:transform .28s cubic-bezier(.2,.7,.2,1),width .28s cubic-bezier(.2,.7,.2,1),top .28s cubic-bezier(.2,.7,.2,1),background .28s}
+#hd .mb-l b:first-child{top:2px;width:20px;background:var(--navy)}
+#hd .mb-l b+b{top:10px;width:12px;background:var(--green)}
+#hd .menu-b:hover .mb-l b+b{width:20px}
+#hd .menu-b[aria-expanded=true] .mb-l b{top:6px;width:20px}
+#hd .menu-b[aria-expanded=true] .mb-l b:first-child{transform:rotate(45deg)}
+#hd .menu-b[aria-expanded=true] .mb-l b+b{transform:rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){#hd .mb-l b{transition:none}}
+@media (max-width:899px){
+ #hd .menu{padding:16px var(--gut) 22px;background:#fff}
+ #hd .menu nav ul{gap:0}
+ #hd .menu a{min-height:62px;padding:0 6px 0 2px;border:0;border-bottom:1px solid var(--line-2)!important;border-radius:0;background:transparent;box-shadow:none;font-size:17px;font-weight:700;color:var(--navy)}
+ #hd .menu li:last-child a{border-bottom:0!important}
+ #hd .menu a:hover,#hd .menu a:focus-visible{border-color:var(--line-2);box-shadow:none;color:var(--green-d)}
+ #hd .menu a:hover .mi,#hd .menu a:focus-visible .mi{border-color:var(--navy)}
+ #hd .menu .mi{flex:none;width:42px;height:42px;padding:10px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);transition:border-color var(--t)}
+ #hd .menu .restart{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;margin-top:14px;padding:0 2px;border:0;background:none;color:var(--navy);font-size:15px;font-weight:700}
+ #hd .menu .restart .ri{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;transition:border-color var(--t)}
+ #hd .menu .restart .ic{width:16px;height:16px}
+ #hd .menu .restart:hover{color:var(--navy)}
+ #hd .menu .restart:hover .ri{border-color:var(--navy)}
+}
+@media (min-width:600px) and (max-width:899px){#hd .menu nav ul{column-gap:28px}#hd .menu li:nth-last-child(2) a{border-bottom:0!important}}
+/* the same outlined circle for the icon tiles added this round (no green fills) */
+.cmp-hi,.hl-i,#local .lc-gi,#local .lc-ri,#seasons .sea-l li .ic,#top-hero .cfg-c>.ic{border-radius:50%!important;background:#fff!important;box-shadow:none!important;border:1.5px solid var(--line);color:var(--navy)!important}
+.hl-i{width:36px;height:36px}
+.hl-i .ic{--ic-a:var(--green)}
+#seasons .sea-l li .ic{box-sizing:border-box}
+/* cards never overflow their column, even with larger phone text (Drayton's screenshot, Dec 19) */
+.gc{min-width:0;overflow:hidden}
+.gs,.gc-id,.gc-f{min-width:0}
+.gs-h{flex-wrap:wrap;row-gap:4px}
+.gs-k{min-width:0}
+.gs-bar{max-width:100%}
+@media (max-width:599px){.gs-h{flex-direction:column;align-items:flex-start}.gs-b{order:-1}}
+@media (max-width:599px){.gc-t{border-radius:6px;background:none;padding:0;color:var(--ink-2);font-weight:700}}
