@@ -1279,6 +1279,8 @@ def guard_text(htm, label):
     assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
     new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|(?:a|our|young|small) start-?up|start-?up (?:company|business|team)|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not new_hits, "owner directive: never present UtiliWatt as new (%s): %s" % (label, new_hits)
+    any_home = re.findall(r"(?i)\b(?:any|every|all) (?:homes?|houses?)\b(?! batter)", re.sub(r"<[^>]+>", " ", htm))
+    assert not any_home, "owner, Dec 19: with or without solar, but only where the home can take a battery; never 'any home' (%s): %s" % (label, any_home)
     vis = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(style|script)[^>]*>.*?</\1>", " ", txt))
     for k, pat in CR.CLAIM_PATTERNS.items():   # owner: invent nothing until the company documents exist
         if not CR.CREDS[k]:
@@ -1337,6 +1339,8 @@ def guard(htm, label):
     assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
     new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|(?:a|our|young|small) start-?up|start-?up (?:company|business|team)|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not new_hits, "owner directive: never present UtiliWatt as new (%s): %s" % (label, new_hits)
+    any_home = re.findall(r"(?i)\b(?:any|every|all) (?:homes?|houses?)\b(?! batter)", re.sub(r"<[^>]+>", " ", htm))
+    assert not any_home, "owner, Dec 19: with or without solar, but only where the home can take a battery; never 'any home' (%s): %s" % (label, any_home)
     vis = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(style|script)[^>]*>.*?</\1>", " ", txt))
     for k, pat in CR.CLAIM_PATTERNS.items():   # owner: invent nothing until the company documents exist
         if not CR.CREDS[k]:

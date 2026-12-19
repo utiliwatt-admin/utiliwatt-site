@@ -16,7 +16,7 @@ Legenda: ✅ feito · ⬜ falta · (quem) = de quem depende
 - ✅ Comparação com os 10 concorrentes (PDF)
 - ✅ Build de produção mantém domínio (CNAME), sitemap e robots
 - ✅ Correção: "up to $300/kW" trocado por "$300/kW in most areas" (há cidades com $350 e $400)
-- ✅ Instalação em casa com solar confirmada pelo Drayton e refletida no guia de solar
+- ✅ Instalação com ou sem solar, só onde a casa tem condições (Drayton). O site nunca diz "qualquer casa", e o build bloqueia isso
 - ⬜ Dot revisar os textos dos 6 guias (Dot)
 - ⬜ Dot rechecar as correções da v25 (modo só contato e incentivos) (Dot)
 - ⬜ Teste duplo do GG antes de qualquer publicação (GG)
