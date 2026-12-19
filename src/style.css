@@ -1644,3 +1644,38 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 @media (min-width:900px){#seasons .sea-t{padding:10px;gap:8px}#seasons .sea-t button{min-height:52px;font-size:15.5px}#seasons .sea-p{grid-template-columns:56% minmax(0,1fr)!important}#seasons .season-copy{padding:36px 40px 30px!important;justify-content:center}#seasons .sea-h{font-size:28px}#seasons .season-copy>p:not(.sea-k){font-size:17px!important}#seasons .sea-l li{font-size:15.5px}}
 @media (max-width:379px){#seasons .sea-t{gap:4px;padding:6px}#seasons .sea-t button{font-size:13.5px}}
 @media (min-width:600px) and (max-width:899px){#seasons .season-scene img{object-position:70% 50%}}
+/* city pages premium (Dec 19) */
+#local .lc{display:grid;gap:24px}
+#local .lc-k{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--green-d)}
+#local .lc-k .ic{width:16px;height:16px}
+#local h2{margin:0}
+#local .sub{margin-top:12px;font-size:17px;line-height:1.6;color:var(--ink-2);max-width:60ch}
+#local .lc-why{margin-top:24px}
+#local .lc-why h3{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+#local .lc-why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#local .lc-why li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--line-2);border-radius:16px;background:#F7FAF8;font-size:15.5px;line-height:1.55;color:var(--navy)}
+#local .lc-ri{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line-2) inset;color:var(--navy)}
+#local .lc-ri .ic{width:24px;height:24px}
+#local .lc-why li>span:last-child{align-self:center}
+#local .lc-g{position:relative;overflow:hidden;align-self:start;padding:22px 20px 20px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(9,40,62,.04),0 18px 40px -26px rgba(9,40,62,.3)}
+#local .lc-g::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--green),#7CC47F)}
+#local .lc-g h3{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+#local .lc-g dl{margin:0;display:grid}
+#local .lc-g dl>div{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line-2)}
+#local .lc-g dl>div:first-child{border-top:0}
+#local .lc-g dt{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+#local .lc-g dd{margin:0 0 0 42px;font-size:16px;font-weight:800;color:var(--navy);line-height:1.35}
+#local .lc-gi{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:var(--ok-bg);color:var(--navy)}
+#local .lc-gi .ic{width:18px;height:18px}
+#local .lc-cta{display:flex;width:100%;justify-content:center;margin-top:16px}
+@media (min-width:900px){#local .lc{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:start}#local .lc-g{padding:26px 26px 24px;position:sticky;top:96px}#local .sub{font-size:18px}}
+/* incentive cards on a city page: same card as the homepage; a lone card reads across the full width */
+@media (min-width:900px){
+ .pgs-1{grid-template-columns:1fr!important}
+ #incentives .pgs-1 .pg{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:40px;padding:28px 32px 24px}
+ #incentives .pgs-1 .pg h3{grid-column:1;grid-row:1}
+ #incentives .pgs-1 .pg .amt{grid-column:1;grid-row:2}
+ #incentives .pgs-1 .pg dl{grid-column:2;grid-row:1 / span 2;margin-top:0;display:block}
+ #incentives .pgs-1 .pg dl>div:first-child{border-top:0}
+ #incentives .pgs-1 .pg .pg-pend{grid-column:1 / -1}}
+#rail-programs.pgs-1{--cw:100%;grid-template-columns:1fr!important;margin-right:0;padding-right:0}

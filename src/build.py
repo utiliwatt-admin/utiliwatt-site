@@ -850,20 +850,74 @@ def _unsaid(text, vals=()):
     return [x for x in sents if not any(v in x for v in vals) and not any(k in x for k in SAID_ELSEWHERE)]
 
 
+REASON_ICON = [   # first match wins: a 48-grid icon for each local reason (Dec 19, Drayton: icons on the city pages)
+    (r"seasonal|away", "home"), (r"\bnor.?easter|\bstorm|\bice\b|\bwinter|\bwinds?\b|branch|outage", "storm"), (r"well", "well"), (r"solar", "sun"),
+    (r"heat pump|central air|electric heat", "heat"), (r"office|router|wi-?fi", "wifi"), (r"generator", "bolt"),
+    (r"panel", "wrench"), (r"garage|wall|placement|water", "garage"), (r"undersea|cable|island", "grid"),
+    (r"ferry|timing", "calendar"), (r"size|sized|loads|whole-home|capacity", "battery"),
+    (r"building|unit|single|famil|households|homes", "home"), (r"heat|fridge", "fridge"),
+    (r"address|qualif|check|numbers|plan|written", "clipboard")]
+
+
+def _words(t):
+    return {w for w in re.findall(r"[a-z']+", t.lower()) if len(w) > 3}
+
+
+def _reasons(c, said, vals=()):
+    """The city's own reasons, minus any that repeat the intro, the local paragraph, a listed fact or another block."""
+    out, seen = [], [_words(x) for x in said]
+    for r in c.get("reasons", []):
+        if not _unsaid(r) or any(re.sub(r"\D", "", v)[:3] and re.sub(r"\D", "", v)[:3] in re.sub(r"\D", "", r) for v in vals):
+            continue                  # names a program, a utility, another block's point or a listed figure
+        w = _words(r)
+        if any(len(w & x) >= max(2, 0.5 * len(w)) for x in seen):
+            continue
+        seen.append(w)
+        ic = next((i for pat, i in REASON_ICON if re.search(pat, r, re.I)), "check")
+        out.append((ic, r))
+    return out
+
+
+def _place(region):
+    r = re.sub(r"^(in|on the|on) ", "", region)
+    if "our base" in r:
+        return "Next door to our East Bridgewater base"
+    return r[:1].upper() + r[1:]
+
+
 def city_local(c):
-    """One local paragraph + the utility and recorded facts. Sentences that repeat a listed fact or another block are dropped."""
+    """Dec 19 premium: the town's story on the left (intro, the local paragraph, its own reasons with icons) and an
+    at-a-glance card on the right (utility, where it is, recorded facts). Nothing here repeats another block."""
     facts = c.get("facts", [])
     vals = [v.replace("about ", "") for _, v in facts]
     keep = _unsaid(c["local"], vals)
-    local = f'<p>{e(" ".join(keep))}</p>' if keep else ""
+    local = " ".join(keep)
     intro = " ".join(_unsaid(c["intro"])) or re.split(r"(?<=[.!?])\s+", c["intro"])[0]
-    fl = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in facts)
+    # the opening sentence may have been dropped (it named the utility or the program): the next must still stand alone
+    intro = re.sub(r"^It\u2019s |^It's ", c["name"] + " is ", intro)
+    intro = re.sub(r"^Most are ", "Most homes in %s are " % c["name"], intro)
+    rs = _reasons(c, [intro, local] + [k + " " + v for k, v in facts], [v for _, v in facts])
+    tips = ([(next((i for pat, i in REASON_ICON if re.search(pat, local, re.I)), "check"), local)] if local else []) + rs
+    rl = "".join(f'<li><span class="lc-ri">{icon(ic)}</span><span>{e(t)}</span></li>' for ic, t in tips)
+    why = f'<div class="lc-why"><h3>Good to know in {e(c["name"])}</h3><ul>{rl}</ul></div>' if tips else ""
+    fi = {"Owner-occupied homes (Census)": "home", "Households (Census)": "people", "Home solar systems on record (MA SMART list)": "sun"}
+    rows = [("bolt", "Electric utility", c["utility"]), ("pin", "Location", _place(c["region"]))] + [(fi.get(k, "info"), k, v) for k, v in facts]
+    gl = "".join(f'<div><dt><span class="lc-gi">{icon(ic)}</span>{e(k)}</dt><dd>{e(v)}</dd></div>' for ic, k, v in rows)
     return f"""<section class="blk" id="local" aria-labelledby="h-local">
-<div class="wrap narrow">
- <h2 id="h-local">About {e(c["name"])}</h2>
- <p class="sub">{e(intro)}</p>
- {local}
- <dl class="cfacts"><div><dt>Electric utility</dt><dd>{e(c["utility"])}</dd></div>{fl}</dl>
+<div class="wrap">
+ <div class="lc">
+  <div class="lc-m">
+   <p class="lc-k">{icon("pin")}<span>{e(c["name"])}, Massachusetts</span></p>
+   <h2 id="h-local">About {e(c["name"])}</h2>
+   <p class="sub">{e(intro)}</p>
+   {why}
+  </div>
+  <aside class="lc-g" aria-label="{e(c["name"])} at a glance">
+   <h3>At a glance</h3>
+   <dl>{gl}</dl>
+   <a class="btn primary lc-cta" href="#check" data-cta>Check your address</a>
+  </aside>
+ </div>
 </div></section>"""
 
 
@@ -897,8 +951,8 @@ def city_programs(c):
     return f"""<section class="blk" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
  <h2 id="h-inc">Battery incentives in {e(c["name"])}</h2>
- <p class="sub">{INC_SUB}</p>
- <ul class="pgs">{li}</ul>
+ <p class="sub">{INC_SUB if len(cards) > 1 else INC_SUB.split(". ", 1)[1]}</p>
+ {rail("programs", "Programs", li, "pgs" + (" pgs-1" if len(cards) == 1 else ""))}
 </div></section>"""
 
 
