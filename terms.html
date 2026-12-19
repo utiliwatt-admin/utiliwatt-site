@@ -2080,6 +2080,9 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 }
 /* (5) incentives headline while figures are pending: no empty band above the points */
 #incentives .inc-hl.unv>.inc-pts,#incentives .inc-hl.expired>.inc-pts{margin-top:0;padding-top:0;border-top:0}
+#incentives .inc-q.inc-all{font-weight:500;font-size:14.5px;color:var(--ink);margin-top:8px}
+#incentives .inc-hl.unv .inc-q.inc-all{display:block}
+@media(min-width:900px){#incentives .inc-hl>.inc-all{grid-row:4;grid-column:1}#incentives .inc-hl:not(.unv)>.inc-cap{grid-row:5;align-self:start}}
 </style>
 </head>
 <body>

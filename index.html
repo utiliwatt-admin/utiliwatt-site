@@ -2085,6 +2085,9 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 }
 /* (5) incentives headline while figures are pending: no empty band above the points */
 #incentives .inc-hl.unv>.inc-pts,#incentives .inc-hl.expired>.inc-pts{margin-top:0;padding-top:0;border-top:0}
+#incentives .inc-q.inc-all{font-weight:500;font-size:14.5px;color:var(--ink);margin-top:8px}
+#incentives .inc-hl.unv .inc-q.inc-all{display:block}
+@media(min-width:900px){#incentives .inc-hl>.inc-all{grid-row:4;grid-column:1}#incentives .inc-hl:not(.unv)>.inc-cap{grid-row:5;align-self:start}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "UtiliWatt", "url": "https://utiliwatt.com/", "telephone": "+1-781-375-1507", "email": "info@utiliwatt.com", "address": [{"@type": "PostalAddress", "addressLocality": "East Bridgewater", "addressRegion": "MA", "addressCountry": "US"}, {"@type": "PostalAddress", "addressLocality": "Dedham", "addressRegion": "MA", "addressCountry": "US"}], "areaServed": "Massachusetts", "sameAs": ["https://www.facebook.com/utiliwatt", "https://www.tiktok.com/@utiliwatt", "https://www.instagram.com/utiliwatt", "https://www.threads.com/@utiliwatt", "https://www.youtube.com/@utiliwatt"]}</script>
 </head>
@@ -2547,9 +2550,10 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
  <p class="sub">Your address and electric utility determine which incentives may apply.</p>
  <div class="inc-g">
   <div class="inc-hl unv" data-prog-hl="csplus">
-   <p class="inc-k">Available in select areas</p>
+   <p class="inc-k">Best-case rebates right now</p>
    <p class="inc-fig"><span class="inc-up">Up to</span> <span class="inc-n">$7,500</span></p>
-   <p class="inc-q">Up to $7,500 in select areas of Bridgewater and Medford. Up to $5,000 in select areas of Lynn, Malden, Plainville and Worcester.</p>
+   <p class="inc-q">Up to $7,500 in select areas of Bridgewater and Medford, and up to $5,000 in select areas of Lynn, Malden, Plainville and Worcester.</p>
+   <p class="inc-q inc-all">Homeowners across Massachusetts may qualify through their electric utility. Check your address to see what applies to your home.</p>
    <p class="inc-cap">ConnectedSolutions+ installation rebate, National Grid</p>
    <ul class="inc-pts"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Amounts vary by town, utility and program.</span></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>The two programs cannot be combined.</span></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Your utility and the program administrator confirm eligibility.</span></li></ul>
    <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
