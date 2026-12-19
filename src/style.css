@@ -877,3 +877,26 @@ input[aria-invalid=true]{border-color:var(--err)}
  #faq .faq:not(.all) .faq-c .qa:nth-child(3),#faq .faq.all .faq-c .qa:last-child{border-bottom:0}
  #faq .qa-a p{padding:0 40px 20px 46px;max-width:none}
 }
+
+/* Premium compact pass, phone (Drayton, Dec 19: less scrolling on the phone, nothing cut, nothing crowded).
+   Benefits as a 2x2 grid; equipment tiles shorter; on-site checks as a 2x2 grid; the contact QR sits beside its
+   caption and Save contact instead of stacking under them. */
+@media(max-width:599px){
+ #top-hero .benefits{grid-template-columns:1fr 1fr;gap:12px 14px;padding:18px 0 0}
+ #top-hero .benefits li{align-items:flex-start;gap:8px}
+ #top-hero .benefits strong{font-size:13px;line-height:1.35;white-space:normal;font-weight:600}
+ #top-hero .benefits .ic{width:18px;height:18px;flex:none;margin-top:1px}
+ #protect .tgs{gap:8px}
+ #protect .tg{min-height:0;padding:12px 6px 10px;gap:6px}
+ #protect .tg>.ic{width:26px;height:26px}
+ #protect .tg-l{font-size:13px;line-height:1.25}
+ #installation .ichk{grid-template-columns:1fr 1fr;gap:14px 12px}
+ #installation .ichk li{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;line-height:1.35}
+ #installation .inst-t{padding:18px}
+ #contact .vc-qr{display:grid;grid-template-columns:132px auto;grid-template-rows:1fr 1fr;justify-content:center;align-items:center;gap:10px 18px;text-align:left}
+ #contact .vc-qr .qr-f{grid-row:1/span 2;width:132px}
+ #contact .vc-qr p{align-self:end;margin:0}
+ #contact .vc-qr p,#contact .vc-qr .vc-add,#contact .vc-qr .qr-l{grid-column:2;justify-self:start}
+ #contact .vc-qr .vc-add,#contact .vc-qr button{align-self:start;grid-column:2;justify-self:start;white-space:nowrap}
+ #contact .vc-qr .qr-f .qr{width:100%;height:auto}
+}
