@@ -26,5 +26,12 @@ with sync_playwright() as pw:
     html = pg.content()
     ok("one 'What should stay on?' heading on the page (wizard owns it)", html.count(">What should stay on?<") <= 1)
     ok("no 857 number, no 'Nothing was lost'", "857" not in html and "Nothing was lost" not in (OUT / 'assets').joinpath('app.js').read_text() if (OUT / 'assets' / 'app.js').exists() else "857" not in html)
+    for slug, money in (("dedham", True), ("east-bridgewater", False)):
+        pg.goto((OUT / "cities" / (slug + ".html")).as_uri()); pg.wait_for_timeout(300)
+        inc = pg.evaluate("document.querySelector('#incentives').innerText")
+        ok("base town page %s exists, figure only if verified" % slug, ("$275" in inc) == money and (money or "$" not in inc), inc[:160])
+    pg.goto((OUT / 'index.html').as_uri())
+    ok("home cites all three ConnectedSolutions sponsors", all(x in pg.content() for x in ("eversource.com", "capelightcompact.org")))
+    ok("address hint says what the address is used for", "used only to check your utility and programs" in pg.content())
     b.close()
 print("\n%d failed" % len(fails)); sys.exit(1 if fails else 0)

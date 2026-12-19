@@ -15,9 +15,47 @@ import facts as F            # noqa: E402  (baseline single source)
 from cities import CITIES    # noqa: E402
 assert (ROOT / "baseline" / "data" / "towns-matrix-351.gg.json").exists(), "GG 351-town matrix missing: city data would build without sources"
 assert all(c.get("src_date") for c in CITIES), "city overlay from GG's matrix did not apply"
+
+
+def _base_towns():
+    """Dec 19 (competitor review): our two bases get their own pages. Status, utility, source and date come only from
+    GG's 351-town matrix: Dedham is verified (Eversource, ConnectedSolutions, whole town); East Bridgewater is not
+    (utility depends on the address), so its page carries no figure and sends visitors to the address check."""
+    raw = {r["city"].lower(): r for r in json.loads((ROOT / "baseline" / "data" / "towns-matrix-351.gg.json").read_text())["towns"]}
+    have = {c["slug"] for c in CITIES}
+    rows = [
+        dict(slug="dedham", name="Dedham", region="southwest of Boston",
+             intro="Dedham is home to one of our two bases. Every address in town is served by Eversource and can take part in Mass Save's ConnectedSolutions program.",
+             local="Planning a battery here starts with the same address check as anywhere else: it confirms your utility and program before any numbers.",
+             reasons=["One of UtiliWatt's two bases.", "ConnectedSolutions is open across the whole town.", "Your address check confirms the program before any figure."],
+             nearby=["needham", "dover", "newton"]),
+        dict(slug="east-bridgewater", name="East Bridgewater", region="on the South Shore",
+             intro="East Bridgewater is home to our base. The electric utility can depend on the exact address, so we confirm yours before showing any program or amount.",
+             local="Some addresses here may be outside Mass Save programs, so the address check comes first.",
+             reasons=["Home to our base.", "The utility can depend on the exact address.", "We confirm your program before any figure."],
+             nearby=["bridgewater", "cohasset", "plainville"]),
+    ]
+    for d in rows:
+        r = raw.get(d["name"].lower())
+        assert r, "base town missing from GG's matrix: " + d["name"]
+        if d["slug"] in have:
+            continue
+        ok = bool(r.get("verified")) and r.get("publish_status") == "publishable"
+        if ok:
+            assert r["program"] == "ConnectedSolutions" and r["performance_rate_usd_kw"] == 275 and not r["upfront_rebate_usd"], "base town changed in GG's matrix: " + d["name"]
+        d.update(utility=r["utility"] if ok else "Confirmed by address", program="base", up=None, rate="$275" if ok else None,
+                 deadline=False, deadline_quoted=False, facts=[], pending=not ok, hold=False,
+                 src_url=r.get("official_source_url"), src_date=r.get("date_last_verified"), scope=r.get("eligibility_scope"))
+        assert all(n in have for n in d["nearby"]), d["slug"]
+        CITIES.append(d)
+
+
+import json   # noqa: E402
+_base_towns()
 import equipment as EQ       # noqa: E402
 sys.path.insert(0, str(HERE))
 import content as C          # noqa: E402
+import reviews as RV         # noqa: E402
 from icons import sprite, icon   # noqa: E402
 import diagram as D          # noqa: E402
 import credentials as CR     # noqa: E402  (prepared slots, empty until the company documents exist)
@@ -207,7 +245,7 @@ def wizard_step1():
    placeholder="Street address, town" required>
   <ul class="sug" id="sug" role="listbox" aria-label="Address suggestions" hidden></ul>
  </div>
- <p class="hint" id="addr-hint">See your results before giving us a phone number.</p>
+ <p class="hint" id="addr-hint">See your results before giving us a phone number. Your address is used only to check your utility and programs.</p>
  <div class="row1">
   <button type="submit" class="btn primary cta-main" data-act="next">Check My Incentives</button>
  </div>
@@ -509,6 +547,9 @@ def programs():
         {"id": "cs", "name": "ConnectedSolutions", "amount": "%s/kW per summer, rate locked for the first %d summers" % (F.BASE_RATE, F.BASE_LOCK_SUMMERS),
          "geo": "Electric customers of %s" % F.CS_SPONSORS, "basis": "Average power your battery delivers during summer events.",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/electric/home/ways-to-save/energy-saving-programs/connectedsolutions/battery-program", "src_label": "National Grid",
+         # Dec 19 (competitor review): the card names three sponsors, so it cites all three (GG 351-town matrix sources)
+         "more_src": [("https://www.eversource.com/residential/save-money-energy/energy-efficiency-programs/demand-response/battery-storage-demand-response/ema", "Eversource"),
+                      ("https://www.capelightcompact.org/wp-content/uploads/2025/02/ma_resi_battery_program_materials-2-28-26.pdf", "Cape Light Compact")],
          "expires": None},
     ]
 
@@ -519,6 +560,11 @@ INC_SUB = "These offers cannot be combined. Your utility and the program adminis
 INC_HOME_SUB = "Programs and amounts vary by town and utility. Start with the best case, then check your address."
 
 
+def srcs(p):
+    links = [(p["source"], p["src_label"])] + p.get("more_src", [])
+    return ", ".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(l)}<span class="sr"> (opens in a new tab)</span></a>' for u, l in links)
+
+
 def b09():
     """Home: one honest best-case figure, both programs side by side (neither favored), and the address check.
     Owner, Dec 19: generalize with true figures, show the best case, stress that each town differs."""
@@ -527,7 +573,7 @@ def b09():
     cards = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
  <h3>{e(p["name"])}</h3><p class="amt">{e(amt(p))}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>
- <div><dt>Source</dt><dd><a href="{e(p["source"])}" rel="noopener" target="_blank">{e(p["src_label"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["verified"])}</dd></div></dl>
+ <div><dt>Source</dt><dd>{srcs(p)}, verified {e(p["verified"])}</dd></div></dl>
  <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
 </li>""" for p in programs())
     pts = "".join("<li>%s<span>%s</span></li>" % (icon("check"), e(t)) for t in (
@@ -674,6 +720,16 @@ def social_icons(cls):
         f'<li><a href="{e(u)}" rel="noopener" target="_blank" aria-label="UtiliWatt on {n} (opens in a new tab)" title="{n}">{icon(n.lower())}</a></li>' for n, u in s) + "</ul>"
 
 
+def reviews_links():
+    """Google profile links once GG fills src/reviews.py; links only, never stars or counts typed by hand."""
+    p = RV.PROFILE
+    if not p:
+        return ""
+    w = f'<a href="{e(p["review_url"])}" rel="noopener" target="_blank">Leave a review<span class="sr"> (opens in a new tab)</span></a>' if p.get("review_url") else ""
+    return (f'<p class="vc-rv">{icon("star")}<a href="{e(p["url"])}" rel="noopener" target="_blank">Our reviews on Google'
+            f'<span class="sr"> (opens in a new tab)</span></a>{w}</p>')
+
+
 def b12(home="#"):
     vcard()
     return f"""<section class="close" id="contact" aria-labelledby="h-close">
@@ -687,7 +743,7 @@ def b12(home="#"):
     <li>{icon("phone", "ic ib")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a><small>Call or <a href="sms:{F.PHONE_TEL}">text</a></small></span></li>
     <li>{icon("mail", "ic ib")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li>
    </ul>
-   {social_icons("soc")}
+   {social_icons("soc")}{reviews_links()}
   </div>
   <div class="vc-qr"><div class="qr-f">{qr_svg()}</div>
    <p class="qr-l">Add our contact</p>
@@ -961,6 +1017,9 @@ def city_programs(c):
         geo2 = "%s addresses outside the selected areas" % c["name"]
         if not (c.get("hold") or c.get("pending")):   # owner hold / unverified: no figures of any kind on the page
           cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo=geo2, basis=base["basis"], dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
+    elif c.get("pending") or c.get("hold"):   # unverified town (GG matrix): the program by name, no figure, the address decides
+        cards.append(dict(id="cs", name=base["name"], amt="Program and amount confirmed for your address", geo="Depends on the utility at your address in %s" % c["name"],
+                          basis="Your utility and the program administrator confirm eligibility", dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
     else:
         cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo="%s electric customers in %s" % (util, c["name"]), basis=base["basis"], dl="",
                           src=src or base["source"], lab=util, vd=vd, exp=None))
@@ -997,7 +1056,7 @@ def page(made, city=None):
     ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "UtiliWatt", "url": url,
           "telephone": F.PHONE_LD, "email": F.EMAIL, "address": F.bases_schema(),
           "areaServed": ({"@type": "City", "name": city["name"] + ", MA"} if city else "Massachusetts"),
-          "sameAs": [u for _, u in F.SOCIAL]}
+          "sameAs": [u for _, u in F.SOCIAL] + ([RV.PROFILE["url"]] if RV.PROFILE else [])}
     for k, lbl, val in CR.filled("ld"):   # prepared slots; nothing is added until the documents exist
         if k == "legal_name":
             ld["legalName"] = val

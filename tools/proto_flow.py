@@ -175,7 +175,7 @@ with sync_playwright() as p:
     ok("city order stable within the session (reload)", pg.evaluate("[...document.querySelectorAll('#rail-cities .cc-n')].map(e => e.textContent)") == order)
     ok("session storage holds only public town slugs", all(x.replace("-", "").isalpha() for x in json.loads(pg.evaluate("sessionStorage.getItem('uw.cc')"))))
     ok("cities carousel starts at its first card", pg.evaluate("document.getElementById('rail-cities').scrollLeft") == 0)
-    pg.click(".cc-all"); ok("See all cities shows all 15 without swiping", pg.evaluate("(() => { const r = document.getElementById('rail-cities'); return r.scrollWidth <= r.clientWidth + 1 && [...r.querySelectorAll('.cc')].every(c => { const b = c.getBoundingClientRect(); return b.width > 0 && b.right <= innerWidth; }); })()"))
+    pg.click(".cc-all"); ok("See all cities shows every city without swiping", pg.evaluate("(() => { const r = document.getElementById('rail-cities'); return r.scrollWidth <= r.clientWidth + 1 && [...r.querySelectorAll('.cc')].every(c => { const b = c.getBoundingClientRect(); return b.width > 0 && b.right <= innerWidth; }); })()"))
     pg.click(".cc-all")
     ok("brand cards show type, key figure and warranty", all(pg.is_visible("#br-%d .tag" % i) and pg.locator("#br-%d .br-k > div" % i).count() == 2 for i in range(5)))
 
@@ -221,7 +221,8 @@ with sync_playwright() as p:
     pg.focus("#ft-backup"); pg.keyboard.press("ArrowRight"); ok("faq tabs: arrow keys move between topics", pg.get_attribute("#ft-install", "aria-selected") == "true"
        and pg.evaluate("document.activeElement.id") == "ft-install")
     pg.click("#ft-cost")
-    ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
+    NCITY = len(list((pathlib.Path(sys.argv[1]) / "cities").glob("*.html")))   # Dec 19: + East Bridgewater and Dedham (our bases)
+    ok("cities in random order with all %d" % NCITY, pg.locator("#rail-cities .cc").count() == NCITY == 17)
     dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
     ok("desktop: grids, no carousel", dp.evaluate("[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]') && r.scrollWidth > r.clientWidth).length") == 0)
     ok("desktop: installation shows both images side by side", len(set(dp.evaluate("[...document.querySelectorAll('.ip')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1 and dp.locator(".ip").count() == 2)

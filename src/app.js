@@ -364,6 +364,7 @@
     body.innerHTML = '<div class="st" data-step="3"><h3>About your home</h3><p class="hint">Answer what you know. \u201cI\u2019m not sure\u201d is always fine.</p>' +
       fs('How long should backup last?', opts('hours', [['overnight', 'Overnight'], ['1_day', 'About a day'], ['2_3_days', '2 to 3 days'], ['unknown', 'I\u2019m not sure']], h.hours)) +
       fs('What matters most?', opts('prio', [['essentials', 'The essentials'], ['most', 'Most of the home'], ['whole', 'The whole home'], ['unknown', 'I\u2019m not sure']], h.prio)) +
+      fs('Do you own this home?', opts('own', [['yes', 'Yes, I own it'], ['no', 'No, I rent']], S.own)) + '<p class="msg" id="own-note"' + (S.own === 'no' ? '' : ' hidden') + '>' + ico('info') + '<span>The property owner needs to approve a battery. You can still continue, and we\u2019ll explain what the owner needs.</span></p>' +
       fs('Home type', opts('htype', [['single_family', 'Single-family'], ['multi', 'Multi-family'], ['condo', 'Condo or townhouse'], ['unknown', 'I\u2019m not sure']], h.type)) +
       (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas'], ['oil', 'Oil or propane'], ['heat_pump', 'Heat pump'], ['electric', 'Electric baseboard'], ['unknown', 'I\u2019m not sure']], h.heat)) : '') +
       fs('Cooling', opts('cool', [['central', 'Central air'], ['heat_pump', 'Heat pump'], ['window', 'Window units'], ['none', 'None'], ['unknown', 'I\u2019m not sure']], h.cool)) +
@@ -371,7 +372,9 @@
       fs('Other large equipment', opts('big', [['range', 'Electric range'], ['dryer', 'Electric dryer'], ['water_heater', 'Electric water heater'], ['pool', 'Pool or spa pump']], h.big, 'checkbox')) +
       '</div>';
   }
-  function collect3() { var h = S.home; h.type = val('htype') || h.type; h.heat = val('hheat') || h.heat; h.cool = val('cool') || h.cool; h.amps = val('amps') || h.amps; h.big = vals('big'); h.hours = val('hours') || h.hours; h.prio = val('prio') || h.prio; save(); }
+  function collect3() { S.own = val('own') || S.own; var h = S.home; h.type = val('htype') || h.type; h.heat = val('hheat') || h.heat; h.cool = val('cool') || h.cool; h.amps = val('amps') || h.amps; h.big = vals('big'); h.hours = val('hours') || h.hours; h.prio = val('prio') || h.prio; save(); }
+
+  body.addEventListener('change', function (ev) { if (ev.target && ev.target.name === 'own') { var n = $('#own-note'); if (n) n.hidden = ev.target.value !== 'no'; } });
 
   /* ------------------------------------------------------------------ step 4: solar */
   function r4() {
@@ -441,6 +444,7 @@
         (list.length < 3 ? msg('', ico('info') + '<span>Fewer than three systems fit your home as described. We\u2019ll explain why in your review.</span>') : '') +
         fs('Choose one to discuss (optional)', '<ul class="cfgs">' + cards + '</ul>') +
         '<h3 class="h3 wz-sub">How should we reach you?</h3>' +
+        '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you the way you chose to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
         '<div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
         fs('Preferred response', opts('pref', [['call', 'Call me'], ['text', 'Text me']], CONTACT.pref || 'call')) +
