@@ -81,16 +81,29 @@ DOT = {m.group(2): m.group(1) for m in _re.finditer(r'(<symbol id="i-([a-z-]+)".
 assert sorted(DOT) == sorted(["heat", "fridge", "well", "sump", "medical", "bulb", "wifi", "garage", "ev"]), sorted(DOT)
 
 
+# FAQ topic icons (Dec 19), drawn by the frontend in Dot's exact C_01 grammar so they sit with her load icons:
+# 48 x 48, stroke 2.35, round caps and joins, navy #09283E line with one green #087C33 accent. Main line follows
+# currentColor so a selected tab can stay navy and an idle one grey; the accent stays green.
+D48 = {
+ "t-cost":    ('<path d="M25 5H9a4 4 0 0 0-4 4v16l19 18 19-18z"/>', '<circle cx="15" cy="15" r="3.5"/><path d="M21 31l10-10"/>'),
+ "t-backup":  ('<rect x="13" y="8" width="22" height="36" rx="4"/><path d="M19 4h10"/>', '<path d="M26 15l-6 10h8l-6 10"/>'),
+ "t-install": ('<path d="M33 5.5a9.5 9.5 0 0 0-9 12.6L6.8 35.3a4.3 4.3 0 0 0 6.1 6.1l17.2-17.2A9.5 9.5 0 0 0 42.6 13l-5.8 5.8-6.1-1.5-1.5-6.1z"/>', '<path d="M10.2 38h.1M37 30l4 4M33 34l4 4"/>'),
+ "t-own":     ('<path d="M24 4 8 10v11c0 9.5 6.8 17 16 21 9.2-4 16-11.5 16-21V10z"/>', '<path d="m17 23 5 5 9-10"/>'),
+}
+
+
 def sprite():
     body = "".join('<symbol class="u" id="i-%s" viewBox="0 0 24 24">%s%s</symbol>' % (k, m, ('<g class="a">%s</g>' % a) if a else "")
                    for k, (m, a) in P.items() if k not in DOT)
     return ('<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">'
             '<defs><style>symbol.u{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}'
             'symbol.u .a{stroke:var(--ic-a,#087C33)}</style></defs>'
-            + body + "".join(DOT.values()) + '</svg>')
+            + body + "".join(DOT.values())
+            + "".join('<symbol id="i-%s" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">%s<g stroke="#087C33">%s</g></symbol>' % (k, m, a) for k, (m, a) in D48.items())
+            + '</svg>')
 
 
 def icon(name, cls="ic", label=None):
-    assert name in P, name
+    assert name in P or name in D48, name
     a = ('role="img" aria-label="%s"' % label) if label else 'aria-hidden="true" focusable="false"'
     return '<svg class="%s" %s><use href="#i-%s"/></svg>' % (cls, a, name)

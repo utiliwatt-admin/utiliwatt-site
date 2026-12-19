@@ -472,10 +472,10 @@ def b11(city=None):
 
 # FAQ topics (Drayton, Dec 19: the list was too long and not premium). Grouped by topic, one topic shown at a time;
 # every one of Dot's fifteen answers stays, word for word, in exactly one topic.
-FAQ_TOPICS = [("cost", "Cost", "tag", [1, 7, 12, 13]),
-              ("backup", "Backup", "battery", [2, 3, 4, 5, 6]),
-              ("install", "Installation", "wrench", [8, 9, 14]),
-              ("own", "Ownership", "shield", [10, 11, 15])]   # short one-word labels with an icon (Drayton, Dec 19)
+FAQ_TOPICS = [("cost", "Cost", "t-cost", [1, 7, 12, 13]),
+              ("backup", "Backup", "t-backup", [2, 3, 4, 5, 6]),
+              ("install", "Installation", "t-install", [8, 9, 14]),
+              ("own", "Ownership", "t-own", [10, 11, 15])]   # short one-word labels with an icon (Drayton, Dec 19)
 
 
 def faq_block():
