@@ -37,6 +37,12 @@ Nota sobre repositório privado:
 
 ## 3. Backend (próxima fase, Codex)
 
+Para pôr no ar mais rápido (aprovado pelo Drayton): API mínima de lançamento com 7 endpoints e o formulário curto de 5 passos. Especificação: docs/api/UW-LAUNCH-MIN-API.md
+
+- ✅ Formulário curto pronto no front-end (5 passos, sem estimativa; a equipe dimensiona na visita). Teste 16/16
+- ⬜ API mínima: sessão, endereço (sugestão, localização, confirmação), incentivos, programas e envio do pedido com email para a equipe (Codex)
+- ⬜ Endereço de produção da API (UW_API_BASE) e data em que a API fica no ar em staging (Codex)
+
 - ⬜ API v1 conforme a proposta (docs/api/UW-WEB-API-v1-PROPOSAL.md) (Codex)
 - ⬜ Campo "dono da casa" (S.own) no contrato (Codex)
 - ⬜ GET /content/reviews com cache (Codex)
@@ -77,3 +83,5 @@ Nota sobre repositório privado:
 | v27 (correções Dot, só contato, reviews, blog) | 2400c67 | 19 dez |
 | Produção: domínio, sitemap, robots | 9371b24 | 19 dez |
 | Guia de solar (instalação em casa com solar) | d95955f | 19 dez |
+| Trava "qualquer casa" | 118485d | 19 dez |
+| Formulário curto para lançamento + especificação da API mínima | (este) | 19 dez |

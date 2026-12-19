@@ -80,6 +80,7 @@
             case '/recommendations':
               return {reco_ref: 'r_fx_1', options: F.options, names: F.component_names};
             case '/leads':
+              if (window.__uwTest) window.__uwTest.push(JSON.parse(JSON.stringify(body)));   // staging gate hook (fixture mode only)
               if (sc === 'lead-fail') throw err('PERSIST_FAILED', 'We could not save your request.', true);
               return {receipt_id: 'L-FX-' + (1000 + Math.floor(Math.random() * 9000)), accepted_at: new Date().toISOString(), notification: sc === 'notify-pending' ? 'queued' : 'sent', _status: 201};
             case '/content/programs':
@@ -186,8 +187,11 @@
 
   /* ------------------------------------------------------------------ navigation shell */
   var top = $('.wz-top'), nav = $('.wz-nav'), prog = $('.prog'), stepTxt = $('#wz-step');
-  prog.innerHTML = [1, 2, 3, 4, 5, 6].map(function () { return '<li></li>'; }).join('');
-  var TITLES = ['Your home', 'What stays on', 'Your home details', 'Solar', 'Your backup estimate', 'Your options'];
+  // Short flow (Dec 19, owner): five steps, no estimate screen; the team sizes the system at the site visit.
+  // It needs only sessions, address, incentives, programs and leads from the backend.
+  var SHORT = CFG.flow === 'short', NSTEPS = SHORT ? 5 : 6;
+  prog.innerHTML = Array.apply(null, Array(NSTEPS)).map(function () { return '<li></li>'; }).join('');
+  var TITLES = SHORT ? ['Your home', 'What stays on', 'Your home details', 'Solar', 'How to reach you'] : ['Your home', 'What stays on', 'Your home details', 'Solar', 'Your backup estimate', 'Your options'];
 
   function go(n, opt) {
     opt = opt || {};
@@ -202,13 +206,13 @@
     var n = S.step;
     top.hidden = n === 1 && !S.property_ref;
     $$('li', prog).forEach(function (li, i) { li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'cur' : ''); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-    stepTxt.textContent = 'Step ' + n + ' of 6 · ' + TITLES[n - 1];
+    stepTxt.textContent = 'Step ' + n + ' of ' + NSTEPS + ' · ' + TITLES[n - 1];
     nav.hidden = n === 1 || S.receipt;
     var next = nav.querySelector('[data-act=next]');
-    next.textContent = n === 5 ? 'See my options' : (n === 6 ? 'Send my request' : 'Continue');
-    ready(n !== 5 && n !== 6);
+    next.textContent = SHORT ? (n === 5 ? 'Send my request' : 'Continue') : (n === 5 ? 'See my options' : (n === 6 ? 'Send my request' : 'Continue'));
+    ready(SHORT || (n !== 5 && n !== 6));
     say('');
-    [null, r1, r2, r3, r4, r5, r6][n]();
+    (SHORT ? [null, r1, r2, r3, r4, rContact] : [null, r1, r2, r3, r4, r5, r6])[n]();
   }
   function ready(on) { var b = nav.querySelector('[data-act=next]'); if (!b) return; b.disabled = !on; if (on) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); }
   window.addEventListener('popstate', function (e) {
@@ -474,8 +478,17 @@
       body.innerHTML = '<div class="st" data-step="6">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RESULT</span>' : '') + '<h3>Your options</h3>' +
         (list.length < 3 ? msg('', ico('info') + '<span>Fewer than three systems fit your home as described. We\u2019ll explain why in your review.</span>') : '') +
         fs('Choose one to discuss (optional)', '<ul class="cfgs">' + cards + '</ul>') +
-        '<h3 class="h3 wz-sub">How should we reach you?</h3>' +
-        '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you the way you chose to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
+        '<h3 class="h3 wz-sub">How should we reach you?</h3>' + contactFields() + '</div>';
+      ready(true); refill();
+    }, function (e) {
+      if (my !== seq6 || S.step !== 6) return;
+      ready(false);
+      body.innerHTML = '<div class="st" data-step="6"><h3>Your options</h3>' + msg('err', ico('warn') + '<span>' + esc(e.message) + '</span>') + '<button type="button" class="btn ghost" id="retry6" style="width:100%;margin-top:10px">Try again</button></div>';
+      $('#retry6').addEventListener('click', r6);
+    });
+  }
+  function contactFields() {
+    return '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you the way you chose to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
         '<div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
         fs('Preferred response', opts('pref', [['call', 'Call me'], ['text', 'Text me']], CONTACT.pref || 'call')) +
@@ -483,15 +496,13 @@
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
         '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>' +
         '<p class="fine">See our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
-        '<div id="send-err"></div></div>';
-      ready(true);
-      if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; }
-    }, function (e) {
-      if (my !== seq6 || S.step !== 6) return;
-      ready(false);
-      body.innerHTML = '<div class="st" data-step="6"><h3>Your options</h3>' + msg('err', ico('warn') + '<span>' + esc(e.message) + '</span>') + '<button type="button" class="btn ghost" id="retry6" style="width:100%;margin-top:10px">Try again</button></div>';
-      $('#retry6').addEventListener('click', r6);
-    });
+        '<div id="send-err"></div>';
+  }
+  function refill() { if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }
+  function rContact() {   // short flow, step 5
+    if (S.receipt) return receipt(S.receipt);
+    body.innerHTML = '<div class="st" data-step="5"><h3>How should we reach you?</h3>' + contactFields() + '</div>';
+    ready(true); refill();
   }
   var idemKey = null, sending = false;
   function send() {
@@ -508,10 +519,13 @@
     if (bad.length) { say(bad.map(function (b) { return b[1]; }).join(' ')); bad[0][0].focus(); return; }
     idemKey = idemKey || uuid();   // one key per request: retries and double taps replay, never duplicate
     var btn = nav.querySelector('[data-act=next]'); sending = true; busy(btn, true); say('Sending your request\u2026');
-    var req = {property_ref: S.property_ref, sizing_ref: S.sizing_ref, reco_ref: S.reco_ref, selected_option_id: S.chosen,
+    var req = SHORT ? {property_ref: S.property_ref, answers: answers()} : {property_ref: S.property_ref, sizing_ref: S.sizing_ref, reco_ref: S.reco_ref, selected_option_id: S.chosen,
       contact: {first_name: CONTACT.fn, mobile: CONTACT.ph, response_preference: CONTACT.pref, callback: CONTACT.cb},
       authorization: {request_contact: true, text_shown: auth.parentNode.textContent.trim(), version: 'REQ-1'},
       consent_automated: {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-1'}, page: location.pathname};
+    if (SHORT) { req.contact = {first_name: CONTACT.fn, mobile: CONTACT.ph, response_preference: CONTACT.pref, callback: CONTACT.cb};
+      req.authorization = {request_contact: true, text_shown: auth.parentNode.textContent.trim(), version: 'REQ-1'};
+      req.consent_automated = {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-1'}; req.page = location.pathname; }
     API.call('/leads', req, {idem: idemKey, timeout: 12000}).then(function (r) {
       sending = false; busy(btn, false);
       if (!r.receipt_id || (r._status !== 201 && r._status !== 200)) throw Object.assign(new Error('We couldn\u2019t confirm your request was saved.'), {retryable: true});
@@ -526,6 +540,11 @@
       $('#retry-send').addEventListener('click', send);
       say('Your request didn\u2019t go through. Retry, call, text or email.');
     });
+  }
+  function answers() {   // short flow: what the homeowner told us, for the site visit (same shapes as the sizing request)
+    var DK = {heat: 'heating_cooling', well: 'well_pump', ev: 'ev'}, det = {};
+    Object.keys(S.details || {}).forEach(function (k) { if (!DK[k] || S.loads.indexOf(DK[k]) >= 0) det[k] = S.details[k]; });
+    return {own: S.own || null, loads: {selected: S.loads.slice(), details: det}, home: S.home, solar: S.solar.status === 'existing' ? S.solar : {status: S.solar.status}};
   }
   function receipt(r) {
     nav.hidden = true;
@@ -544,6 +563,7 @@
     if (n === 2) { if (!S.loads.length) { say('Choose at least one thing to keep on.'); var f = body.querySelector('.tg'); if (f) f.focus(); return; } collect2(); S.max = Math.max(S.max, 3); return go(3); }
     if (n === 3) { collect3(); S.max = Math.max(S.max, 4); return go(4); }
     if (n === 4) { collect4(); if (!S.solar.status) { say('Choose one solar option.'); return; } S.max = Math.max(S.max, 5); delete S.sizing_ref; return go(5); }
+    if (SHORT && n === 5) return send();
     if (n === 5) { if (!S.sizing_ref) { say('Your estimate isn\u2019t ready yet.'); return; } return go(6); }
     if (n === 6) return send();
   });

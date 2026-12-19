@@ -68,6 +68,8 @@ assert MODE in ("staging", "production"), MODE
 CITY_MODE = OPTS.get("cities", "pkg21")   # pkg21 = keep the live city pages untouched; v2 = new pattern (after owner approval)
 assert CITY_MODE in ("pkg21", "v2"), CITY_MODE
 API_BASE = os.environ.get("UW_API_BASE", "")
+FLOW = OPTS.get("flow", "full")   # "short": five steps, no estimate screen (owner, Dec 19: go live on the minimum backend)
+assert FLOW in ("full", "short"), "flow must be full or short"
 if MODE == "production":
     if not API_BASE.startswith("https://"):
         raise SystemExit("production build refused: UW_API_BASE (Codex, https) is not set. Fixtures never ship.")
@@ -1200,7 +1202,7 @@ def page(made, city=None):
     css = (HERE / "style.css").read_text()
     js_cfg = {"mode": "fixture" if MODE == "staging" else "live", "api": API_BASE or "/v1", "build": MODE, "root": "../" if city else "",
               "loads": [[k, lab] for k, _, lab in C.LOADS], "dg": D.states_json(), "seasons": C.SEASON_KEYS,
-              "contact": {"tel": F.PHONE_TEL, "txt": F.PHONE_TXT, "email": F.EMAIL}}
+              "contact": {"tel": F.PHONE_TEL, "txt": F.PHONE_TXT, "email": F.EMAIL}, "flow": FLOW}
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" else ""
     ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
     url = "https://utiliwatt.com/" + ("cities/%s.html" % city["slug"] if city else "")
