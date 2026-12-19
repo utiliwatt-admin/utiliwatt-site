@@ -180,14 +180,17 @@ with sync_playwright() as p:
     ok("brand cards show type, key figure and warranty", all(pg.is_visible("#br-%d .tag" % i) and pg.locator("#br-%d .br-k > div" % i).count() == 2 for i in range(5)))
 
     # diagram: four states, utility isolated in outage, no export
-    pg.click('[data-sc="off|on|"]'); pg.wait_for_timeout(400)   # Dec 19: six situation buttons replace the two toggles
+    def dgset(sit, sol):   # Dec 19: a Solar panels switch plus four situation buttons replace the two toggles
+        pg.click('[data-sit=%s]' % sit)
+        if pg.get_attribute('.sol-sw', 'aria-checked') != ('true' if sol else 'false'): pg.click('.sol-sw')
+    dgset('outage', True); pg.wait_for_timeout(400)
     ok("outage+solar caption (Dot S03), solar qualifier shown", "isolated from the grid" in pg.inner_text("#dg-cap") and pg.is_visible("#dg-q"))
     vis = lambda sel: pg.evaluate("[...document.querySelectorAll('#dg %s')].some(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0)" % sel)
     ok("utility isolated shown in outage (Dot C_02)", vis(".isolated") and not vis(".connected"))
     ok("no mains route in outage", not vis(".mains"))
     ok("diagram desc follows state", "isolated from the grid" in pg.evaluate("document.querySelector('#dg desc').textContent") and pg.locator(".how-o, .how-s").count() == 0)
     for g, s_ in (("on", "off"), ("on", "on"), ("off", "off")):
-        pg.click('[data-sc="%s|%s|"]' % (g, s_)); pg.wait_for_timeout(150)
+        dgset('day' if g == 'on' else 'outage', s_ == 'on'); pg.wait_for_timeout(150)
         ok("diagram state %s|%s" % (g, s_), pg.evaluate("[document.querySelector('#dg').dataset.grid, document.querySelector('#dg').dataset.solar]") == [g, s_])
 
     # equipment compare max 3

@@ -14,10 +14,14 @@ STATES = {
     ("off", "off"): ("Power outage, no solar",
                      "The gateway disconnects your home from the grid. Stored energy supplies your selected circuits until the usable charge runs out."),
     # Drayton, Dec 19: also show storm preparation and evening use (tour steps). Proposed copy, pending Dot's review.
-    ("on", "off", "storm"): ("Storm ahead",
+    ("on", "off", "storm"): ("Storm ahead, no solar",
                      "Before a forecast storm, compatible systems can fill the battery from the grid, so it is full when an outage starts."),
-    ("on", "off", "evening"): ("Evening, grid on",
+    ("on", "off", "evening"): ("Evening, no solar",
                      "After sunset, your battery can power your home with stored energy, so you draw less from the grid at peak times. Savings depend on your utility plan."),
+    ("on", "on", "storm"): ("Storm ahead, with solar",
+                     "Before a forecast storm, compatible systems can fill the battery from solar and the grid, so it is full when an outage starts."),
+    ("on", "on", "evening"): ("Evening, with solar",
+                     "After sunset, your panels stop producing, so your battery powers your home with stored energy and you draw less from the grid at peak times. Savings depend on your utility plan."),
     # Drayton, Dec 19 (voice): show the normal export step. Proposed copy, pending Dot's wording review.
     ("on", "on", "full"): ("Grid on, battery full",
                      "Your battery is full, so extra solar flows to the grid where your utility allows it. During an outage, nothing is sent to the grid."),
@@ -25,8 +29,7 @@ STATES = {
                      "Your home stays isolated from the grid. Solar powers selected circuits and charges the battery with any surplus it can store."),
 }
 from icons import icon
-SCENES = [("on|off|", "c-grid", "Normal day"), ("on|off|storm", "s-storm", "Storm ahead"), ("off|off|", "t-backup", "Outage"),
-          ("off|on|", "s-outsun", "Outage + sun"), ("on|on|", "s-sunny", "Sunny day"), ("on|off|evening", "s-evening", "Evening")]
+SITS = [("day", "c-grid", "Normal day"), ("storm", "s-storm", "Storm ahead"), ("outage", "t-backup", "Outage"), ("evening", "s-evening", "Evening")]
 QUALIFIER = "These examples assume enough sunlight and compatible controls."   # Dot: shown only for the solar states, beneath the illustration
 
 
@@ -38,11 +41,13 @@ def svg():
 
 
 def controls():
-    """Dec 19 (Drayton): every situation is one tap away, so the tour's six steps can also be chosen by hand.
+    """Dec 19 (Drayton): a Solar panels switch and four situations; every combination is one tap away.
     Icons drawn in Dot's 48-grid line grammar (same as the FAQ topics)."""
-    bs = "".join('<button type="button" role="radio" aria-checked="%s" data-sc="%s">%s<span>%s</span></button>'
-                 % ("true" if i == 0 else "false", k, icon(ic, "ic sc-i"), lab) for i, (k, ic, lab) in enumerate(SCENES))
-    return '<div class="dg-ctl"><div class="sc" role="radiogroup" aria-label="Choose a situation">%s</div></div>' % bs
+    bs = "".join('<button type="button" role="radio" aria-checked="%s" data-sit="%s">%s<span>%s</span></button>'
+                 % ("true" if i == 0 else "false", k, icon(ic, "ic sc-i"), lab) for i, (k, ic, lab) in enumerate(SITS))
+    return ('<div class="dg-ctl"><button type="button" class="sol-sw" role="switch" aria-checked="false">%s<span class="sol-l">Solar panels</span>'
+            '<span class="sol-t" aria-hidden="true"></span></button>'
+            '<div class="sc" role="radiogroup" aria-label="Choose a situation">%s</div></div>') % (icon("s-sunny", "ic sol-i"), bs)
 
 
 def caption_only():
@@ -56,14 +61,19 @@ def states_json():
 
 # Status cards beneath the scene (Drayton, Dec 19, from the live reference): one word or short phrase per node.
 # aria-hidden: the live caption above already states the situation, so screen readers do not hear it twice.
-CARDS = [("c-grid", "Grid", [("Connected", "k-onoff"), ("Charging battery", "k-storm"), ("On standby", "k-onon k-evening"), ("Receiving extra solar", "k-full"), ("Disconnected", "k-offoff k-offon off")]),
-         ("c-home", "Home", [("On grid power", "k-onoff k-storm"), ("On solar power", "k-onon k-offon k-full"), ("On battery power", "k-offoff k-evening")]),
-         ("t-backup", "Battery", [("Ready", "k-onoff"), ("Charging", "k-onon k-offon k-storm"), ("Full", "k-full"), ("Powering home", "k-offoff k-evening")])]
+# one line per card value: the states (grid|solar|phase) in which it shows
+CARDS = [("c-grid", "Grid", [("Connected", "on|off"), ("Charging battery", "on|off|storm on|on|storm"),
+                             ("On standby", "on|on on|off|evening on|on|evening"), ("Receiving extra solar", "on|on|full"),
+                             ("Disconnected", "off|off off|on", "off")]),
+         ("c-home", "Home", [("On grid power", "on|off on|off|storm"), ("On solar power", "on|on on|on|full on|on|storm off|on"),
+                             ("On battery power", "off|off on|off|evening on|on|evening")]),
+         ("t-backup", "Battery", [("Ready", "on|off"), ("Charging", "on|on on|off|storm on|on|storm off|on"), ("Full", "on|on|full"),
+                                  ("Powering home", "off|off on|off|evening on|on|evening")])]
 
 
 def cards():
     out = []
     for ic, name, vals in CARDS:
-        vs = "".join('<span class="v %s">%s</span>' % (k, t) for t, k in vals)
+        vs = "".join('<span class="v%s" data-k="%s"%s>%s</span>' % (" " + v[2] if len(v) > 2 else "", v[1], "" if "on|off" in v[1].split() else " hidden", v[0]) for v in vals)
         out.append('<li class="dg-s">%s<span class="dg-n">%s</span>%s</li>' % (icon(ic, "ic dg-si"), name, vs))
     return '<ul class="dg-st" aria-hidden="true">%s</ul>' % "".join(out)

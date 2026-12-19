@@ -27,6 +27,9 @@ CSS = """
 #dg[data-phase=storm] .storm{opacity:.6}#dg[data-phase=storm] .rain{display:none}
 #dg .dusk,#dg .moon{opacity:0;transition:opacity .8s ease}#dg[data-phase=evening] .dusk,#dg[data-phase=evening] .moon{opacity:1}
 #dg[data-phase=evening] .cloud-l{opacity:.5}
+#dg[data-phase=storm] .mains{display:inline}
+#dg[data-phase=evening] .sun-g,#dg[data-phase=evening] .pvf,#dg[data-phase=evening] .charging,#dg[data-phase=evening] .sheen{display:none}
+@keyframes dg-in{from{opacity:0}to{opacity:1}}
 #dg .beam{fill:none;stroke:#F5B83D;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 12;opacity:.9}
 #dg .win{fill:url(#dg-win)}
 #dg .halo{fill:#FFD978;opacity:.35;filter:url(#dg-blur)}
@@ -62,7 +65,7 @@ CSS = """
 @keyframes dg-down{0%{transform:scaleY(.92)}100%{transform:scaleY(.32)}}
 @keyframes dg-breathe{0%,100%{opacity:.25}50%{opacity:.5}}
 @media(prefers-reduced-motion:no-preference){
- #dg.live .flow{animation:dg-run 1.6s linear infinite}
+ #dg.live .flow{animation:dg-in .6s ease both,dg-run 1.6s linear infinite}
  #dg.live .beam{animation:dg-beam 1.4s linear infinite}
  #dg.live .rays{animation:dg-spin 28s linear infinite;transform-box:view-box;transform-origin:836px 70px}
  #dg.live .sheen{animation:dg-sheen 3.6s ease-in-out infinite}
@@ -113,7 +116,7 @@ BODY = """
  <g class="shrub"><ellipse cx="364" cy="314" rx="20" ry="11"/><ellipse cx="600" cy="314" rx="22" ry="11"/><ellipse cx="622" cy="317" rx="13" ry="8"/></g>
  <path class="track cond" d="M726 318V336Q726 346 716 346H294Q284 346 284 336V282"/>
 </g>
-<g class="pv"><circle class="halo" cx="836" cy="70" r="46"/>
+<g class="pv sun-g"><circle class="halo" cx="836" cy="70" r="46"/>
  <g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M836 26v10M836 104v10M792 70h10M870 70h10M805 39l7 7M860 94l7 7M805 101l7-7M860 46l7-7"/></g>
  <circle cx="836" cy="70" r="22" fill="url(#dg-sun)"/>
  <path class="beam" d="M812 84 566 140"/></g>
@@ -144,7 +147,7 @@ BODY = """
 <rect x="460" y="246" width="40" height="72" rx="4" fill="#0E2D47"/><rect x="466" y="252" width="28" height="22" rx="2" fill="#1B3E5C"/><circle cx="490" cy="286" r="2.4" fill="#FFD978"/>
 <circle class="halo lamp" cx="514" cy="250" r="9"/><circle class="lamp" cx="514" cy="250" r="3.5" fill="#FFD978"/>
 <rect x="452" y="316" width="56" height="5" rx="2.5" fill="#DDE5EA"/>
-<g class="pv"><path class="track" d="M298 218C318 200 340 196 366 192"/><path class="flow" marker-end="url(#dg-ah)" d="M366 192C340 196 318 202 300 216"/></g>
+<g class="pv pvf"><path class="track" d="M298 218C318 200 340 196 366 192"/><path class="flow" marker-end="url(#dg-ah)" d="M366 192C340 196 318 202 300 216"/></g>
 <path class="track" d="M306 252H372"/>
 <g class="home"><path class="flow" marker-end="url(#dg-ah)" d="M306 252H374"/></g>
 <g class="using"><path class="flow" marker-end="url(#dg-ah)" d="M726 318V336Q726 346 716 346H294Q284 346 284 336V284"/></g>

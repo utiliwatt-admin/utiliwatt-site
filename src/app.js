@@ -560,17 +560,29 @@
   var dg = $('#dg'), cap = $('#dg-cap');
   if (dg && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { dg.classList.toggle('live', x.isIntersecting); }); }, { threshold: .2 }).observe(dg);   // motion only while on screen
   var dgAuto = null, dgPT = null, rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var scBs = $$('.dg-ctl .sc [data-sc]');
-  var scPick = scBs.length ? radios($('.dg-ctl .sc'), function (b) {
-    var k = b.dataset.sc.split('|'), wasOn = dg.getAttribute('data-grid') === 'on';
-    dg.setAttribute('data-grid', k[0]); dg.setAttribute('data-solar', k[1]);
-    clearTimeout(dgPT); if (k[2]) dg.setAttribute('data-phase', k[2]); else dg.removeAttribute('data-phase');
-    if (k[0] === 'on' && k[1] === 'on' && !k[2]) dgPT = setTimeout(function () { dg.setAttribute('data-phase', 'full'); dgCap(CFG.dg['on|on|full']); }, 3200);   // the battery fills, then extra solar goes to the grid
-    dgCap(CFG.dg[k[2] ? k.join('|') : k[0] + '|' + k[1]]);
-    $('#dg-q').hidden = k[1] !== 'on';
+  /* Dec 19 (Drayton): a Solar panels switch plus four situations (Normal day, Storm ahead, Outage, Evening) = eight
+     consistent states; on a normal day with solar the battery fills, then extra solar goes to the grid. */
+  var sit = 'day', sol = false, sw = $('.dg-ctl .sol-sw'), scBs = $$('.dg-ctl .sc [data-sit]');
+  function dgKey() { var p = dg.getAttribute('data-phase'); return dg.getAttribute('data-grid') + '|' + dg.getAttribute('data-solar') + (p ? '|' + p : ''); }
+  function dgShow() {
+    var k = dgKey(), st = CFG.dg[k];
+    dgCap(st);
+    $$('.dg-s .v').forEach(function (v) { v.hidden = v.getAttribute('data-k').split(' ').indexOf(k) < 0; });
+    $('#dg-q').hidden = !sol || sit === 'evening';
+  }
+  function dgApply() {
+    var wasOn = dg.getAttribute('data-grid') === 'on';
+    dg.setAttribute('data-grid', sit === 'outage' ? 'off' : 'on'); dg.setAttribute('data-solar', sol ? 'on' : 'off');
+    clearTimeout(dgPT);
+    if (sit === 'storm' || sit === 'evening') dg.setAttribute('data-phase', sit); else dg.removeAttribute('data-phase');
+    if (sit === 'day' && sol) dgPT = setTimeout(function () { dg.setAttribute('data-phase', 'full'); dgShow(); }, 3200);   // the battery fills, then extra solar goes to the grid
+    dgShow();
     dg.classList.remove('run', 'flick'); dg.getBoundingClientRect();
-    if (!rm) { dg.classList.add('run'); if (k[0] === 'off' && wasOn) dg.classList.add('flick'); }
-  }) : null;
+    if (!rm) { dg.classList.add('run'); if (sit === 'outage' && wasOn) dg.classList.add('flick'); }
+  }
+  var scPick = scBs.length ? radios($('.dg-ctl .sc'), function (b) { sit = b.dataset.sit; dgApply(); }) : null;
+  function solSet(on) { sol = on; sw.setAttribute('aria-checked', String(on)); }
+  if (sw) sw.addEventListener('click', function (ev) { if (ev.isTrusted) tourSet(false); solSet(!sol); dgApply(); });
   function dgCap(st) {
       var h0 = cap.offsetHeight;
       cap.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]);
@@ -581,17 +593,18 @@
       }
       dg.querySelector('desc').textContent = st[0] + '. ' + st[1];   // description and live caption from the same state record
   }
-  /* guided tour (Drayton, Dec 19): while on screen the scene walks through the six situations; any choice by the visitor,
-     or Pause, stops it. Never under reduced motion; the live caption is quiet during the tour. */
-  var ti = 0, play = $('.dg-play');
+  /* guided tour: while on screen the scene walks through six moments; any choice by the visitor, or Pause, stops it.
+     Never under reduced motion; the live caption is quiet during the tour. */
+  var tour = [['day', 0], ['storm', 0], ['outage', 0], ['outage', 1], ['day', 1], ['evening', 1]], ti = 0, play = $('.dg-play');
+  function go(t) { solSet(!!t[1]); var b = $('.dg-ctl .sc [data-sit=' + t[0] + ']'); if (b.getAttribute('aria-checked') === 'true') { sit = t[0]; dgApply(); } else scPick(b); }
   function tourSet(on) { if (!play) return; play.setAttribute('aria-pressed', String(on)); $('.dg-pl', play).textContent = on ? 'Pause tour' : 'Play tour';
     cap.setAttribute('aria-live', on ? 'off' : 'polite'); clearTimeout(dgAuto); dgAuto = null; if (on) step(); }
-  function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live')) { ti = (ti + 1) % scBs.length; scPick(scBs[ti]); } step(); },
-      scBs[ti].dataset.sc === 'on|on|' ? 8000 : 4600); }   // the sunny day holds longer: charging, then battery full and export
+  function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live')) { ti = (ti + 1) % tour.length; go(tour[ti]); } step(); },
+      tour[ti][0] === 'day' && tour[ti][1] ? 8000 : 4600); }   // the sunny day holds longer: charging, then battery full and export
   if (dg && play && scPick && !rm) {
     play.hidden = false; tourSet(true);
     play.addEventListener('click', function () { tourSet(play.getAttribute('aria-pressed') !== 'true'); });
-    scBs.forEach(function (b) { b.addEventListener('click', function (ev) { if (ev.isTrusted) { tourSet(false); ti = scBs.indexOf(b); } });
+    scBs.forEach(function (b) { b.addEventListener('click', function (ev) { if (ev.isTrusted) tourSet(false); });
       b.addEventListener('keydown', function () { tourSet(false); }); });
   }
 
