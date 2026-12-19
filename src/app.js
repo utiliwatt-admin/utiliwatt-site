@@ -477,10 +477,18 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-cta]'); if (!a) return;
     e.preventDefault(); closeMenu();
+    if (a.dataset.prio) {   // a backup level card presets "What matters most?" (step 3); nothing else changes
+      S.home.prio = a.dataset.prio; save(); lvMark();
+      var pr = body.querySelector('input[name="prio"][value="' + a.dataset.prio + '"]'); if (pr) pr.checked = true;
+    }
     var wz = $('#check'); wz.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
     var f = S.step === 1 && !S.property_ref ? $('#addr') : body.querySelector('h3');
     if (f) { if (f.tagName === 'H3') f.setAttribute('tabindex', '-1'); setTimeout(function () { f.focus({preventScroll: true}); }, 350); }
   });
+
+  function lvMark() { $$('.lv-go[data-prio]').forEach(function (g) { var on = S.home.prio === g.dataset.prio; g.closest('.lv').classList.toggle('sel', on); if (on) g.setAttribute('aria-current', 'true'); else g.removeAttribute('aria-current'); }); }
+  lvMark();
+  document.addEventListener('change', function (e) { if (e.target.name === 'prio') { S.home.prio = e.target.value; lvMark(); } });
 
   /* ------------------------------------------------------------------ start over (confirmed) */
   var dlg = $('#dlg-restart'), dlgFrom = null;
@@ -490,7 +498,7 @@
     setDlg(false);
     if (d.dataset.dlg === 'yes') {
       try { sessionStorage.removeItem(KEY); } catch (x) {}
-      S = fresh(); CONTACT = {}; idemKey = null; picked = null; save(); syncToggles();
+      S = fresh(); CONTACT = {}; idemKey = null; picked = null; save(); syncToggles(); lvMark();
       history.replaceState({uwStep: 1}, '', location.pathname + location.search);
       render(); $('#check').scrollIntoView(); $('#addr').focus(); say('Started over. Your answers were cleared.');
     } else if (dlgFrom) dlgFrom.focus();

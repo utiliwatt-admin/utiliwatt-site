@@ -447,9 +447,12 @@ def b07():
     glyph, the level, a one-line promise and the loads it typically covers (Dot's C_01 icons). Below, one ownership band
     of four points was removed (Dec 18): every point is stated once elsewhere. Phone: the cards move sideways (fit rail)."""
     cards = []
+    PRIO = ("essentials", "most", "whole")   # Drayton, Dec 19: a card opens the address check with "What matters most?" preset
+    assert len(C.LEVELS) == len(PRIO)
     for i, (t, copy) in enumerate(C.LEVELS, 1):   # Dot: the tier marks are decorative (not battery count or runtime)
         cards.append(f'<li class="lv" id="lv-{i}"><div class="lv-h"><span class="lv-i" aria-hidden="true">{icon("tier-%d" % i)}</span></div>'
-                     f'<h3>{e(t)}</h3><p class="lv-p">{e(copy)}</p></li>')
+                     f'<h3>{e(t)}</h3><p class="lv-p">{e(copy)}</p>'
+                     f'<a class="lv-go" href="#check" data-cta data-prio="{PRIO[i - 1]}">Choose {e(t)}{icon("chev")}</a></li>')
     return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
 <div class="wrap">
  <h2 id="h-own">How much of your home needs backup?</h2>
