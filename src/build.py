@@ -110,7 +110,7 @@ def install_picture(k, alt):
 def build_images():
     from PIL import Image
     d = OUT / "assets" / "img"; d.mkdir(parents=True, exist_ok=True)
-    made = {"_hero_proof": copy_hero_masters(d), "_c03_alt": copy_c03(d), "_brands": brand_photos(d), "_models": model_photos(d)}
+    made = {"_hero_proof": copy_hero_masters(d), "_c03_alt": copy_c03(d), "_brands": brand_photos(d), "_models": model_photos(d), "_logos": brand_logos(d)}
     for key, (stem, _) in IMAGES.items():
         if key == "hero":
             continue
@@ -291,6 +291,25 @@ def brand_photos(copy_to=None):
     return have
 
 
+LOGO_DIR = HERE / "vendor" / "brand-logos"   # GG's official brand-assets package (Dec 19), byte for byte, SHA256SUMS + SOURCES.md
+LOGOS = {"FranklinWH": "logo-franklinwh.png", "Enphase": "logo-enphase.svg", "EG4": "logo-eg4.png", "Sol-Ark": "logo-solark.jpg", "Tesla": "logo-tesla.svg"}
+def brand_logos(copy_to=None):
+    """Official manufacturer logos (never redrawn or recolored). A missing or altered file stops the build."""
+    from PIL import Image
+    sums = dict((n.strip().lstrip("*"), h) for h, n in (ln.split(None, 1) for ln in (LOGO_DIR / "SHA256SUMS").read_text().splitlines() if ln.strip()))
+    out = {}
+    for b, n in LOGOS.items():
+        p = LOGO_DIR / n
+        assert sums.get(n) == hashlib.sha256(p.read_bytes()).hexdigest(), "brand logo hash mismatch: " + n
+        if n.endswith(".svg"):
+            t = p.read_text(); assert not re.search(r"<script|\bon[a-z]+=|<foreignObject|https?://(?!www\.w3\.org|www\.inkscape\.org|sodipodi|inkscape|creativecommons|purl\.org)", t, re.I), "unsafe svg: " + n
+            m = re.search(r'viewBox="([\d.\s-]+)"', t); vb = [float(x) for x in m.group(1).split()]; out[b] = (n, vb[2], vb[3])
+        else:
+            w, h = Image.open(p).size; out[b] = (n, w, h)
+        if copy_to: shutil.copyfile(p, copy_to / n)
+    return out
+
+
 MODEL_PHOTOS = BRAND_PHOTOS / "models"   # Dot's per-model photos (ALT set, Dec 18), byte for byte, checked against models/SHA256SUMS
 def model_photos(copy_to=None):
     """Dec 19 (Drayton): small official photos beside each model when a brand's card lists several models.
@@ -316,6 +335,7 @@ def b04():
                 "EG4": ["WallMount 314Ah Indoor", "WallMount 314Ah All Weather", "PowerPro WallMount All Weather 280Ah"],
                 "Sol-Ark": ["15K-2P Limitless", "12K-2P-LL Limitless"], "Tesla": ["Powerwall 3"]}
     photos = brand_photos()
+    lg = brand_logos()
     short = lambda v: re.split(r" at | on |, ", v)[0]   # the brand card keeps the headline figure; compare carries the full wording
     cards = []
     for i, b in enumerate(BRANDS):
@@ -347,7 +367,7 @@ def b04():
         key = ("Power", short(_span([r["kw"] for r in items]))) if b == "Sol-Ark" else ("Stored energy", short(_span([r["kwh"] for r in items])))
         ti = "b-inverter" if b == "Sol-Ark" else ("b-battery" if b == "EG4" else "b-system")   # category tag icon
         cards.append(f"""<li class="br" id="br-{i}">{photo}
- <div class="br-h"><h3>{e(b)}</h3><p class="br-shown">{e(shown)}</p><span class="tag">{icon(ti, "ic br-ti")}<span>{cat}</span></span></div>
+ <div class="br-h"><h3 class="br-lg" data-brand="{slug}"><span class="sr">{e(b)}</span><img src="assets/img/{lg[b][0]}" alt="" width="{round(lg[b][1])}" height="{round(lg[b][2])}" decoding="async"></h3><p class="br-shown">{e(shown)}</p><span class="tag">{icon(ti, "ic br-ti")}<span>{cat}</span></span></div>
  <dl class="br-k">
   <div><dt>{icon("b-power" if key[0] == "Power" else "b-energy", "ic br-ki")}{key[0]}</dt><dd>{e(key[1])}</dd></div>
   <div><dt>{icon("b-warranty", "ic br-ki")}Warranty</dt><dd>{e(short(_span([r["warranty"] for r in items])))}</dd></div>

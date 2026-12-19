@@ -1338,3 +1338,11 @@ input[aria-invalid=true]{border-color:var(--err)}
 .eq.has-th .eq-s{margin-top:8px}
 @media(min-width:600px){.eq.has-th .eq-r{display:contents}.eq.has-th h4{grid-column:2;grid-row:1;padding-top:0}
  .eq.has-th .eq-s{grid-row:2}.eq.has-th .eq-n{grid-row:3}.eq.has-th .cmp{grid-column:1 / -1;grid-row:4;justify-self:start;margin-top:4px}}
+/* Official brand logos as the card title (the name stays as text for screen readers and search) */
+#systems .br .br-h h3.br-lg{display:flex;align-items:center;height:38px;padding:0 12px;margin:0 0 2px;background:#fff;border:1px solid rgba(9,40,62,.10);border-radius:10px;box-shadow:0 1px 2px rgba(9,40,62,.04)}
+#systems .br-lg img{display:block;width:auto;height:20px;max-width:150px;object-fit:contain}
+#systems .br-lg[data-brand=franklinwh] img{height:15px}
+#systems .br-lg[data-brand=enphase] img{height:20px}
+#systems .br-lg[data-brand=eg4] img{height:19px}
+#systems .br-lg[data-brand=solark] img{height:26px}
+#systems .br-lg[data-brand=tesla] img{height:12px}
