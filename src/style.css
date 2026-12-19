@@ -409,17 +409,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 .qa button .ic{width:18px;height:18px;flex:none;transform:rotate(90deg);transition:transform var(--t)}
 .qa button[aria-expanded=true] .ic{transform:rotate(-90deg)}
 .qa-a p{padding:0 0 14px;font-size:15px;line-height:1.55;color:var(--ink-2)}
-@media(min-width:900px){
- .faq-g{gap:28px}
- .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:28px;border-top:0;grid-auto-rows:min-content;align-items:start}
- .qa{display:contents}.qa[hidden]{display:none}
- .qa h3{grid-column:1;border-bottom:1px solid var(--line-2)}
- .qa button{min-height:46px;padding:6px 12px;font-size:15px;border-radius:9px;transition:background var(--t)}
- .qa button:hover{background:var(--mist)}
- .qa button[aria-expanded=true]{background:var(--mist)}
- .qa button .ic{transform:none}.qa button[aria-expanded=true] .ic{transform:none;color:var(--green)}
- .qa-a{grid-column:2;grid-row:1/span 6;align-self:start}
- .qa-a p{padding:22px 26px;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:14px;background:#fff;font-size:16px;line-height:1.6;color:var(--ink)}}
 /* 12 contact: one card, three zones (message, contact, QR) */
 .close{background:var(--mist);padding:var(--gap) 0}
 .vc{display:grid;gap:20px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(9,40,62,.07)}
@@ -700,18 +689,8 @@ input[aria-invalid=true]{border-color:var(--err)}
  #protect .tg[aria-pressed=false] .tg-s{opacity:0;transform:scale(.6)}
 }
 @media(prefers-reduced-motion:reduce){#protect .tg-s{transition:none}}
-/* Self-review: FAQ. Desktop answer pane runs the full height of the question list (a reading pane, not a floating box); phone topic chips stay on one line */
-@media(min-width:900px){
- .qa-a{align-self:stretch}
- .qa-a p{height:100%;box-sizing:border-box;padding:26px 30px;background:var(--mist);border:0;border-left:3px solid var(--green);border-radius:0 14px 14px 0;font-size:17px;line-height:1.65}
-}
 /* Self-review: Footer. Social icons align to the text edge; the divider keeps to the content width */
 .ft-fine{border-top:0;background:linear-gradient(var(--line-2),var(--line-2)) var(--gut) 0/calc(100% - 2*var(--gut)) 1px no-repeat}
-/* S12 FAQ: the reading pane always runs the full height of the question list */
-@media(min-width:900px){
- .faq{grid-template-rows:repeat(15,min-content) 1fr}
- .qa-a{grid-row:1/-1}
-}
 /* S13 Contact: no orphaned last word in the heading or the lead */
 #contact .vc-t h2{text-wrap:balance}
 #contact .vc-t p{text-wrap:pretty}
@@ -834,11 +813,19 @@ input[aria-invalid=true]{border-color:var(--err)}
 @media(min-width:600px) and (max-width:899px){.benefits{grid-template-columns:repeat(2,auto);justify-content:space-between}}
 #seasons .wrap.narrow{max-width:1240px}            /* aligned to the page grid like every other section */
 @media(min-width:900px){#seasons .sea{margin-top:22px}#seasons .season-copy{padding:28px 40px}#seasons .season-copy p{font-size:17px;line-height:1.6;max-width:46ch}}
-@media(min-width:900px){
- .qa-a{grid-row:1/16;align-self:start;position:sticky;top:96px}
- .qa-a p{height:auto}
-}
 .qa-rel{display:block;margin-top:10px;font-size:.92em;color:var(--ink-2)}.qa-to{font-weight:600}
 /* the photo always fits its 4:3 frame (phone frame is capped at 240px): contain, never overflow onto the card text */
 .br .br-f{overflow:hidden}
 .br .br-f img.br-p{width:100%;height:100%;min-height:0;object-fit:contain}
+/* FAQ compact (Drayton, Dec 19: too big): five questions, the rest behind "See all"; answers open in place.
+   Desktop: two columns of questions, no reading pane, no grey box, no green bar. */
+.faq:not(.all) .qa-x{display:none}
+.faq-more{margin-top:14px}
+@media(min-width:900px){
+ .faq-g{gap:20px}
+ .faq{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start;border-top:0}
+ .qa{border-bottom:1px solid var(--line)}
+ .qa button{min-height:52px;font-size:15.5px}
+ .qa-a p{padding:0 0 16px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+}
+.faq-more .ic{transition:transform var(--t)}.faq-more[aria-expanded=true] .ic{transform:rotate(45deg)}

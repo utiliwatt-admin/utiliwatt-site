@@ -709,10 +709,13 @@
      phone and tablet show a short accordion. Without JavaScript every answer is readable. */
   var qaB = $$('.qa button'), WIDE = matchMedia('(min-width: 900px)');
   qaB.forEach(function (b) { document.getElementById(b.getAttribute('aria-controls')).hidden = true;
-    b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') !== 'true'; if (WIDE.matches && !o) return; oneOpen(qaB, b, o); }); });
-  function qaFirst() { if (WIDE.matches && !qaB.some(function (b) { return b.getAttribute('aria-expanded') === 'true'; })) oneOpen(qaB, qaB[0], true); }
-  qaFirst(); WIDE.addEventListener('change', qaFirst);
-  function qaDeep() { var m = /^#q-(\d+)$/.exec(location.hash), q = m && document.getElementById('q-' + m[1]); if (q) oneOpen(qaB, q.querySelector('button'), true); }
+    b.addEventListener('click', function () { oneOpen(qaB, b, b.getAttribute('aria-expanded') !== 'true'); }); });
+  var faqL = $('#faq-l'), faqM = $('.faq-more');   // compact FAQ: five questions, the rest on request
+  function faqAll(on) { if (!faqL || !faqM) return; faqL.classList.toggle('all', on); faqM.setAttribute('aria-expanded', String(on));
+    faqM.querySelector('span').textContent = on ? 'Show fewer questions' : 'See all ' + qaB.length + ' questions'; }
+  if (faqM) faqM.addEventListener('click', function () { var on = faqM.getAttribute('aria-expanded') !== 'true'; faqAll(on);
+    if (on) { var nx = $('.qa-x button'); if (nx) nx.focus(); } });
+  function qaDeep() { var m = /^#q-(\d+)$/.exec(location.hash), q = m && document.getElementById('q-' + m[1]); if (q) { if (q.classList.contains('qa-x')) faqAll(true); oneOpen(qaB, q.querySelector('button'), true); } }
   qaDeep(); window.addEventListener('hashchange', qaDeep);
 
   /* 09 server-controlled expiry (build-time date is only the fallback) */

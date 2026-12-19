@@ -470,6 +470,9 @@ def b11(city=None):
 """ + faq_block()
 
 
+FAQ_SHOWN = 6   # Drayton, Dec 19: compact; the other questions open with "See all"
+
+
 def faq_block():
     """Dot's fifteen answers (Dec 18). A related section is linked by name, never copied. Desktop: question list beside
     one answer panel; phone and tablet: an accordion."""
@@ -481,12 +484,13 @@ def faq_block():
             body = f'{e(a)}<span class="qa-rel">Related: <a class="qa-to" href="{dest}">{e(C.FAQ_LINKS[dest])}</a></span>'
         else:
             body = e(a)
-        faq.append(f'<div class="qa" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev")}</button></h3>'
+        faq.append(f'<div class="qa{" qa-x" if i >= FAQ_SHOWN else ""}" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev")}</button></h3>'
                    f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{body}</p></div></div>')
     return f"""<section class="blk" id="faq" aria-labelledby="h-faq">
 <div class="wrap faq-g">
  <div class="faq-h"><h2 id="h-faq">Straight answers</h2></div>
  <div class="faq" id="faq-l">{"".join(faq)}</div>
+ <button type="button" class="more faq-more" aria-expanded="false" aria-controls="faq-l">{icon("plus")}<span>See all {len(C.FAQ)} questions</span></button>
 </div></section>"""
 
 
