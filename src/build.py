@@ -642,15 +642,139 @@ def b12(home="#"):
    <a class="btn ghost sm vc-add" href="assets/utiliwatt.vcf" download="UtiliWatt.vcf" type="text/vcard">{icon("user-plus")}Save contact</a></div>
  </div>
 </div></section>
-<footer class="ft"><div class="wrap ft-g">
+{site_footer(home)}"""
+
+
+def site_footer(home="#"):
+    return f"""<footer class="ft"><div class="wrap ft-g">
  <div class="ft-b"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy">
 </div>
  <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}</ul></nav>
  <a class="ft-top" href="#main">Back to top{icon("chev-u")}</a>
 </div>
-<div class="wrap ft-fine"><p class="ft-legal"><a href="privacy-policy.html">{icon("t-own")}Privacy Policy</a><a href="terms.html">{icon("doc")}Terms and Conditions</a></p><p class="ft-na">Not affiliated with National Grid, Eversource or Mass Save.</p>
+<div class="wrap ft-fine"><p class="ft-legal"><a href="privacy-policy.html">{icon("t-own")}Privacy Policy</a><a href="terms.html">{icon("doc")}Terms &amp; Conditions</a></p><p class="ft-na">Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
 </footer>"""
+
+# ---------------------------------------------------------------- support pages (Privacy, Terms, 404) on the site's own template
+# Dec 19 (Drayton): the legal pages carried the old site's header, nav and CTA. The legal WORDS are kept verbatim from the
+# approved live documents (pkg21-live); only the layout changes: title band, date chips, a sticky contents list, numbered sections.
+LEGAL_DOCS = {"privacy-policy.html": ("Privacy Policy", "t-own"), "terms.html": ("Terms & Conditions", "doc")}
+
+
+def _support_chrome(htm):
+    """Header and footer point back to the home page's sections; the menu keeps no 'Start over' (no answers live here)."""
+    htm = re.sub(r'(<a [^>]*?href=")#(?!main")', r'\1index.html#', htm)
+    return htm.replace('<button type="button" class="btn ghost restart" data-restart>%sStart over</button>' % icon("restart"), "")
+
+
+def _legal_words(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).replace("← Back to home", "").strip()
+
+
+def legal_main(fn):
+    src = (LIVE / fn).read_text()
+    m = re.search(r"(?s)<main[^>]*>(.*)</main>", src).group(1)
+    m = re.sub(r'<a href="(tel:[^"]+)"><a href="\1">(.*?)</a></a>', r'<a href="\1">\2</a>', m)   # nested link in the live file (markup fix, same words)
+    title, ic = LEGAL_DOCS[fn]
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", m).group(1)
+    assert e(title) == h1, "legal title changed: " + fn
+    eff, upd = re.search(r"Effective date: ([^&<]+?) &nbsp;\|&nbsp; Last updated: ([^<]+?)</p>", m).groups()
+    toc = re.findall(r'<li><a href="#([^"]+)">(\d+)\. (.*?)</a></li>', re.search(r"(?s)<nav class=\"toc\".*?</nav>", m).group(0))
+    body = m.split("</nav>", 2)[2].split('<a class="back"')[0]
+    intro, rest = body.split("<h2", 1)
+    parts = re.split(r'(?=<h2 id=")', "<h2" + rest)
+    secs = []
+    for p in [x for x in parts if x.strip()]:
+        hid, num, ht, inner = re.match(r'(?s)<h2 id="([^"]+)">(\d+)\. (.*?)</h2>(.*)', p.strip()).groups()
+        # the closing address block reads as a contact card (same lines, same labels)
+        inner = re.sub(r'(?s)<p>\s*UtiliWatt<br>\s*(.*?)<br>\s*Email: (.*?)<br>\s*Phone: (.*?)<br>\s*Website: (.*?)\s*</p>',
+                       lambda c: ('<ul class="lg-ct"><li class="lg-ct-n">%s<span><b>UtiliWatt</b>%s</span></li>'
+                                  '<li>%s<span><small>Email</small>%s</span></li><li>%s<span><small>Phone</small>%s</span></li>'
+                                  '<li>%s<span><small>Website</small>%s</span></li></ul>') % (icon("pin"), c.group(1), icon("mail"), c.group(2), icon("phone"), c.group(3), icon("home"), c.group(4)), inner)
+        inner = inner.replace('<div class="box">', '<div class="lg-box">')
+        secs.append(f'<section class="lg-s" id="{hid}" aria-labelledby="{hid}-h"><h2 id="{hid}-h"><span class="lg-n" aria-hidden="true">{int(num):02d}</span><span><span class="sr">{num}. </span>{ht}</span></h2>{inner.strip()}</section>')
+    assert len(secs) == len(toc), "legal sections vs contents: " + fn
+    other = [(f, t) for f, (t, _) in LEGAL_DOCS.items() if f != fn][0]
+    tocl = "".join(f'<li><a href="#{a}"><span class="lg-tn">{int(n):02d}</span>{t}</a></li>' for a, n, t in toc)
+    out = f"""<div class="lg-hero"><div class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a>{icon("chev")}<span aria-current="page">{e(title)}</span></nav>
+ <div class="lg-ht"><span class="lg-ic" aria-hidden="true">{icon(ic)}</span><h1>{e(title)}</h1></div>
+ <ul class="lg-dates"><li>{icon("calendar")}<span>Effective date</span><b>{eff}</b></li><li>{icon("clock")}<span>Last updated</span><b>{upd}</b></li></ul>
+ <nav class="lg-sw" aria-label="Legal documents"><a href="{fn}" aria-current="page">{e(title)}</a><a href="{other[0]}">{e(other[1])}</a></nav>
+</div></div>
+<div class="wrap lg-g">
+ <aside class="lg-side"><nav class="lg-toc" aria-label="On this page"><h2>On this page</h2><ol>{tocl}</ol></nav></aside>
+ <article class="lg-doc">
+  <div class="lg-intro">{intro.strip()}</div>
+  {"".join(secs)}
+  <p class="lg-back"><a class="btn ghost sm" href="./">{icon("chev", "ic flip")}Back to home</a></p>
+ </article>
+</div>"""
+    a = _legal_words(body)
+    b = _legal_words(out.split('<article class="lg-doc">')[1])
+    b = re.sub(r"\b\d\d (?=\d+\. )", "", b).replace(" Back to home", "")
+    for lab in ("Email", "Phone", "Website"):
+        a = a.replace(lab + ": ", lab + " ")
+    assert a.split() == b.split(), "legal words must stay verbatim: " + fn + "\n" + str([(x, y) for x, y in zip(a.split(), b.split()) if x != y][:5])
+    return out
+
+
+def nf_main():
+    return f"""<div class="lg-hero nf"><div class="wrap">
+ <p class="eyebrow">Page not found</p><h1>This page isn't here.</h1>
+ <p class="lede">The link may be old or mistyped. Here's where to go next.</p>
+ <p class="nf-go"><a class="btn primary" href="index.html#check" data-cta>Check My Incentives</a><a class="btn ghost" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></p>
+ <ul class="nf-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV("index.html#"))}<li><a href="privacy-policy.html">Privacy Policy</a></li></ul>
+</div></div>"""
+
+
+def support_page(fn):
+    css = (HERE / "style.css").read_text()
+    robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" or fn == "404.html" else ""
+    ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
+    if fn == "404.html":
+        title, desc, main, root = "Page not found — UtiliWatt", "This page isn't here.", nf_main(), "/"
+    else:
+        t = LEGAL_DOCS[fn][0]
+        title = "%s — UtiliWatt" % t
+        desc = re.search(r'<meta name="description" content="([^"]*)"', (LIVE / fn).read_text()).group(1)
+        main, root = legal_main(fn), ""
+    hdr, ft = _support_chrome(header()), _support_chrome(site_footer())
+    htm = f"""<!doctype html>
+<html lang="en" class="{MODE} sup">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{desc}">
+{'<link rel="canonical" href="https://utiliwatt.com/%s">' % fn if fn != "404.html" else ""}
+{robots}
+<meta name="theme-color" content="#09283E">
+<link rel="icon" href="{root}favicon.ico" sizes="any"><link rel="icon" href="{root}assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+<link rel="manifest" href="{root}site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>{css}</style>
+</head>
+<body>
+{sprite()}
+{ribbon}
+{hdr}
+<main id="main" tabindex="-1" class="lg">
+{main}
+</main>
+{ft}
+<script>(function(){{var b=document.getElementById('menu-b'),m=document.getElementById('menu');if(!b||!m)return;function c(r){{if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false');b.querySelector('span').textContent='Menu';if(r)b.focus();}}
+b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Close':'Menu';if(o)m.querySelector('a').focus();}});
+m.addEventListener('click',function(e){{if(e.target.closest('a'))c(false);}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')c(true);}});
+var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}})();</script>
+</body></html>"""
+    if fn == "404.html":   # served from any depth: every local URL from the root
+        htm = re.sub(r'(?:(?<=href=")|(?<=src="))(?!https?:|#|/|tel:|sms:|mailto:|data:)(\./)?', "/", htm)
+    return htm
+
+
 def NAV(home):
     # V2.1 anchors: Home Backup / How It Works / Incentives / Service Areas / FAQ
     return [(home + "systems", "Home Backup"), ("#how-it-works", "How It Works"), ("#incentives", "Incentives"), ("#communities", "Service Areas"), ("#faq", "FAQ")]
@@ -910,7 +1034,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "assets" / "img").mkdir(parents=True)
     # Preserve baseline routes untouched (15 city URLs, support documents) until the pattern is approved for propagation.
-    for p in (["cities"] if CITY_MODE == "pkg21" else []) + ["privacy-policy.html", "terms.html", "404.html", "favicon.ico", "favicon.svg", "apple-touch-icon.png",
+    for p in (["cities"] if CITY_MODE == "pkg21" else []) + ["favicon.ico", "favicon.svg", "apple-touch-icon.png",
               "icon-192.png", "icon-512.png", "site.webmanifest", "assets/brand", "assets/img/og-social-1200x630.png"]:
         s = LIVE / p
         (shutil.copytree if s.is_dir() else shutil.copy2)(s, OUT / p)
@@ -942,6 +1066,8 @@ def main():
     guard(htm, "index")
     assert (OUT / "assets/img/og-social-1200x630.png").exists(), "og:image file missing"
     (OUT / "index.html").write_text(htm)
+    for fn in ("privacy-policy.html", "terms.html", "404.html"):   # Dec 19: the support pages share the site's template
+        (OUT / fn).write_text(support_page(fn))
     if CITY_MODE == "v2":
         (OUT / "cities").mkdir()
         for c in CITIES:
