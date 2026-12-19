@@ -1443,6 +1443,20 @@ def main():
         guard_guide(gh, "guide " + (g["slug"] if g else "index"))
         (OUT / "guides" / ("%s.html" % g["slug"] if g else "index.html")).write_text(gh)
     print("guides", len(G.GUIDES), "pages + index")
+    if MODE == "production":   # the live site serves both today: a publish must not drop them (Dec 19)
+        today = datetime.date.today().isoformat()
+        urls = [("", today), ("privacy-policy.html", today), ("terms.html", today)]
+        urls += [("cities/%s.html" % c["slug"], today) for c in CITIES] if CITY_MODE == "v2" else []
+        urls += [("guides/", G.UPDATED)] + [("guides/%s.html" % g["slug"], G.UPDATED) for g in G.GUIDES]
+        for u, _ in urls:
+            f = OUT / (u + "index.html" if u.endswith("/") or not u else u)
+            assert f.is_file(), "sitemap points at a missing page: " + u
+        (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                         + "".join("  <url><loc>https://utiliwatt.com/%s</loc><lastmod>%s</lastmod></url>\n" % (u, d) for u, d in urls) + "</urlset>\n")
+        (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://utiliwatt.com/sitemap.xml\n")
+        (OUT / "CNAME").write_text("utiliwatt.com\n")   # GitHub Pages custom domain, as in the live repository
+        (OUT / ".nojekyll").write_text("")
+        print("sitemap", len(urls), "urls")
     aw = [k for k, v in CR.status().items() if v == CR.AWAITING]
     if aw:
         print("credential slots (internal): %s: %s" % (CR.AWAITING, ", ".join(aw)))
