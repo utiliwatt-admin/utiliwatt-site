@@ -783,34 +783,36 @@
     var n = on.length, slots = n < 3 ? 1 : 0;
     cmpBox.hidden = !n;
     $$('[data-cmp]').forEach(function (c) { c.disabled = !c.checked && n >= 3; });
-    cmpNote.textContent = n >= 3 ? 'Three systems, the most at once. Remove one to add another.' : n === 1 ? 'Add one or two more to see who leads.' : n + ' of 3 selected.';
+    cmpNote.textContent = n >= 3 ? 'Three systems, the most at once. Remove one to add another.' : n === 1 ? 'Choose another system to compare.' : n + ' of 3 selected.';
     var STATS = [['kwh', 'Stored energy', 'b-energy', /([\d.]+)\s*kWh/, ' kWh'], ['kw', 'Continuous power', 'b-power', /([\d.]+)\s*kW(?!h)/, ' kW'], ['warranty', 'Warranty', 'b-warranty', /(\d+)\s*years?/, ' years']];
+    function dep(x, st) { return st[0] === 'kw' && /battery only/i.test(x.cat || ''); }
     function stat(x, st) {
       var raw = String(x[st[0]]), m = raw.match(st[3]);
       if (!m) return {v: 0, big: '', note: raw};
+      if (dep(x, st)) return {v: parseFloat(m[1]), big: m[1] + st[4], note: 'Depends on the paired inverter', dep: true};
       var note = raw.replace(m[0], '').replace(/\(about\s*\)/, '').replace(/[()]/g, '').replace(/^[\s,·]+|[\s,·]+$/g, '');
       return {v: parseFloat(m[1]), big: m[1] + st[4], note: note};
     }
     var best = STATS.map(function (st) {
-      var vs = on.map(function (x) { return stat(x, st).v; }), max = Math.max.apply(null, vs.concat([0]));
+      var vs = on.map(function (x) { var t = stat(x, st); return t.dep ? 0 : t.v; }), max = Math.max.apply(null, vs.concat([0]));
       var lead = vs.filter(function (v) { return v === max; }).length;
       return {max: max, top: n > 1 && max > 0 && lead < vs.filter(function (v) { return v > 0; }).length ? max : null};
     });
     cmpT.style.setProperty('--n', n + slots);
     var LBL = {kwh: 'Most stored energy', kw: 'Most continuous power', warranty: 'Longest warranty'};
-    var leads = on.map(function (x) { return STATS.filter(function (st, i) { return best[i].top !== null && stat(x, st).v === best[i].top; }).length; });
+    var leads = on.map(function (x) { return STATS.filter(function (st, i) { var t = stat(x, st); return best[i].top !== null && !t.dep && t.v === best[i].top; }).length; });
     var most = Math.max.apply(null, leads.concat([0])), solo = most > 0 && leads.filter(function (l) { return l === most; }).length === 1;
     var crown = '<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5h16M5 15l-1.5-8 5 3.6L12 5l3.5 5.6 5-3.6-1.5 8H5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
     var hl = n > 1 ? STATS.map(function (st, i) {
       if (best[i].top === null) return '';
-      var who = on.filter(function (x) { return stat(x, st).v === best[i].top; }).map(function (x) { return esc(x.brand + ' ' + x.model); });
+      var who = on.filter(function (x) { var t = stat(x, st); return !t.dep && t.v === best[i].top; }).map(function (x) { return esc(x.brand + ' ' + x.model); });
       return '<li><span class="hl-i">' + ico(st[2]) + '</span><span><em>' + LBL[st[0]] + '</em><strong>' + who.join(' &amp; ') + '</strong></span></li>';
     }).join('') : '';
     var cards = on.map(function (x, k) {
-      var champ = n > 1 && solo && leads[k] === most;
+      var champ = false;   // Dec 19 (Drayton + Dot): no overall winner; crowns stay row by row
       var pips = n > 1 ? '<div class="gc-sc" aria-label="Leads in ' + leads[k] + ' of 3"><span class="pips" aria-hidden="true">' + [0, 1, 2].map(function (j) { return '<i' + (j < leads[k] ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span>Leads ' + leads[k] + ' of 3</span></div>' : '<div class="gc-sc" aria-hidden="true"></div>';
       var rows = STATS.map(function (st, i) {
-        var t = stat(x, st), top = best[i].top !== null && t.v === best[i].top, w = t.v && best[i].max ? Math.round(t.v / best[i].max * 100) : 0;
+        var t = stat(x, st), top = best[i].top !== null && !t.dep && t.v === best[i].top, w = t.v && best[i].max && !t.dep ? Math.min(100, Math.round(t.v / best[i].max * 100)) : 0;
         return '<div class="gs' + (top ? ' top' : '') + '"><span class="gs-k">' + ico(st[2]) + st[1] + '</span>' +
           '<div class="gs-r">' + (t.big ? '<strong class="gs-v">' + esc(t.big) + '</strong>' : '<span class="gs-v gs-na">\u2014</span>') + (top ? '<span class="gs-b" title="' + LBL[st[0]] + '">' + crown + '<span class="sr">' + LBL[st[0]] + '</span></span>' : '') + '</div>' +
           '<span class="gs-n">' + esc(t.note) + '</span>' +

@@ -384,7 +384,7 @@ def b04():
   <div class="cmp-hd"><span class="cmp-hi">{icon("b-system")}</span><div><h3 id="h-cmp">Side by side</h3><p class="cmp-note" id="cmp-note" aria-live="polite"></p></div>
   <button type="button" class="cmp-clr" id="cmp-clear">{icon("restart")}<span>Clear all</span></button></div>
   <div class="cmpt" id="cmpt"></div>
-  <p class="cmp-ft">{icon("info")}<span>Manufacturer figures. Bars compare only the systems you picked. The right fit depends on your home, and your local team confirms it on site.</span></p>
+  <p class="cmp-ft">{icon("info")}<span>Manufacturer figures. A crown marks the highest figure in that row among the systems you picked, not the best fit for your home. Your local team confirms the right system on site.</span></p>
  </div>
  <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Equipment images are not to scale.</p>
 </div></section>"""
