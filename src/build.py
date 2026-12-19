@@ -776,6 +776,8 @@ def guard(htm, label):
     assert htm.count('autocomplete="street-address"') == 1 and hero and 'autocomplete="street-address"' in hero.group(0) and "<form" in hero.group(0), \
         "Drayton, Dec 18: the hero form is the ONLY address check; elsewhere only slim buttons back to it: " + label
     assert not re.search(r"(?i)find out what your home qualifies", htm), "the repeated check block must not return: " + label
+    # Drayton, Dec 19: the Commitments section stays OUT for good (it adds obligations, not value). Dot's S09 copy is not used.
+    assert not re.search(r"(?i)what you can expect from us|id=\"commitments\"|class=\"cm[- ]", htm), "owner decision: no Commitments section: " + label
     if 'id="systems"' in htm:   # owner decision (Dec 18): the five manufacturer cards ship with their photos, Dot's rules kept
         sysm = re.search(r'(?s)<section[^>]*id="systems".*?</section>', htm).group(0)
         assert sysm.count('class="br-p"') == 5, "five brand cards, each with its photo: " + label
