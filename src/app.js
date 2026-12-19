@@ -16,7 +16,7 @@
   function HALT() { return new Promise(function () {}); }   // a superseded operation: its handlers never run
   function isDown(e) { return !!e && e.name !== 'AbortError' && (e.code === 'UNAVAILABLE' || e.code === 'TIMEOUT' || /^HTTP_5/.test(e.code || '')); }
   try { if (sessionStorage.getItem('uw-co') === '1') CO = true; } catch (x) {}
-  if (FIXTURE_BLOCKED) CO = true;
+  if (FIXTURE_BLOCKED || CFG.offline) CO = true;   // offline build: no API yet, the form shows call / text / email only
 
   /* ------------------------------------------------------------------ state (tab-scoped session only) */
   var KEY = 'uw-v2';
@@ -113,7 +113,7 @@
     return {
       call: function (path, body, opt) {
         opt = opt || {};
-        if (FIXTURE_BLOCKED) return Promise.reject(err('UNAVAILABLE', 'This service is not available right now.', false));
+        if (FIXTURE_BLOCKED || CFG.offline) return Promise.reject(err('UNAVAILABLE', 'This service is not available right now.', false));
         var content = /^\/content\//.test(path);
         if (CO && !opt.probe && !content) return HALT();   // contact-only: no new operation starts
         if (path !== '/sessions' && !content && body && !body.session_ref) {
@@ -147,7 +147,7 @@
       '<div class="co-a"><a class="btn primary" href="tel:' + t + '">' + ico('phone') + 'Call ' + esc(c.txt || '') + '</a>' +
       '<a class="btn ghost" href="sms:' + t + '">' + ico('text') + 'Text us</a>' +
       '<a class="btn ghost" href="mailto:' + m + '">' + ico('mail') + 'Email</a></div>' +
-      (FIXTURE_BLOCKED ? '' : '<button type="button" class="co-r">' + ico('restart') + '<span>Try again</span></button><p class="co-m" role="status" aria-live="polite"></p>') + '</div>';
+      (FIXTURE_BLOCKED || CFG.offline ? '' : '<button type="button" class="co-r">' + ico('restart') + '<span>Try again</span></button><p class="co-m" role="status" aria-live="polite"></p>') + '</div>';
     var r = $('.co-r', body); if (r) r.addEventListener('click', retryCO);
     var h = $('.co h3', body); if (had && h) { h.tabIndex = -1; h.focus({preventScroll: true}); }   // keep keyboard users in place; never steal focus on load
   }
@@ -958,7 +958,7 @@
     });
   }
   applyPrograms(null);
-  function loadPrograms() { API.call('/content/programs', null, {timeout: 6000}).then(function (r) { var m = null; (r && r.programs || []).forEach(function (p) { if (p && p.program_id) { m = m || {}; m[p.program_id] = p; } }); applyPrograms(m); }, function () { applyPrograms(null); }); }
+  function loadPrograms() { if (CFG.offline) return applyPrograms(null); API.call('/content/programs', null, {timeout: 6000}).then(function (r) { var m = null; (r && r.programs || []).forEach(function (p) { if (p && p.program_id) { m = m || {}; m[p.program_id] = p; } }); applyPrograms(m); }, function () { applyPrograms(null); }); }
   loadPrograms();
 
   /* Google reviews (Drayton, Dec 19): the section stays hidden until the server returns real Google reviews

@@ -70,7 +70,9 @@ assert CITY_MODE in ("pkg21", "v2"), CITY_MODE
 API_BASE = os.environ.get("UW_API_BASE", "")
 FLOW = OPTS.get("flow", "full")   # "short": five steps, no estimate screen (owner, Dec 19: go live on the minimum backend)
 assert FLOW in ("full", "short"), "flow must be full or short"
-if MODE == "production":
+OFFLINE = OPTS.get("api") == "none"
+PEND = "Verification pending. Call or text us for the current terms." if OFFLINE else "Verification pending. Check your address for the current terms."   # owner, Dec 19: publish the front-end now; the form runs contact-only until Codex's API is live
+if MODE == "production" and not OFFLINE:
     if not API_BASE.startswith("https://"):
         raise SystemExit("production build refused: UW_API_BASE (Codex, https) is not set. Fixtures never ship.")
 OUT = pathlib.Path(OPTS["out"]).resolve() if "out" in OPTS else ROOT / "out" / MODE
@@ -591,7 +593,7 @@ def b09():
  <h3>{e(p["name"])}</h3><p class="amt">{e(amt(p))}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>
  <div><dt>Source</dt><dd>{srcs(p)}, verified {e(p["verified"])}</dd></div></dl>
- <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
+ <p class="pg-pend" hidden>{PEND}</p>
 </li>""" for p in programs())
     pts = "".join("<li>%s<span>%s</span></li>" % (icon("check"), e(t)) for t in (
         "Amounts vary by town, utility and program.",
@@ -1180,7 +1182,7 @@ def city_programs(c):
  <h3>{e(p["name"])}</h3><p class="amt">{e(p["amt"])}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>{p["dl"]}
  <div><dt>Source</dt><dd><a href="{e(p["src"])}" rel="noopener" target="_blank">{e(p["lab"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["vd"])}</dd></div></dl>
- <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
+ <p class="pg-pend" hidden>{PEND}</p>
 </li>""" for p in cards)
     return f"""<section class="blk" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
@@ -1200,7 +1202,7 @@ def relink_city(htm):
 
 def page(made, city=None):
     css = (HERE / "style.css").read_text()
-    js_cfg = {"mode": "fixture" if MODE == "staging" else "live", "api": API_BASE or "/v1", "build": MODE, "root": "../" if city else "",
+    js_cfg = {"mode": "fixture" if MODE == "staging" else "live", "api": "" if OFFLINE else (API_BASE or "/v1"), "offline": OFFLINE, "build": MODE, "root": "../" if city else "",
               "loads": [[k, lab] for k, _, lab in C.LOADS], "dg": D.states_json(), "seasons": C.SEASON_KEYS,
               "contact": {"tel": F.PHONE_TEL, "txt": F.PHONE_TXT, "email": F.EMAIL}, "flow": FLOW}
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" else ""
