@@ -472,17 +472,17 @@ def b11(city=None):
 
 # FAQ topics (Drayton, Dec 19: the list was too long and not premium). Grouped by topic, one topic shown at a time;
 # every one of Dot's fifteen answers stays, word for word, in exactly one topic.
-FAQ_TOPICS = [("cost", "Cost", [1, 7, 12, 13]),
-              ("backup", "Backup", [2, 3, 4, 5, 6]),
-              ("install", "Installation", [8, 9, 14]),
-              ("own", "Ownership and privacy", [10, 11, 15])]
+FAQ_TOPICS = [("cost", "Cost", "tag", [1, 7, 12, 13]),
+              ("backup", "Backup", "battery", [2, 3, 4, 5, 6]),
+              ("install", "Installation", "wrench", [8, 9, 14]),
+              ("own", "Ownership", "shield", [10, 11, 15])]   # short one-word labels with an icon (Drayton, Dec 19)
 
 
 def faq_block():
     """Dot's fifteen answers (Dec 18) under four topic tabs. A related section is linked by name, never copied.
     Desktop: the topic's questions in two fixed columns (an opened answer only pushes its own column); phone and
     tablet: one list. Tabs scroll sideways on the phone."""
-    assert sorted(n for _, _, ns in FAQ_TOPICS for n in ns) == list(range(1, len(C.FAQ) + 1))
+    assert sorted(n for _, _, _, ns in FAQ_TOPICS for n in ns) == list(range(1, len(C.FAQ) + 1))
     def item(n):
         i = n - 1; q, a, dest = C.FAQ[i]
         if dest == "privacy-policy.html":   # "Privacy Policy" linked once, inside the answer
@@ -494,9 +494,9 @@ def faq_block():
         return (f'<div class="qa" id="q-{n}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span class="qa-q">{e(q)}</span>{icon("plus")}</button></h3>'
                 f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{body}</p></div></div>')
     tabs, panels = [], []
-    for k, (key, label, ns) in enumerate(FAQ_TOPICS):
+    for k, (key, label, ic, ns) in enumerate(FAQ_TOPICS):
         on = k == 0
-        tabs.append(f'<button type="button" role="tab" class="faq-tab" id="ft-{key}" aria-controls="fp-{key}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">{e(label)}<span class="faq-c-n" aria-hidden="true">{len(ns)}</span></button>')
+        tabs.append(f'<button type="button" role="tab" class="faq-tab" id="ft-{key}" aria-controls="fp-{key}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">{icon(ic, "ic faq-i")}<span class="faq-l">{e(label)}</span><span class="faq-c-n" aria-hidden="true">{len(ns)}</span></button>')
         h = (len(ns) + 1) // 2
         cols = "".join(item(n) for n in ns[:h]), "".join(item(n) for n in ns[h:])
         panels.append(f'<div class="faq-p" role="tabpanel" id="fp-{key}" aria-labelledby="ft-{key}"{"" if on else " hidden"}><div class="faq-c">{cols[0]}</div><div class="faq-c">{cols[1]}</div></div>')
