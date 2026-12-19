@@ -527,6 +527,7 @@
   function closeMenu(restore) { if (menu.hidden) return; menu.hidden = true; mb.setAttribute('aria-expanded', 'false'); mb.querySelector('span').textContent = 'Menu'; if (restore) mb.focus(); }
   mb.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; mb.setAttribute('aria-expanded', String(open)); mb.querySelector('span').textContent = open ? 'Close' : 'Menu'; if (open) menu.querySelector('a').focus(); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('#hd')) { e.preventDefault(); e.stopPropagation(); closeMenu(false); } }, true);   // the dimmed page closes the sheet
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) closeMenu(true); });
   window.addEventListener('hashchange', function () { closeMenu(false); });
 
@@ -636,7 +637,7 @@
   function tourSet(on) { if (!play) return; play.setAttribute('aria-pressed', String(on)); $('.dg-pl', play).textContent = on ? 'Pause tour' : 'Play tour';
     cap.setAttribute('aria-live', on ? 'off' : 'polite'); clearTimeout(dgAuto); dgAuto = null; if (on) step(); }
   function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live')) { ti = (ti + 1) % tour.length; dgGo(tour[ti]); } step(); },
-      tour[ti][0] === 'day' && tour[ti][1] ? 8000 : 4600); }   // the sunny day holds longer: charging, then battery full and export
+      tour[ti][0] === 'evening' ? 11000 : tour[ti][0] === 'day' && tour[ti][1] ? 8000 : 4600); }   // evening holds until night has fallen   // the sunny day holds longer: charging, then battery full and export
   if (dg && play && scPick && !rm) {
     play.hidden = false; tourSet(true);
     play.addEventListener('click', function () { tourSet(play.getAttribute('aria-pressed') !== 'true'); });

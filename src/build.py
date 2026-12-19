@@ -430,14 +430,14 @@ def b06(made):
     assert len(C.INSTALL_POINTS) == len(INSTALL_ICON)
     def card(k):
         t, d = C.INSTALL[k]
-        return f'<li class="ip" id="ip-{k}"><div class="in-media">{install_picture(k, alt[INSTALL_VIEW[k]])}<span class="ill">Illustrative scene</span></div><div class="ip-t"><h3>{t}</h3><p>{d}</p></div></li>'
+        return f'<li class="ip" id="ip-{k}"><div class="in-media">{install_picture(k, alt[INSTALL_VIEW[k]])}<span class="ill">Illustrative scene</span></div><div class="ip-t"><h3>{icon({"garage": "garage"}.get(k, "home"), "ic ip-i")}<span>{t}</span></h3><p>{d}</p></div></li>'
     pts = "".join("<li>%s<span>%s</span></li>" % (icon(ic, "ic ib"), e(p)) for ic, p in zip(INSTALL_ICON, C.INSTALL_POINTS))
     return f"""<section class="blk" id="installation" aria-labelledby="h-inst">
 <div class="wrap inst">
  <div class="sh"><h2 id="h-inst">Where the battery goes</h2></div>
  <div class="inst-g">
   {rail("install", "Installation locations", "".join(card(k) for k in C.INSTALL), "ips")}
-  <div class="inst-t"><h3>What we check on site</h3><ul class="ichk">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div>
+  <div class="inst-t"><h3>{icon("clipboard", "ic ip-i")}<span>What we check on site</span></h3><ul class="ichk">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div>
  </div>
 </div></section>"""
 
@@ -770,7 +770,7 @@ def support_page(fn):
 {ft}
 <script>(function(){{var b=document.getElementById('menu-b'),m=document.getElementById('menu');if(!b||!m)return;function c(r){{if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false');b.querySelector('span').textContent='Menu';if(r)b.focus();}}
 b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Close':'Menu';if(o)m.querySelector('a').focus();}});
-m.addEventListener('click',function(e){{if(e.target.closest('a'))c(false);}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')c(true);}});
+m.addEventListener('click',function(e){{if(e.target.closest('a'))c(false);}});document.addEventListener('click',function(e){{if(!m.hidden&&!e.target.closest('#hd')){{e.preventDefault();e.stopPropagation();c(false);}}}},true);document.addEventListener('keydown',function(e){{if(e.key==='Escape')c(true);}});
 var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 var t=document.getElementById('totop');if(t){{var f=function(){{t.classList.toggle('on',scrollY>innerHeight*1.2);}};addEventListener('scroll',f,{{passive:true}});f();
 t.addEventListener('click',function(e){{e.preventDefault();scrollTo({{top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}});var mn=document.getElementById('main');if(mn)mn.focus({{preventScroll:true}});}});}}}})();</script>
@@ -788,6 +788,9 @@ def NAV(home):
 def header(home="#"):
     nav = NAV(home)
     links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in nav)
+    MI = {"Home Backup": "battery", "How It Works": "bolt", "Incentives": "tag", "Service Areas": "pin", "FAQ": "info"}   # Dec 19: phone menu rows carry Dot's icons
+    MI["Contact"] = "phone"
+    mlinks = "".join(f'<li><a href="{h}">{icon(MI[t], "ic mi")}<span>{t}</span></a></li>' for h, t in nav + [(home + "contact", "Contact")])
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="hd" id="hd"><div class="wrap hd-in">
  <a class="logo" href="./" aria-label="UtiliWatt home"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32"></a>
@@ -795,7 +798,7 @@ def header(home="#"):
  <div class="dact"><a class="btn primary sm" href="#check" data-cta>Check My Incentives</a><a class="btn ghost sm" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></div>
  <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu"><span>Menu</span><i class="mb-i" aria-hidden="true">{icon("menu")}{icon("close")}</i></button>
 </div>
-<div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{links}</ul></nav>
+<div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{mlinks}</ul></nav>
 <button type="button" class="btn ghost restart" data-restart>{icon("restart")}Start over</button></div>
 </header>
 <nav class="bbar" aria-label="Quick actions">

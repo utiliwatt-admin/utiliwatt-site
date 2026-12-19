@@ -1470,3 +1470,56 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 #ownership .lv-go:focus-visible{outline:0}
 #ownership .lv.sel{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset,0 16px 32px -14px rgba(9,40,62,.2)}
 @media(hover:hover) and (min-width:900px){#ownership .lv:hover{transform:translateY(-2px)}}
+/* ---- hero address check, Dec 19 premium: one framed card at every width ---- */
+#top-hero .hint{display:flex;align-items:center;gap:7px}
+#top-hero .hint::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+@media(max-width:899px){
+ #top-hero .hero-meta{display:none}   /* the bottom bar's Call and Text sit right below: said once */
+ #top-hero .wz{position:relative;z-index:2;background:#fff;border:1px solid rgba(9,40,62,.08);border-radius:20px;padding:20px 18px 18px;margin:-36px var(--gut) 0;
+  box-shadow:0 1px 2px rgba(9,40,62,.05),0 22px 44px -20px rgba(9,40,62,.30)}
+ #top-hero .wz::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--navy),var(--green))}
+ #top-hero #addr{min-height:56px;border-radius:14px;font-size:17px}
+ #top-hero .st1 .cta-main{min-height:56px;border-radius:14px}
+ #top-hero .hint{margin-top:10px;font-size:13.5px}
+}
+@media(min-width:600px) and (max-width:899px){#top-hero .wz{padding:24px 24px 22px}}
+@media(min-width:900px){
+ #top-hero .wz{max-width:600px;margin-top:22px;padding:22px 24px 18px;border-radius:22px;background:rgba(7,22,38,.46);border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 28px 60px -24px rgba(0,0,0,.55)}
+ #top-hero .wz .lbl,#top-hero .wz .hint,#top-hero .st1 .geo,#top-hero .hero-meta{text-shadow:none}
+ #top-hero #addr{min-height:58px;border-radius:14px;border-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+ #top-hero .st1 .cta-main{border-radius:14px;max-height:58px;min-height:58px}
+ #top-hero .hint{margin-top:12px;color:rgba(255,255,255,.88)}
+ #top-hero .hero-meta{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.88)}
+}
+@media(max-width:899px){#top-hero .benefits{margin-top:24px}}
+/* ---- phone/tablet menu, Dec 19: a light sheet over the page, icon rows, quiet utility link ---- */
+@media(max-width:899px){
+ #hd{position:sticky}
+ #hd .menu{position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 100% - var(--bb));overflow:auto;clip-path:inset(0 0 -200vh 0);overscroll-behavior:contain;
+  padding:14px var(--gut) 24px;background:linear-gradient(180deg,#fff 0,#F7FAF8 100%);border-top:1px solid var(--line-2);
+  box-shadow:0 24px 48px -20px rgba(9,40,62,.25),0 0 0 200vh rgba(9,40,62,.32);display:flex;flex-direction:column;animation:mn-in .22s ease both}
+ #hd .menu nav ul{display:grid;gap:8px}
+ #hd .menu a{min-height:60px;padding:0 16px 0 12px;gap:14px;justify-content:flex-start;border:1px solid var(--line-2);border-bottom:1px solid var(--line-2)!important;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,40,62,.04);transition:border-color var(--t),box-shadow var(--t)}
+ #hd .menu a span{flex:1}
+ #hd .menu a:hover,#hd .menu a:focus-visible{border-color:rgba(8,124,51,.45);box-shadow:0 8px 20px -10px rgba(9,40,62,.25)}
+ #hd .menu a::after{margin-right:2px}
+ #hd .menu .mi{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--ok-bg);color:var(--navy)}
+ #hd .menu .restart{align-self:center;width:auto;min-height:40px;margin-top:10px;padding:0 14px;border:0;background:none;color:var(--ink-2);font-size:14.5px;font-weight:700}
+ #hd .menu .restart .ic{width:17px;height:17px}
+ #hd .menu .restart:hover{color:var(--navy)}
+}
+@media(max-width:899px) and (prefers-reduced-motion:reduce){#hd .menu{animation:none}}
+@keyframes mn-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(min-width:600px) and (max-width:899px){#hd .menu nav ul{grid-template-columns:1fr 1fr;gap:10px}}
+/* ---- Where the battery goes, Dec 19 premium: icon titles, one framed checklist ---- */
+#installation .ip-t h3,#installation .inst-t h3{display:flex;align-items:center;gap:12px}
+#installation .ip-i{width:38px;height:38px;padding:8px;border-radius:11px;background:var(--ok-bg);color:var(--navy);flex:none}
+#installation .ip{transition:border-color var(--t),box-shadow var(--t)}
+#installation .in-media{overflow:hidden}
+#installation .in-media img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){#installation .ip:hover{border-color:rgba(9,40,62,.18);box-shadow:0 1px 2px rgba(9,40,62,.04),0 18px 36px -16px rgba(9,40,62,.22)}#installation .ip:hover .in-media img{transform:scale(1.03)}}
+#installation .inst-t{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(9,40,62,.10);box-shadow:0 1px 2px rgba(9,40,62,.04),0 10px 28px -14px rgba(9,40,62,.16)}
+#installation .inst-t::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--green))}
+#installation .ichk .ib{background:var(--ok-bg);box-shadow:none}
+#installation .inst-n{border-top-color:var(--line-2)}

@@ -113,13 +113,36 @@ CSS = """
  #dg.live[data-phase=event] .tower-ring circle{animation:dg-ring 2.2s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
  #dg.live[data-phase=event] .tower-ring circle+circle{animation-delay:-1.1s}
 }
+
+/* v13 (Drayton, Dec 19): late afternoon -> sunset -> real night, about 8 s; the house lights come on as it gets dark */
+#dg .nsky,#dg .dim,#dg .lit,#dg .whl{opacity:0}
+#dg .win{fill:#DCE7EF}
+#dg .lit{fill:url(#dg-win)}
+#dg[data-phase=evening] .dusk{opacity:1;transition:opacity 1.6s ease}
+#dg[data-phase=evening] .nsky{opacity:1;transition:opacity 3.4s ease 3.2s}
+#dg[data-phase=evening] .dim{opacity:1;transition:opacity 3.4s ease 3.4s}
+#dg[data-phase=evening] .lit{opacity:1;transition:opacity 1.2s ease 4.2s}
+#dg[data-phase=evening] .whl{opacity:.85;transition:opacity 1.6s ease 4.4s}
+#dg[data-phase=evening] .lamp{opacity:1}
+#dg[data-phase=evening] .moon{opacity:1;transition:opacity 2s ease 5.6s}
+#dg[data-phase=evening] .night{opacity:0}
+#dg text{transition:fill 2s ease}#dg[data-phase=evening] text{fill:#E6ECF5;transition:fill 2s ease 3.6s}
+#dg .tower .ln{transition:stroke 2s ease}#dg[data-phase=evening] .tower .ln{stroke:#8FA2C2;transition:stroke 2s ease 3.6s}
+#dg[data-phase=evening] .cloud-l{opacity:.28;transition:opacity 3s ease 3s,transform .8s ease}
+#dg .whl{fill:#FFD978;filter:url(#dg-blur)}
+@keyframes dg-set2{0%{opacity:1;transform:translate(0,0)}70%{opacity:1}100%{opacity:0;transform:translate(-30px,250px)}}
+@keyframes dg-glowset{0%{fill:#FFD08A}100%{fill:#EE6A2C}}
+@media(prefers-reduced-motion:no-preference){
+ #dg.live[data-phase=evening] .sunset{animation:dg-set2 5.6s cubic-bezier(.4,0,.6,1) both}
+}
+@media(prefers-reduced-motion:reduce){#dg[data-phase=evening] *{transition-delay:0s!important;transition-duration:.01s!important}}
 """
 
 DEFS = """<defs>
 <linearGradient id="dg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F2FB"/><stop offset=".72" stop-color="#F7FBFE"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
 <linearGradient id="dg-sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E8EF"/><stop offset=".72" stop-color="#F5F7FA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
-<linearGradient id="dg-sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFCBEA"/><stop offset=".45" stop-color="#E9E2F1"/><stop offset=".8" stop-color="#F8EDEC"/><stop offset="1" stop-color="#FDF3E8"/></linearGradient>
-<mask id="dg-moon"><rect width="960" height="380" fill="#fff"/><circle cx="849" cy="61" r="20" fill="#000"/></mask>
+<linearGradient id="dg-sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C9B4"/><stop offset=".5" stop-color="#F6D7B4"/><stop offset=".85" stop-color="#FCE6C6"/><stop offset="1" stop-color="#FFF1DC"/></linearGradient>
+<linearGradient id="dg-nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2A57"/><stop offset=".5" stop-color="#34407A"/><stop offset=".78" stop-color="#6A6A9E"/><stop offset="1" stop-color="#B49AAE"/></linearGradient><linearGradient id="dg-dim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121B45" stop-opacity="0"/><stop offset=".26" stop-color="#121B45" stop-opacity="0"/><stop offset=".4" stop-color="#121B45" stop-opacity=".34"/><stop offset="1" stop-color="#121B45" stop-opacity=".46"/></linearGradient><mask id="dg-moon"><rect width="960" height="380" fill="#fff"/><circle cx="849" cy="61" r="20" fill="#000"/></mask>
 <radialGradient id="dg-aura"><stop offset="0" stop-color="#2FBF62" stop-opacity=".45"/><stop offset="1" stop-color="#2FBF62" stop-opacity="0"/></radialGradient>
 <linearGradient id="dg-fg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="0"><stop offset="0" stop-color="#2FBF62"/><stop offset="1" stop-color="#0A8F3C"/></linearGradient>
 <linearGradient id="dg-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset="1" stop-color="#FFC95C"/></linearGradient>
@@ -138,7 +161,7 @@ DEFS = """<defs>
 
 BODY = """
 <g clip-path="url(#dg-card)">
- <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/><rect class="dusk" width="960" height="380" fill="url(#dg-sky3)"/><rect class="sky-flash" width="960" height="380" fill="#FFFFFF"/><rect class="heat" width="960" height="380" fill="url(#dg-heat)"/>
+ <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/><rect class="dusk" width="960" height="380" fill="url(#dg-sky3)"/><rect class="nsky" width="960" height="380" fill="url(#dg-nsky)"/><rect class="sky-flash" width="960" height="380" fill="#FFFFFF"/><rect class="heat" width="960" height="380" fill="url(#dg-heat)"/>
  <g class="sunset"><circle cx="836" cy="70" r="40" fill="#FFC27A" opacity=".35" filter="url(#dg-blur)"/><circle cx="836" cy="70" r="22" fill="url(#dg-sunset)"/></g>
  <g class="moon"><circle cx="836" cy="70" r="30" fill="#FFF3D6" opacity=".45" filter="url(#dg-blur)"/><circle cx="836" cy="70" r="22" fill="#F7E7C0" mask="url(#dg-moon)"/><g class="stars" fill="#FFFFFF"><circle cx="760" cy="40" r="2"/><circle cx="700" cy="78" r="1.6"/><circle cx="900" cy="110" r="1.8"/><circle cx="640" cy="30" r="1.5"/><circle cx="420" cy="40" r="1.7"/></g></g>
  <path d="M0 304C170 290 320 296 480 304S800 292 960 300V380H0z" fill="#EAF3EC"/>
@@ -182,8 +205,8 @@ BODY = """
 <g class="pv pnl"><path d="M398.0 130.0 552.0 130.0 584.0 194.0 366.0 194.0z" fill="#E9EEF2" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
  <path class="cell" d="M398.9 132.0 426.3 132.0 417.6 160.0 385.2 160.0z M430.1 132.0 457.5 132.0 454.4 160.0 422.0 160.0z M461.3 132.0 488.7 132.0 491.2 160.0 458.8 160.0z M492.5 132.0 519.9 132.0 528.0 160.0 495.6 160.0z M523.7 132.0 551.1 132.0 564.8 160.0 532.4 160.0z M383.3 164.0 416.3 164.0 407.6 192.0 369.6 192.0z M420.9 164.0 453.9 164.0 450.8 192.0 412.8 192.0z M458.5 164.0 491.5 164.0 494.0 192.0 456.0 192.0z M496.1 164.0 529.1 164.0 537.2 192.0 499.2 192.0z M533.7 164.0 566.7 164.0 580.4 192.0 542.4 192.0z"/>
  <g clip-path="url(#dg-arr)"><path class="sheen" d="M330 120h26l-40 90h-26z" fill="#fff" opacity=".16"/></g></g>
-<circle class="halo" cx="402" cy="252" r="32"/><circle class="halo" cx="558" cy="252" r="32"/>
-<rect class="win" x="380" y="232" width="44" height="40" rx="4"/><rect class="win" x="536" y="232" width="44" height="40" rx="4"/>
+<rect class="dim" width="960" height="380" fill="url(#dg-dim)" clip-path="url(#dg-card)"/><circle class="whl" cx="402" cy="252" r="36"/><circle class="whl" cx="558" cy="252" r="36"/>
+<rect class="win" x="380" y="232" width="44" height="40" rx="4"/><rect class="win" x="536" y="232" width="44" height="40" rx="4"/><rect class="lit" x="380" y="232" width="44" height="40" rx="4"/><rect class="lit" x="536" y="232" width="44" height="40" rx="4"/>
 <path d="M402 232v40M380 252h44M558 232v40M536 252h44" stroke="#fff" stroke-width="2.5"/>
 <path d="M376 274h52M532 274h52" stroke="#DDE5EA" stroke-width="3" stroke-linecap="round"/>
 <rect x="460" y="246" width="40" height="72" rx="4" fill="#0E2D47"/><rect x="466" y="252" width="28" height="22" rx="2" fill="#1B3E5C"/><circle cx="490" cy="286" r="2.4" fill="#FFD978"/>
