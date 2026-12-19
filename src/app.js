@@ -710,12 +710,15 @@
   var qaB = $$('.qa button'), WIDE = matchMedia('(min-width: 900px)');
   qaB.forEach(function (b) { document.getElementById(b.getAttribute('aria-controls')).hidden = true;
     b.addEventListener('click', function () { oneOpen(qaB, b, b.getAttribute('aria-expanded') !== 'true'); }); });
-  var faqL = $('#faq-l'), faqM = $('.faq-more');   // compact FAQ: five questions, the rest on request
-  function faqAll(on) { if (!faqL || !faqM) return; faqL.classList.toggle('all', on); faqM.setAttribute('aria-expanded', String(on));
-    faqM.querySelector('span').textContent = on ? 'Show fewer questions' : 'See all ' + qaB.length + ' questions'; }
-  if (faqM) faqM.addEventListener('click', function () { var on = faqM.getAttribute('aria-expanded') !== 'true'; faqAll(on);
-    if (on) { var nx = $('.qa-x button'); if (nx) nx.focus(); } });
-  function qaDeep() { var m = /^#q-(\d+)$/.exec(location.hash), q = m && document.getElementById('q-' + m[1]); if (q) { if (q.classList.contains('qa-x')) faqAll(true); oneOpen(qaB, q.querySelector('button'), true); } }
+  var fTabs = $$('.faq-tab');   // FAQ topics: one panel at a time (ARIA tabs, arrow keys move between topics)
+  function faqTab(t, focus) { fTabs.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+    if (focus) t.focus(); }
+  fTabs.forEach(function (b, k) { b.addEventListener('click', function () { faqTab(b); });
+    b.addEventListener('keydown', function (ev) { var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+      if (ev.key === 'Home') d = -k; if (ev.key === 'End') d = fTabs.length - 1 - k;
+      if (d) { ev.preventDefault(); faqTab(fTabs[(k + d + fTabs.length) % fTabs.length], true); } }); });
+  function qaDeep() { var m = /^#q-(\d+)$/.exec(location.hash), q = m && document.getElementById('q-' + m[1]); if (q) { var p = q.closest('.faq-p'), t = p && document.getElementById(p.getAttribute('aria-labelledby')); if (t) faqTab(t); oneOpen(qaB, q.querySelector('button'), true); } }
   qaDeep(); window.addEventListener('hashchange', qaDeep);
 
   /* 09 server-controlled expiry (build-time date is only the fallback) */

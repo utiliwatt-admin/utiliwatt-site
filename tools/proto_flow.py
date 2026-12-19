@@ -207,11 +207,16 @@ with sync_playwright() as p:
        and pg.evaluate("[...document.querySelectorAll('a[href$=\"#check\"]')].every(a => a.offsetHeight < 80 && !a.querySelector('input,form'))")
        and pg.evaluate("![...document.querySelectorAll('h1,h2,h3')].some(h => /qualifies for/i.test(h.textContent))"))
     ok("faq has Dot's 15 questions (GG, Dec 18); related sections linked by name, not copied", pg.locator(".qa").count() == 15 and pg.locator(".qa-to").count() == 8 and pg.locator(".qa-a a[href$='privacy-policy.html']").count() == 1)
-    pg.click("#qb-1"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-1", "aria-expanded") == "true" and pg.is_visible("#qa-1"))
-    pg.click("#qb-2"); ok("faq: one open at a time", pg.is_hidden("#qa-1") and pg.is_visible("#qa-2"))
-    ok("compact faq (Drayton, Dec 19): six questions shown, the rest behind See all", pg.locator(".qa:visible").count() == 6)
-    pg.click(".faq-more"); ok("See all shows the fifteen", pg.locator(".qa:visible").count() == 15 and pg.get_attribute(".faq-more", "aria-expanded") == "true")
-    pg.click(".faq-more"); ok("Show fewer returns to six", pg.locator(".qa:visible").count() == 6)
+    pg.click("#qb-0"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-0", "aria-expanded") == "true" and pg.is_visible("#qa-0"))
+    pg.click("#qb-6"); ok("faq: one open at a time", pg.is_hidden("#qa-0") and pg.is_visible("#qa-6"))
+    ok("faq by topic (Drayton, Dec 19): four tabs covering all fifteen once; only the first topic's four questions shown",
+       pg.locator("#faq [role=tab]").count() == 4 and pg.locator("#faq [role=tabpanel]").count() == 4
+       and pg.locator(".qa:visible").count() == 4 and pg.get_attribute("#ft-cost", "aria-selected") == "true")
+    pg.click("#ft-backup"); ok("faq: choosing a topic swaps the list (Backup power: five)", pg.locator(".qa:visible").count() == 5
+       and pg.get_attribute("#ft-backup", "aria-selected") == "true" and pg.is_hidden("#fp-cost"))
+    pg.focus("#ft-backup"); pg.keyboard.press("ArrowRight"); ok("faq tabs: arrow keys move between topics", pg.get_attribute("#ft-install", "aria-selected") == "true"
+       and pg.evaluate("document.activeElement.id") == "ft-install")
+    pg.click("#ft-cost")
     ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
     dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
     ok("desktop: grids, no carousel", dp.evaluate("[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]') && r.scrollWidth > r.clientWidth).length") == 0)
@@ -220,17 +225,19 @@ with sync_playwright() as p:
        len(set(dp.evaluate("[...document.querySelectorAll('.lv')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and len(set(dp.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and dp.locator("#trust, .cm, #rail-commit").count() == 0)
-    ok("desktop faq (Drayton, Dec 19 full width): heading row above a two-column numbered list filling the width, no answer open by default",
-       dp.locator(".qa-a:visible").count() == 0 and dp.locator("#faq .qa-n").count() == 15
-       and dp.evaluate("document.querySelector('#faq .faq-h').getBoundingClientRect().bottom <= document.getElementById('faq-l').getBoundingClientRect().top")
+    ok("desktop faq (Drayton, Dec 19 by topic): heading and topic control on one row, the topic's questions in two columns filling the width, none open by default",
+       dp.locator(".qa-a:visible").count() == 0
+       and abs(dp.evaluate("document.getElementById('h-faq').getBoundingClientRect().bottom - document.querySelector('#faq .faq-t').getBoundingClientRect().bottom")) < 24
+       and dp.evaluate("document.querySelector('#faq .faq-t').getBoundingClientRect().left > document.getElementById('h-faq').getBoundingClientRect().right")
        and dp.evaluate("(()=>{const h=document.querySelector('#faq .faq-h').getBoundingClientRect(),l=document.getElementById('faq-l').getBoundingClientRect();return Math.abs(h.width-l.width)<2})()")
-       and len(set(dp.evaluate("[...document.querySelectorAll('.qa:not(.qa-x)')].map(e => Math.round(e.getBoundingClientRect().x))"))) == 2)
-    y2 = dp.evaluate("document.getElementById('q-2').getBoundingClientRect().top - document.getElementById('faq-l').getBoundingClientRect().top")
-    dp.click("#qb-3"); ok("desktop faq: answer opens under its question; the other column does not move", dp.is_visible("#qa-3")
-       and dp.evaluate("document.getElementById('qa-3').getBoundingClientRect().top >= document.getElementById('qb-3').getBoundingClientRect().bottom - 1")
-       and abs(dp.evaluate("document.getElementById('q-2').getBoundingClientRect().top - document.getElementById('faq-l').getBoundingClientRect().top") - y2) < 1)
-    dp.click("#qb-3"); ok("desktop faq: clicking again closes it", dp.is_hidden("#qa-3"))
-    dp.evaluate("location.hash='#q-12'"); dp.wait_for_timeout(150); ok("faq deep link to a hidden question reveals and opens it", dp.is_visible("#qa-11") and dp.locator(".qa-a:visible").count() == 1)
+       and len(set(dp.evaluate("[...document.querySelectorAll('.qa')].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().x))"))) == 2)
+    y12 = dp.evaluate("document.getElementById('q-12').getBoundingClientRect().top - document.getElementById('faq-l').getBoundingClientRect().top")
+    dp.click("#qb-0"); ok("desktop faq: answer opens under its question; the other column does not move", dp.is_visible("#qa-0")
+       and dp.evaluate("document.getElementById('qa-0').getBoundingClientRect().top >= document.getElementById('qb-0').getBoundingClientRect().bottom - 1")
+       and abs(dp.evaluate("document.getElementById('q-12').getBoundingClientRect().top - document.getElementById('faq-l').getBoundingClientRect().top") - y12) < 1)
+    dp.click("#qb-0"); ok("desktop faq: clicking again closes it", dp.is_hidden("#qa-0"))
+    dp.evaluate("location.hash='#q-3'"); dp.wait_for_timeout(150); ok("faq deep link opens the question inside its topic", dp.is_visible("#qa-2")
+       and dp.get_attribute("#ft-backup", "aria-selected") == "true" and dp.locator(".qa-a:visible").count() == 1)
     ok("brand photos: five, one size, 4:3", dp.evaluate("[...document.querySelectorAll('.br-p')].map(i => i.naturalWidth + 'x' + i.naturalHeight).join()") == ",".join(["1200x900"] * 5))
     ok("desktop: five brand cards in one row", len(set(dp.evaluate("[...document.querySelectorAll('.br')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1)
     dp.close()

@@ -470,31 +470,41 @@ def b11(city=None):
 """ + faq_block()
 
 
-FAQ_SHOWN = 6   # Drayton, Dec 19: compact; the other questions open with "See all"
+# FAQ topics (Drayton, Dec 19: the list was too long and not premium). Grouped by topic, one topic shown at a time;
+# every one of Dot's fifteen answers stays, word for word, in exactly one topic.
+FAQ_TOPICS = [("cost", "Cost", [1, 7, 12, 13]),
+              ("backup", "Backup", [2, 3, 4, 5, 6]),
+              ("install", "Installation", [8, 9, 14]),
+              ("own", "Ownership and privacy", [10, 11, 15])]
 
 
 def faq_block():
-    """Dot's fifteen answers (Dec 18). A related section is linked by name, never copied. Desktop: question list beside
-    one answer panel; phone and tablet: an accordion."""
-    faq = []
-    for i, (q, a, dest) in enumerate(C.FAQ):
+    """Dot's fifteen answers (Dec 18) under four topic tabs. A related section is linked by name, never copied.
+    Desktop: the topic's questions in two fixed columns (an opened answer only pushes its own column); phone and
+    tablet: one list. Tabs scroll sideways on the phone."""
+    assert sorted(n for _, _, ns in FAQ_TOPICS for n in ns) == list(range(1, len(C.FAQ) + 1))
+    def item(n):
+        i = n - 1; q, a, dest = C.FAQ[i]
         if dest == "privacy-policy.html":   # "Privacy Policy" linked once, inside the answer
             body = e(a).replace("Privacy Policy", '<a href="privacy-policy.html">Privacy Policy</a>', 1)
         elif dest:
             body = f'{e(a)}<span class="qa-rel">Related: <a class="qa-to" href="{dest}">{e(C.FAQ_LINKS[dest])}</a></span>'
         else:
             body = e(a)
-        faq.append(f'<div class="qa{" qa-x" if i >= FAQ_SHOWN else ""}" id="q-{i + 1}" style="order:{i}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span class="qa-n" aria-hidden="true">{i + 1:02d}</span><span class="qa-q">{e(q)}</span>{icon("plus")}</button></h3>'
-                   f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{body}</p></div></div>')
-    # two fixed columns on desktop (an opened answer only pushes its own column); shown and hidden halves each split
-    h, n = FAQ_SHOWN // 2, len(faq)
-    rest = FAQ_SHOWN + (n - FAQ_SHOWN + 1) // 2
-    left, right = faq[:h] + faq[FAQ_SHOWN:rest], faq[h:FAQ_SHOWN] + faq[rest:]
+        return (f'<div class="qa" id="q-{n}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span class="qa-q">{e(q)}</span>{icon("plus")}</button></h3>'
+                f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{body}</p></div></div>')
+    tabs, panels = [], []
+    for k, (key, label, ns) in enumerate(FAQ_TOPICS):
+        on = k == 0
+        tabs.append(f'<button type="button" role="tab" class="faq-tab" id="ft-{key}" aria-controls="fp-{key}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">{e(label)}<span class="faq-c-n" aria-hidden="true">{len(ns)}</span></button>')
+        h = (len(ns) + 1) // 2
+        cols = "".join(item(n) for n in ns[:h]), "".join(item(n) for n in ns[h:])
+        panels.append(f'<div class="faq-p" role="tabpanel" id="fp-{key}" aria-labelledby="ft-{key}"{"" if on else " hidden"}><div class="faq-c">{cols[0]}</div><div class="faq-c">{cols[1]}</div></div>')
     return f"""<section class="blk" id="faq" aria-labelledby="h-faq">
 <div class="wrap faq-g">
  <div class="faq-h"><p class="faq-k">FAQ</p><h2 id="h-faq">Straight answers</h2>
- <button type="button" class="faq-more" aria-expanded="false" aria-controls="faq-l"><span>See all {len(C.FAQ)} questions</span>{icon("chev-d")}</button></div>
- <div class="faq" id="faq-l"><div class="faq-c">{"".join(left)}</div><div class="faq-c">{"".join(right)}</div></div>
+ <div class="faq-t" role="tablist" aria-label="Question topics">{"".join(tabs)}</div></div>
+ <div class="faq" id="faq-l">{"".join(panels)}</div>
 </div></section>"""
 
 
