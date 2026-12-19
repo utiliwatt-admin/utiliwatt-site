@@ -32,6 +32,20 @@ CSS = """
 #dg[data-grid="off"] .dot.g{fill:#C9832E}
 #dg .brk{stroke:#C9832E}
 @media(max-width:599px){#dg text{font-size:24px}#dg text.st{font-size:20px}#dg .pill-w{transform:translateY(-34px) scale(1.5);transform-box:fill-box;transform-origin:50% 0}#dg .flow{stroke-width:7}#dg .ln{stroke-width:4}}
+#dg .storm{opacity:0;transition:opacity .7s ease}
+#dg[data-grid="off"] .storm{opacity:1}
+#dg .rain{stroke:#9DB0C0;stroke-width:2.5;stroke-linecap:round}
+#dg .bolt-f{opacity:0;fill:#FFD24D}
+#dg .cloud-l{transition:transform .8s ease}
+#dg .tree-c{fill:#CFE5D4}#dg .tree-d{fill:#B5D7BD}
+#dg .shrub{fill:#BFDDC6}
+#dg[data-grid="off"] .lamp{opacity:0}
+#dg.flick .win,#dg.flick .halo{animation:dg-flick .9s ease 1}
+@keyframes dg-flick{0%{opacity:1}18%{opacity:.15}30%{opacity:.9}42%{opacity:.2}70%,100%{opacity:1}}
+@keyframes dg-rain{to{transform:translate(-14px,46px)}}
+@keyframes dg-flash{0%,86%,100%{opacity:0}88%{opacity:1}90%{opacity:.2}92%{opacity:.9}95%{opacity:0}}
+@keyframes dg-drift{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+@keyframes dg-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 @keyframes dg-run{to{stroke-dashoffset:-72}}
 @keyframes dg-beam{to{stroke-dashoffset:-56}}
 @keyframes dg-spin{to{transform:rotate(360deg)}}
@@ -45,6 +59,11 @@ CSS = """
  #dg.live .lvl-c{animation:dg-up 6s ease-in-out infinite alternate}
  #dg.live .lvl-u{animation:dg-down 7s ease-in-out infinite alternate}
  #dg.live .halo{animation:dg-breathe 4s ease-in-out infinite}
+ #dg.live .rain{animation:dg-rain .7s linear infinite}
+ #dg.live .rain:nth-child(2n){animation-delay:-.35s}
+ #dg.live .bolt-f{animation:dg-flash 4.2s linear infinite}
+ #dg.live .cloud-l{animation:dg-drift 14s ease-in-out infinite}
+ #dg.live .tree-s{animation:dg-sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 }
 """
 
@@ -68,7 +87,18 @@ BODY = """
  <rect width="960" height="420" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="420" fill="url(#dg-sky2)"/>
  <path d="M0 300C160 278 300 286 480 296S800 282 960 292V420H0z" fill="#EAF3EC"/>
  <path d="M0 312C200 300 340 306 480 312S790 300 960 308" fill="none" stroke="#D6E7DA" stroke-width="2"/>
- <g fill="#fff" opacity=".9"><ellipse cx="300" cy="78" rx="46" ry="15"/><ellipse cx="326" cy="68" rx="28" ry="16"/><ellipse cx="282" cy="70" rx="20" ry="12"/></g>
+ <g class="cloud-l" fill="#fff" opacity=".95"><ellipse cx="300" cy="78" rx="46" ry="15"/><ellipse cx="326" cy="68" rx="28" ry="16"/><ellipse cx="282" cy="70" rx="20" ry="12"/></g>
+ <g class="storm">
+  <g fill="#9FB0BF"><ellipse cx="250" cy="62" rx="70" ry="22"/><ellipse cx="292" cy="46" rx="44" ry="26"/><ellipse cx="212" cy="50" rx="34" ry="20"/><ellipse cx="560" cy="44" rx="58" ry="18"/><ellipse cx="596" cy="32" rx="34" ry="20"/></g>
+  <g fill="#B8C5D0"><ellipse cx="236" cy="70" rx="56" ry="14"/><ellipse cx="574" cy="52" rx="46" ry="12"/></g>
+  <path class="bolt-f" d="M282 78 266 112h14l-10 30 30-42h-15l11-22z"/>
+  <g class="rain"><path d="M196 92l-6 16"/><path d="M226 98l-6 16"/><path d="M256 94l-6 16"/><path d="M286 100l-6 16"/><path d="M316 92l-6 16"/><path d="M536 70l-6 16"/><path d="M566 76l-6 16"/><path d="M596 70l-6 16"/><path d="M626 76l-6 16"/></g>
+ </g>
+ <g class="tree-s"><rect x="268" y="268" width="7" height="36" rx="3" fill="#8A6E57"/><circle class="tree-d" cx="272" cy="262" r="22"/><circle class="tree-c" cx="263" cy="255" r="16"/><circle class="tree-c" cx="283" cy="252" r="13"/></g>
+ <g class="tree-s"><rect x="34" y="262" width="7" height="42" rx="3" fill="#8A6E57"/><circle class="tree-d" cx="38" cy="252" r="26"/><circle class="tree-c" cx="28" cy="244" r="18"/><circle class="tree-c" cx="50" cy="240" r="15"/></g>
+ <g class="shrub"><ellipse cx="404" cy="302" rx="20" ry="12"/><ellipse cx="560" cy="302" rx="22" ry="12"/><ellipse cx="584" cy="306" rx="14" ry="9"/></g>
+ <rect x="738" y="300" width="166" height="10" rx="5" fill="#DDE5EA"/>
+ <path d="M480 304l-10 26M480 304l10 26" stroke="#E2EADF" stroke-width="2"/>
 </g>
 <g class="pv"><circle class="halo" cx="742" cy="74" r="44"/>
  <g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M742 30v10M742 108v10M698 74h10M776 74h10M711 43l7 7M766 98l7 7M711 105l7-7M766 50l7-7"/></g>
@@ -92,6 +122,7 @@ BODY = """
 <rect class="win" x="414" y="226" width="32" height="32" rx="4"/><rect class="win" x="514" y="226" width="32" height="32" rx="4"/>
 <path d="M430 226v32M414 242h32M530 226v32M514 242h32" stroke="#fff" stroke-width="2.5"/>
 <rect x="462" y="250" width="36" height="54" rx="4" fill="#0E2D47"/><circle cx="490" cy="278" r="2.2" fill="#FFD978"/>
+<path d="M392 214h176M392 232h0" stroke="#EEF2F5" stroke-width="2"/><circle class="halo" cx="510" cy="252" r="9"/><circle cx="510" cy="252" r="3.5" fill="#FFD978"/>
 <path class="track" d="M570 268H748"/>
 <g class="using"><path class="flow" d="M748 268H570"/></g>
 <g class="charging"><path class="flow" d="M570 268H748"/></g>

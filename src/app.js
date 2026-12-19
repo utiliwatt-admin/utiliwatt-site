@@ -559,8 +559,9 @@
   /* 03 diagram: user-triggered only */
   var dg = $('#dg'), cap = $('#dg-cap');
   if (dg && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { dg.classList.toggle('live', x.isIntersecting); }); }, { threshold: .2 }).observe(dg);   // motion only while on screen
+  var dgPick = {}, dgAuto = null, dgUser = false;
   $$('.dg-ctl .seg').forEach(function (g) {
-    radios(g, function (b) {
+    dgPick[g.querySelector('[data-dg]').dataset.dg] = radios(g, function (b) {
       dg.setAttribute('data-' + b.dataset.dg, b.dataset.v);
       var st = CFG.dg[dg.getAttribute('data-grid') + '|' + dg.getAttribute('data-solar')];
       var h0 = cap.offsetHeight;
@@ -572,11 +573,26 @@
       }
       dg.querySelector('desc').textContent = st[0] + '. ' + st[1];   // description and live caption from the same state record
       $('#dg-q').hidden = dg.getAttribute('data-solar') !== 'on';
-      dg.classList.remove('run');
+      dg.classList.remove('run', 'flick');
       dg.getBoundingClientRect();
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) dg.classList.add('run');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dg.classList.add('run'); if (b.dataset.dg === 'grid' && b.dataset.v === 'off') dg.classList.add('flick'); }
     });
   });
+  /* guided tour (Drayton, Dec 19: rich, easy-to-follow motion): while on screen the scene steps through a normal day,
+     a storm outage, solar recharge and the grid's return; any choice by the visitor, or Pause, stops it for good.
+     Never under reduced motion; the live caption is quiet during the tour so screen readers are not interrupted. */
+  var tour = [['on', 'off'], ['off', 'off'], ['off', 'on'], ['on', 'on']], ti = 0, play = $('.dg-play');
+  function tourSet(on) { if (!play) return; play.setAttribute('aria-pressed', String(on)); $('.dg-pl', play).textContent = on ? 'Pause tour' : 'Play tour';
+    cap.setAttribute('aria-live', on ? 'off' : 'polite'); clearInterval(dgAuto); dgAuto = null;
+    if (on) dgAuto = setInterval(function () { if (!dg.classList.contains('live')) return; ti = (ti + 1) % tour.length;
+      var st = tour[ti]; [['grid', st[0]], ['solar', st[1]]].forEach(function (kv) { var t = $('.dg-ctl [data-dg=' + kv[0] + '][data-v=' + kv[1] + ']');
+        if (t.getAttribute('aria-checked') !== 'true') dgPick[kv[0]](t); }); }, 4200); }
+  if (dg && play && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    play.hidden = false; tourSet(true);
+    play.addEventListener('click', function () { tourSet(play.getAttribute('aria-pressed') !== 'true'); });
+    $$('.dg-ctl [data-dg]').forEach(function (b) { b.addEventListener('click', function (ev) { if (ev.isTrusted) tourSet(false); });
+      b.addEventListener('keydown', function () { tourSet(false); }); });
+  }
 
   /* 05 seasons: four cards; the current America/New_York season is marked "This season" */
   function nySeason(d) {
