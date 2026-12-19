@@ -566,6 +566,9 @@ def programs():
 INC_SUB = "These offers cannot be combined. Your utility and the program administrator confirm eligibility."
 
 
+INC_ALL = "Homeowners across Massachusetts may qualify through their electric utility. Check your address to see what applies to your home."   # owner, Dec 19: include every town
+
+
 INC_HOME_SUB = "Your address and electric utility determine which incentives may apply."   # Dot, Dec 19
 
 
@@ -585,7 +588,8 @@ def inc_where():
         return n[0] if len(n) == 1 else ", ".join(n[:-1]) + " and " + n[-1]
     amts = sorted(by, key=lambda a: -int(re.sub(r"\D", "", a)))
     assert amts and amts[0] == F.CSPLUS_MAX_UP, "the headline figure must be the highest verified town amount"
-    return " ".join("Up to %s in select areas of %s." % (a, names(by[a])) for a in amts)
+    parts = ["%s in select areas of %s" % (a, names(by[a])) for a in amts]
+    return "Up to " + parts[0] + "".join(", and up to " + p for p in parts[1:]) + "."
 
 
 def b09():
@@ -609,9 +613,10 @@ def b09():
  <p class="sub">{INC_HOME_SUB}</p>
  <div class="inc-g">
   <div class="inc-hl unv" data-prog-hl="csplus">
-   <p class="inc-k">Available in select areas</p>
+   <p class="inc-k">Best-case rebates right now</p>
    <p class="inc-fig"><span class="inc-up">Up to</span> <span class="inc-n">{e(F.CSPLUS_MAX_UP)}</span></p>
    <p class="inc-q">{e(inc_where())}</p>
+   <p class="inc-q inc-all">{e(INC_ALL)}</p>
    <p class="inc-cap">ConnectedSolutions+ installation rebate, National Grid</p>
    <ul class="inc-pts">{pts}</ul>
    <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
