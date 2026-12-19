@@ -32,6 +32,10 @@ CSS = """
 #dg[data-grid="off"] .dot.g{fill:#C9832E}
 #dg .brk{stroke:#C9832E}
 @media(max-width:599px){#dg text{font-size:24px}#dg text.st{font-size:20px}#dg .pill-w{transform:translateY(-34px) scale(1.5);transform-box:fill-box;transform-origin:50% 0}#dg .flow{stroke-width:7}#dg .ln{stroke-width:4}}
+#dg .pv-off{display:inline}#dg[data-solar="on"] .pv-off{display:none}
+#dg .ghost{fill:none;stroke:#8CA3B5;stroke-width:2;stroke-dasharray:5 5}
+#dg .arr{fill:none;stroke:#0A8F3C;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+#dg .xm circle{fill:#fff;stroke:#B3261E;stroke-width:3}#dg .xm path{stroke:#B3261E;stroke-width:3.5;stroke-linecap:round}
 #dg .storm{opacity:0;transition:opacity .7s ease}
 #dg[data-grid="off"] .storm{opacity:1}
 #dg .rain{stroke:#9DB0C0;stroke-width:2.5;stroke-linecap:round}
@@ -110,13 +114,14 @@ BODY = """
  <circle cx="104" cy="132" r="3.5" fill="#2FBF62"/><circle cx="196" cy="132" r="3.5" fill="#2FBF62"/>
 </g>
 <path class="track wire-grid" d="M196 132C270 186 330 214 392 236"/>
-<g class="mains"><path class="flow" d="M196 132C270 186 330 214 392 236"/></g>
-<g class="isolated"><path class="ln brk" d="M364 226l20 4"/><path class="ln brk" d="M360 214l10 -16"/><circle cx="392" cy="236" r="5" fill="#C9832E"/></g>
+<g class="mains"><path class="flow" d="M196 132C270 186 330 214 392 236"/><path class="arr" d="m366 214 22 20-29 6"/></g>
+<g class="isolated xm"><circle cx="292" cy="196" r="14"/><path d="m285 189 14 14m0-14-14 14"/></g>
 <g filter="url(#dg-sh)">
  <path d="M392 196h176v108H392z" fill="#fff"/>
  <path d="M372 206 480 120l108 86z" fill="url(#dg-roof)"/>
  <rect x="530" y="128" width="20" height="38" rx="3" fill="#1B3E5C"/>
 </g>
+<g class="pv-off"><path class="ghost" d="M500 140 572 196 552 204 480 148z"/></g>
 <g class="pv"><path d="M500 140 572 196 552 204 480 148z" fill="url(#dg-pnl)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M518 154 498 162M536 168 516 176M554 182 534 190M490 154l72 46" stroke="#7FA6C6" stroke-width="1.5" fill="none"/></g>
 <circle class="halo" cx="430" cy="244" r="30"/><circle class="halo" cx="530" cy="244" r="30"/>
 <rect class="win" x="414" y="226" width="32" height="32" rx="4"/><rect class="win" x="514" y="226" width="32" height="32" rx="4"/>
@@ -124,8 +129,9 @@ BODY = """
 <rect x="462" y="250" width="36" height="54" rx="4" fill="#0E2D47"/><circle cx="490" cy="278" r="2.2" fill="#FFD978"/>
 <path d="M392 214h176M392 232h0" stroke="#EEF2F5" stroke-width="2"/><circle class="halo" cx="510" cy="252" r="9"/><circle cx="510" cy="252" r="3.5" fill="#FFD978"/>
 <path class="track" d="M570 268H748"/>
-<g class="using"><path class="flow" d="M748 268H570"/></g>
-<g class="charging"><path class="flow" d="M570 268H748"/></g>
+<g class="using"><path class="flow" d="M748 268H570"/><path class="arr" d="m594 256-14 12 14 12"/></g>
+<g class="charging"><path class="flow" d="M566 196C640 150 724 140 784 166"/><path class="arr" d="m760 150 26 17-30 7"/></g>
+<g class="pv"><path class="flow" d="M520 168C508 186 500 200 494 222"/><path class="arr" d="m484 206 9 18 13-15"/></g>
 <g filter="url(#dg-sh)">
  <rect x="748" y="168" width="84" height="136" rx="16" fill="#fff"/>
  <rect x="850" y="206" width="48" height="66" rx="9" fill="#fff"/>
