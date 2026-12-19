@@ -110,7 +110,7 @@ def install_picture(k, alt):
 def build_images():
     from PIL import Image
     d = OUT / "assets" / "img"; d.mkdir(parents=True, exist_ok=True)
-    made = {"_hero_proof": copy_hero_masters(d), "_c03_alt": copy_c03(d), "_brands": brand_photos(d)}
+    made = {"_hero_proof": copy_hero_masters(d), "_c03_alt": copy_c03(d), "_brands": brand_photos(d), "_models": model_photos(d)}
     for key, (stem, _) in IMAGES.items():
         if key == "hero":
             continue
@@ -291,6 +291,23 @@ def brand_photos(copy_to=None):
     return have
 
 
+MODEL_PHOTOS = BRAND_PHOTOS / "models"   # Dot's per-model photos (ALT set, Dec 18), byte for byte, checked against models/SHA256SUMS
+def model_photos(copy_to=None):
+    """Dec 19 (Drayton): small official photos beside each model when a brand's card lists several models.
+    Shown for a brand only when EVERY one of its models has its own verified photo (no stand-ins, no partial lists)."""
+    have = {}
+    if (MODEL_PHOTOS / "SHA256SUMS").exists():
+        for ln in (MODEL_PHOTOS / "SHA256SUMS").read_text().splitlines():
+            if not ln.strip(): continue
+            h, n = ln.split(None, 1); n = n.strip().lstrip("*"); p = MODEL_PHOTOS / n
+            assert hashlib.sha256(p.read_bytes()).hexdigest() == h, "model photo hash mismatch: " + n
+            have[n] = p
+            if copy_to: shutil.copyfile(p, copy_to / n)
+    return have
+def model_slug(brand, model):
+    return "model-%s-%s.webp" % (brand.lower().replace("-", ""), re.sub(r"[^a-z0-9]+", "-", model.lower()).strip("-"))
+
+
 def b04():
     """cp9: one card per brand with Dot's verified photo; the card itself expands in place to list its models."""
     rows = EQ.comparison()
@@ -308,11 +325,14 @@ def b04():
         named = b in ("Sol-Ark", "EG4")   # the tag already names the required component: the list adds only model details
         common = len({r["needs"] for r in items}) == 1
         models = []
+        mph = model_photos()
+        thumbs = len(items) > 1 and all(model_slug(b, r["model"]) in mph for r in items)
         for r in items:
             name = "%s %s" % (r["brand"], r["model"])
             kw = r["kw"] if "(" in r["kw"] else short(r["kw"])
             needs = "" if (common or named) else f'<p class="eq-n">Also needs {e(r["needs"])}</p>'
-            models.append(f"""<li class="eq"><div class="eq-r"><h4>{e(r["model"])}</h4>
+            th = f'<img class="eq-th" src="assets/img/{model_slug(b, r["model"])}" alt="" width="1200" height="900" loading="lazy" decoding="async">' if thumbs else ""
+            models.append(f"""<li class="eq{' has-th' if thumbs else ''}">{th}<div class="eq-r"><h4>{e(r["model"])}</h4>
  <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"><span>Compare</span></label></div>
  <p class="eq-s"><span>{e(short(r["kwh"]))}</span><span>{e(kw)}</span></p>{needs}
  <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>

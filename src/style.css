@@ -1323,3 +1323,18 @@ input[aria-invalid=true]{border-color:var(--err)}
 #ownership .lv,#incentives .pg,#installation .ip,#steps .steps>li{border-color:rgba(9,40,62,.10);box-shadow:0 1px 2px rgba(9,40,62,.04),0 10px 28px -14px rgba(9,40,62,.16)}
 @media(min-width:900px){#steps .steps>li{box-shadow:none}}
 #incentives .pg{border-top-color:var(--green)}
+/* What should stay on: every tile the same height at every width (two-line labels no longer make taller tiles) */
+#protect .tgs{grid-auto-rows:1fr}
+#protect .tgs>li{display:flex}#protect .tgs>li>.tg{flex:1}
+/* Grids that wrap onto two rows keep one card height across rows (tablet steps, mid-width brand cards) */
+@media(min-width:600px){#steps .steps{grid-auto-rows:1fr}}
+@media(min-width:900px){#steps .steps{grid-auto-rows:auto}}
+.br-g:not(:has(.sel)){grid-auto-rows:1fr}
+/* Model photos in an expanded brand card (only when every model of that brand has its own official photo) */
+.eq.has-th{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:10px;row-gap:0;align-items:center;padding:10px 0}
+.eq.has-th>*{grid-column:1 / -1}
+.eq.has-th .eq-th{grid-column:1;grid-row:1;width:56px;height:42px;object-fit:contain;border-radius:8px;background:radial-gradient(120% 90% at 50% 20%,#fff 0,#F3F6F4 100%);border:1px solid rgba(9,40,62,.07)}
+.eq.has-th .eq-r{grid-column:2;grid-row:1;align-items:center}
+.eq.has-th .eq-s{margin-top:8px}
+@media(min-width:600px){.eq.has-th .eq-r{display:contents}.eq.has-th h4{grid-column:2;grid-row:1;padding-top:0}
+ .eq.has-th .eq-s{grid-row:2}.eq.has-th .eq-n{grid-row:3}.eq.has-th .cmp{grid-column:1 / -1;grid-row:4;justify-self:start;margin-top:4px}}
