@@ -786,7 +786,7 @@ def guard(htm, label):
     assert "hero-night-comfort" not in htm, "superseded hero set must not be served: " + label
     assert "garage-" not in htm and "install-garage" not in htm, "withdrawn garage scene must not be served: " + label
     assert "install-exterior-v2" not in htm and "plan-box" not in htm, "superseded installation art must not be served: " + label
-    assert htm.count('id="dg"') == 1 and 'class="dg"' not in htm and htm.count("@keyframes uw-current") == 1, "exactly one animated energy graphic (Dot C_02): " + label
+    assert htm.count('id="dg"') == 1 and 'class="dg"' not in htm and htm.count("@keyframes dg-run") == 1 and "uw-current" not in htm, "exactly one animated energy graphic (Dec 19 premium scene): " + label
     assert "RealWinter" not in htm and "Winter_" not in htm, "failed winter scene must not be served: " + label
     assert htm.count('class="br"') in (0, 5) and 'target="_blank"' not in htm.split('id="systems"')[-1].split("</section>")[0], "brand cards: five, no click-out: " + label
     assert htm.count("<form") == 1, "one form per landing document: " + label

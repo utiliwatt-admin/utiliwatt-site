@@ -928,3 +928,19 @@ input[aria-invalid=true]{border-color:var(--err)}
  #contact .vc-qr .vc-add,#contact .vc-qr button{align-self:start;grid-column:2;justify-self:start;white-space:nowrap}
  #contact .vc-qr .qr-f .qr{width:100%;height:auto}
 }
+
+/* How it works, premium (Drayton, Dec 19). The scene carries its own sky card; the box only adds a soft lift.
+   Controls: two segmented switches with an icon per choice, the chosen segment white on a soft track. */
+#how-it-works .dg-box{padding:0;border:0;background:none;box-shadow:none;border-radius:28px;overflow:visible}
+#how-it-works .dg-box #dg{border-radius:28px;box-shadow:0 1px 2px rgba(9,40,62,.06),0 18px 40px -18px rgba(9,40,62,.22)}
+#how-it-works .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#E6EDF1;border:0;border-radius:14px}
+#how-it-works .seg button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font-weight:600;font-size:14.5px;box-shadow:none;transition:background .2s,color .2s,box-shadow .2s}
+#how-it-works .seg button:hover{color:var(--navy)}
+#how-it-works .seg button[aria-checked=true]{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(9,40,62,.08),0 4px 14px rgba(9,40,62,.07)}
+#how-it-works .seg button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#how-it-works .sg-i{width:20px;height:20px;flex:none;--ic-a:var(--green)}
+#how-it-works .seg button[data-v=off][data-dg=grid] .sg-i{--ic-a:#C9832E}
+#how-it-works .dg-cap{border:0;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,40,62,.05),0 8px 24px -14px rgba(9,40,62,.18)}
+@media(max-width:599px){#how-it-works .seg button{font-size:13.5px;padding:0 8px;gap:6px}#how-it-works .sg-i{width:18px;height:18px}}
+#how-it-works .dg-ctl{display:grid;grid-template-columns:1fr;gap:10px}
+#how-it-works .seg button{white-space:nowrap}

@@ -16,25 +16,27 @@ STATES = {
     ("off", "on"):  ("Power outage, with solar",
                      "Your home stays isolated from the grid. Solar powers selected circuits and charges the battery with any surplus it can store."),
 }
+from icons import icon
 QUALIFIER = "These examples assume enough sunlight and compatible controls."   # Dot: shown only for the solar states, beneath the illustration
 
 
 def svg():
-    """cp9: light line drawing on the page ground (C_01 line language; replaces the dark C_02 square). Root id dg."""
-    import pathlib
-    return (pathlib.Path(__file__).parent / "vendor" / "energy-light.svg").read_text().strip()
+    """Dec 19: the premium scene (scene.py) replaces Dot's light line drawing on the page; her file stays vendored."""
+    import scene
+    t, d = STATES[("on", "off")]
+    return scene.svg(t, d)
 
 
 def controls():
     return ("""<div class="dg-ctl" role="group" aria-label="Choose a situation">
 <div class="seg" role="radiogroup" aria-label="Utility grid">
- <button type="button" role="radio" aria-checked="true" data-dg="grid" data-v="on">Grid on</button>
- <button type="button" role="radio" aria-checked="false" data-dg="grid" data-v="off">Power outage</button>
+ <button type="button" role="radio" aria-checked="true" data-dg="grid" data-v="on">%s<span>Grid on</span></button>
+ <button type="button" role="radio" aria-checked="false" data-dg="grid" data-v="off">%s<span>Power outage</span></button>
 </div>
 <div class="seg" role="radiogroup" aria-label="Solar">
- <button type="button" role="radio" aria-checked="true" data-dg="solar" data-v="off">No solar</button>
- <button type="button" role="radio" aria-checked="false" data-dg="solar" data-v="on">With solar</button>
-</div></div>""")
+ <button type="button" role="radio" aria-checked="true" data-dg="solar" data-v="off">%s<span>No solar</span></button>
+ <button type="button" role="radio" aria-checked="false" data-dg="solar" data-v="on">%s<span>With solar</span></button>
+</div></div>""") % (icon("bolt", "ic sg-i"), icon("storm", "ic sg-i"), icon("sun-off", "ic sg-i"), icon("sun", "ic sg-i"))
 
 
 def caption_only():

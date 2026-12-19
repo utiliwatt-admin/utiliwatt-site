@@ -558,6 +558,7 @@
 
   /* 03 diagram: user-triggered only */
   var dg = $('#dg'), cap = $('#dg-cap');
+  if (dg && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { dg.classList.toggle('live', x.isIntersecting); }); }, { threshold: .2 }).observe(dg);   // motion only while on screen
   $$('.dg-ctl .seg').forEach(function (g) {
     radios(g, function (b) {
       dg.setAttribute('data-' + b.dataset.dg, b.dataset.v);
