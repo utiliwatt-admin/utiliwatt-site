@@ -22,6 +22,11 @@ CSS = """
 #dg .track{fill:none;stroke:#D5DEE5;stroke-width:5;stroke-linecap:round}
 #dg .flow{fill:none;stroke:url(#dg-fg);stroke-width:7.5;stroke-linecap:round;stroke-dasharray:0 18;filter:url(#dg-glow)}
 #dg .export,#dg .full{display:none}#dg[data-phase=full] .export,#dg[data-phase=full] .full{display:inline}#dg[data-phase=full] .charging{display:none}
+#dg[data-phase=storm] .charging,#dg[data-phase=evening] .using{display:inline}
+#dg[data-phase=storm] .waiting,#dg[data-phase=evening] .waiting,#dg[data-phase=evening] .mains{display:none}
+#dg[data-phase=storm] .storm{opacity:.6}#dg[data-phase=storm] .rain{display:none}
+#dg .dusk,#dg .moon{opacity:0;transition:opacity .8s ease}#dg[data-phase=evening] .dusk,#dg[data-phase=evening] .moon{opacity:1}
+#dg[data-phase=evening] .cloud-l{opacity:.5}
 #dg .beam{fill:none;stroke:#F5B83D;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 12;opacity:.9}
 #dg .win{fill:url(#dg-win)}
 #dg .halo{fill:#FFD978;opacity:.35;filter:url(#dg-blur)}
@@ -75,6 +80,7 @@ CSS = """
 DEFS = """<defs>
 <linearGradient id="dg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F2FB"/><stop offset=".72" stop-color="#F7FBFE"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
 <linearGradient id="dg-sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E8EF"/><stop offset=".72" stop-color="#F5F7FA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="dg-sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6E1F3"/><stop offset=".6" stop-color="#F6EEF0"/><stop offset="1" stop-color="#FDF6EE"/></linearGradient>
 <linearGradient id="dg-fg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="0"><stop offset="0" stop-color="#2FBF62"/><stop offset="1" stop-color="#0A8F3C"/></linearGradient>
 <linearGradient id="dg-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset="1" stop-color="#FFC95C"/></linearGradient>
 <linearGradient id="dg-lv" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0A8F3C"/><stop offset="1" stop-color="#4FD07D"/></linearGradient>
@@ -90,7 +96,8 @@ DEFS = """<defs>
 
 BODY = """
 <g clip-path="url(#dg-card)">
- <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/>
+ <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/><rect class="dusk" width="960" height="380" fill="url(#dg-sky3)"/>
+ <g class="moon"><circle cx="836" cy="70" r="22" fill="#F4E6C4"/><circle cx="848" cy="62" r="20" fill="#E6E1F3"/><g fill="#C7BFE3"><circle cx="760" cy="40" r="2"/><circle cx="700" cy="78" r="1.6"/><circle cx="900" cy="110" r="1.8"/><circle cx="640" cy="30" r="1.5"/><circle cx="420" cy="40" r="1.7"/></g></g>
  <path d="M0 304C170 290 320 296 480 304S800 292 960 300V380H0z" fill="#EAF3EC"/>
  <path d="M0 318C200 310 340 314 480 318S790 308 960 314" fill="none" stroke="#D9E9DD" stroke-width="2"/>
  <g class="cloud-l" fill="#fff" opacity=".95"><ellipse cx="600" cy="62" rx="44" ry="14"/><ellipse cx="624" cy="52" rx="26" ry="15"/><ellipse cx="584" cy="55" rx="19" ry="11"/></g>

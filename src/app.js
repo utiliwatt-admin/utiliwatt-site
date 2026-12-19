@@ -573,7 +573,7 @@
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dg.classList.add('run'); if (b.dataset.dg === 'grid' && b.dataset.v === 'off') dg.classList.add('flick'); }
     });
   });
-  function dgPhase(p) { clearTimeout(dgPT); if (p) { dg.setAttribute('data-phase', p); dgCap(CFG.dg['on|on|' + p]); } else dg.removeAttribute('data-phase'); }
+  function dgPhase(p) { clearTimeout(dgPT); if (p) { dg.setAttribute('data-phase', p); dgCap(CFG.dg[dg.getAttribute('data-grid') + '|' + dg.getAttribute('data-solar') + '|' + p]); } else dg.removeAttribute('data-phase'); }
   function dgCap(st) {
       var h0 = cap.offsetHeight;
       cap.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]);
@@ -587,13 +587,15 @@
   /* guided tour (Drayton, Dec 19: rich, easy-to-follow motion): while on screen the scene steps through a normal day,
      a storm outage, solar recharge and the grid's return; any choice by the visitor, or Pause, stops it for good.
      Never under reduced motion; the live caption is quiet during the tour so screen readers are not interrupted. */
-  var tour = [['on', 'off'], ['off', 'off'], ['off', 'on'], ['on', 'on']], ti = 0, play = $('.dg-play');
+  var tour = [['on', 'off'], ['on', 'off', 'storm'], ['off', 'off'], ['off', 'on'], ['on', 'on'], ['on', 'off', 'evening']], ti = 0, play = $('.dg-play');
   function tourSet(on) { if (!play) return; play.setAttribute('aria-pressed', String(on)); $('.dg-pl', play).textContent = on ? 'Pause tour' : 'Play tour';
     cap.setAttribute('aria-live', on ? 'off' : 'polite'); clearTimeout(dgAuto); dgAuto = null;
     if (on) step(); }
   function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live')) { ti = (ti + 1) % tour.length;
-      var st = tour[ti]; [['grid', st[0]], ['solar', st[1]]].forEach(function (kv) { var t = $('.dg-ctl [data-dg=' + kv[0] + '][data-v=' + kv[1] + ']');
-        if (t.getAttribute('aria-checked') !== 'true') dgPick[kv[0]](t); }); } step(); }, tour[ti][0] === 'on' && tour[ti][1] === 'on' ? 8000 : 4200); }   // grid + solar holds longer: charging, then battery full and export
+      var st = tour[ti], moved = false; [['grid', st[0]], ['solar', st[1]]].forEach(function (kv) { var t = $('.dg-ctl [data-dg=' + kv[0] + '][data-v=' + kv[1] + ']');
+        if (t.getAttribute('aria-checked') !== 'true') { dgPick[kv[0]](t); moved = true; } });
+      if (st[2]) dgPhase(st[2]); else if (!moved) { dgPhase(''); dgCap(CFG.dg[st[0] + '|' + st[1]]); } }   // storm prep and evening are tour-only steps
+      step(); }, tour[ti][0] === 'on' && tour[ti][1] === 'on' && !tour[ti][2] ? 8000 : tour[ti][2] ? 4800 : 4200); }   // grid + solar holds longer: charging, then battery full and export
   if (dg && play && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     play.hidden = false; tourSet(true);
     play.addEventListener('click', function () { tourSet(play.getAttribute('aria-pressed') !== 'true'); });

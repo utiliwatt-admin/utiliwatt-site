@@ -1160,3 +1160,5 @@ input[aria-invalid=true]{border-color:var(--err)}
  #steps .steps>li>p:not(.who){align-self:start;margin-top:10px}
 }
 /* == end WS-C == */
+#how-it-works .dg-box:has(#dg[data-grid=on][data-solar=off][data-phase]) .k-onoff{display:none}
+#how-it-works .dg-box:has(#dg[data-grid=on][data-solar=off][data-phase=storm]) .k-storm,#how-it-works .dg-box:has(#dg[data-grid=on][data-solar=off][data-phase=evening]) .k-evening{display:block}
