@@ -6,6 +6,7 @@ the saved baseline. All 351 towns depend on a handful of official pages, so ever
   python3 tools/incentive_check.py --stamp    no change: today's date as auto_checked, and on today's group of towns
                                               (each town has its own weekday, data/town-checks.json)
   python3 tools/incentive_check.py --stamp-manual   a person confirmed the National Grid pages today
+  python3 tools/incentive_check.py --alert approval|removed|unreachable "line" ...   alert for info@ + Telegram
 
 The facts compared are the dollar amounts on each page, and on the ConnectedSolutions+ page the towns it names.
 A change never edits the site by itself: the daily job follows the three rules approved by the owner."""
@@ -91,7 +92,22 @@ def facts(url, body, ctype, towns):
     return f
 
 
+ALERT = ROOT / "data" / "incentive-alert.json"
+
+
+def write_alert(kind, lines):
+    """Owner, Dec 19: approval requests, removed towns and unreachable sources go to info@ and the Telegram group.
+    Commit and push this file to site-source, then POST https://api.utiliwatt.com/v1/ops/incentive-alert (no body)."""
+    assert kind in ("approval", "removed", "unreachable") and lines
+    today = datetime.date.today().isoformat()
+    aid = "%s-%s-%s" % (today, kind, hashlib.sha256("\n".join(lines).encode()).hexdigest()[:10])
+    ALERT.write_text(json.dumps({"id": aid, "kind": kind, "lines": [l[:400] for l in lines[:30]]}, indent=1) + "\n")
+    return aid
+
+
 def main(argv):
+    if argv[:1] == ["--alert"]:   # --alert KIND "line" "line" ...
+        print(write_alert(argv[1], argv[2:])); return 0
     urls, towns = sources()
     today = datetime.date.today().isoformat()
     base = json.loads(BASE.read_text()) if BASE.exists() else {}
