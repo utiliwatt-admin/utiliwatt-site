@@ -25,6 +25,8 @@ STATES = {
                      "Your home stays isolated from the grid. Solar powers selected circuits and charges the battery with any surplus it can store."),
 }
 from icons import icon
+SCENES = [("on|off|", "c-grid", "Normal day"), ("on|off|storm", "s-storm", "Storm ahead"), ("off|off|", "t-backup", "Outage"),
+          ("off|on|", "s-outsun", "Outage + sun"), ("on|on|", "s-sunny", "Sunny day"), ("on|off|evening", "s-evening", "Evening")]
 QUALIFIER = "These examples assume enough sunlight and compatible controls."   # Dot: shown only for the solar states, beneath the illustration
 
 
@@ -36,15 +38,11 @@ def svg():
 
 
 def controls():
-    return ("""<div class="dg-ctl" role="group" aria-label="Choose a situation">
-<div class="seg" role="radiogroup" aria-label="Utility grid">
- <button type="button" role="radio" aria-checked="true" data-dg="grid" data-v="on">%s<span>Grid on</span></button>
- <button type="button" role="radio" aria-checked="false" data-dg="grid" data-v="off">%s<span>Power outage</span></button>
-</div>
-<div class="seg" role="radiogroup" aria-label="Solar">
- <button type="button" role="radio" aria-checked="true" data-dg="solar" data-v="off">%s<span>No solar</span></button>
- <button type="button" role="radio" aria-checked="false" data-dg="solar" data-v="on">%s<span>With solar</span></button>
-</div></div>""") % (icon("bolt", "ic sg-i"), icon("storm", "ic sg-i"), icon("sun-off", "ic sg-i"), icon("sun", "ic sg-i"))
+    """Dec 19 (Drayton): every situation is one tap away, so the tour's six steps can also be chosen by hand.
+    Icons drawn in Dot's 48-grid line grammar (same as the FAQ topics)."""
+    bs = "".join('<button type="button" role="radio" aria-checked="%s" data-sc="%s">%s<span>%s</span></button>'
+                 % ("true" if i == 0 else "false", k, icon(ic, "ic sc-i"), lab) for i, (k, ic, lab) in enumerate(SCENES))
+    return '<div class="dg-ctl"><div class="sc" role="radiogroup" aria-label="Choose a situation">%s</div></div>' % bs
 
 
 def caption_only():
@@ -58,9 +56,9 @@ def states_json():
 
 # Status cards beneath the scene (Drayton, Dec 19, from the live reference): one word or short phrase per node.
 # aria-hidden: the live caption above already states the situation, so screen readers do not hear it twice.
-CARDS = [("grid", "Grid", [("Connected", "k-onoff"), ("Charging battery", "k-storm"), ("On standby", "k-onon k-evening"), ("Receiving extra solar", "k-full"), ("Disconnected", "k-offoff k-offon off")]),
-         ("home", "Home", [("On grid power", "k-onoff k-storm"), ("On solar power", "k-onon k-offon k-full"), ("On battery power", "k-offoff k-evening")]),
-         ("battery", "Battery", [("Ready", "k-onoff"), ("Charging", "k-onon k-offon k-storm"), ("Full", "k-full"), ("Powering home", "k-offoff k-evening")])]
+CARDS = [("c-grid", "Grid", [("Connected", "k-onoff"), ("Charging battery", "k-storm"), ("On standby", "k-onon k-evening"), ("Receiving extra solar", "k-full"), ("Disconnected", "k-offoff k-offon off")]),
+         ("c-home", "Home", [("On grid power", "k-onoff k-storm"), ("On solar power", "k-onon k-offon k-full"), ("On battery power", "k-offoff k-evening")]),
+         ("t-backup", "Battery", [("Ready", "k-onoff"), ("Charging", "k-onon k-offon k-storm"), ("Full", "k-full"), ("Powering home", "k-offoff k-evening")])]
 
 
 def cards():

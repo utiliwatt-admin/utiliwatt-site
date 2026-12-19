@@ -1243,3 +1243,13 @@ input[aria-invalid=true]{border-color:var(--err)}
 #top-hero .st h3{font-size:22px;font-weight:800;letter-spacing:-.012em;margin-bottom:8px}
 #top-hero .st legend{font-size:16px}
 /* == end WS-A == */
+
+/* == How it works v7: six situation buttons (Dot 48-grid icons) == */
+#how-it-works .sc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;background:#E6EDF1;border-radius:18px}
+#how-it-works .sc button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 6px;border:0;border-radius:13px;background:transparent;color:var(--ink-2);font:inherit;font-weight:600;font-size:14px;line-height:1.2;text-align:center;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+#how-it-works .sc button:hover{color:var(--navy);background:rgba(255,255,255,.5)}
+#how-it-works .sc button[aria-checked=true]{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(9,40,62,.08),0 4px 14px rgba(9,40,62,.08)}
+#how-it-works .sc button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#how-it-works .sc-i{width:30px;height:30px}
+#how-it-works .dg-si{padding:6px}
+@media(max-width:599px){#how-it-works .sc{gap:4px;padding:4px;border-radius:16px}#how-it-works .sc button{min-height:72px;font-size:13px;gap:5px;padding:8px 4px}#how-it-works .sc-i{width:26px;height:26px}#how-it-works .dg-si{padding:5px}}

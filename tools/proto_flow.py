@@ -180,14 +180,14 @@ with sync_playwright() as p:
     ok("brand cards show type, key figure and warranty", all(pg.is_visible("#br-%d .tag" % i) and pg.locator("#br-%d .br-k > div" % i).count() == 2 for i in range(5)))
 
     # diagram: four states, utility isolated in outage, no export
-    pg.click("[data-dg=grid][data-v=off]"); pg.click("[data-dg=solar][data-v=on]"); pg.wait_for_timeout(400)
+    pg.click('[data-sc="off|on|"]'); pg.wait_for_timeout(400)   # Dec 19: six situation buttons replace the two toggles
     ok("outage+solar caption (Dot S03), solar qualifier shown", "isolated from the grid" in pg.inner_text("#dg-cap") and pg.is_visible("#dg-q"))
     vis = lambda sel: pg.evaluate("[...document.querySelectorAll('#dg %s')].some(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0)" % sel)
     ok("utility isolated shown in outage (Dot C_02)", vis(".isolated") and not vis(".connected"))
     ok("no mains route in outage", not vis(".mains"))
     ok("diagram desc follows state", "isolated from the grid" in pg.evaluate("document.querySelector('#dg desc').textContent") and pg.locator(".how-o, .how-s").count() == 0)
     for g, s_ in (("on", "off"), ("on", "on"), ("off", "off")):
-        pg.click("[data-dg=grid][data-v=%s]" % g); pg.click("[data-dg=solar][data-v=%s]" % s_); pg.wait_for_timeout(150)
+        pg.click('[data-sc="%s|%s|"]' % (g, s_)); pg.wait_for_timeout(150)
         ok("diagram state %s|%s" % (g, s_), pg.evaluate("[document.querySelector('#dg').dataset.grid, document.querySelector('#dg').dataset.solar]") == [g, s_])
 
     # equipment compare max 3
