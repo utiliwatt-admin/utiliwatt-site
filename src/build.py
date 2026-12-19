@@ -1006,6 +1006,8 @@ addEventListener('scroll',q,{{passive:true}});addEventListener('resize',q);docum
 </body></html>"""
     if fn == "404.html":   # served from any depth: every local URL from the root
         htm = re.sub(r'(?:(?<=href=")|(?<=src="))(?!https?:|#|/|tel:|sms:|mailto:|data:)(\./)?', "/", htm)
+        ids = set(re.findall(r'\sid="([^"]+)"', htm))   # Dec 19 nav audit: a section link the 404 page lacks goes to the home page
+        htm = re.sub(r'href="#([\w-]+)"', lambda m: m.group(0) if m.group(1) in ids else 'href="/index.html#%s"' % m.group(1), htm)
     return htm
 
 
@@ -1054,7 +1056,7 @@ def guide_main(g):
            f'<a class="btn primary" href="../index.html#check" data-cta>Check My Incentives</a>'
            f'<a class="btn ghost" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></div>')
     return f"""<div class="lg-hero gd-hero"><div class="wrap">
- <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a>{icon("chev")}<a href="./">Guides</a>{icon("chev")}<span aria-current="page">{e(g["kicker"])}</span></nav>
+ <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a>{icon("chev")}<a href="index.html">Guides</a>{icon("chev")}<span aria-current="page">{e(g["kicker"])}</span></nav>
  <p class="gd-kick">{icon(_gic(g))}<span>{e(g["kicker"])}</span></p>
  <h1>{e(g["title"])}</h1>
  <p class="gd-lede">{e(g["lede"])}</p>
