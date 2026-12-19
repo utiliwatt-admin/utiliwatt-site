@@ -23,10 +23,10 @@ Legenda: ✅ feito · ⬜ falta · (quem) = de quem depende
 
 ## 2. Publicação e segurança do código
 
-- ⬜ Acesso de escrita da conta DigUpDOG no repositório utiliwatt-admin/utiliwatt-site. Testado às 17:5x: ainda recusado (GG / Drayton)
+- ⬜ Acesso de escrita da conta DigUpDOG no repositório utiliwatt-admin/utiliwatt-site. Testado às 18:17: ainda recusado. Convite de colaborador em andamento (GG)
 - ⬜ Tirar demo/smart-form.html do repositório público. Aprovado pelo Drayton; sai na próxima publicação (Cláudio, depois do acesso)
 - ⬜ Repositório privado. Decisão do Drayton: não quer o código público. Ver nota abaixo (Drayton / GG)
-- ⬜ Guardar o código-fonte do site em um repositório privado. Hoje ele existe só nesta sessão (Drayton cria; Cláudio envia)
+- ⬜ Guardar o código-fonte do site em um repositório privado (utiliwatt-site-src). Às 18:17 ainda não existe. Hoje o código existe só nesta sessão: risco de perda (Drayton/GG cria; Cláudio envia)
 - ⬜ Publicar só com: autorização do Drayton + teste duplo do GG + backend no ar
 
 Nota sobre repositório privado:
@@ -41,19 +41,27 @@ Para pôr no ar mais rápido (aprovado pelo Drayton): API mínima de lançamento
 
 - ✅ Formulário curto pronto no front-end (5 passos, sem estimativa; a equipe dimensiona na visita). Teste 16/16
 - ⬜ API mínima: sessão, endereço (sugestão, localização, confirmação), incentivos, programas e envio do pedido com email para a equipe (Codex)
+- ✅ Dica do telhado pronta no front-end: API Solar detecta painel → formulário pede confirmação, com crédito "Includes data from Google Maps"
+- ✅ Lista de chaves, ideias e lacunas do backend: Drive "BACKEND-STAGE-NEEDS-2026-12-19"
+- ⬜ Hospedagem Railway US$5/mês: aprovação de dinheiro (Drayton). Neon grátis (Codex)
+- ⬜ Chaves do cofre para o servidor do Codex: SMTP, Telegram (bot + ID do grupo), Twilio, Solar, RentCast (GG)
+- ⬜ Decisões: Tracerfy só depois do envio; fim do teste grátis da Solar (~mar/2027); SMS só depois do A2P; IA paga do dossiê (Drayton)
+- ⬜ SPF/DKIM/DMARC do utiliwatt.com no GoDaddy (Michael/GG)
+- ⬜ Política de Privacidade: fontes de dados de terceiros, com advogado (Dot redige, Drayton aprova)
 - ⬜ Endereço de produção da API (UW_API_BASE) e data em que a API fica no ar em staging (Codex)
 
 - ⬜ API v1 conforme a proposta (docs/api/UW-WEB-API-v1-PROPOSAL.md) (Codex)
 - ⬜ Campo "dono da casa" (S.own) no contrato (Codex)
 - ⬜ GET /content/reviews com cache (Codex)
-- ⬜ Chave da Google Places API: exige cobrança ativada. Decisão de dinheiro (Drayton)
+- ⬜ Reviews do Google: só depois da verificação por vídeo do perfil (Drayton grava). Places API fica para depois
 - ⬜ Banco de dados por cidade e programas, checado diariamente (Codex)
 - ⬜ Painel, CRM e IA (Codex)
 - ⬜ Endereço da API para o build de produção (UW_API_BASE) (Codex)
 
 ## 4. Google e reviews
 
-- ⬜ Criar e verificar o Perfil da Empresa no Google (GG)
+- ✅ Perfil da Empresa criado como área de atendimento, endereço escondido (GG, 19 dez)
+- ⬜ Verificação por vídeo, gravada pelo Drayton no local
 - ⬜ Recomendação: cadastrar como área de atendimento com endereço escondido; nome, telefone e site iguais aos do site (GG)
 - ⬜ Mandar o link público do perfil para ativar "Our reviews on Google" e "Leave a review" (GG → Cláudio)
 - ⬜ Depois do perfil verificado: pedir reviews reais aos clientes já atendidos. Sem oferecer nada em troca; Drayton e sócio não avaliam (Drayton)
@@ -84,4 +92,7 @@ Para pôr no ar mais rápido (aprovado pelo Drayton): API mínima de lançamento
 | Produção: domínio, sitemap, robots | 9371b24 | 19 dez |
 | Guia de solar (instalação em casa com solar) | d95955f | 19 dez |
 | Trava "qualquer casa" | 118485d | 19 dez |
-| Formulário curto para lançamento + especificação da API mínima | (este) | 19 dez |
+| Formulário curto para lançamento + especificação da API mínima | 5e3ddee | 19 dez |
+| Dica do telhado + caminho do lead na especificação | 7ab78f7 | 19 dez |
+| Crédito Google Maps na dica | 8867603 | 19 dez |
+| Lista do backend (chaves, ideias, lacunas) | de6389a | 19 dez |
