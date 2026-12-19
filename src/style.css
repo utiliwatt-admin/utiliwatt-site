@@ -1436,7 +1436,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 #contact .soc a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:#fff}
 #contact .soc a:hover,#contact .soc a:focus-visible{border-color:var(--green);background:var(--ok-bg)}
 #contact .soc .ic{width:24px;height:24px}
-#contact .qr-f{border-color:var(--line);border-width:1px;box-shadow:0 1px 2px rgba(9,40,62,.05),0 10px 24px rgba(9,40,62,.08)}
+#contact .qr-f{box-shadow:0 1px 2px rgba(9,40,62,.05),0 10px 24px rgba(9,40,62,.08)}
 @media(min-width:900px){
  #contact .vc{padding:0;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto}
  #contact .vc-t{align-self:stretch;padding:44px 44px;background:radial-gradient(130% 120% at 0 100%,#E3F0E7 0,rgba(227,240,231,0) 60%),linear-gradient(180deg,#F8FBF9,#F1F6F3);border-right:1px solid var(--line-2)}
@@ -1447,3 +1447,4 @@ input[aria-invalid=true]{border-color:var(--err)}
 @media(min-width:600px) and (max-width:899px){#contact .vc-t h2{font-size:32px}}
 #contact .vc-l small a{font-size:13px;font-weight:700}
 @media(max-width:899px){#contact .vc-b{margin-top:8px}}
+.lg-doc a[href^="tel:"]{white-space:nowrap}
