@@ -56,6 +56,7 @@ import equipment as EQ       # noqa: E402
 sys.path.insert(0, str(HERE))
 import content as C          # noqa: E402
 import reviews as RV         # noqa: E402
+import guides as G           # noqa: E402  (Guides content, Dec 19)
 from icons import sprite, icon   # noqa: E402
 import diagram as D          # noqa: E402
 import credentials as CR     # noqa: E402  (prepared slots, empty until the company documents exist)
@@ -540,11 +541,11 @@ def b08():
 def programs():
     """Approved program records rendered at build; server copy (GET /v1/content/programs) controls expiry at runtime."""
     return [
-        {"id": "csplus", "name": "ConnectedSolutions+", "amount": "Up to %s rebate, plus up to %s/kW per summer" % (F.CSPLUS_MAX_UP, F.CSPLUS_RATE),
+        {"id": "csplus", "name": "ConnectedSolutions+", "amount": "Up to %s rebate, plus %s/kW per summer in most areas" % (F.CSPLUS_MAX_UP, F.CSPLUS_RATE),
          "geo": "Select National Grid areas only", "basis": "The rebate follows program terms. Summer payments follow the average power your battery delivers during events.",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/connectedsolutionsplus", "src_label": "National Grid",
          "expires": None},   # owner, Dec 18: the year-end deadline is not published; expiry is server-controlled
-        {"id": "cs", "name": "ConnectedSolutions", "amount": "%s/kW per summer, rate locked for the first %d summers" % (F.BASE_RATE, F.BASE_LOCK_SUMMERS),
+        {"id": "cs", "name": "ConnectedSolutions", "amount": "%s/kW per summer, rate locked for the first %d summers for eligible new residential installations" % (F.BASE_RATE, F.BASE_LOCK_SUMMERS),
          "geo": "Electric customers of %s" % F.CS_SPONSORS, "basis": "Average power your battery delivers during summer events.",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/electric/home/ways-to-save/energy-saving-programs/connectedsolutions/battery-program", "src_label": "National Grid",
          # Dec 19 (competitor review): the card names three sponsors, so it cites all three (GG 351-town matrix sources)
@@ -557,7 +558,7 @@ def programs():
 INC_SUB = "These offers cannot be combined. Your utility and the program administrator confirm eligibility."
 
 
-INC_HOME_SUB = "Programs and amounts vary by town and utility. Start with the best case, then check your address."
+INC_HOME_SUB = "Your address and electric utility determine which incentives may apply."   # Dot, Dec 19
 
 
 def srcs(p):
@@ -565,12 +566,26 @@ def srcs(p):
     return ", ".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(l)}<span class="sr"> (opens in a new tab)</span></a>' for u, l in links)
 
 
+def inc_where():
+    """Dot, Dec 19: the qualification under the figure, generated from the verified city records (no town left out)."""
+    by = {}
+    for c in CITIES:
+        if c["program"] == "csplus" and c.get("up") and not (c.get("pending") or c.get("hold")):
+            by.setdefault(c["up"], []).append(c["name"])
+    def names(n):
+        n = sorted(n)
+        return n[0] if len(n) == 1 else ", ".join(n[:-1]) + " and " + n[-1]
+    amts = sorted(by, key=lambda a: -int(re.sub(r"\D", "", a)))
+    assert amts and amts[0] == F.CSPLUS_MAX_UP, "the headline figure must be the highest verified town amount"
+    return " ".join("Up to %s in select areas of %s." % (a, names(by[a])) for a in amts)
+
+
 def b09():
     """Home: one honest best-case figure, both programs side by side (neither favored), and the address check.
     Owner, Dec 19: generalize with true figures, show the best case, stress that each town differs."""
     def amt(p):   # the $ cap is shown once, in the feature panel; the card names what the program pays
-        return "Installation rebate, plus up to %s/kW per summer" % F.CSPLUS_RATE if p["id"] == "csplus" else p["amount"]
-    cards = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
+        return "Installation rebate, plus %s/kW per summer in most areas" % F.CSPLUS_RATE if p["id"] == "csplus" else p["amount"]
+    cards = "".join(f"""<li class="pg unv" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
  <h3>{e(p["name"])}</h3><p class="amt">{e(amt(p))}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>
  <div><dt>Source</dt><dd>{srcs(p)}, verified {e(p["verified"])}</dd></div></dl>
@@ -585,15 +600,26 @@ def b09():
  <h2 id="h-inc">Massachusetts battery incentives</h2>
  <p class="sub">{INC_HOME_SUB}</p>
  <div class="inc-g">
-  <div class="inc-hl" data-prog-hl="csplus">
-   <p class="inc-k">Best case today</p>
+  <div class="inc-hl unv" data-prog-hl="csplus">
+   <p class="inc-k">Available in select areas</p>
    <p class="inc-fig"><span class="inc-up">Up to</span> <span class="inc-n">{e(F.CSPLUS_MAX_UP)}</span></p>
-   <p class="inc-cap">Installation rebate with ConnectedSolutions+, in select National Grid areas</p>
+   <p class="inc-q">{e(inc_where())}</p>
+   <p class="inc-cap">ConnectedSolutions+ installation rebate, National Grid</p>
    <ul class="inc-pts">{pts}</ul>
    <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
   </div>
   {rail("programs", "Programs", cards, "pgs")}
  </div>
+</div></section>"""
+
+
+def b10r():
+    """Google reviews shell: hidden, empty markup. app.js fills it only from real Google data (GET /content/reviews)."""
+    return """<section class="blk" id="reviews" aria-labelledby="h-rv" hidden>
+<div class="wrap">
+ <div class="rv-h"><div class="sh"><h2 id="h-rv">What homeowners say</h2><p class="rv-sum"></p></div><p class="rv-g">Reviews from Google</p></div>
+ <ul class="rv-l" aria-label="Google reviews"></ul>
+ <div class="rv-acts"></div>
 </div></section>"""
 
 
@@ -757,7 +783,7 @@ def site_footer(home="#"):
     return f"""<footer class="ft"><div class="wrap ft-g">
  <div class="ft-b"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy">
 </div>
- <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}</ul></nav>
+ <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}<li><a href="{'../' if home.startswith('../') else ''}guides/">Guides</a></li></ul></nav>
 </div>
 <div class="wrap ft-fine"><p class="ft-legal"><a href="privacy-policy.html">{icon("t-own")}Privacy Policy</a><a href="terms.html">{icon("doc")}Terms &amp; Conditions</a></p><p class="ft-na">Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
@@ -887,6 +913,131 @@ t.addEventListener('click',function(e){{e.preventDefault();scrollTo({{top:0,beha
     return htm
 
 
+# ---------------------------------------------------------------- Guides (blog), Dec 19 (Drayton: "o nosso blog melhor do que todos os outros")
+# One article template on the support-page chrome: title band, key points first, a sticky contents list with the
+# address check beside it on desktop, dated sources, related sections and the other guides. Pages live in guides/.
+GUIDE_LINKS = {"#communities": "Communities we serve", "#faq": "Straight answers (FAQ)", "#how-it-works": "How home backup works",
+               "#incentives": "Massachusetts battery incentives", "#installation": "Where the battery goes", "#ownership": "How much of your home needs backup",
+               "#protect": "Plan around what you rely on", "#seasons": "Backup through the seasons", "#systems": "Explore battery systems"}
+GUIDE_IC = {"Sizing": "ruler", "Incentives": "tag", "Backup options": "bolt", "Storm prep": "storm", "Solar + storage": "sun", "Equipment": "battery"}
+
+
+def _slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:48]
+
+
+def _gic(g):
+    return GUIDE_IC.get(g["kicker"], "doc")
+
+
+def guide_card(g, pre=""):
+    return (f'<li><a class="gd-c" href="{pre}{g["slug"]}.html"><span class="gd-ic" aria-hidden="true">{icon(_gic(g))}</span>'
+            f'<span class="gd-k">{e(g["kicker"])}</span><span class="gd-t">{e(g["title"])}</span><span class="gd-d">{e(g["description"])}</span>'
+            f'<span class="gd-m">{icon("clock")}{g["minutes"]} min read<span class="gd-go">Read guide{icon("chev")}</span></span></a></li>')
+
+
+def guide_main(g):
+    secs, toc = [], []
+    for i, s in enumerate(g["sections"], 1):
+        sid = _slug(s["h"])
+        toc.append(f'<li><a href="#{sid}"><span class="lg-tn">{i:02d}</span>{e(s["h"])}</a></li>')
+        inner = "".join(f"<p>{e(p)}</p>" for p in s.get("p", []))
+        if s.get("list"):
+            inner += "<ul>" + "".join(f"<li>{e(x)}</li>" for x in s["list"]) + "</ul>"
+        if s.get("note"):
+            inner += f'<div class="lg-box gd-note">{icon("info")}<p>{e(s["note"])}</p></div>'
+        secs.append(f'<section class="lg-s" id="{sid}" aria-labelledby="{sid}-h"><h2 id="{sid}-h"><span class="lg-n" aria-hidden="true">{i:02d}</span><span>{e(s["h"])}</span></h2>{inner}</section>')
+    keys = "".join(f"<li>{icon('check')}<span>{e(t)}</span></li>" for t in g["takeaways"])
+    src = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{e(l)}</a></li>' for l, u in g["sources"])
+    rel = "".join(f'<li><a href="../index.html{a}">{e(GUIDE_LINKS[a])}{icon("chev")}</a></li>' for a in g["related"])
+    more = [x for x in G.GUIDES if x["slug"] != g["slug"]]
+    i = [x["slug"] for x in G.GUIDES].index(g["slug"])
+    more = (more[i:] + more[:i])[:3]   # the next guides in order, wrapping
+    cta = (f'<div class="gd-cta"><span class="gd-cta-ic" aria-hidden="true">{icon("pin")}</span><h2>Check your address</h2>'
+           f'<p>See which programs may apply to your home and utility. No phone number needed to see results.</p>'
+           f'<a class="btn primary" href="../index.html#check" data-cta>Check My Incentives</a>'
+           f'<a class="btn ghost" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></div>')
+    return f"""<div class="lg-hero gd-hero"><div class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a>{icon("chev")}<a href="./">Guides</a>{icon("chev")}<span aria-current="page">{e(g["kicker"])}</span></nav>
+ <p class="gd-kick">{icon(_gic(g))}<span>{e(g["kicker"])}</span></p>
+ <h1>{e(g["title"])}</h1>
+ <p class="gd-lede">{e(g["lede"])}</p>
+ <ul class="lg-dates"><li>{icon("calendar")}<span>Updated</span><b>{_date(G.UPDATED)}</b></li><li>{icon("clock")}<b>{g["minutes"]} min read</b></li><li>{icon("doc")}<b>{len(g["sources"])} official sources</b></li></ul>
+</div></div>
+<div class="wrap lg-g gd-g">
+ <aside class="lg-side"><div class="gd-side"><nav class="lg-toc" aria-label="On this page"><h2>On this page</h2><ol>{"".join(toc)}</ol></nav>{cta}</div></aside>
+ <article class="lg-doc gd-doc">
+  <section class="gd-keys" aria-labelledby="gd-keys-h"><h2 id="gd-keys-h">Key points</h2><ul>{keys}</ul></section>
+  {"".join(secs)}
+  <section class="lg-s gd-src" aria-labelledby="gd-src-h"><h2 id="gd-src-h"><span class="lg-n" aria-hidden="true">{icon("doc")}</span><span>Sources</span></h2>
+   <p>Official program and manufacturer pages, reviewed {_date(G.UPDATED)}. Programs and specifications change; your utility and the program administrator confirm eligibility.</p><ul>{src}</ul></section>
+  <section class="lg-s gd-rel" aria-labelledby="gd-rel-h"><h2 id="gd-rel-h"><span class="lg-n" aria-hidden="true">{icon("home")}</span><span>On our home page</span></h2><ul>{rel}</ul></section>
+  <div class="gd-cta gd-cta-end">{cta.split('>', 1)[1]}
+ </article>
+</div>
+<section class="blk alt gd-more" aria-labelledby="gd-more-h"><div class="wrap"><div class="sh"><h2 id="gd-more-h">More guides</h2></div>
+ <ul class="gd-l">{"".join(guide_card(x) for x in more)}</ul><p class="chip-cta"><a href="./">All guides</a></p></div></section>"""
+
+
+def guides_index_main():
+    return f"""<div class="lg-hero gd-hero"><div class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a>{icon("chev")}<span aria-current="page">Guides</span></nav>
+ <p class="gd-kick">{icon("doc")}<span>Guides</span></p>
+ <h1>Home battery guides for Massachusetts</h1>
+ <p class="gd-lede">Plain answers on sizing, incentives, storms, solar and equipment, written for Massachusetts homes and checked against official sources.</p>
+ <ul class="lg-dates"><li>{icon("calendar")}<span>Updated</span><b>{_date(G.UPDATED)}</b></li><li>{icon("doc")}<b>{len(G.GUIDES)} guides</b></li></ul>
+</div></div>
+<section class="blk gd-idx"><div class="wrap"><ul class="gd-l">{"".join(guide_card(g) for g in G.GUIDES)}</ul></div></section>"""
+
+
+def b10g():
+    """Home teaser: three guides and a link to all of them."""
+    return f"""<section class="blk gd-home" id="guides" aria-labelledby="h-gd">
+<div class="wrap"><div class="sh"><h2 id="h-gd">Guides for Massachusetts homeowners</h2>
+ <p class="sub">Clear answers on sizing, incentives and storm prep, checked against official sources.</p></div>
+ {rail("guides", "Guides", "".join(guide_card(g, "guides/") for g in G.GUIDES[:3]), "gd-l")}
+ <p class="chip-cta"><a href="guides/">See all {len(G.GUIDES)} guides</a></p>
+</div></section>"""
+
+
+def guide_page(g=None):
+    css = (HERE / "style.css").read_text()
+    robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" else ""
+    ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
+    if g:
+        title, desc, main = "%s — UtiliWatt" % g["title"], g["description"], guide_main(g)
+        url = "https://utiliwatt.com/guides/%s.html" % g["slug"]
+        ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["description"],
+               "dateModified": G.UPDATED, "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "UtiliWatt"},
+               "publisher": {"@type": "Organization", "name": "UtiliWatt", "logo": {"@type": "ImageObject", "url": "https://utiliwatt.com/assets/brand/utiliwatt-logo.svg"}},
+               "image": "https://utiliwatt.com/assets/img/og-social-1200x630.png", "citation": [u for _, u in g["sources"]]},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://utiliwatt.com/"},
+                  {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://utiliwatt.com/guides/"},
+                  {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]}]
+    else:
+        title, desc, main = "Home Battery Guides for Massachusetts — UtiliWatt", "Plain answers on home battery sizing, incentives, storms, solar and equipment for Massachusetts homes.", guides_index_main()
+        url = "https://utiliwatt.com/guides/"
+        ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Home battery guides for Massachusetts", "url": url,
+               "hasPart": [{"@type": "Article", "headline": x["title"], "url": "https://utiliwatt.com/guides/%s.html" % x["slug"]} for x in G.GUIDES]}]
+    hdr = _support_chrome(header()).replace('href="index.html#', 'href="../index.html#')
+    ft = _support_chrome(site_footer()).replace('href="index.html#', 'href="../index.html#')
+    htm = support_page("terms.html")   # same head, scripts and chrome as the support pages
+    head, rest = htm.split("<title>", 1)
+    rest = rest.split("</title>", 1)[1]
+    rest = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % e(desc), rest, 1)
+    rest = rest.replace('<link rel="canonical" href="https://utiliwatt.com/terms.html">',
+                        '<link rel="canonical" href="%s">\n<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="https://utiliwatt.com/assets/img/og-social-1200x630.png">' % (url, e(title), e(desc), url))
+    rest = rest.replace("</head>", "".join('<script type="application/ld+json">%s</script>' % json.dumps(x) for x in ld) + "\n</head>", 1)
+    rest = re.sub(r'(?s)<main id="main" tabindex="-1" class="lg">.*</main>', lambda _: '<main id="main" tabindex="-1" class="lg gd">\n%s\n</main>' % main, rest, 1)
+    rest = re.sub(r"(?s)<header .*?</header>", lambda _: hdr.split('<a class="skip"', 1)[1].split("</a>", 1)[1].strip(), rest, 1)
+    rest = re.sub(r'(?s)<footer class="ft">.*?</footer>\s*<a class="totop"[^>]*>.*?</a>', lambda _: ft, rest, 1)
+    out = head + "<title>%s</title>" % e(title) + rest
+    out = relink_city(out).replace('href="index.html#', 'href="../index.html#').replace('href="../../index.html#', 'href="../index.html#')
+    out = re.sub(r'(?<=href=")(?=privacy-policy\.html|terms\.html)', "../", out).replace('href="../../', 'href="../').replace('href="guides/"', 'href="./"')
+    return out
+
+
 def NAV(home):
     # V2.1 anchors: Home Backup / How It Works / Incentives / Service Areas / FAQ
     return [(home + "systems", "Home Backup"), ("#how-it-works", "How It Works"), ("#incentives", "Incentives"), ("#communities", "Service Areas"), ("#faq", "FAQ")]
@@ -1009,7 +1160,7 @@ def city_programs(c):
         if c.get("pending") or c.get("hold") or not c.get("up"):
             amt, basis = "Current rate confirmed for your address", "Summer performance payments; we confirm the current terms before any numbers"
         else:
-            amt = "Up to %s rebate, plus up to %s/kW per summer" % (c["up"], c["rate"])
+            amt = "Up to %s rebate, plus %s/kW per summer" % (c["up"], c["rate"])
             basis = "Rebate per the program; summer payments on the battery's average performance during events"
         dl = ""   # owner decision Dec 18: no deadline notice on the public site
         cards.append(dict(id="csplus", name="ConnectedSolutions+", amt=amt, geo="Selected %s areas of %s" % (util, c["name"]), basis=basis, dl=dl,
@@ -1023,7 +1174,7 @@ def city_programs(c):
     else:
         cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo="%s electric customers in %s" % (util, c["name"]), basis=base["basis"], dl="",
                           src=src or base["source"], lab=util, vd=vd, exp=None))
-    li = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["exp"]) if p["exp"] else ""}>
+    li = "".join(f"""<li class="pg unv" data-prog="{p["id"]}"{(' data-expires="%s"' % p["exp"]) if p["exp"] else ""}>
  <h3>{e(p["name"])}</h3><p class="amt">{e(p["amt"])}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>{p["dl"]}
  <div><dt>Source</dt><dd><a href="{e(p["src"])}" rel="noopener" target="_blank">{e(p["lab"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["vd"])}</dd></div></dl>
@@ -1074,7 +1225,7 @@ def page(made, city=None):
         title = "UtiliWatt — Home Battery Backup in Massachusetts"
         desc = "Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar. Check the incentives for your address."
         ogd = "Power goes out. Your life goes on. Automatic home battery backup for Massachusetts homeowners."
-        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b09(), b11()])
+        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b09(), b10r(), b10g(), b11()])
         foot, hdr = b12(), header()
     htm = f"""<!doctype html>
 <html lang="en" class="{MODE}">
@@ -1114,6 +1265,43 @@ def page(made, city=None):
 <script src="assets/app.js" defer></script>
 </body></html>"""
     return relink_city(htm) if city else htm
+
+
+def guard_text(htm, label):
+    """Copy and claim rules shared by every public page (landing, city, guides)."""
+    EQ.leak_guard(htm)
+    txt = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "data:", htm)   # embedded art bytes are not copy
+    for bad in ("857", "BYD", "LinkedIn", "YouTube", "Nextdoor", "$400"):
+        assert bad not in txt, "banned content in %s: %s" % (label, bad)
+    assert not re.search(r"(?i)\b(authori[sz]ed|certified|official) (dealer|partner|installer|reseller)\b", re.sub(r"<[^>]+>", " ", htm)), "no manufacturer affiliation claimed: " + label
+    assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
+    lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
+    assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
+    new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|(?:a|our|young|small) start-?up|start-?up (?:company|business|team)|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
+    assert not new_hits, "owner directive: never present UtiliWatt as new (%s): %s" % (label, new_hits)
+    vis = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(style|script)[^>]*>.*?</\1>", " ", txt))
+    for k, pat in CR.CLAIM_PATTERNS.items():   # owner: invent nothing until the company documents exist
+        if not CR.CREDS[k]:
+            assert not re.search(pat, vis), "credential claimed without a document (%s) in %s" % (k, label)
+    assert CR.AWAITING not in htm.lower(), "the 'awaiting document' tag is an internal build reminder, never public copy: " + label
+    assert not re.search(r'(?i)<section[^>]*id="[^"]*(?:safety|credential)', htm) and not re.search(r"(?i)<h2[^>]*>[^<]*(?:safety|credential)", htm), "no standalone Safety & Credentials section until the documents exist: " + label
+    if not CR.any_filled():
+        assert "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
+    for m in re.finditer(r"(?i)licens", re.sub(r"<[^>]+>", " ", re.sub(r'<p class="ft-cred">.*?</p>', "", htm, flags=re.S))):   # GG Dec 18: only the independent installer may be called licensed
+        ctx = re.sub(r"<[^>]+>", " ", re.sub(r'<p class="ft-cred">.*?</p>', "", htm, flags=re.S))[max(0, m.start() - 40):m.start()]
+        assert ("independent" in ctx or "electrician\u2019s" in ctx) and "UtiliWatt" not in ctx and "we " not in ctx.lower() and "our " not in ctx.lower(), "GATE: 'licensed' must describe only the independent installing contractor: ..." + ctx
+    if MODE == "production":
+        assert "fixtures/" not in htm and "STAGING" not in htm, label
+
+
+def guard_guide(htm, label):
+    guard_text(htm, label)
+    body = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(style|script)[^>]*>.*?</\1>", " ", htm))
+    amounts = {a.rstrip(",") for a in re.findall(r"\$[\d,]+", body)}
+    assert amounts <= {F.BASE_RATE, F.CSPLUS_RATE, F.CSPLUS_MAX_UP}, "guides: only the approved program figures (%s): %s" % (label, amounts)
+    assert not re.search(r"(?i)\b25D\b|30\s?%|tax credit", body), "guides: no federal tax-credit claim until an IRS source is captured: " + label
+    assert not re.search(r"(?i)\b(SolarEdge|Generac|LG Chem)\b", body), "guides: the five brands only: " + label
+    assert "fixtures/" not in htm and "app.js" not in htm, "guides carry no form or fixtures: " + label
 
 
 def guard(htm, label):
@@ -1249,6 +1437,12 @@ def main():
                 assert not re.search(r"\$\d", ch.split('id="incentives"')[1].split("</section>")[0]), "held/pending city shows a figure: " + c["slug"]
             (OUT / "cities" / ("%s.html" % c["slug"])).write_text(ch)
         print("cities", CITY_MODE, len(CITIES), "pages")
+    (OUT / "guides").mkdir()
+    for g in G.GUIDES + [None]:
+        gh = guide_page(g)
+        guard_guide(gh, "guide " + (g["slug"] if g else "index"))
+        (OUT / "guides" / ("%s.html" % g["slug"] if g else "index.html")).write_text(gh)
+    print("guides", len(G.GUIDES), "pages + index")
     aw = [k for k, v in CR.status().items() if v == CR.AWAITING]
     if aw:
         print("credential slots (internal): %s: %s" % (CR.AWAITING, ", ".join(aw)))

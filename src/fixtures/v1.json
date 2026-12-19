@@ -29,7 +29,7 @@
    ],
    "status": "verified",
    "amounts": {
-    "csplus": "Up to $7,500 installation rebate, plus up to $300/kW per summer (synthetic test text)"
+    "csplus": "Up to $7,500 installation rebate, plus $300/kW per summer (synthetic test text)"
    }
   },
   {
@@ -85,7 +85,7 @@
    ],
    "status": "verified",
    "amounts": {
-    "csplus": "Up to $5,000 installation rebate, plus up to $300/kW per summer (synthetic test text)"
+    "csplus": "Up to $5,000 installation rebate, plus $300/kW per summer (synthetic test text)"
    }
   }
  ],
@@ -199,5 +199,33 @@
    "status": "active",
    "expires_at": null
   }
- ]
+ ],
+ "reviews": {
+  "source": "google",
+  "place_url": "https://maps.app.goo.gl/SYNTHETIC",
+  "write_review_url": "https://g.page/r/SYNTHETIC/review",
+  "rating": 4.8,
+  "total": 3,
+  "fetched_at": "2026-12-19T12:00:00Z",
+  "reviews": [
+   {
+    "author": "Synthetic Reviewer A",
+    "rating": 5,
+    "relative_time": "2 weeks ago",
+    "text": "SYNTHETIC TEST REVIEW. Layout check only: a medium-length review about the visit, the plan and the installation day."
+   },
+   {
+    "author": "Synthetic Reviewer B",
+    "rating": 5,
+    "relative_time": "a month ago",
+    "text": "SYNTHETIC TEST REVIEW. Short text."
+   },
+   {
+    "author": "Synthetic Reviewer C",
+    "rating": 4,
+    "relative_time": "2 months ago",
+    "text": "SYNTHETIC TEST REVIEW. A longer review to check that the card clamps long text to a few lines and offers to read the rest on Google, without changing what the reviewer wrote. More words here to make it wrap several times on a phone screen."
+   }
+  ]
+ }
 }

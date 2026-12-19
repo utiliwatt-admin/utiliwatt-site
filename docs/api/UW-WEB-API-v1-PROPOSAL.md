@@ -133,3 +133,22 @@ Responses: **201** `{"receipt_id":"L-…","accepted_at":"…","notification":"qu
 
 ## 6. Existing reference
 `backend/` in the pkg21/pkg22 source zip is an earlier prototype built on this side (Starlette + SQLite, 70 tests, uw.lead.v1). Under the new team structure it is **reference material for Codex only**; the frontend will not extend or deploy it.
+
+## 10. GET /content/reviews (added Dec 19, v27, frontend ready)
+
+Purpose: show real Google reviews automatically once the UtiliWatt Google Business Profile has them. The section stays
+hidden while `total` is 0, on any error, or if `place_url` is not a Google link.
+
+Response 200:
+```json
+{"source": "google", "place_url": "https://maps.app.goo.gl/…", "write_review_url": "https://g.page/r/…/review",
+ "rating": 4.8, "total": 23, "fetched_at": "2026-12-19T12:00:00Z",
+ "reviews": [{"author": "…", "rating": 5, "relative_time": "2 weeks ago", "text": "…"}]}
+```
+Backend notes (Codex):
+- Source: Google Places API (Place Details: rating, user_ratings_total, reviews). Server-side key only; cache 6–24 h;
+  never expose the key to the browser. Return reviews exactly as Google gives them, in Google's order, no filtering
+  or editing (Google terms; and our rule: nothing typed by hand). Up to 5–6 reviews.
+- Places API needs a Google Cloud billing account (free monthly credit, but billing must be enabled):
+  MONEY DECISION FOR DRAYTON — do not enable without his OK.
+- Until configured, return `{"source":"google","total":0,"reviews":[]}` (or 404): the site shows nothing.

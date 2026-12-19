@@ -12,6 +12,11 @@
   /* ------------------------------------------------------------------ guard: fixtures never in production */
   var PROD_HOST = /(^|\.)utiliwatt\.com$/i.test(location.hostname);
   var FIXTURE_BLOCKED = CFG.mode === 'fixture' && (PROD_HOST || CFG.build === 'production');
+  var CO = false, coGen = 0, INFLIGHT = [], CORE = /^\/(sessions|address\/|incentives\/|sizing|recommendations)/;
+  function HALT() { return new Promise(function () {}); }   // a superseded operation: its handlers never run
+  function isDown(e) { return !!e && e.name !== 'AbortError' && (e.code === 'UNAVAILABLE' || e.code === 'TIMEOUT' || /^HTTP_5/.test(e.code || '')); }
+  try { if (sessionStorage.getItem('uw-co') === '1') CO = true; } catch (x) {}
+  if (FIXTURE_BLOCKED) CO = true;
 
   /* ------------------------------------------------------------------ state (tab-scoped session only) */
   var KEY = 'uw-v2';
@@ -42,6 +47,7 @@
       return fixtures().then(function (F) {
         return wait(path === '/leads' ? 700 : 350, opt.signal).then(function () {
           if (sc === 'down') throw err('UNAVAILABLE', 'The service is not responding.', true);
+          if (sc === 'inc-down' && path === '/incentives/check') throw err('UNAVAILABLE', 'The service is not responding.', true);
           switch (path) {
             case '/sessions': return {session_ref: 's_fx_' + Math.random().toString(36).slice(2, 10)};
             case '/address/suggest':
@@ -78,6 +84,8 @@
               return {receipt_id: 'L-FX-' + (1000 + Math.floor(Math.random() * 9000)), accepted_at: new Date().toISOString(), notification: sc === 'notify-pending' ? 'queued' : 'sent', _status: 201};
             case '/content/programs':
               return {programs: F.programs, data_version: F.data_version};
+            case '/content/reviews':   // synthetic reviews only under the 'reviews' scenario; default: none, so nothing renders
+              return sc === 'reviews' ? F.reviews : {source: 'google', total: 0, reviews: []};
           }
           throw err('NOT_FOUND', 'Unknown fixture ' + path, false);
         });
@@ -86,14 +94,14 @@
     function strip(a) { return {candidate_ref: a.candidate_ref, line1: a.line1, town: a.town, zip: a.zip, precision: a.precision}; }
     function byRef(F, ref) { for (var i = 0; i < F.addresses.length; i++) if (F.addresses[i].candidate_ref === ref) return F.addresses[i]; return null; }
     function live(path, body, opt) {
-      var ctl = new AbortController();
+      var ctl = new AbortController(); INFLIGHT.push(ctl);
       var to = setTimeout(function () { ctl.abort(); }, opt.timeout || 8000);
       if (opt.signal) opt.signal.addEventListener('abort', function () { ctl.abort(); });
       var h = {'Content-Type': 'application/json', 'Accept': 'application/json'};
       if (opt.idem) h['Idempotency-Key'] = opt.idem;
       return fetch(CFG.api + path, {method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, signal: ctl.signal, credentials: 'omit'})
         .then(function (r) {
-          clearTimeout(to);
+          clearTimeout(to); INFLIGHT.splice(INFLIGHT.indexOf(ctl) >>> 0, 1);
           return r.json().catch(function () { return {}; }).then(function (j) {
             if (r.ok) { j._status = r.status; return j; }
             var e = (j && j.error) || {};
@@ -105,24 +113,32 @@
       call: function (path, body, opt) {
         opt = opt || {};
         if (FIXTURE_BLOCKED) return Promise.reject(err('UNAVAILABLE', 'This service is not available right now.', false));
-        if (path !== '/sessions' && path !== '/content/programs' && body && !body.session_ref) {
+        var content = /^\/content\//.test(path);
+        if (CO && !opt.probe && !content) return HALT();   // contact-only: no new operation starts
+        if (path !== '/sessions' && !content && body && !body.session_ref) {
           return session().then(function (ref) { body.session_ref = ref; return API.call(path, body, opt); });
         }
-        return CFG.mode === 'live' ? live(path, body, opt) : fixture(path, body, opt);
+        var g = coGen, p = CFG.mode === 'live' ? live(path, body, opt) : fixture(path, body, opt);
+        if (opt.probe || content) return p;
+        /* Dot, Dec 19: a core call that finds the service down switches the whole form to contact-only, and any
+           operation still pending when that happens never reaches its handlers (no half-rendered steps). /leads keeps
+           its own retry card so typed contact details are not lost. */
+        return p.then(function (r) { return g !== coGen ? HALT() : r; },
+          function (e) { if (g !== coGen) return HALT(); if (CORE.test(path) && isDown(e)) { contactOnly(); return HALT(); } throw e; });
       }
     };
   })();
   function session() {
     if (S.session_ref) return Promise.resolve(S.session_ref);
-    return API.call('/sessions', {}, {timeout: 4000}).then(function (r) { S.session_ref = r.session_ref; save(); return r.session_ref; },
-      function (e) { if (e && e.code !== 'AbortError' && e.name !== 'AbortError') contactOnly(); throw e; });   // no session = the service is down
+    return API.call('/sessions', {}, {timeout: 4000}).then(function (r) { S.session_ref = r.session_ref; save(); return r.session_ref; });
   }
-  /* Contact-only state (council item 5, Codex): when the service cannot open a session, the form says so plainly and
-     offers Call, Text and Email. Nothing is simulated; Try again returns to step 1 and asks the service once more. */
-  var CO = false;
-  function contactOnly() {
-    if (CO) return; CO = true;
-    var c = CFG.contact || {}, t = esc(c.tel || ''), m = esc(c.email || ''), had = form.contains(document.activeElement);
+  /* Contact-only state (council item 5; Dot, Dec 19): a persistent application state. Entering it stops pending
+     operations, blocks every normal step from rendering and survives a reload in this tab; Try again first asks the
+     service for a new session and leaves the state only when that succeeds. Nothing is simulated. */
+  function enterCO() { CO = true; coGen++; INFLIGHT.splice(0).forEach(function (c) { try { c.abort(); } catch (x) {} }); clearTimeout(sugT); try { sessionStorage.setItem('uw-co', '1'); } catch (x) {} }
+  function contactOnly() { var had = form.contains(document.activeElement); if (!CO) enterCO(); paintCO(had); }
+  function paintCO(had) {
+    var c = CFG.contact || {}, t = esc(c.tel || ''), m = esc(c.email || '');
     $('.wz-top').hidden = true; $('.wz-nav').hidden = true; say('');
     $('#check').classList.add('co-on');   // the hero's "Prefer to talk?" line would repeat these actions
     body.innerHTML = '<div class="co" data-focus><div class="co-h"><span class="co-i">' + ico('phone') + '</span>' +
@@ -130,9 +146,23 @@
       '<div class="co-a"><a class="btn primary" href="tel:' + t + '">' + ico('phone') + 'Call ' + esc(c.txt || '') + '</a>' +
       '<a class="btn ghost" href="sms:' + t + '">' + ico('text') + 'Text us</a>' +
       '<a class="btn ghost" href="mailto:' + m + '">' + ico('mail') + 'Email</a></div>' +
-      (FIXTURE_BLOCKED ? '' : '<button type="button" class="co-r">' + ico('restart') + 'Try again</button>') + '</div>';
-    var r = $('.co-r', body); if (r) r.addEventListener('click', function () { CO = false; $('#check').classList.remove('co-on'); S.step = 1; render(); var a = $('#addr'); if (a) a.focus(); });
+      (FIXTURE_BLOCKED ? '' : '<button type="button" class="co-r">' + ico('restart') + '<span>Try again</span></button><p class="co-m" role="status" aria-live="polite"></p>') + '</div>';
+    var r = $('.co-r', body); if (r) r.addEventListener('click', retryCO);
     var h = $('.co h3', body); if (had && h) { h.tabIndex = -1; h.focus({preventScroll: true}); }   // keep keyboard users in place; never steal focus on load
+  }
+  function retryCO() {
+    var r = $('.co-r', body), m = $('.co-m', body); if (!r || r.disabled) return;
+    busy(r, true); $('span', r).textContent = 'Checking\u2026'; m.textContent = '';
+    API.call('/sessions', {}, {timeout: 5000, probe: true}).then(function (x) {
+      if (!x || !x.session_ref) throw new Error('no session');
+      CO = false; coGen++; try { sessionStorage.removeItem('uw-co'); } catch (y) {}
+      S.session_ref = x.session_ref; save(); $('#check').classList.remove('co-on');
+      if (typeof loadPrograms === 'function') loadPrograms();   // statuses that failed during the outage are fetched again
+      render(); var f = body.querySelector('#addr,h3,[data-focus]'); if (f) { if (f.tagName !== 'INPUT') f.tabIndex = -1; f.focus(); }
+    }, function () {
+      if (!$('.co-r', body)) return;
+      busy(r, false); $('span', r).textContent = 'Try again'; m.textContent = 'Still unavailable. Please call or text us.';
+    });
   }
   function uuid() { return (crypto.randomUUID && crypto.randomUUID()) || 'k' + Date.now() + Math.random().toString(16).slice(2); }
 
@@ -168,6 +198,7 @@
     if (opt.focus !== false) { var h = body.querySelector('h3,[data-focus]'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: false}); } }
   }
   function render() {
+    if (CO) return paintCO(false);   // contact-only: no normal step renders
     var n = S.step;
     top.hidden = n === 1 && !S.property_ref;
     $$('li', prog).forEach(function (li, i) { li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'cur' : ''); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
@@ -890,18 +921,48 @@
   /* 09 server-controlled expiry (build-time date is only the fallback) */
   function expired(p) { return p.expires && new Date() >= new Date(p.expires + 'T23:59:59-05:00'); }
   function applyPrograms(srv) {
+    /* Dot, Dec 19 (technical hold): a figure shows only once the server confirms its program is active. No answer, an
+       empty answer or an unknown program keeps it suppressed ("Verification pending"). */
     $$('.pg').forEach(function (li) {
       var id = li.dataset.prog, s = srv && srv[id];
-      var dead = s ? s.status !== 'active' : (li.dataset.expires && new Date() >= new Date(li.dataset.expires + 'T23:59:59-05:00'));
-      li.classList.toggle('expired', !!dead); li.querySelector('.pg-pend').hidden = !dead;
+      var dead = s ? s.status !== 'active' : false, unv = !s;
+      if (s && s.status === 'active' && li.dataset.expires && new Date() >= new Date(li.dataset.expires + 'T23:59:59-05:00')) dead = true;
+      li.classList.toggle('expired', !!dead); li.classList.toggle('unv', unv); li.querySelector('.pg-pend').hidden = !(dead || unv);
     });
-    $$('[data-prog-hl]').forEach(function (hl) {   /* the best-case figure follows its program: never shown for a closed one */
+    $$('[data-prog-hl]').forEach(function (hl) {   /* the headline figure follows its program */
       var c = document.querySelector('.pg[data-prog="' + hl.dataset.progHl + '"]');
-      hl.classList.toggle('expired', !!(c && c.classList.contains('expired')));
+      hl.classList.toggle('expired', !!(c && c.classList.contains('expired'))); hl.classList.toggle('unv', !c || c.classList.contains('unv'));
     });
   }
   applyPrograms(null);
-  API.call('/content/programs', null, {timeout: 6000}).then(function (r) { var m = {}; (r.programs || []).forEach(function (p) { m[p.program_id] = p; }); applyPrograms(m); }, function () {});
+  function loadPrograms() { API.call('/content/programs', null, {timeout: 6000}).then(function (r) { var m = null; (r && r.programs || []).forEach(function (p) { if (p && p.program_id) { m = m || {}; m[p.program_id] = p; } }); applyPrograms(m); }, function () { applyPrograms(null); }); }
+  loadPrograms();
+
+  /* Google reviews (Drayton, Dec 19): the section stays hidden until the server returns real Google reviews
+     (backend: Places API, cached; contract GET /content/reviews). Text, names and scores are shown exactly as Google
+     returns them, in Google's order, with Google's attribution. Nothing is typed by hand and nothing renders on error. */
+  var rvS = $('#reviews');
+  function stars(n) { var h = ''; for (var i = 1; i <= 5; i++) h += '<svg class="st' + (n >= i - .25 ? ' on' : (n >= i - .75 ? ' half' : '')) + '" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8L1.6 7.7l5.8-.8z"/></svg>'; return h; }
+  function safeUrl(u) { return /^https:\/\/(maps\.app\.goo\.gl|g\.page|www\.google\.com|maps\.google\.com|search\.google\.com|g\.co)\//.test(u || '') ? u : null; }
+  function renderReviews(r) {
+    var list = (r && r.reviews) || [], place = safeUrl(r && r.place_url), write = safeUrl(r && r.write_review_url);
+    if (!rvS || !list.length || !(r.total > 0) || !(r.rating > 0) || !place) return;
+    var cards = list.slice(0, 6).map(function (v) {
+      var n = Math.max(0, Math.min(5, +v.rating || 0));
+      return '<li class="rv-c"><div class="rv-s" role="img" aria-label="' + n + ' out of 5 stars">' + stars(n) + '</div>' +
+        '<p class="rv-t">' + esc(v.text || '') + '</p>' +
+        '<p class="rv-a"><strong>' + esc(v.author || '') + '</strong>' + (v.relative_time ? '<span>' + esc(v.relative_time) + '</span>' : '') + '</p></li>';
+    }).join('');
+    var rt = (Math.round(r.rating * 10) / 10).toFixed(1);
+    $('.rv-sum', rvS).innerHTML = '<span class="rv-n">' + rt + '</span><span class="rv-ss" role="img" aria-label="' + rt + ' out of 5 stars">' + stars(+rt) + '</span>' +
+      '<span class="rv-c2">' + r.total + (r.total === 1 ? ' review' : ' reviews') + ' on Google</span>';
+    $('.rv-l', rvS).innerHTML = cards;
+    $('.rv-acts', rvS).innerHTML = '<a class="btn ghost" href="' + esc(place) + '" rel="noopener" target="_blank">Read all reviews on Google<span class="sr"> (opens in a new tab)</span></a>' +
+      (write ? '<a class="rv-w" href="' + esc(write) + '" rel="noopener" target="_blank">Leave a review<span class="sr"> (opens in a new tab)</span></a>' : '');
+    if (CFG.mode === 'fixture') $('.sh', rvS).insertAdjacentHTML('afterbegin', '<span class="syn">SYNTHETIC REVIEWS · layout test</span>');
+    rvS.hidden = false;
+  }
+  if (rvS) API.call('/content/reviews', null, {timeout: 6000}).then(renderReviews, function () {});
 
   /* virtual keyboard: keep the bottom bar from covering inputs */
   if (window.visualViewport) {
@@ -915,12 +976,10 @@
     navigator.serviceWorker.register(swUrl.href, {scope: new URL('./', swUrl).pathname}).catch(function () {});
   }
 
-  /* fixture guard message */
-  if (FIXTURE_BLOCKED) contactOnly();
 
   /* ------------------------------------------------------------------ boot */
   syncToggles();
   if (!history.state || !history.state.uwStep) history.replaceState({uwStep: S.step}, '', location.href);
-  if (S.step === 1 && !S.property_ref) { bindStep1(); if (S.addrText) $('#addr').value = S.addrText; render(); } else render();
+  if (!CO && S.step === 1 && !S.property_ref) { bindStep1(); if (S.addrText) $('#addr').value = S.addrText; render(); } else render();
   window.__uw = {state: function () { return JSON.parse(JSON.stringify(S)); }, go: go};
 })();
