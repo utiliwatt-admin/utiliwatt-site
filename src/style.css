@@ -1679,3 +1679,17 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
  #incentives .pgs-1 .pg dl>div:first-child{border-top:0}
  #incentives .pgs-1 .pg .pg-pend{grid-column:1 / -1}}
 #rail-programs.pgs-1{--cw:100%;grid-template-columns:1fr!important;margin-right:0;padding-right:0}
+/* comparison heads: official brand logo + product photo (Dec 19, Drayton) */
+.cmp-c{background:#fff;border-color:var(--line);gap:6px;box-shadow:0 1px 2px rgba(9,40,62,.04)}
+.cmp-f{display:block;border-radius:10px;background:linear-gradient(180deg,#F4F7F5,#fff);overflow:hidden;margin-bottom:6px}
+.cmp-f .cmp-th{margin:0;background:transparent;mix-blend-mode:multiply}
+.cmp-b{display:flex;align-items:center;min-height:26px}
+.cmp-logo{display:block;height:20px;width:auto;max-width:min(100%,120px);object-fit:contain;object-position:left center}
+.cmp-m{font-size:15.5px}
+@media (min-width:900px){.cmp-logo{height:22px}.cmp-m{font-size:16.5px}}
+@media (max-width:599px){.cmp-logo{height:15px}.cmp-b{min-height:20px}}
+.cmp-b[data-brand=franklinwh] .cmp-logo{height:14px}.cmp-b[data-brand=enphase] .cmp-logo{height:18px}.cmp-b[data-brand=eg4] .cmp-logo{height:17px}.cmp-b[data-brand=solark] .cmp-logo{height:24px}.cmp-b[data-brand=tesla] .cmp-logo{height:11px}
+@media (max-width:599px){.cmp-b[data-brand=franklinwh] .cmp-logo{height:10px}.cmp-b[data-brand=enphase] .cmp-logo{height:13px}.cmp-b[data-brand=eg4] .cmp-logo{height:12px}.cmp-b[data-brand=solark] .cmp-logo{height:17px}.cmp-b[data-brand=tesla] .cmp-logo{height:8px}}
+.cmp-f{background:#fff;border:1px solid var(--line-2)}
+.cmp-f .cmp-th{mix-blend-mode:normal}
+@media (min-width:900px){.cmp-th{height:170px}}

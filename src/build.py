@@ -355,7 +355,7 @@ def b04():
             models.append(f"""<li class="eq{' has-th' if thumbs else ''}">{th}<div class="eq-r"><h4>{e(r["model"])}</h4>
  <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"><span>Compare</span></label></div>
  <p class="eq-s"><span>{e(short(r["kwh"]))}</span><span>{e(kw)}</span></p>{needs}
- <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "brand": r["brand"], "model": r["model"], "img": ("assets/img/" + model_slug(b, r["model"])) if thumbs else "", "logo": "assets/img/" + lg[b][0], "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>
+ <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "brand": r["brand"], "model": r["model"], "img": ("assets/img/" + model_slug(b, r["model"])) if thumbs else "assets/img/brand-%s.webp" % b.lower().replace("-", ""), "logo": "assets/img/" + lg[b][0], "lw": round(lg[b][1]), "lh": round(lg[b][2]), "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>
 </li>""")
         if common and not named:
             models.append(f'<li class="eq-c">Also needs {e(items[0]["needs"])}</li>')

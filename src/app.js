@@ -759,8 +759,8 @@
     cmpT.style.setProperty('--n', n + slots);
     var num = function (v, u) { var m = String(v).match(u === 'kwh' ? /([\d.]+)\s*kWh/ : /([\d.]+)\s*kW(?!h)/); return m ? parseFloat(m[1]) : 0; };
     var head = '<div class="r r-h">' + on.map(function (x) {
-      var pic = x.img ? '<img class="cmp-th" src="' + esc(x.img) + '" alt="" width="1200" height="900" loading="lazy">' : '<span class="cmp-th cmp-lg"><img src="' + esc(x.logo) + '" alt="" loading="lazy"></span>';
-      return '<div class="cmp-c">' + pic + '<span class="cmp-b">' + esc(x.brand) + '</span><strong class="cmp-m">' + esc(x.model) + '</strong>' +
+      var pic = '<span class="cmp-f"><img class="cmp-th" src="' + esc(x.img) + '" alt="" width="1200" height="900" loading="lazy"></span>';
+      return '<div class="cmp-c">' + pic + '<span class="cmp-b" data-brand="' + esc(x.brand.toLowerCase().replace(/-/g, '')) + '"><img class="cmp-logo" src="' + esc(x.logo) + '" alt="" width="' + x.lw + '" height="' + x.lh + '" loading="lazy"><span class="sr">' + esc(x.brand) + '</span></span><strong class="cmp-m">' + esc(x.model) + '</strong>' +
         '<button type="button" class="cmp-rm" data-rm="' + esc(x.id) + '" aria-label="Remove ' + esc(x.name) + ' from the comparison">' + ico('close') + '</button></div>';
     }).join('') + (slots ? '<a class="cmp-add" href="#rail-brands">' + ico('plus') + '<span>Add a system</span><em>Up to three</em></a>' : '') + '</div>';
     cmpT.innerHTML = head + rows.map(function (r) {
