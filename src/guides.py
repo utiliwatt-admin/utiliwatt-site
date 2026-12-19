@@ -241,7 +241,7 @@ GUIDES = [
                       "EG4 wall-mount batteries: 48 V batteries that connect to solar through a 48 V hybrid inverter, such as Sol-Ark.",
                       "Sol-Ark 15K-2P and 12K-2P-LL: hybrid inverters that support both DC- and AC-coupled solar, paired with a 48 V battery bank.",
                       "Tesla Powerwall 3: a battery with a built-in solar inverter; Tesla lists solar compatibility as yes, with limits."],
-             "note": "Compatibility statements come from each manufacturer and apply to specific configurations. Ask for compatibility to be confirmed for your exact system before you choose."},
+             "note": "Compatibility statements come from each manufacturer and apply to specific configurations. We confirm compatibility with your existing system before we recommend anything."},
             {"h": "What an installer checks",
              "list": ["The make, model and age of your solar inverter, and whether the manufacturer supports adding the battery you are considering.",
                       "Your electrical panel: its capacity, available space and condition.",
