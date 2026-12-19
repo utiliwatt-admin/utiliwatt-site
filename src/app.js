@@ -522,6 +522,18 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) closeMenu(true); });
   window.addEventListener('hashchange', function () { closeMenu(false); });
 
+  /* ------------------------------------------------------------------ one floating back-to-top (Drayton, Dec 19: the footer link is gone) */
+  var tt = $('#totop');
+  if (tt) {
+    var ttS = function () { tt.classList.toggle('on', window.scrollY > window.innerHeight * 1.2); };
+    window.addEventListener('scroll', ttS, { passive: true }); ttS();
+    tt.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      var mn = $('#main'); if (mn) mn.focus({ preventScroll: true });
+    });
+  }
+
   /* ------------------------------------------------------------------ tabs (equipment, installation) */
   $$('[role=tablist]').forEach(function (tl) {
     var tabs = $$('[role=tab]', tl);

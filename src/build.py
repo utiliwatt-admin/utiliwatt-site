@@ -650,11 +650,11 @@ def site_footer(home="#"):
  <div class="ft-b"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy">
 </div>
  <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}</ul></nav>
- <a class="ft-top" href="#main">Back to top{icon("chev-u")}</a>
 </div>
 <div class="wrap ft-fine"><p class="ft-legal"><a href="privacy-policy.html">{icon("t-own")}Privacy Policy</a><a href="terms.html">{icon("doc")}Terms &amp; Conditions</a></p><p class="ft-na">Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
-</footer>"""
+</footer>
+<a class="totop" id="totop" href="#main" aria-label="Back to top" title="Back to top">{icon("chev-u")}</a>"""
 
 # ---------------------------------------------------------------- support pages (Privacy, Terms, 404) on the site's own template
 # Dec 19 (Drayton): the legal pages carried the old site's header, nav and CTA. The legal WORDS are kept verbatim from the
@@ -768,7 +768,9 @@ def support_page(fn):
 <script>(function(){{var b=document.getElementById('menu-b'),m=document.getElementById('menu');if(!b||!m)return;function c(r){{if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false');b.querySelector('span').textContent='Menu';if(r)b.focus();}}
 b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Close':'Menu';if(o)m.querySelector('a').focus();}});
 m.addEventListener('click',function(e){{if(e.target.closest('a'))c(false);}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')c(true);}});
-var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}})();</script>
+var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
+var t=document.getElementById('totop');if(t){{var f=function(){{t.classList.toggle('on',scrollY>innerHeight*1.2);}};addEventListener('scroll',f,{{passive:true}});f();
+t.addEventListener('click',function(e){{e.preventDefault();scrollTo({{top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}});var mn=document.getElementById('main');if(mn)mn.focus({{preventScroll:true}});}});}}}})();</script>
 </body></html>"""
     if fn == "404.html":   # served from any depth: every local URL from the root
         htm = re.sub(r'(?:(?<=href=")|(?<=src="))(?!https?:|#|/|tel:|sms:|mailto:|data:)(\./)?', "/", htm)
