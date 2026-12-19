@@ -6,6 +6,7 @@ it, GG passes the two public links here, copied exactly from the profile:
     PROFILE = {"url": "https://maps.app.goo.gl/....",          # the public profile (Maps) link
                "review_url": "https://g.page/r/..../review"}   # Google's "ask for reviews" link
 
+Fill it only once the profile has its first real reviews: a link to an empty profile hurts trust more than no link.
 Until then the site renders NOTHING for it. Even when filled, the site shows links only: never stars, scores,
 counts or quoted reviews typed by hand. Real reviews are read on Google, where they live.
 """
