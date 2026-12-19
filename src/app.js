@@ -754,13 +754,32 @@
     cmpBox.hidden = !on.length;
     $$('[data-cmp]').forEach(function (c) { c.disabled = !c.checked && on.length >= 3; });
     cmpNote.textContent = on.length >= 3 ? 'Comparing three systems, the most at once. Clear one to add another.' : on.length + ' of 3 selected.';
-    var rows = [['', 'name', 1], ['Type', 'cat'], ['Stored energy', 'kwh'], ['Continuous power', 'kw'], ['Warranty', 'warranty'], ['Also needs', 'needs'], ['Existing solar', 'solar']];
-    cmpT.style.setProperty('--n', on.length || 1);
-    cmpT.innerHTML = rows.map(function (r) { return '<div class="r">' + (r[0] ? '<span class="k">' + r[0] + '</span>' : '') + on.map(function (x) { return '<span' + (r[2] ? ' class="h"' : '') + '>' + esc(x[r[1]]) + '</span>'; }).join('') + '</div>'; }).join('');
+    var rows = [['Type', 'cat', 'b-system'], ['Stored energy', 'kwh', 'b-energy', 1], ['Continuous power', 'kw', 'b-power', 1], ['Warranty', 'warranty', 'b-warranty'], ['Also needs', 'needs', 'plus'], ['Existing solar', 'solar', 'sun']];
+    var n = on.length, slots = n < 3 ? 1 : 0;
+    cmpT.style.setProperty('--n', n + slots);
+    var num = function (v, u) { var m = String(v).match(u === 'kwh' ? /([\d.]+)\s*kWh/ : /([\d.]+)\s*kW(?!h)/); return m ? parseFloat(m[1]) : 0; };
+    var head = '<div class="r r-h">' + on.map(function (x) {
+      var pic = x.img ? '<img class="cmp-th" src="' + esc(x.img) + '" alt="" width="1200" height="900" loading="lazy">' : '<span class="cmp-th cmp-lg"><img src="' + esc(x.logo) + '" alt="" loading="lazy"></span>';
+      return '<div class="cmp-c">' + pic + '<span class="cmp-b">' + esc(x.brand) + '</span><strong class="cmp-m">' + esc(x.model) + '</strong>' +
+        '<button type="button" class="cmp-rm" data-rm="' + esc(x.id) + '" aria-label="Remove ' + esc(x.name) + ' from the comparison">' + ico('close') + '</button></div>';
+    }).join('') + (slots ? '<a class="cmp-add" href="#rail-brands">' + ico('plus') + '<span>Add a system</span><em>Up to three</em></a>' : '') + '</div>';
+    cmpT.innerHTML = head + rows.map(function (r) {
+      var max = r[3] ? Math.max.apply(null, on.map(function (x) { return num(x[r[1]], r[1]); })) : 0;
+      return '<div class="r"><span class="k">' + ico(r[2]) + r[0] + '</span>' + on.map(function (x) {
+        var nv = r[3] ? num(x[r[1]], r[1]) : 0, bar = nv && max ? '<i class="cmp-bar" style="--w:' + Math.round(nv / max * 100) + '%"></i>' : '';
+        return '<span class="v' + (r[3] ? ' v-n' : '') + '">' + esc(x[r[1]]) + bar + '</span>';
+      }).join('') + (slots ? '<span class="v v-e" aria-hidden="true"></span>' : '') + '</div>';
+    }).join('');
   }
   if (cmpBox) {   // block 04 exists on the homepage only
     document.addEventListener('change', function (e) { if (e.target.matches('[data-cmp]')) compare(); });
-    $('#cmp-clear').addEventListener('click', function () { $$('[data-cmp]').forEach(function (c) { c.checked = false; }); compare(); });
+    $('#cmp-clear').addEventListener('click', function () { $$('[data-cmp]').forEach(function (c) { c.checked = false; }); compare(); var f = $('#rail-brands'); if (f) f.scrollIntoView({ block: 'nearest' }); });
+    cmpT.addEventListener('click', function (e) {
+      var rm = e.target.closest('[data-rm]');
+      if (rm) { var c = $('[data-cmp="' + rm.getAttribute('data-rm') + '"]'); if (c) { c.checked = false; compare(); var nx = cmpT.querySelector('.cmp-rm') || $('#cmp-clear'); if (nx && cmpBox.hidden === false) nx.focus(); } return; }
+      var add = e.target.closest('.cmp-add');
+      if (add) { e.preventDefault(); var r = $('#rail-brands'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
   }
 
   /* 10 commitments and 11 FAQ: one open at a time. Answers are readable without JavaScript; they fold once JS runs. */
