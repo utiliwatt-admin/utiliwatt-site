@@ -312,7 +312,7 @@ def brand_logos(copy_to=None):
 
 MODEL_PHOTOS = BRAND_PHOTOS / "models"   # Dot's per-model photos (ALT set, Dec 18), byte for byte, checked against models/SHA256SUMS
 def model_photos(copy_to=None):
-    """Dec 19 (Drayton): small official photos beside each model when a brand's card lists several models.
+    """Dec 19 (Drayton): small official photos beside each model, on all five brands (single-model brands reuse their card photo).
     Shown for a brand only when EVERY one of its models has its own verified photo (no stand-ins, no partial lists)."""
     have = {}
     if (MODEL_PHOTOS / "SHA256SUMS").exists():
@@ -346,7 +346,7 @@ def b04():
         common = len({r["needs"] for r in items}) == 1
         models = []
         mph = model_photos()
-        thumbs = len(items) > 1 and all(model_slug(b, r["model"]) in mph for r in items)
+        thumbs = len(items) >= 1 and all(model_slug(b, r["model"]) in mph for r in items)
         for r in items:
             name = "%s %s" % (r["brand"], r["model"])
             kw = r["kw"] if "(" in r["kw"] else short(r["kw"])

@@ -672,7 +672,7 @@
 
   /* 04 brand cards: the brand's models open in place under the brands, one card per model (one brand at a time) */
   function brandLabel(bt, open) { var n = $('#' + bt.getAttribute('aria-controls')).querySelectorAll('.eq').length;
-    bt.querySelector('span').textContent = open ? 'Hide models' : (n === 1 ? 'See the model' : 'See all ' + n + ' models'); }
+    bt.querySelector('span').textContent = open ? (n === 1 ? 'Hide the model' : 'Hide models') : (n === 1 ? 'See the model' : 'See all ' + n + ' models'); }
   function brandOpen(bt, open, scroll) {
     $$('.br-x').forEach(function (o) {
       var on = open && o === bt, m = document.getElementById(o.getAttribute('aria-controls'));

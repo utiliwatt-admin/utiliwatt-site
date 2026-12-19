@@ -29,3 +29,5 @@ Notes:
 | photo-solark-12k.png | Same image, fitted to card size on white (upscaled from 353×600), inverter only | Derived from the original above | PNG, 1200×900 |
 
 All three card photos are delivered at exactly 1200×900 px (4:3), matching the other cards. Products were never stretched; EG4 originals are kept alongside for future use.
+
+- Dec 19 (Drayton): model-tesla-powerwall-3.webp and model-franklinwh-apower-2.webp are byte copies of the approved card photos brand-tesla.webp (Powerwall 3) and brand-franklinwh.webp (aPower 2 with aGate), so all five brands show a model thumbnail.
