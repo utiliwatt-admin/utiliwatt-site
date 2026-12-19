@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-19-approval-b88cc403c8",
+ "kind": "approval",
+ "lines": [
+  "TEST ONLY - nothing to approve, nothing changed on the site.",
+  "This is how incentive alerts from the daily check will look.",
+  "Real alerts come when an amount changes, a new town appears, a program ends, or a source is down 3 days in a row.",
+  "Sent to the Telegram group and info@ so the whole team sees it."
+ ]
+}
