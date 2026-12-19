@@ -596,10 +596,10 @@
   /* guided tour: while on screen the scene walks through six moments; any choice by the visitor, or Pause, stops it.
      Never under reduced motion; the live caption is quiet during the tour. */
   var tour = [['day', 0], ['storm', 0], ['outage', 0], ['outage', 1], ['day', 1], ['evening', 1]], ti = 0, play = $('.dg-play');
-  function go(t) { solSet(!!t[1]); var b = $('.dg-ctl .sc [data-sit=' + t[0] + ']'); if (b.getAttribute('aria-checked') === 'true') { sit = t[0]; dgApply(); } else scPick(b); }
+  function dgGo(t) { solSet(!!t[1]); var b = $('.dg-ctl .sc [data-sit=' + t[0] + ']'); if (b.getAttribute('aria-checked') === 'true') { sit = t[0]; dgApply(); } else scPick(b); }
   function tourSet(on) { if (!play) return; play.setAttribute('aria-pressed', String(on)); $('.dg-pl', play).textContent = on ? 'Pause tour' : 'Play tour';
     cap.setAttribute('aria-live', on ? 'off' : 'polite'); clearTimeout(dgAuto); dgAuto = null; if (on) step(); }
-  function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live')) { ti = (ti + 1) % tour.length; go(tour[ti]); } step(); },
+  function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live')) { ti = (ti + 1) % tour.length; dgGo(tour[ti]); } step(); },
       tour[ti][0] === 'day' && tour[ti][1] ? 8000 : 4600); }   // the sunny day holds longer: charging, then battery full and export
   if (dg && play && scPick && !rm) {
     play.hidden = false; tourSet(true);

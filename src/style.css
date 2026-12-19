@@ -1255,8 +1255,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 @media(max-width:599px){#seasons .sea-t button{flex-direction:column;gap:3px;min-height:58px}#seasons .sea-t .sea-i{width:22px;height:22px;display:block}}
 
 /* == How it works v8: Solar panels switch + four situations == */
-#how-it-works .dg-s .v{display:block;animation:dg-v .35s ease both}#how-it-works .dg-s .v[hidden]{display:none}
-@keyframes dg-v{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#how-it-works .dg-s .v{display:block}#how-it-works .dg-s .v[hidden]{display:none}
 #how-it-works .sc{grid-template-columns:repeat(4,1fr)}
 #how-it-works .sol-sw{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:12px 16px;border:0;border-radius:16px;background:#fff;color:var(--navy);font:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 1px 2px rgba(9,40,62,.05),0 6px 18px -12px rgba(9,40,62,.2)}
 #how-it-works .sol-sw:focus-visible{outline:2px solid var(--green);outline-offset:2px}
@@ -1265,5 +1264,5 @@ input[aria-invalid=true]{border-color:var(--err)}
 #how-it-works .sol-t{position:relative;flex:none;width:46px;height:28px;border-radius:14px;background:#C9D5DE;transition:background .2s}
 #how-it-works .sol-t::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(9,40,62,.25);transition:transform .2s}
 #how-it-works .sol-sw[aria-checked=true] .sol-t{background:#0A8F3C}#how-it-works .sol-sw[aria-checked=true] .sol-t::after{transform:translateX(18px)}
-@media(prefers-reduced-motion:reduce){#how-it-works .dg-s .v{animation:none}#how-it-works .sol-t,#how-it-works .sol-t::after{transition:none}}
+@media(prefers-reduced-motion:reduce){#how-it-works .sol-t,#how-it-works .sol-t::after{transition:none}}
 @media(max-width:599px){#how-it-works .sol-sw{padding:10px 14px;font-size:14.5px}#how-it-works .sc button{min-height:70px}}
