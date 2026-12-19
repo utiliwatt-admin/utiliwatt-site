@@ -419,7 +419,35 @@ def b05(made):
     htm, n = re.subn(r'(role="tab" id="st-(winter|spring|summer|fall)"[^>]*>)(Winter|Spring|Summer|Fall)<',
                      lambda m: '%s%s<span>%s</span><' % (m.group(1), icon("sea-" + m.group(2), "ic sea-i"), m.group(3)), htm)
     assert n == 4, n
+    # Dec 19 (Drayton: "dá para melhorar muito"): each season gets its months, the weather it usually brings to
+    # Massachusetts and the loads worth planning for, with Dot's 48-grid icons. Dot's sentence stays verbatim.
+    # phones stack the scene above the copy, so they use the 4:3 scene instead of the tall portrait crop
+    htm, n = re.subn(r'\s*<source media="\(min-width:380px\) and \(max-width:599px\)"[^>]*>', '', htm)
+    assert n == 4, n
+    def copy(m):
+        k, attrs, body = m.group(1), m.group(2), m.group(3)
+        mo, risk, loads = SEA_X[k]
+        li = "".join('<li>%s<span>%s</span></li>' % (icon(ic, "ic"), e(t)) for ic, t in loads)
+        body = body.replace('<span class="now-t">This season</span>',
+            '<p class="sea-k"><span class="now-t">This season</span><span class="sea-m">%s<i aria-hidden="true">\u00b7</i>%s</span></p>'
+            '<h3 class="sea-h">%s</h3>' % (k.capitalize(), mo.replace(" \u2013 ", "\u2013"), e(risk)), 1)
+        body = body.replace('<small>Illustration</small>',
+            '<div class="sea-l"><h4>%s<span>Loads to plan for</span></h4><ul>%s</ul></div>'
+            '<div class="sea-ft"><a class="sea-go" href="#check" data-cta>Choose what stays on%s</a><small>Illustration</small></div>'
+            % (icon("clipboard", "ic"), li, icon("chev")), 1)
+        return '<div id="sea-%s"%s<div class="season-copy">%s</div>' % (k, attrs, body)
+    htm, n = re.subn(r'<div id="sea-(winter|spring|summer|fall)"(.*?)<div class="season-copy">(.*?)</div>',
+                     copy, htm, flags=re.S)
+    assert n == 4, n
     return htm
+
+
+SEA_X = {   # months (meteorological seasons), the weather it usually brings, loads to plan for (icon, label)
+    "winter": ("Dec \u2013 Feb", "Nor\u2019easters, ice and heavy snow", [("heat", "Furnace blower and heating controls"), ("well", "Well pump, if you have one"), ("fridge", "Refrigerator and freezer")]),
+    "spring": ("Mar \u2013 May", "Heavy rain and spring storms", [("sump", "Sump pump"), ("fridge", "Refrigerator"), ("wifi", "Internet and phone charging")]),
+    "summer": ("Jun \u2013 Aug", "Thunderstorms and heat waves", [("fridge", "Refrigerator and freezer"), ("medical", "Medical equipment"), ("wifi", "Internet and phone charging")]),
+    "fall": ("Sep \u2013 Nov", "High winds and falling branches", [("bulb", "Lights"), ("fridge", "Refrigerator"), ("sump", "Sump pump")]),
+}
 
 
 INSTALL_ICON = ["wrench", "car", "door", "drop"]   # same order as content.INSTALL_POINTS

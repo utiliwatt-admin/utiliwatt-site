@@ -1611,3 +1611,36 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 @media (max-width:599px){.cmpbox{padding:18px 14px 14px;border-radius:16px}.cmp-hd{grid-template-columns:auto 1fr;gap:12px}.cmp-clr{grid-column:1/-1;justify-self:start}.cmpt{font-size:13px}.cmpt .r{column-gap:8px}.cmp-c{padding:8px}.cmp-m{font-size:13px}.cmpt .v-n{font-size:14px}.cmp-rm{width:28px;height:28px;top:4px;right:4px}.cmp-add{min-height:100px;font-size:12.5px}.cmp-add em{display:none}}
 .cmp-th{object-fit:contain}
 @media (min-width:900px){.cmp-th{aspect-ratio:auto;height:150px}}
+/* seasons premium (Dec 19) */
+#seasons .sea{border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 0 rgba(9,40,62,.04),0 22px 48px -30px rgba(9,40,62,.32)}
+#seasons .sea-t{gap:6px;padding:8px;background:#EEF3F0;border-bottom:1px solid var(--line-2)}
+#seasons .sea-t button{min-height:48px;border-radius:12px;border:0;color:var(--ink-2);font-weight:700;transition:background var(--t),color var(--t),box-shadow var(--t)}
+#seasons .sea-t button::after{display:none}
+#seasons .sea-t button:hover{color:var(--navy);background:rgba(255,255,255,.6)}
+#seasons .sea-t button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(9,40,62,.10),0 4px 12px -6px rgba(9,40,62,.25)}
+#seasons .sea-t .ic{width:20px;height:20px}
+#seasons .sea-p{grid-template-columns:minmax(0,1fr)!important;align-items:stretch}
+#seasons .season-scene{aspect-ratio:4/3!important}
+#seasons .season-copy{display:flex;flex-direction:column;gap:0;padding:22px 20px 20px!important}
+#seasons .sea-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px!important}
+#seasons .sea-k .now-t{margin:0!important}
+#seasons .sea-m{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--green-d)}
+#seasons .sea-m i{font-style:normal;margin:0 6px;color:#9AACBA}
+#seasons .sea-h{margin:0 0 10px;font-size:22px;line-height:1.2;letter-spacing:-.01em;color:var(--navy)}
+#seasons .season-copy>p:not(.sea-k){font-size:16px!important;line-height:1.6!important;color:var(--ink-2)!important;max-width:52ch!important}
+#seasons .sea-l{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)}
+#seasons .sea-l h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+#seasons .sea-l h4 .ic{width:16px;height:16px;color:var(--green)}
+#seasons .sea-l ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#seasons .sea-l li{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid var(--line-2);border-radius:12px;background:#F7FAF8;font-size:15px;font-weight:600;color:var(--navy);line-height:1.3}
+#seasons .sea-l li .ic{flex:none;width:32px;height:32px;padding:6px;border-radius:9px;background:#fff;color:var(--navy);box-shadow:0 0 0 1px var(--line-2) inset}
+#seasons .sea-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:18px}
+#seasons .sea-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800;font-size:15px;color:var(--green-d);text-decoration:none}
+#seasons .sea-go .ic{width:16px;height:16px;transition:transform var(--t)}
+#seasons .sea-go:hover .ic{transform:translateX(3px)}
+#seasons .sea-go:hover{text-decoration:underline;text-underline-offset:3px}
+#seasons .season-copy small{margin:0!important;font-size:12px;color:#5B7080}
+@media (min-width:600px){#seasons .sea-p{grid-template-columns:48% minmax(0,1fr)!important}#seasons .season-scene{aspect-ratio:auto!important;height:100%;min-height:100%}#seasons .season-scene picture,#seasons .season-scene img{height:100%!important;object-fit:cover}#seasons .season-copy{padding:26px 26px 22px!important}}
+@media (min-width:900px){#seasons .sea-t{padding:10px;gap:8px}#seasons .sea-t button{min-height:52px;font-size:15.5px}#seasons .sea-p{grid-template-columns:56% minmax(0,1fr)!important}#seasons .season-copy{padding:36px 40px 30px!important;justify-content:center}#seasons .sea-h{font-size:28px}#seasons .season-copy>p:not(.sea-k){font-size:17px!important}#seasons .sea-l li{font-size:15.5px}}
+@media (max-width:379px){#seasons .sea-t{gap:4px;padding:6px}#seasons .sea-t button{font-size:13.5px}}
+@media (min-width:600px) and (max-width:899px){#seasons .season-scene img{object-position:70% 50%}}
