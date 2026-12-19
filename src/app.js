@@ -721,6 +721,12 @@
     vv.addEventListener('resize', function () { document.body.classList.toggle('kb', vv.height < window.innerHeight * 0.75 && /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)); });
   }
 
+  /* installable web app: register the service worker at the site root (secure contexts only) */
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    var mf = document.querySelector('link[rel=manifest]'), swUrl = new URL('sw.js', mf ? mf.href : location.href);   /* sw.js sits next to the root manifest */
+    navigator.serviceWorker.register(swUrl.href, {scope: new URL('./', swUrl).pathname}).catch(function () {});
+  }
+
   /* fixture guard message */
   if (FIXTURE_BLOCKED) say('This page is a staging build and cannot check addresses here. Please call or text us.');
 

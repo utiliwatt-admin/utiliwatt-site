@@ -61,6 +61,7 @@ def main(out):
         b = pw.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=["--no-sandbox"])
         pg = b.new_page(device_scale_factor=1)
         r = {n: raster(text, n, pg) for n in (16, 32, 48, 126, 192, 512)}
+        mk = {n: raster(text, round(n * 0.56), pg) for n in (192, 512)}
         b.close()
     for n in (16, 32, 48):
         r[n].save(out / ("favicon-%d.png" % n))
@@ -70,6 +71,12 @@ def main(out):
     # Apple touch icon must be opaque (iOS fills transparency with black): white tile, mark inset
     at = Image.new("RGBA", (180, 180), (255, 255, 255, 255)); at.alpha_composite(r[126], (27, 27))
     at.convert("RGB").save(out / "apple-touch-icon.png")
+    # Android install icons (manifest purpose "maskable"): the launcher crops to a circle or squircle and would otherwise
+    # fill the transparent corners itself; an opaque white tile with the W inside the safe zone always looks right
+    for n in (192, 512):
+        m = Image.new("RGBA", (n, n), (255, 255, 255, 255)); k = mk[n]
+        m.alpha_composite(k, ((n - k.size[0]) // 2, (n - k.size[1]) // 2))
+        m.convert("RGB").save(out / ("icon-maskable-%d.png" % n))
     print("favicon set written to", out)
 
 
