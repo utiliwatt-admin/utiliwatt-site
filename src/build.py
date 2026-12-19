@@ -484,13 +484,13 @@ def faq_block():
             body = f'{e(a)}<span class="qa-rel">Related: <a class="qa-to" href="{dest}">{e(C.FAQ_LINKS[dest])}</a></span>'
         else:
             body = e(a)
-        faq.append(f'<div class="qa{" qa-x" if i >= FAQ_SHOWN else ""}" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev")}</button></h3>'
+        faq.append(f'<div class="qa{" qa-x" if i >= FAQ_SHOWN else ""}" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span class="qa-n" aria-hidden="true">{i + 1:02d}</span><span class="qa-q">{e(q)}</span>{icon("plus")}</button></h3>'
                    f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{body}</p></div></div>')
     return f"""<section class="blk" id="faq" aria-labelledby="h-faq">
 <div class="wrap faq-g">
- <div class="faq-h"><h2 id="h-faq">Straight answers</h2></div>
+ <div class="faq-h"><p class="faq-k">FAQ</p><h2 id="h-faq">Straight answers</h2>
+ <button type="button" class="faq-more" aria-expanded="false" aria-controls="faq-l"><span>See all {len(C.FAQ)} questions</span>{icon("chev-d")}</button></div>
  <div class="faq" id="faq-l">{"".join(faq)}</div>
- <button type="button" class="more faq-more" aria-expanded="false" aria-controls="faq-l">{icon("plus")}<span>See all {len(C.FAQ)} questions</span></button>
 </div></section>"""
 
 

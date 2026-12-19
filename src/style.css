@@ -829,3 +829,36 @@ input[aria-invalid=true]{border-color:var(--err)}
  .qa-a p{padding:0 0 16px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
 }
 .faq-more .ic{transition:transform var(--t)}.faq-more[aria-expanded=true] .ic{transform:rotate(45deg)}
+
+/* ==== FAQ, refined light (Drayton, Dec 19: sophisticated, modern, light tones, compact) ====
+   Desktop: the heading column on the left, one numbered list in a soft card on the right. Phone/tablet: heading, card, link. */
+#faq .faq-g{display:grid;gap:18px}
+#faq .faq-k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d)}
+#faq .faq-h h2{margin-top:6px}
+#faq .faq-more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:0;min-height:44px;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--green-d);cursor:pointer}
+#faq .faq-more .ic{width:18px;height:18px;transition:transform var(--t)}
+#faq .faq-more[aria-expanded=true] .ic{transform:rotate(180deg)}
+#faq .faq-more:hover span{text-decoration:underline;text-underline-offset:4px}
+#faq .faq{display:block;border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(180deg,#FBFCFB,#F5F8F6);padding:4px 20px;box-shadow:0 1px 2px rgba(9,40,62,.03),0 12px 32px rgba(9,40,62,.05)}
+#faq .qa{border-bottom:1px solid rgba(9,40,62,.08)}
+#faq .faq .qa:last-child,#faq .faq:not(.all) .qa:nth-child(6){border-bottom:0}
+#faq .qa button{display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:14px 0;border-radius:0;background:none;font-size:16px;font-weight:600;letter-spacing:-.005em;color:var(--navy)}
+#faq .qa button:hover{background:none}
+#faq .qa button:hover .qa-q{color:var(--green-d)}
+#faq .qa-n{flex:none;width:26px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--green);font-variant-numeric:tabular-nums}
+#faq .qa-q{flex:1;transition:color var(--t)}
+#faq .qa button .ic{flex:none;width:30px;height:30px;padding:7px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);transform:none;transition:transform var(--t),background var(--t),color var(--t),border-color var(--t)}
+#faq .qa button[aria-expanded=true] .ic{transform:rotate(45deg);background:var(--green);border-color:var(--green);color:#fff}
+#faq .qa-a p{padding:0 46px 20px 42px;font-size:15.5px;line-height:1.65;color:var(--ink-2);background:none;border:0;height:auto}
+#faq .qa-a:not([hidden]) p{animation:qa-in .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes qa-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#faq .qa-a:not([hidden]) p{animation:none}#faq .qa button .ic{transition:none}}
+@media(max-width:599px){#faq .faq{padding:2px 16px;border-radius:16px}#faq .qa button{font-size:15px;gap:12px;min-height:58px}#faq .qa-n{width:22px;font-size:12px}#faq .qa-a p{padding:0 0 18px 34px}}
+@media(min-width:900px){
+ #faq .faq-g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+ #faq .faq-h{position:sticky;top:110px}
+ #faq .faq{padding:6px 32px}
+ #faq .qa button{min-height:68px;font-size:16.5px}
+ #faq .qa-n{width:30px}
+ #faq .qa-a p{padding:0 56px 22px 46px;font-size:16px;max-width:64ch}
+}

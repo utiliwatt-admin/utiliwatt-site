@@ -220,8 +220,10 @@ with sync_playwright() as p:
        len(set(dp.evaluate("[...document.querySelectorAll('.lv')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and len(set(dp.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and dp.locator("#trust, .cm, #rail-commit").count() == 0)
-    ok("desktop faq: two columns, no answer open by default, no reading pane", dp.locator(".qa-a:visible").count() == 0
-       and len(set(dp.evaluate("[...document.querySelectorAll('.qa:not(.qa-x)')].map(e => Math.round(e.getBoundingClientRect().x))"))) == 2)
+    ok("desktop faq (Drayton, Dec 19 refined): heading column beside one numbered list, no answer open by default, no reading pane",
+       dp.locator(".qa-a:visible").count() == 0 and dp.locator("#faq .qa-n").count() == 15
+       and dp.evaluate("document.querySelector('#faq .faq-h').getBoundingClientRect().right < document.getElementById('faq-l').getBoundingClientRect().left")
+       and len(set(dp.evaluate("[...document.querySelectorAll('.qa:not(.qa-x)')].map(e => Math.round(e.getBoundingClientRect().x))"))) == 1)
     dp.click("#qb-3"); ok("desktop faq: answer opens under its question", dp.is_visible("#qa-3")
        and dp.evaluate("document.getElementById('qa-3').getBoundingClientRect().top >= document.getElementById('qb-3').getBoundingClientRect().bottom - 1"))
     dp.click("#qb-3"); ok("desktop faq: clicking again closes it", dp.is_hidden("#qa-3"))
