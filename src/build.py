@@ -237,7 +237,7 @@ def b03():
  <div class="how-h"><h2 id="h-how">How home backup works</h2></div>
  {D.controls()}
  {D.caption_only()}
- <div class="dg-box">{D.svg()}{D.cards()}<button type="button" class="dg-play" aria-pressed="true" hidden><span class="dg-pi" aria-hidden="true"></span><span class="dg-pl">Pause tour</span></button><p class="fine how-f" id="dg-q" hidden>{e(D.QUALIFIER)}</p></div>
+ <div class="dg-box">{D.svg()}{D.cards()}<div class="dg-ft"><p class="fine how-f" id="dg-q" hidden>{e(D.QUALIFIER)}</p><button type="button" class="dg-play" aria-pressed="true" hidden><span class="dg-pi" aria-hidden="true"></span><span class="dg-pl">Pause tour</span></button></div></div>
 </div></section>"""
 
 BRANDS = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]

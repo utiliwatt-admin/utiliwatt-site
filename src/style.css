@@ -1851,3 +1851,10 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 /* one icon language everywhere (Dec 19 sweep): outlined circle on white, navy line + green accent, no green fill */
 #ownership .lv-i .ic,#installation .ip-i,#installation .ichk .ib,#contact .ib,.ib{border-radius:50%!important;background:#fff!important;box-shadow:none!important;border:1.5px solid var(--line);box-sizing:border-box;color:var(--navy)}
 #contact .soc a:hover,#contact .soc a:focus-visible{background:#fff;border-color:var(--navy)}
+/* Dec 19 v21: qualifier + tour button share one footer row at every width, so the space kept for the
+   solar note sits beside the button instead of as an empty band below it on phones */
+#how-it-works .dg-ft{display:flex;align-items:center;align-self:stretch;gap:16px;margin-top:12px;min-height:34px}
+#how-it-works .dg-box .dg-ft #dg-q{flex:1 1 auto;margin:0;align-self:center;text-align:left;max-width:none}
+#how-it-works .dg-ft .dg-play{margin:0 0 0 auto;align-self:center;flex:none;order:0}
+@media(min-width:900px){#how-it-works .dg-box .dg-ft #dg-q{text-align:center;padding-left:130px}}
+@media(max-width:599px){#how-it-works .dg-ft{gap:12px;margin-top:10px}#how-it-works .dg-box .dg-ft #dg-q{font-size:12px;line-height:1.45}}
