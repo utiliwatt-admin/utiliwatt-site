@@ -1266,3 +1266,12 @@ input[aria-invalid=true]{border-color:var(--err)}
 #how-it-works .sol-sw[aria-checked=true] .sol-t{background:#0A8F3C}#how-it-works .sol-sw[aria-checked=true] .sol-t::after{transform:translateX(18px)}
 @media(prefers-reduced-motion:reduce){#how-it-works .sol-t,#how-it-works .sol-t::after{transition:none}}
 @media(max-width:599px){#how-it-works .sol-sw{padding:10px 14px;font-size:14.5px}#how-it-works .sc button{min-height:70px}}
+/* == WS-E: #systems (brand card icons) == */
+/* Dot 48-grid icons on the brand cards: one in the category tag, one beside each key-figure label. Navy line,
+   green accent; the tag keeps its line count and the figures keep their column, so nothing reflows. */
+#systems .br .br-h .tag{display:inline-flex;align-items:flex-start;gap:5px;padding:3px 7px 3px 6px}
+#systems .br .br-h .tag .br-ti{width:15px;height:15px;flex:none;margin-top:2.3px;color:var(--navy)}
+#systems .br-k dt{display:flex;align-items:center;gap:5px;line-height:1.35}
+#systems .br-k dt .br-ki{width:15px;height:15px;flex:none;color:var(--navy)}
+#systems .br-k>div{gap:3px}
+/* == end WS-E == */

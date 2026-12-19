@@ -325,11 +325,12 @@ def b04():
         shown, desc = CARD_TEXT[b]
         photo = f'<div class="br-f"><img class="br-p" src="assets/img/brand-{slug}.webp" alt="{e(desc)}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>'
         key = ("Power", short(_span([r["kw"] for r in items]))) if b == "Sol-Ark" else ("Stored energy", short(_span([r["kwh"] for r in items])))
+        ti = "b-inverter" if b == "Sol-Ark" else ("b-battery" if b == "EG4" else "b-system")   # category tag icon
         cards.append(f"""<li class="br" id="br-{i}">{photo}
- <div class="br-h"><h3>{e(b)}</h3><p class="br-shown">{e(shown)}</p><span class="tag">{cat}</span></div>
+ <div class="br-h"><h3>{e(b)}</h3><p class="br-shown">{e(shown)}</p><span class="tag">{icon(ti, "ic br-ti")}<span>{cat}</span></span></div>
  <dl class="br-k">
-  <div><dt>{key[0]}</dt><dd>{e(key[1])}</dd></div>
-  <div><dt>Warranty</dt><dd>{e(short(_span([r["warranty"] for r in items])))}</dd></div>
+  <div><dt>{icon("b-power" if key[0] == "Power" else "b-energy", "ic br-ki")}{key[0]}</dt><dd>{e(key[1])}</dd></div>
+  <div><dt>{icon("b-warranty", "ic br-ki")}Warranty</dt><dd>{e(short(_span([r["warranty"] for r in items])))}</dd></div>
  </dl>
  <button type="button" class="br-x" aria-expanded="false" aria-controls="brm-{i}"><span>{"See the model" if n == 1 else "See all %d models" % n}</span>{icon("chev-d")}</button>
  <div class="br-m" id="brm-{i}" role="region" aria-label="{e(b)} {"model" if n == 1 else "models"}" hidden><ul class="eqs">{"".join(models)}</ul></div>
