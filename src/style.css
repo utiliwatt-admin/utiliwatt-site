@@ -1087,3 +1087,76 @@ input[aria-invalid=true]{border-color:var(--err)}
 }
 /* == end WS-D == */
 #how-it-works .dg-box:has(#dg[data-grid=on][data-solar=on][data-phase=full]) .k-onon{display:none}#how-it-works .dg-box:has(#dg[data-grid=on][data-solar=on][data-phase=full]) .k-full{display:block}
+/* == WS-C: #installation, #ownership, #steps (premium pass, Dec 19) == */
+/* Installation: the spec panel is wide enough for every check on one line; checks sit on one rhythm with hairline dividers */
+#installation .ill{left:12px;top:12px;background:rgba(9,40,62,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:999px;padding:4px 10px;font-size:11px;letter-spacing:.01em}
+#installation .ip{display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(9,40,62,.04),0 8px 24px rgba(9,40,62,.04)}
+#installation .ip-t h3{color:var(--navy)}
+#installation .ichk .ib{box-shadow:0 0 0 1px rgba(9,40,62,.06)}
+@media(min-width:900px){
+ #installation .inst-g{grid-template-columns:minmax(0,1.95fr) minmax(0,1.05fr)}
+ #installation .inst-t{padding:24px 24px 22px}
+ #installation .ichk{gap:0;margin:12px 0 16px}
+ #installation .ichk li{padding:7px 0;border-bottom:1px solid rgba(9,40,62,.07);font-size:14.5px}
+ #installation .ichk li:first-child{padding-top:2px}
+ #installation .ichk .ib{width:36px;height:36px;padding:8px;border-radius:10px}
+ #installation .inst-n{padding-top:12px;font-size:13px}
+ #installation .ichk li:last-child{border-bottom:0}
+ #installation .ip-t{padding:18px 20px 20px}
+ #installation .rail-w{display:flex;flex-direction:column}#rail-install{flex:1}
+}
+@media(min-width:600px) and (max-width:899px){
+ #installation .inst-t{padding:20px 22px}
+ #installation .ichk{gap:14px 20px}
+ #installation .ichk li{font-size:14px}
+}
+@media(max-width:599px){
+ #installation .ip-t{padding:14px 16px 16px}
+ #installation .ip-t h3{font-size:17px}
+ #installation .ip-t p{margin-top:4px;font-size:14.5px;line-height:1.5}
+ #rail-install{margin:0 calc(-1*var(--gut))}
+ #installation .inst-g{margin-top:18px;gap:14px}
+ #installation .rail-w.scrolls .rail-n{margin-top:6px}
+ #installation .inst-t{margin-top:0;padding:18px 16px 16px}
+ #installation .ichk{margin-top:14px;gap:14px 14px}
+ #installation .ichk li{gap:8px;font-size:13px}
+ #installation .ichk .ib{width:34px;height:34px;padding:7px;border-radius:10px}
+ #installation .ichk+.inst-n{margin-top:16px}
+ #installation .inst-n{padding-top:12px;font-size:13px}
+}
+
+/* Ownership: the tier mark sits beside the level name, one header row per card; copy unchanged */
+#ownership .lv{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;row-gap:0;align-items:center;grid-row:auto!important}
+#ownership .lv-h{grid-column:1;grid-row:1}
+#ownership .lv h3{grid-column:2;grid-row:1;margin:0;line-height:1.2}
+#ownership .lv-p{grid-column:1 / -1;grid-row:2;align-self:start;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-2)}
+#ownership .lv-i .ic{width:48px;height:48px;padding:10px;border-radius:14px}
+@media(min-width:600px){#rail-levels{row-gap:16px}}
+@media(min-width:900px){#ownership .lv{padding:24px 26px 26px}#ownership .lv h3{font-size:23px}#ownership .lv-p{font-size:16.5px;line-height:1.5}}
+@media(min-width:600px) and (max-width:899px){#ownership .lv{padding:18px 18px 20px;column-gap:12px}#ownership .lv-i .ic{width:42px;height:42px;padding:9px}#ownership .lv-p{margin-top:14px;padding-top:14px}}
+@media(max-width:599px){
+ #ownership .lv{padding:18px 18px 18px;column-gap:14px}
+ #ownership .lv-i .ic{width:44px;height:44px;padding:9px;border-radius:13px}
+ #ownership .lv h3{font-size:20px}
+ #ownership .lv-p{margin-top:12px;padding-top:12px;font-size:15px;line-height:1.5}
+}
+
+/* Steps: below 900 the number and its owner share one row (the card is shorter, nothing is lost); desktop keeps the timeline */
+@media(max-width:899px){
+ #steps .steps>li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:34px auto auto;column-gap:12px;align-content:start;align-items:center}
+ #steps .steps>li>.who{line-height:1.25}
+ #steps .steps>li>.n{grid-column:1;grid-row:1;margin:0;width:32px;height:32px;font-size:14px;box-shadow:none}
+ #steps .steps>li>.who{grid-column:2;grid-row:1;margin:0}
+ #steps .steps>li>h3{grid-column:1 / -1;grid-row:2;margin-top:14px}
+ #steps .steps>li>p:not(.who){grid-column:1 / -1;grid-row:3}
+}
+@media(max-width:599px){#steps .steps>li{padding:16px 18px 18px}#steps .steps>li>h3{margin-top:12px}#steps .fine{margin-top:16px}}
+@media(min-width:900px){
+ #steps .steps .who{font-size:11px;letter-spacing:.06em}
+ /* number, owner, title and text each sit on one line across all six stages (subgrid), whatever a title's length */
+ #rail-steps{row-gap:0}
+ #steps .steps>li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+ #steps .steps>li>h3{align-self:start;margin-top:6px}
+ #steps .steps>li>p:not(.who){align-self:start;margin-top:10px}
+}
+/* == end WS-C == */
