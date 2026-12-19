@@ -83,6 +83,8 @@
               if (window.__uwTest) window.__uwTest.push(JSON.parse(JSON.stringify(body)));   // staging gate hook (fixture mode only)
               if (sc === 'lead-fail') throw err('PERSIST_FAILED', 'We could not save your request.', true);
               return {receipt_id: 'L-FX-' + (1000 + Math.floor(Math.random() * 9000)), accepted_at: new Date().toISOString(), notification: sc === 'notify-pending' ? 'queued' : 'sent', _status: 201};
+            case '/progress':
+              return {ok: true};
             case '/content/programs':
               return {programs: F.programs, data_version: F.data_version};
             case '/content/reviews':   // synthetic reviews only under the 'reviews' scenario; default: none, so nothing renders
@@ -197,9 +199,17 @@
     opt = opt || {};
     n = Math.max(1, Math.min(n, S.max));
     S.step = n; save();
+    track(n);
     if (!opt.fromPop) history.pushState({uwStep: n}, '', location.pathname + location.search + location.hash);
     render();
     if (opt.focus !== false) { var h = body.querySelector('h3,[data-focus]'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: false}); } }
+  }
+  /* Funnel (owner, Dec 19): tell the API the furthest step reached, so the team sees where visitors stop. Anonymous
+     (session ref + step only), fire-and-forget, never blocks the form or switches it to contact-only. */
+  function track(n) {
+    if (!S.property_ref || n <= (S.rep || 1) || CFG.offline) return;
+    S.rep = n; save();
+    API.call('/progress', {step: n, step_name: TITLES[n - 1].toLowerCase()}, {probe: true, timeout: 4000}).catch(function () {});
   }
   function render() {
     if (CO) return paintCO(false);   // contact-only: no normal step renders
