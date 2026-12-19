@@ -569,6 +569,17 @@ INC_SUB = "These offers cannot be combined. Your utility and the program adminis
 INC_ALL = "Homeowners across Massachusetts may qualify through their electric utility. Check your address to see what applies to your home."   # owner, Dec 19: include every town
 
 
+INC_CHECKS = ROOT / "data" / "incentive-checks.json"
+
+
+def inc_checked():
+    """Owner, Dec 19: every incentives box says when its sources were last checked. The older of the automated
+    check and the person's check of National Grid (whose site blocks automated reading) is shown."""
+    d = json.loads(INC_CHECKS.read_text())
+    day = min(d["auto_checked"], d["manual_checked"])
+    return '<p class="fine inc-chk">Incentives last checked %s. Programs can change; your address check confirms the current terms.</p>' % _date(day)
+
+
 INC_HOME_SUB = "Your address and electric utility determine which incentives may apply."   # Dot, Dec 19
 
 
@@ -623,6 +634,7 @@ def b09():
   </div>
   {rail("programs", "Programs", cards, "pgs")}
  </div>
+ {inc_checked()}
 </div></section>"""
 
 
@@ -1203,6 +1215,7 @@ def city_programs(c):
  <h2 id="h-inc">Battery incentives in {e(c["name"])}</h2>
  <p class="sub">{INC_SUB if len(cards) > 1 else INC_SUB.split(". ", 1)[1]}</p>
  {rail("programs", "Programs", li, "pgs" + (" pgs-1" if len(cards) == 1 else ""))}
+ {inc_checked()}
 </div></section>"""
 
 

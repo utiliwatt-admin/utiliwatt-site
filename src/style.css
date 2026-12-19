@@ -2069,3 +2069,4 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 #incentives .inc-q.inc-all{font-weight:500;font-size:14.5px;color:var(--ink);margin-top:8px}
 #incentives .inc-hl.unv .inc-q.inc-all{display:block}
 @media(min-width:900px){#incentives .inc-hl>.inc-all{grid-row:4;grid-column:1}#incentives .inc-hl:not(.unv)>.inc-cap{grid-row:5;align-self:start}}
+#incentives .inc-chk{margin-top:14px;color:var(--muted,#5b6670);font-size:13px}
