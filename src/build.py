@@ -373,6 +373,10 @@ def b05(made):
     htm = (SEASONS_DIR / "seasons.html").read_text().strip()
     assert re.findall(r'data-sea="(\w+)"', htm) == C.SEASON_KEYS
     assert len(seasons_files()) == 12
+    # Dec 19 (Drayton): an icon on each season tab, in Dot's 48-grid grammar; her file stays verbatim, the icon is added here
+    htm, n = re.subn(r'(role="tab" id="st-(winter|spring|summer|fall)"[^>]*>)(Winter|Spring|Summer|Fall)<',
+                     lambda m: '%s%s<span>%s</span><' % (m.group(1), icon("sea-" + m.group(2), "ic sea-i"), m.group(3)), htm)
+    assert n == 4, n
     return htm
 
 
