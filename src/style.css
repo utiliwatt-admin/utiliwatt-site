@@ -955,3 +955,18 @@ input[aria-invalid=true]{border-color:var(--err)}
 #how-it-works .dg-play{position:static;align-self:flex-end;margin-top:12px;box-shadow:0 1px 2px rgba(9,40,62,.08);border:1px solid #DDE5EB;background:#fff}
 #how-it-works .dg-box #dg-q{align-self:center;margin-top:-28px;margin-right:130px}
 @media(max-width:599px){#how-it-works .dg-box #dg-q{margin:10px 0 0;align-self:stretch}#how-it-works .dg-play{order:3}}
+
+/* == How it works v4: status cards (reference) == */
+#how-it-works .dg-st{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+#how-it-works .dg-s{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px 16px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(9,40,62,.06),0 10px 26px -14px rgba(9,40,62,.24)}
+#how-it-works .dg-si{grid-row:1/3;width:40px;height:40px;padding:9px;border-radius:12px;background:#EAF5EE;color:var(--navy)}
+#how-it-works .dg-n{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+#how-it-works .dg-s .v{display:none;font-size:15.5px;font-weight:700;color:#087C33;line-height:1.25}
+#how-it-works .dg-s .v.off{color:#A04E00}
+#how-it-works .dg-box:has(#dg[data-grid=on][data-solar=off]) .k-onoff,#how-it-works .dg-box:has(#dg[data-grid=on][data-solar=on]) .k-onon,
+#how-it-works .dg-box:has(#dg[data-grid=off][data-solar=off]) .k-offoff,#how-it-works .dg-box:has(#dg[data-grid=off][data-solar=on]) .k-offon{display:block}
+#how-it-works .dg-box:has(#dg[data-grid=off]) .dg-s:first-child .dg-si{background:#FBEFE6;color:#A04E00}
+@media(max-width:599px){#how-it-works .dg-st{margin:10px 0 0;gap:8px}
+ #how-it-works .dg-s{grid-template-columns:1fr;justify-items:center;text-align:center;padding:10px 6px;row-gap:3px}
+ #how-it-works .dg-si{grid-row:auto;width:32px;height:32px;padding:7px}#how-it-works .dg-n{font-size:11px}#how-it-works .dg-s .v{font-size:13px}}
+@media(min-width:600px) and (max-width:899px){#how-it-works .dg-st{gap:10px}#how-it-works .dg-s{padding:12px}}

@@ -8,6 +8,9 @@ only while the scene is on screen (class "live", set by app.js) and never under 
 CSS = """
 #dg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
 #dg .pv,#dg .isolated,#dg .using,#dg .charging{display:none}
+#dg .cell{fill:url(#dg-pnl);stroke:#5C88AD;stroke-width:1}
+#dg text.tag{text-anchor:end;font-size:16px;font-weight:600;fill:#4B6273;letter-spacing:.3px}
+#dg .cond{stroke:#DCE6DE;stroke-dasharray:1 8;stroke-width:3}
 #dg[data-grid="off"] .connected,#dg[data-solar="on"] .mains,#dg[data-grid="off"] .mains,#dg[data-grid="off"] .waiting,#dg[data-solar="on"] .waiting{display:none}
 #dg[data-solar="on"] .pv,#dg[data-solar="on"] .charging,#dg[data-grid="off"] .isolated,#dg[data-grid="off"][data-solar="off"] .using{display:inline}
 #dg .sky-out{opacity:0;transition:opacity .6s ease}
@@ -24,14 +27,9 @@ CSS = """
 #dg .lvl{fill:url(#dg-lv)}
 #dg .lvl-c,#dg .lvl-u{transform-box:fill-box;transform-origin:50% 100%}
 #dg .lvl-c{transform:scaleY(.62)}#dg .lvl-u{transform:scaleY(.55)}
-#dg .pill{fill:#fff;stroke:#E1E8ED;stroke-width:1.5;filter:url(#dg-sh)}
 #dg text{text-anchor:middle;fill:#0E2D47;font-weight:700;font-size:21px;letter-spacing:.2px}
-#dg text.st{font-size:16.5px;font-weight:600;fill:#087C33;letter-spacing:.3px}
-#dg text.st.isolated{fill:#A04E00}#dg text.st.waiting{fill:#4B6273}
 #dg .dot{fill:#2FBF62}
-#dg[data-grid="off"] .dot.g{fill:#C9832E}
-#dg .brk{stroke:#C9832E}
-@media(max-width:599px){#dg text{font-size:24px}#dg text.st{font-size:20px}#dg .pill-w{transform:translateY(-34px) scale(1.5);transform-box:fill-box;transform-origin:50% 0}#dg .flow{stroke-width:7}#dg .ln{stroke-width:4}}
+@media(max-width:599px){#dg text.tag{display:none}#dg .flow{stroke-width:7}#dg .ln{stroke-width:4}#dg .track{stroke-width:6}}
 #dg .pv-off{display:inline}#dg[data-solar="on"] .pv-off{display:none}
 #dg .ghost{fill:none;stroke:#8CA3B5;stroke-width:2;stroke-dasharray:5 5}
 #dg .arr{fill:none;stroke:#0A8F3C;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
@@ -50,6 +48,7 @@ CSS = """
 @keyframes dg-flash{0%,86%,100%{opacity:0}88%{opacity:1}90%{opacity:.2}92%{opacity:.9}95%{opacity:0}}
 @keyframes dg-drift{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
 @keyframes dg-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes dg-sheen{0%{transform:translateX(0)}60%,100%{transform:translateX(320px)}}
 @keyframes dg-run{to{stroke-dashoffset:-72}}
 @keyframes dg-beam{to{stroke-dashoffset:-56}}
 @keyframes dg-spin{to{transform:rotate(360deg)}}
@@ -59,7 +58,8 @@ CSS = """
 @media(prefers-reduced-motion:no-preference){
  #dg.live .flow{animation:dg-run 1.6s linear infinite}
  #dg.live .beam{animation:dg-beam 1.4s linear infinite}
- #dg.live .rays{animation:dg-spin 28s linear infinite;transform-box:view-box;transform-origin:742px 74px}
+ #dg.live .rays{animation:dg-spin 28s linear infinite;transform-box:view-box;transform-origin:836px 70px}
+ #dg.live .sheen{animation:dg-sheen 3.6s ease-in-out infinite}
  #dg.live .lvl-c{animation:dg-up 6s ease-in-out infinite alternate}
  #dg.live .lvl-u{animation:dg-down 7s ease-in-out infinite alternate}
  #dg.live .halo{animation:dg-breathe 4s ease-in-out infinite}
@@ -80,82 +80,83 @@ DEFS = """<defs>
 <linearGradient id="dg-pnl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B5A80"/><stop offset="1" stop-color="#0E2D47"/></linearGradient>
 <linearGradient id="dg-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3E5C"/><stop offset="1" stop-color="#0E2D47"/></linearGradient>
 <radialGradient id="dg-sun"><stop offset="0" stop-color="#FFE48A"/><stop offset="1" stop-color="#FFC23D"/></radialGradient>
-<filter id="dg-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="420"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="dg-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="380"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="dg-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
 <filter id="dg-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#09283E" flood-opacity=".10"/></filter>
-<clipPath id="dg-card"><rect width="960" height="420" rx="28"/></clipPath>
+<clipPath id="dg-card"><rect width="960" height="380" rx="28"/></clipPath><clipPath id="dg-arr"><path d="M398.0 130.0 552.0 130.0 584.0 194.0 366.0 194.0z"/></clipPath>
+<marker id="dg-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1.5 1.5 7.5 5 1.5 8.5" fill="none" stroke="#0A8F3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>"""
 
 BODY = """
 <g clip-path="url(#dg-card)">
- <rect width="960" height="420" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="420" fill="url(#dg-sky2)"/>
- <path d="M0 300C160 278 300 286 480 296S800 282 960 292V420H0z" fill="#EAF3EC"/>
- <path d="M0 312C200 300 340 306 480 312S790 300 960 308" fill="none" stroke="#D6E7DA" stroke-width="2"/>
- <g class="cloud-l" fill="#fff" opacity=".95"><ellipse cx="300" cy="78" rx="46" ry="15"/><ellipse cx="326" cy="68" rx="28" ry="16"/><ellipse cx="282" cy="70" rx="20" ry="12"/></g>
+ <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/>
+ <path d="M0 304C170 290 320 296 480 304S800 292 960 300V380H0z" fill="#EAF3EC"/>
+ <path d="M0 318C200 310 340 314 480 318S790 308 960 314" fill="none" stroke="#D9E9DD" stroke-width="2"/>
+ <g class="cloud-l" fill="#fff" opacity=".95"><ellipse cx="600" cy="62" rx="44" ry="14"/><ellipse cx="624" cy="52" rx="26" ry="15"/><ellipse cx="584" cy="55" rx="19" ry="11"/></g>
  <g class="storm">
-  <g fill="#9FB0BF"><ellipse cx="250" cy="62" rx="70" ry="22"/><ellipse cx="292" cy="46" rx="44" ry="26"/><ellipse cx="212" cy="50" rx="34" ry="20"/><ellipse cx="560" cy="44" rx="58" ry="18"/><ellipse cx="596" cy="32" rx="34" ry="20"/></g>
-  <g fill="#B8C5D0"><ellipse cx="236" cy="70" rx="56" ry="14"/><ellipse cx="574" cy="52" rx="46" ry="12"/></g>
-  <path class="bolt-f" d="M282 78 266 112h14l-10 30 30-42h-15l11-22z"/>
-  <g class="rain"><path d="M196 92l-6 16"/><path d="M226 98l-6 16"/><path d="M256 94l-6 16"/><path d="M286 100l-6 16"/><path d="M316 92l-6 16"/><path d="M536 70l-6 16"/><path d="M566 76l-6 16"/><path d="M596 70l-6 16"/><path d="M626 76l-6 16"/></g>
+  <g fill="#9FB0BF"><ellipse cx="200" cy="52" rx="70" ry="22"/><ellipse cx="242" cy="36" rx="44" ry="26"/><ellipse cx="162" cy="40" rx="34" ry="20"/><ellipse cx="610" cy="44" rx="58" ry="18"/><ellipse cx="646" cy="32" rx="34" ry="20"/></g>
+  <g fill="#B8C5D0"><ellipse cx="186" cy="60" rx="56" ry="14"/><ellipse cx="624" cy="52" rx="46" ry="12"/></g>
+  <path class="bolt-f" d="M232 68 216 102h14l-10 30 30-42h-15l11-22z"/>
+  <g class="rain"><path d="M146 82l-6 16"/><path d="M176 88l-6 16"/><path d="M206 84l-6 16"/><path d="M266 82l-6 16"/><path d="M586 70l-6 16"/><path d="M616 76l-6 16"/><path d="M646 70l-6 16"/><path d="M676 76l-6 16"/></g>
  </g>
- <g class="tree-s"><rect x="268" y="268" width="7" height="36" rx="3" fill="#8A6E57"/><circle class="tree-d" cx="272" cy="262" r="22"/><circle class="tree-c" cx="263" cy="255" r="16"/><circle class="tree-c" cx="283" cy="252" r="13"/></g>
- <g class="tree-s"><rect x="34" y="262" width="7" height="42" rx="3" fill="#8A6E57"/><circle class="tree-d" cx="38" cy="252" r="26"/><circle class="tree-c" cx="28" cy="244" r="18"/><circle class="tree-c" cx="50" cy="240" r="15"/></g>
- <g class="shrub"><ellipse cx="404" cy="302" rx="20" ry="12"/><ellipse cx="560" cy="302" rx="22" ry="12"/><ellipse cx="584" cy="306" rx="14" ry="9"/></g>
- <rect x="738" y="300" width="166" height="10" rx="5" fill="#DDE5EA"/>
- <path d="M480 304l-10 26M480 304l10 26" stroke="#E2EADF" stroke-width="2"/>
+ <g class="tree-s"><rect x="27" y="268" width="7" height="44" rx="3" fill="#8A6E57"/><circle class="tree-d" cx="31" cy="258" r="26"/><circle class="tree-c" cx="21" cy="250" r="18"/><circle class="tree-c" cx="43" cy="246" r="15"/></g>
+ <g class="tree-s"><rect x="897" y="264" width="7" height="46" rx="3" fill="#8A6E57"/><circle class="tree-d" cx="901" cy="254" r="28"/><circle class="tree-c" cx="890" cy="246" r="19"/><circle class="tree-c" cx="913" cy="242" r="16"/></g>
+ <ellipse cx="480" cy="320" rx="150" ry="9" fill="#DCEADF"/>
+ <g class="shrub"><ellipse cx="364" cy="314" rx="20" ry="11"/><ellipse cx="600" cy="314" rx="22" ry="11"/><ellipse cx="622" cy="317" rx="13" ry="8"/></g>
+ <path class="track cond" d="M726 318V336Q726 346 716 346H294Q284 346 284 336V282"/>
 </g>
-<g class="pv"><circle class="halo" cx="742" cy="74" r="44"/>
- <g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M742 30v10M742 108v10M698 74h10M776 74h10M711 43l7 7M766 98l7 7M711 105l7-7M766 50l7-7"/></g>
- <circle cx="742" cy="74" r="22" fill="url(#dg-sun)"/>
- <path class="beam" d="M720 90 566 168"/></g>
+<g class="pv"><circle class="halo" cx="836" cy="70" r="46"/>
+ <g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M836 26v10M836 104v10M792 70h10M870 70h10M805 39l7 7M860 94l7 7M805 101l7-7M860 46l7-7"/></g>
+ <circle cx="836" cy="70" r="22" fill="url(#dg-sun)"/>
+ <path class="beam" d="M812 84 566 140"/></g>
 <g class="tower">
- <path class="ln" d="M118 304 142 108h16l24 196M128 210h44M123 256h54M134 158h32M128 210l44 46M172 210l-44 46M136 158l32 52M164 158l-32 52"/>
- <path class="ln" d="M104 128h92M114 146h72"/>
- <circle cx="104" cy="132" r="3.5" fill="#2FBF62"/><circle cx="196" cy="132" r="3.5" fill="#2FBF62"/>
+ <path class="ln" d="M76 312 98 104h16l22 208M86 210h40M81 260h50M92 156h28M86 210l40 50M126 210l-40 50M94 156l30 54M118 156l-30 54"/>
+ <path class="ln" d="M60 120h92M70 138h72"/>
+ <circle cx="60" cy="124" r="3.5" fill="#2FBF62"/><circle cx="152" cy="124" r="3.5" fill="#2FBF62"/>
 </g>
-<path class="track wire-grid" d="M196 132C270 186 330 214 392 236"/>
-<g class="mains"><path class="flow" d="M196 132C270 186 330 214 392 236"/><path class="arr" d="m366 214 22 20-29 6"/></g>
-<g class="isolated xm"><circle cx="292" cy="196" r="14"/><path d="m285 189 14 14m0-14-14 14"/></g>
+<path class="track wire-grid" d="M152 124C200 160 252 176 272 218"/>
+<g class="mains"><path class="flow" marker-end="url(#dg-ah)" d="M152 124C200 160 252 176 272 216"/></g>
+<g class="isolated xm"><circle cx="214" cy="164" r="15"/><path d="m207 157 14 14m0-14-14 14"/></g>
 <g filter="url(#dg-sh)">
- <path d="M392 196h176v108H392z" fill="#fff"/>
- <path d="M372 206 480 120l108 86z" fill="url(#dg-roof)"/>
- <rect x="530" y="128" width="20" height="38" rx="3" fill="#1B3E5C"/>
+ <rect x="526" y="88" width="22" height="40" rx="3" fill="#1B3E5C"/>
+ <path d="M360 204h240v114H360z" fill="#fff"/>
+ <path d="M336 210 384 116h192l48 94z" fill="url(#dg-roof)"/>
 </g>
-<g class="pv-off"><path class="ghost" d="M500 140 572 196 552 204 480 148z"/></g>
-<g class="pv"><path d="M500 140 572 196 552 204 480 148z" fill="url(#dg-pnl)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M518 154 498 162M536 168 516 176M554 182 534 190M490 154l72 46" stroke="#7FA6C6" stroke-width="1.5" fill="none"/></g>
-<circle class="halo" cx="430" cy="244" r="30"/><circle class="halo" cx="530" cy="244" r="30"/>
-<rect class="win" x="414" y="226" width="32" height="32" rx="4"/><rect class="win" x="514" y="226" width="32" height="32" rx="4"/>
-<path d="M430 226v32M414 242h32M530 226v32M514 242h32" stroke="#fff" stroke-width="2.5"/>
-<rect x="462" y="250" width="36" height="54" rx="4" fill="#0E2D47"/><circle cx="490" cy="278" r="2.2" fill="#FFD978"/>
-<path d="M392 214h176M392 232h0" stroke="#EEF2F5" stroke-width="2"/><circle class="halo" cx="510" cy="252" r="9"/><circle cx="510" cy="252" r="3.5" fill="#FFD978"/>
-<path class="track" d="M570 268H748"/>
-<g class="using"><path class="flow" d="M748 268H570"/><path class="arr" d="m594 256-14 12 14 12"/></g>
-<g class="charging"><path class="flow" d="M566 196C640 150 724 140 784 166"/><path class="arr" d="m760 150 26 17-30 7"/></g>
-<g class="pv"><path class="flow" d="M520 168C508 186 500 200 494 222"/><path class="arr" d="m484 206 9 18 13-15"/></g>
-<g filter="url(#dg-sh)">
- <rect x="748" y="168" width="84" height="136" rx="16" fill="#fff"/>
- <rect x="850" y="206" width="48" height="66" rx="9" fill="#fff"/>
-</g>
-<rect x="748" y="168" width="84" height="136" rx="16" fill="none" stroke="#DDE5EB" stroke-width="1.5"/>
-<rect x="850" y="206" width="48" height="66" rx="9" fill="none" stroke="#DDE5EB" stroke-width="1.5"/>
-<path d="M862 226h24M862 238h16" stroke="#9FB2C0" stroke-width="3" stroke-linecap="round"/><circle class="dot g" cx="874" cy="256" r="4"/>
-<path d="M832 252h18" stroke="#C9D5DE" stroke-width="3" stroke-linecap="round"/>
-<rect x="772" y="188" width="36" height="96" rx="8" fill="#EEF3F6"/>
-<rect class="lvl waiting" x="772" y="194" width="36" height="90" rx="8"/>
-<rect class="lvl lvl-c charging" x="772" y="194" width="36" height="90" rx="8"/>
-<rect class="lvl lvl-u using" x="772" y="194" width="36" height="90" rx="8"/>
-<path d="m794 214-10 17h12l-10 17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="dot" cx="790" cy="294" r="3"/>
-<g class="pill-w"><rect class="pill" x="80" y="330" width="140" height="66" rx="18"/><text x="150" y="359">Grid</text>
- <text class="st connected" x="150" y="384">Connected</text><text class="st isolated" x="150" y="384">Isolated</text></g>
-<g class="pill-w"><rect class="pill" x="410" y="330" width="140" height="66" rx="18"/><text x="480" y="359">Home</text>
- <text class="st" x="480" y="384">Powered</text></g>
-<g class="pill-w"><rect class="pill" x="752" y="330" width="140" height="66" rx="18"/><text x="822" y="359">Battery</text>
- <text class="st waiting" x="822" y="384">Ready</text><text class="st charging" x="822" y="384">Charging</text><text class="st using" x="822" y="384">In use</text></g>
+<path d="M336 210h288" stroke="#2B5A80" stroke-width="3" stroke-linecap="round"/>
+<path d="M360 232h240M360 252h240M360 272h240M360 292h240" stroke="#EEF2F5" stroke-width="1.5"/>
+<g class="pv-off"><path class="ghost" d="M398.0 130.0 552.0 130.0 584.0 194.0 366.0 194.0z"/></g>
+<g class="pv pnl"><path d="M398.0 130.0 552.0 130.0 584.0 194.0 366.0 194.0z" fill="#E9EEF2" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+ <path class="cell" d="M398.9 132.0 426.3 132.0 417.6 160.0 385.2 160.0z M430.1 132.0 457.5 132.0 454.4 160.0 422.0 160.0z M461.3 132.0 488.7 132.0 491.2 160.0 458.8 160.0z M492.5 132.0 519.9 132.0 528.0 160.0 495.6 160.0z M523.7 132.0 551.1 132.0 564.8 160.0 532.4 160.0z M383.3 164.0 416.3 164.0 407.6 192.0 369.6 192.0z M420.9 164.0 453.9 164.0 450.8 192.0 412.8 192.0z M458.5 164.0 491.5 164.0 494.0 192.0 456.0 192.0z M496.1 164.0 529.1 164.0 537.2 192.0 499.2 192.0z M533.7 164.0 566.7 164.0 580.4 192.0 542.4 192.0z"/>
+ <g clip-path="url(#dg-arr)"><path class="sheen" d="M330 120h26l-40 90h-26z" fill="#fff" opacity=".16"/></g></g>
+<circle class="halo" cx="402" cy="252" r="32"/><circle class="halo" cx="558" cy="252" r="32"/>
+<rect class="win" x="380" y="232" width="44" height="40" rx="4"/><rect class="win" x="536" y="232" width="44" height="40" rx="4"/>
+<path d="M402 232v40M380 252h44M558 232v40M536 252h44" stroke="#fff" stroke-width="2.5"/>
+<path d="M376 274h52M532 274h52" stroke="#DDE5EA" stroke-width="3" stroke-linecap="round"/>
+<rect x="460" y="246" width="40" height="72" rx="4" fill="#0E2D47"/><rect x="466" y="252" width="28" height="22" rx="2" fill="#1B3E5C"/><circle cx="490" cy="286" r="2.4" fill="#FFD978"/>
+<circle class="halo lamp" cx="514" cy="250" r="9"/><circle class="lamp" cx="514" cy="250" r="3.5" fill="#FFD978"/>
+<rect x="452" y="316" width="56" height="5" rx="2.5" fill="#DDE5EA"/>
+<g class="pv"><path class="track" d="M298 218C318 200 340 196 366 192"/><path class="flow" marker-end="url(#dg-ah)" d="M366 192C340 196 318 202 300 216"/></g>
+<path class="track" d="M306 252H372"/>
+<g class="home"><path class="flow" marker-end="url(#dg-ah)" d="M306 252H374"/></g>
+<g class="using"><path class="flow" marker-end="url(#dg-ah)" d="M726 318V336Q726 346 716 346H294Q284 346 284 336V284"/></g>
+<g class="charging"><path class="flow" marker-end="url(#dg-ah)" d="M284 282V336Q284 346 294 346H716Q726 346 726 336V320"/></g>
+<g filter="url(#dg-sh)"><rect x="262" y="216" width="44" height="66" rx="8" fill="#fff"/></g>
+<rect x="262" y="216" width="44" height="66" rx="8" fill="none" stroke="#D5DEE5" stroke-width="1.5"/>
+<rect x="270" y="226" width="28" height="16" rx="3" fill="#E6EDF1"/><path d="m286 229-5 6h6l-5 5" fill="none" stroke="#0A8F3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="connected led" cx="284" cy="262" r="4.5" fill="#2FBF62"/><circle class="isolated led" cx="284" cy="262" r="4.5" fill="#C9832E"/>
+<text class="tag" x="252" y="300">Gateway</text>
+<g filter="url(#dg-sh)"><rect x="688" y="190" width="76" height="128" rx="16" fill="#fff"/></g>
+<rect x="688" y="190" width="76" height="128" rx="16" fill="none" stroke="#D5DEE5" stroke-width="1.5"/>
+<path d="M692 206h68" stroke="#EEF2F5" stroke-width="2"/>
+<rect x="710" y="214" width="32" height="84" rx="8" fill="#EEF3F6"/>
+<rect class="lvl waiting" x="710" y="220" width="32" height="78" rx="8"/>
+<rect class="lvl lvl-c charging" x="710" y="220" width="32" height="78" rx="8"/>
+<rect class="lvl lvl-u using" x="710" y="220" width="32" height="78" rx="8"/>
+<path d="m730 236-9 15h11l-9 15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="dot" cx="726" cy="308" r="3"/>
 """
 
-
 def svg(title, desc):
-    return ('<svg xmlns="http://www.w3.org/2000/svg" id="dg" viewBox="0 0 960 420" role="img" aria-labelledby="dg-t dg-d" '
+    return ('<svg xmlns="http://www.w3.org/2000/svg" id="dg" viewBox="0 0 960 380" role="img" aria-labelledby="dg-t dg-d" '
             'data-grid="on" data-solar="off"><title id="dg-t">Home energy flow</title><desc id="dg-d">%s. %s</desc>'
             '<style>%s</style>%s%s</svg>') % (title, desc, CSS.strip(), DEFS, BODY)

@@ -46,3 +46,18 @@ def caption_only():
 
 def states_json():
     return {"%s|%s" % k: [v[0], v[1]] for k, v in STATES.items()}
+
+
+# Status cards beneath the scene (Drayton, Dec 19, from the live reference): one word or short phrase per node.
+# aria-hidden: the live caption above already states the situation, so screen readers do not hear it twice.
+CARDS = [("grid", "Grid", [("Connected", "k-onoff"), ("On standby", "k-onon"), ("Disconnected", "k-offoff k-offon off")]),
+         ("home", "Home", [("On grid power", "k-onoff"), ("On solar power", "k-onon k-offon"), ("On battery power", "k-offoff")]),
+         ("battery", "Battery", [("Ready", "k-onoff"), ("Charging", "k-onon k-offon"), ("Powering home", "k-offoff")])]
+
+
+def cards():
+    out = []
+    for ic, name, vals in CARDS:
+        vs = "".join('<span class="v %s">%s</span>' % (k, t) for t, k in vals)
+        out.append('<li class="dg-s">%s<span class="dg-n">%s</span>%s</li>' % (icon(ic, "ic dg-si"), name, vs))
+    return '<ul class="dg-st" aria-hidden="true">%s</ul>' % "".join(out)
