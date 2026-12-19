@@ -52,3 +52,37 @@ Not needed for the short flow: `/sizing`, `/recommendations`, `/catalog`. Option
 - The production base URL (`UW_API_BASE`). I build with `UW_API_BASE=<url> python3 src/build.py production --cities=v2 --flow=short`.
 - Confirmation of the `answers` field, or a counter-proposal.
 - The date the seven endpoints are live in staging, so I can run the gates against them.
+
+## Behind the form: the pipeline (owner, Dec 19)
+
+The page stays thin. Everything below runs on the server, and the page shows the visitor only what they need.
+
+### On `POST /address/confirm` (property enrichment)
+- **Google Solar API** (already registered by the owner) is called with the confirmed address: roof imagery, existing panels, roof area, pitch and sun.
+- Store the full result internally, for the team and the future AI review.
+- Return to the page **only** `"roof": {"solar_detected": true}` when panels are detected. Omit `roof` otherwise. The page then pre-selects "Yes, I have solar" with the note "Aerial imagery suggests solar panels on this roof. Please confirm or change your answer." The visitor's answer always wins. Already built and gated (`short_check.py`).
+- Check the Google Maps Platform terms for how long Solar API results may be stored, before you design the table.
+
+### On `POST /leads` (after the record is durably stored)
+1. Email to **info@utiliwatt.com** (Google Workspace), with the answers, the contact choices and the stored roof data.
+2. Alert in the team **Telegram group** through a bot. GG created the group; the bot token is a server secret.
+3. **Twilio** alert to each partner's phone. Voice calls work now. SMS needs carrier registration (A2P 10DLC), which needs the company documents. Until then, use a voice alert or Telegram only.
+4. Later: the record goes into the CRM / control panel, when they exist.
+- The page's `notification` field reports step 1 (email). Telegram and Twilio failures are logged and retried, never shown to the visitor.
+
+### Third-party data ("trace" / people-data lookups): legal gate before use
+The owner has an account with a people-data service that returns email, phone and other details from an address. Before it is wired in:
+- **Contact only through what the visitor typed** in the form. The form's authorization covers the number they entered. It does not cover numbers or emails found by a lookup. Calling or texting those numbers can break US consent rules (TCPA), so counsel must confirm first.
+- The **Privacy Policy** must say that we add data from third-party sources and from map/roof imagery to the request. Today's live policy text is kept verbatim by the build, so any change needs the owner and counsel.
+- Never show looked-up personal data back on the page.
+- Keep enrichment results out of URLs and browser storage (§3).
+
+### Who does what
+
+| Piece | Owner |
+|---|---|
+| Page: thin form, short flow, roof hint, consent text, contact-only fallback | Cláudio (done) |
+| API, database, email, Telegram bot, Twilio, Solar API, enrichment jobs, retries | Codex |
+| Accounts and keys (Workspace mailbox, Telegram bot, Twilio numbers and A2P registration, Google Cloud keys, trace service), handed to Codex as server secrets | GG |
+| Consent and privacy wording review; Privacy Policy update with counsel | Dot drafts, Drayton approves with counsel |
+| AI review of the combined data (later phase) | Codex builds; team to be decided by Drayton |

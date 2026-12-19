@@ -34,5 +34,17 @@ with sync_playwright() as p:
         lead = pg.evaluate("JSON.stringify(window.__uwTest[window.__uwTest.length-1]||{})")
         ok('@%d lead carries answers, no sizing refs' % w, '"answers"' in lead and '"refrigerator"' in lead and '"existing"' in lead and 'sizing_ref' not in lead and 'reco_ref' not in lead, lead[:200])
         ok('@%d no page errors' % w, not errs, errs)
+    # roof hint: an address the backend flags with solar pre-selects "Yes, I have solar" and says so; others show nothing
+    for addr, want in (('22 synthetic', True), ('fixture lane', False)):
+        pg = b.new_page(viewport={'width': 390, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(B + 'index.html'); pg.wait_for_timeout(500)
+        pg.click('#addr'); pg.keyboard.type(addr, delay=20); pg.wait_for_selector('#sug li[role=option]:not([aria-disabled])')
+        pg.keyboard.press('ArrowDown'); pg.keyboard.press('Enter'); pg.click('.cta-main'); pg.wait_for_selector('#go2')
+        pg.click('#go2'); pg.wait_for_timeout(200); pg.click('#wz-body .tg[data-load=refrigerator]'); pg.click('[data-act=next]'); pg.wait_for_timeout(200)
+        pg.click('[data-act=next]'); pg.wait_for_timeout(300)
+        note = pg.query_selector('#roof-note') is not None
+        sel = pg.evaluate("(document.querySelector('input[name=sol]:checked')||{}).value||''")
+        ok('roof hint %s: note %s, pre-selected %s' % (addr, want, want), note == want and (sel == 'existing') == want, (note, sel))
+        ok('roof hint %s: no page errors' % addr, not errs, errs)
     b.close()
 print('\n%d failed' % len(fails)); sys.exit(1 if fails else 0)

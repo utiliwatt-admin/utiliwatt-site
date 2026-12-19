@@ -62,7 +62,7 @@
               return {candidates: [strip(byRef(F, F.reverse.candidate_ref))], outside_ma: false};
             case '/address/confirm':
               var a = body.candidate_ref ? byRef(F, body.candidate_ref) : null;
-              if (a) return {property_ref: 'p_' + a.candidate_ref, display: a.line1 + ', ' + a.town + ', MA ' + a.zip, town: a.town, zip: a.zip, utility: {name: a.utility, confidence: 'verified'}, match: a.precision === 'address' ? 'exact' : 'street'};
+              if (a) return {property_ref: 'p_' + a.candidate_ref, display: a.line1 + ', ' + a.town + ', MA ' + a.zip, town: a.town, zip: a.zip, utility: {name: a.utility, confidence: 'verified'}, match: a.precision === 'address' ? 'exact' : 'street', roof: a.roof || null};
               var m = body.manual || {};
               return {property_ref: 'p_fx_manual', display: m.line1, town: '', zip: '', utility: {name: null, confidence: 'unknown'}, match: 'manual_unverified'};
             case '/incentives/check':
@@ -300,6 +300,8 @@
     var btn = form.querySelector('.cta-main'); busy(btn, true);
     API.call('/address/confirm', req, {timeout: 6000}).then(function (r) {
       S.property_ref = r.property_ref; S.display = r.display; S.town = r.town; S.utility = r.utility; S.match = r.match;
+      // Optional, from the backend's roof lookup: only a yes/no hint is shown, and only to pre-select the solar answer.
+      S.roof = r.roof && r.roof.solar_detected === true ? {solar_detected: true} : null;
       save();
       return API.call('/incentives/check', {property_ref: r.property_ref}, {timeout: 6000}).then(function (x) { S.inc = x; }, function () { S.inc = {status: 'unknown', programs: []}; });
     }).then(function () { busy(btn, false); S.max = Math.max(S.max, 1); save(); render(); var h = body.querySelector('h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } },
@@ -413,8 +415,9 @@
 
   /* ------------------------------------------------------------------ step 4: solar */
   function r4() {
-    var s = S.solar;
-    body.innerHTML = '<div class="st" data-step="4"><h3>Solar</h3>' + fs('Do you have solar panels?', opts('sol', [['existing', 'Yes, I have solar'], ['planned', 'I\u2019m planning solar'], ['none', 'No solar']], s.status), 'f-sol') +
+    var s = S.solar, hint = !s.status && S.roof && S.roof.solar_detected;
+    if (hint) s.status = 'existing';
+    body.innerHTML = '<div class="st" data-step="4"><h3>Solar</h3>' + (hint ? '<p class="msg" id="roof-note">' + ico('info') + '<span>Aerial imagery suggests solar panels on this roof. Please confirm or change your answer.</span></p>' : '') + fs('Do you have solar panels?', opts('sol', [['existing', 'Yes, I have solar'], ['planned', 'I\u2019m planning solar'], ['none', 'No solar']], s.status), 'f-sol') +
       '<div id="sol-more"></div></div>';
     var more = function () {
       var v = val('sol') || s.status, m = $('#sol-more');
