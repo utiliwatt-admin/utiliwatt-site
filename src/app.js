@@ -114,7 +114,25 @@
   })();
   function session() {
     if (S.session_ref) return Promise.resolve(S.session_ref);
-    return API.call('/sessions', {}, {timeout: 4000}).then(function (r) { S.session_ref = r.session_ref; save(); return r.session_ref; });
+    return API.call('/sessions', {}, {timeout: 4000}).then(function (r) { S.session_ref = r.session_ref; save(); return r.session_ref; },
+      function (e) { if (e && e.code !== 'AbortError' && e.name !== 'AbortError') contactOnly(); throw e; });   // no session = the service is down
+  }
+  /* Contact-only state (council item 5, Codex): when the service cannot open a session, the form says so plainly and
+     offers Call, Text and Email. Nothing is simulated; Try again returns to step 1 and asks the service once more. */
+  var CO = false;
+  function contactOnly() {
+    if (CO) return; CO = true;
+    var c = CFG.contact || {}, t = esc(c.tel || ''), m = esc(c.email || ''), had = form.contains(document.activeElement);
+    $('.wz-top').hidden = true; $('.wz-nav').hidden = true; say('');
+    $('#check').classList.add('co-on');   // the hero's "Prefer to talk?" line would repeat these actions
+    body.innerHTML = '<div class="co" data-focus><div class="co-h"><span class="co-i">' + ico('phone') + '</span>' +
+      '<div><h3>Online checks are temporarily unavailable.</h3><p>Call or text us about your home.</p></div></div>' +
+      '<div class="co-a"><a class="btn primary" href="tel:' + t + '">' + ico('phone') + 'Call ' + esc(c.txt || '') + '</a>' +
+      '<a class="btn ghost" href="sms:' + t + '">' + ico('text') + 'Text us</a>' +
+      '<a class="btn ghost" href="mailto:' + m + '">' + ico('mail') + 'Email</a></div>' +
+      (FIXTURE_BLOCKED ? '' : '<button type="button" class="co-r">' + ico('restart') + 'Try again</button>') + '</div>';
+    var r = $('.co-r', body); if (r) r.addEventListener('click', function () { CO = false; $('#check').classList.remove('co-on'); S.step = 1; render(); var a = $('#addr'); if (a) a.focus(); });
+    var h = $('.co h3', body); if (had && h) { h.tabIndex = -1; h.focus({preventScroll: true}); }   // keep keyboard users in place; never steal focus on load
   }
   function uuid() { return (crypto.randomUUID && crypto.randomUUID()) || 'k' + Date.now() + Math.random().toString(16).slice(2); }
 
@@ -122,7 +140,7 @@
   var form = $('#uwf'), body = $('#wz-body'), status = $('#wz-status');
   var STEP1 = body.innerHTML;
   var sayT = 0;   // a newer message (or a clear) always cancels a pending one
-  function say(t) { clearTimeout(sayT); status.textContent = ''; if (t) sayT = setTimeout(function () { status.textContent = t; }, 30); }
+  function say(t) { clearTimeout(sayT); status.textContent = ''; if (t && CO) return; if (t) sayT = setTimeout(function () { status.textContent = t; }, 30); }
   function msg(tone, html) { return '<p class="msg ' + tone + '">' + html + '</p>'; }
   function ico(n) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
   function opts(name, list, val, type) {
@@ -282,7 +300,7 @@
     if (!('geolocation' in navigator)) return geo('warn', 'Location isn\u2019t available in this browser. Type your address instead.');
     busy(b, true); geo('busy', 'Finding your location\u2026');
     if (navigator.permissions && navigator.permissions.query) {
-      navigator.permissions.query({name: 'geolocation'}).then(function (p) { if (p.state === 'prompt') geo('busy', 'Your browser will ask to share your location. Choose Allow to continue.'); }).catch(function () {});
+      navigator.permissions.query({name: 'geolocation'}).then(function (p) { if (p.state === 'prompt') geo('busy', 'We use your location once, only to find your address. Your browser will ask: choose Allow to continue.'); }).catch(function () {});
     }
     var t0 = Date.now();
     var done = function (fn) { var d = Math.max(0, 700 - (Date.now() - t0)); setTimeout(function () { busy(b, false); fn(); }, d); };
@@ -344,13 +362,14 @@
   function r3() {
     var h = S.home, askHeat = S.loads.indexOf('heating_cooling') < 0;
     body.innerHTML = '<div class="st" data-step="3"><h3>About your home</h3><p class="hint">Answer what you know. \u201cI\u2019m not sure\u201d is always fine.</p>' +
+      fs('How long should backup last?', opts('hours', [['overnight', 'Overnight'], ['1_day', 'About a day'], ['2_3_days', '2 to 3 days'], ['unknown', 'I\u2019m not sure']], h.hours)) +
+      fs('What matters most?', opts('prio', [['essentials', 'The essentials'], ['most', 'Most of the home'], ['whole', 'The whole home'], ['unknown', 'I\u2019m not sure']], h.prio)) +
       fs('Home type', opts('htype', [['single_family', 'Single-family'], ['multi', 'Multi-family'], ['condo', 'Condo or townhouse'], ['unknown', 'I\u2019m not sure']], h.type)) +
       (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas'], ['oil', 'Oil or propane'], ['heat_pump', 'Heat pump'], ['electric', 'Electric baseboard'], ['unknown', 'I\u2019m not sure']], h.heat)) : '') +
       fs('Cooling', opts('cool', [['central', 'Central air'], ['heat_pump', 'Heat pump'], ['window', 'Window units'], ['none', 'None'], ['unknown', 'I\u2019m not sure']], h.cool)) +
       fs('Main electrical panel', opts('amps', [['100', '100 amps'], ['150', '150 amps'], ['200', '200 amps'], ['unknown', 'I\u2019m not sure']], h.amps) + '<p class="hint">Only if you already know. Please don\u2019t open electrical equipment to check.</p>') +
       fs('Other large equipment', opts('big', [['range', 'Electric range'], ['dryer', 'Electric dryer'], ['water_heater', 'Electric water heater'], ['pool', 'Pool or spa pump']], h.big, 'checkbox')) +
-      fs('How long should backup last?', opts('hours', [['overnight', 'Overnight'], ['1_day', 'About a day'], ['2_3_days', '2 to 3 days'], ['unknown', 'I\u2019m not sure']], h.hours)) +
-      fs('What matters most?', opts('prio', [['essentials', 'The essentials'], ['most', 'Most of the home'], ['whole', 'The whole home'], ['unknown', 'I\u2019m not sure']], h.prio)) + '</div>';
+      '</div>';
   }
   function collect3() { var h = S.home; h.type = val('htype') || h.type; h.heat = val('hheat') || h.heat; h.cool = val('cool') || h.cool; h.amps = val('amps') || h.amps; h.big = vals('big'); h.hours = val('hours') || h.hours; h.prio = val('prio') || h.prio; save(); }
 
@@ -465,7 +484,8 @@
       CONTACT = {}; idemKey = null; say(''); receipt(S.receipt);   // the receipt replaces the sending notice
     }).catch(function (e) {
       sending = false; busy(btn, false);
-      $('#send-err').innerHTML = msg('err', ico('warn') + '<span>' + esc(e.message || 'Your request didn\u2019t go through.') + ' Nothing was lost. Try again, or reach us directly.</span>') +
+      var em = (e.code === 'TIMEOUT' || /confirm/i.test(e.message || '')) ? 'We couldn\u2019t confirm your request.' : (e.message || 'Your request didn\u2019t go through.');
+      $('#send-err').innerHTML = msg('err', ico('warn') + '<span>' + esc(em) + ' Please retry or call us.</span>') +
         '<div class="alt-acts"><button type="button" class="btn primary" id="retry-send">Retry</button><a class="btn ghost" href="tel:' + CFG.contact.tel + '">Call</a><a class="btn ghost" href="sms:' + CFG.contact.tel + '">Text</a></div>' +
         '<p class="hint"><a href="mailto:' + CFG.contact.email + '">Email ' + CFG.contact.email + '</a></p>';
       $('#retry-send').addEventListener('click', send);
@@ -603,7 +623,8 @@
 
   /* 03 diagram: user-triggered only */
   var dg = $('#dg'), cap = $('#dg-cap');
-  if (dg && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { dg.classList.toggle('live', x.isIntersecting); }); }, { threshold: .2 }).observe(dg);   // motion only while on screen
+  if (dg && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { var was = dg.classList.contains('live'); dg.classList.toggle('live', x.isIntersecting);
+      if (x.isIntersecting && !was && dgAuto) { clearTimeout(dgAuto); step(); } }); }, { threshold: .2 }).observe(dg);   // arriving on the scene gives the current moment its full hold   // motion only while on screen
   var dgAuto = null, dgPT = null, rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Dec 19 (Drayton): a Solar panels switch plus four situations (Normal day, Storm ahead, Outage, Evening) = eight
      consistent states; on a normal day with solar the battery fills, then extra solar goes to the grid. */
@@ -660,7 +681,7 @@
   function dgGo(t) { solSet(!!t[1]); var b = $('.dg-ctl .sc [data-sit=' + t[0] + ']'); if (b.getAttribute('aria-checked') === 'true') { sit = t[0]; dgApply(); } else scPick(b); }
   function tourSet(on) { if (!play) return; play.setAttribute('aria-pressed', String(on)); $('.dg-pl', play).textContent = on ? 'Pause tour' : 'Play tour';
     cap.setAttribute('aria-live', on ? 'off' : 'polite'); clearTimeout(dgAuto); dgAuto = null; if (on) step(); }
-  function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live')) { ti = (ti + 1) % tour.length; dgGo(tour[ti]); } step(); },
+  function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live') && !document.hidden) { ti = (ti + 1) % tour.length; dgGo(tour[ti]); } step(); },
       tour[ti][0] === 'evening' ? 11000 : tour[ti][0] === 'day' && tour[ti][1] ? 8000 : 4600); }   // evening holds until night has fallen   // the sunny day holds longer: charging, then battery full and export
   if (dg && play && scPick && !rm) {
     play.hidden = false; tourSet(true);
@@ -870,6 +891,10 @@
       var dead = s ? s.status !== 'active' : (li.dataset.expires && new Date() >= new Date(li.dataset.expires + 'T23:59:59-05:00'));
       li.classList.toggle('expired', !!dead); li.querySelector('.pg-pend').hidden = !dead;
     });
+    $$('[data-prog-hl]').forEach(function (hl) {   /* the best-case figure follows its program: never shown for a closed one */
+      var c = document.querySelector('.pg[data-prog="' + hl.dataset.progHl + '"]');
+      hl.classList.toggle('expired', !!(c && c.classList.contains('expired')));
+    });
   }
   applyPrograms(null);
   API.call('/content/programs', null, {timeout: 6000}).then(function (r) { var m = {}; (r.programs || []).forEach(function (p) { m[p.program_id] = p; }); applyPrograms(m); }, function () {});
@@ -887,7 +912,7 @@
   }
 
   /* fixture guard message */
-  if (FIXTURE_BLOCKED) say('This page is a staging build and cannot check addresses here. Please call or text us.');
+  if (FIXTURE_BLOCKED) contactOnly();
 
   /* ------------------------------------------------------------------ boot */
   syncToggles();

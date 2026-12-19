@@ -28,8 +28,8 @@ MEDICAL = "Keep a separate emergency plan for medical equipment. A home battery 
 SEASON_KEYS = ["winter", "spring", "summer", "fall"]
 
 INSTALL = {  # S06: Garage / Exterior views are Dot's C_03 set
-    "garage": ("Garage", "A garage can shelter the equipment from weather and shorten the wiring run to your electrical panel."),
-    "wall": ("Exterior", "An outdoor-rated unit can save indoor space when a suitable wall is available."),
+    "garage": ("Garage", "A garage can shelter the battery and shorten the wiring run."),
+    "wall": ("Exterior", "An outdoor-rated battery on a suitable wall saves indoor space."),
 }
 INSTALL_NOTE = "The location must meet local code and the manufacturer\u2019s installation requirements."
 INSTALL_POINTS = ["Clear access to the shutoff and equipment", "Space to park and open car doors", "Required distance from doors and windows",
@@ -73,5 +73,5 @@ FAQ = [
 ]
 # named links for the related destinations (each points at the section that already answers it; nothing is copied)
 FAQ_LINKS = {"#steps": "From your address to a working battery", "#how-it-works": "How home backup works", "#systems": "Explore battery systems",
-             "#protect": "What should stay on?", "#incentives": "Massachusetts battery incentives", "#installation": "Where the battery goes",
+             "#protect": "Plan around what you rely on", "#incentives": "Massachusetts battery incentives", "#installation": "Where the battery goes",
              "#contact": "Talk to our local team"}

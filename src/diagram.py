@@ -15,16 +15,16 @@ STATES = {
                      "The gateway disconnects your home from the grid. Stored energy supplies your selected circuits until the usable charge runs out."),
     # Drayton, Dec 19: also show storm preparation and evening use (tour steps). Proposed copy, pending Dot's review.
     ("on", "off", "storm"): ("Storm ahead, no solar",
-                     "Before a forecast storm, compatible systems can fill the battery from the grid, so it is full when an outage starts."),
+                     "Compatible systems can charge your battery from the grid before a storm."),
     ("on", "off", "evening"): ("Evening, no solar",
-                     "After sunset, your battery can power your home with stored energy, so you draw less from the grid at peak times. Savings depend on your utility plan."),
+                     "After sunset, your battery can power your home while the grid stands by."),
     ("on", "on", "storm"): ("Storm ahead, with solar",
-                     "Before a forecast storm, compatible systems can fill the battery from solar and the grid, so it is full when an outage starts."),
+                     "Solar and grid power can help charge your battery before a storm."),
     ("on", "on", "evening"): ("Evening, with solar",
-                     "After sunset, your panels stop producing, so your battery powers your home with stored energy and you draw less from the grid at peak times. Savings depend on your utility plan."),
+                     "After sunset, your battery can power your home while the grid stands by."),
     # Drayton, Dec 19 (voice): show the normal export step. Proposed copy, pending Dot's wording review.
     ("on", "on", "full"): ("Grid on, battery full",
-                     "Your battery is full, so extra solar flows to the grid where your utility allows it. During an outage, nothing is sent to the grid."),
+                     "If your utility allows it, extra solar power goes to the grid. During an outage, nothing is sent to the grid."),
     # Drayton, Dec 19: show the program payoff (ConnectedSolutions summer events). Proposed copy, pending Dot + Codex review.
     ("on", "off", "event"): ("Summer grid event, no solar",
                      "When your utility calls a ConnectedSolutions summer event, your enrolled battery shares stored energy to ease demand on the grid. Payments are based on its average contribution during events."),

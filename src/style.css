@@ -1883,3 +1883,52 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 .rail-b{width:44px!important;height:44px!important}
 #how-it-works .dg-play{min-height:44px!important;height:auto!important}
 @media(max-width:599px){.gc.champ .cmp-rm{top:30px!important}.gc-rb{white-space:nowrap}}
+/* == v25 incentives: one honest best case, then both programs (owner, Dec 19) == */
+#incentives .inc-g{margin-top:28px}
+#incentives .inc-hl{position:relative;overflow:hidden;border:1px solid rgba(8,124,51,.20);border-radius:20px;padding:26px 22px 22px;
+ background:radial-gradient(120% 140% at 0% 0%,#EAF4EE 0%,#F6FAF7 46%,#fff 100%);box-shadow:0 1px 2px rgba(9,40,62,.04),0 18px 40px -22px rgba(9,40,62,.22)}
+#incentives .inc-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d)}
+#incentives .inc-fig{margin:10px 0 0;display:flex;align-items:baseline;gap:12px;color:var(--navy);line-height:1}
+#incentives .inc-up{font-size:17px;font-weight:600;color:var(--ink-2)}
+#incentives .inc-n{font-size:58px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums lining-nums}
+#incentives .inc-cap{margin:12px 0 0;font-size:16px;line-height:1.45;color:var(--navy);font-weight:600;max-width:26em}
+#incentives .inc-pts{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(9,40,62,.10);display:grid;gap:10px}
+#incentives .inc-pts li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:var(--ink)}
+#incentives .inc-pts .ic{flex:none;width:18px;height:18px;margin-top:1px;color:var(--green)}
+#incentives .inc-hl .to-wz{position:relative;z-index:1;margin-top:20px;width:100%}
+#incentives .inc-g #rail-programs{margin-top:16px}
+#incentives .pg[data-prog] .amt{font-size:19px}
+@media(min-width:600px){#incentives .inc-hl .to-wz{width:auto;padding-left:28px;padding-right:28px}#incentives .inc-hl{padding:32px 32px 28px}#incentives .inc-n{font-size:68px}}
+@media(min-width:900px){
+ #incentives .inc-hl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:center;padding:40px 44px}
+ #incentives .inc-hl>.inc-k,#incentives .inc-hl>.inc-fig,#incentives .inc-hl>.inc-cap{grid-column:1}
+ #incentives .inc-hl{align-items:end}
+ #incentives .inc-hl>.inc-pts{grid-column:2;grid-row:1/span 2;margin:0;padding:0 0 0 40px;border-top:0;border-left:1px solid rgba(9,40,62,.10);gap:14px;align-self:end;margin-bottom:24px}
+ #incentives .inc-hl>.to-wz{grid-column:2;grid-row:3;margin:0 0 0 40px;width:auto;justify-self:start;align-self:end}
+ #incentives .inc-n{font-size:84px}
+ #incentives .inc-pts li{font-size:15.5px}
+ #incentives .inc-g #rail-programs{margin-top:24px}
+ #incentives .pg[data-prog] .amt{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){#incentives .inc-hl{transition:box-shadow .3s}}
+#incentives .inc-hl.expired .inc-k,#incentives .inc-hl.expired .inc-fig,#incentives .inc-hl.expired .inc-cap{display:none}
+@media(min-width:900px){#incentives .inc-hl.expired>.inc-pts{grid-column:1/-1;border-left:0;padding-left:0}#incentives .inc-hl.expired>.to-wz{grid-column:1;margin-left:0}}
+/* v25 contact-only state */
+#top-hero .wz.co-on .hero-meta,.wz.co-on .hero-meta{display:none!important}
+.co{padding:2px 0}
+.co-h{display:flex;gap:14px;align-items:flex-start}
+.co-i{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid rgba(9,40,62,.16);border-radius:12px;background:#fff;color:var(--navy)}
+.co-i .ic{width:22px;height:22px}
+.co h3{margin:0;font-size:19px;line-height:1.3;color:var(--navy)}
+.co p{margin:4px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.co-a{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.co-a .btn:first-child{grid-column:1/-1}
+.co-a .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;white-space:nowrap;padding-left:14px;padding-right:14px}
+.co-a .ic{width:18px;height:18px}
+.co-r{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0 -10px;padding:8px 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--green-d);cursor:pointer}
+.co-r:hover{background:var(--mist)}.co-r .ic{width:16px;height:16px}
+@media(min-width:600px){.co-a{grid-template-columns:auto 1fr 1fr}.co-a .btn:first-child{grid-column:auto}}
+@media(min-width:900px){
+ #top-hero .wz.co-on .co-i{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#fff}
+ #top-hero .wz.co-on .co h3{color:#fff}
+ #top-hero .wz.co-on .co p{color:rgba(255,255,255,.88)}
+ #top-hero .wz.co-on .co-r{color:#fff}#top-hero .wz.co-on .co-r:hover{background:rgba(255,255,255,.10)}}

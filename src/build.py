@@ -166,7 +166,7 @@ def pend(note="GG approval"):
 
 
 def b01(made, h1="Power goes out. Your life goes on.",
-        lead="Home battery backup for Massachusetts homes."):
+        lead="Home battery backup in Massachusetts, planned around what you need to keep on."):
     ben = "".join('<li>%s<span><strong>%s</strong></span></li>' % (icon(i), e(t)) for i, t in C.BENEFITS)
     return f"""<section class="hero" id="top-hero" aria-labelledby="h1">
 {hero_picture()}
@@ -220,7 +220,7 @@ def b02():
                 for k, ic, lab in C.LOADS)
     return f"""<section class="blk" id="protect" aria-labelledby="h-protect">
 <div class="wrap">
- <div class="pr-h"><div class="sh"><h2 id="h-protect">What should stay on?</h2>
+ <div class="pr-h"><div class="sh"><h2 id="h-protect">Plan around what you rely on</h2>
  <p class="sub">Choose the equipment you rely on during an outage. You can change your choices later.</p></div>
  <div class="pr-a"><p class="tg-count" id="tg-count" aria-live="polite">Nothing selected yet.</p>
  <a class="btn primary to-wz" href="#check" data-cta>Plan my backup</a></div></div>
@@ -378,7 +378,7 @@ def b04():
     return f"""<section class="blk" id="systems" aria-labelledby="h-sys">
 <div class="wrap">
  <div class="sh"><h2 id="h-sys">Explore battery systems</h2>
- <p class="sub">Kilowatts (kW) measure how much power a system can deliver at once. Kilowatt-hours (kWh) measure how much energy it stores.</p></div>
+ <p class="sub">kW measures power at a given moment. kWh measures stored energy.</p></div>
  {rail("brands", "Five manufacturers", "".join(cards), "br-g")}
  <div class="cmpbox" id="cmpbox" role="region" aria-labelledby="h-cmp" hidden>
   <div class="cmp-hd"><span class="cmp-hi">{icon("b-system")}</span><div><h3 id="h-cmp">Side by side</h3><p class="cmp-note" id="cmp-note" aria-live="polite"></p></div>
@@ -503,11 +503,11 @@ def programs():
     """Approved program records rendered at build; server copy (GET /v1/content/programs) controls expiry at runtime."""
     return [
         {"id": "csplus", "name": "ConnectedSolutions+", "amount": "Up to %s rebate, plus up to %s/kW per summer" % (F.CSPLUS_MAX_UP, F.CSPLUS_RATE),
-         "geo": "Select National Grid areas only", "basis": "Rebate per the program; summer payments on the battery's average performance during events",
+         "geo": "Select National Grid areas only", "basis": "The rebate follows program terms. Summer payments follow the average power your battery delivers during events.",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/connectedsolutionsplus", "src_label": "National Grid",
          "expires": None},   # owner, Dec 18: the year-end deadline is not published; expiry is server-controlled
         {"id": "cs", "name": "ConnectedSolutions", "amount": "%s/kW per summer, rate locked for the first %d summers" % (F.BASE_RATE, F.BASE_LOCK_SUMMERS),
-         "geo": "Electric customers of %s" % F.CS_SPONSORS, "basis": "Paid on the battery's average contribution during summer events",
+         "geo": "Electric customers of %s" % F.CS_SPONSORS, "basis": "Average power your battery delivers during summer events.",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/electric/home/ways-to-save/energy-saving-programs/connectedsolutions/battery-program", "src_label": "National Grid",
          "expires": None},
     ]
@@ -516,19 +516,38 @@ def programs():
 INC_SUB = "These offers cannot be combined. Your utility and the program administrator confirm eligibility."
 
 
+INC_HOME_SUB = "Programs and amounts vary by town and utility. Start with the best case, then check your address."
+
+
 def b09():
+    """Home: one honest best-case figure, both programs side by side (neither favored), and the address check.
+    Owner, Dec 19: generalize with true figures, show the best case, stress that each town differs."""
+    def amt(p):   # the $ cap is shown once, in the feature panel; the card names what the program pays
+        return "Installation rebate, plus up to %s/kW per summer" % F.CSPLUS_RATE if p["id"] == "csplus" else p["amount"]
     cards = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
- <h3>{e(p["name"])}</h3><p class="amt">{e(p["amount"])}</p>
- <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Paid on</dt><dd>{e(p["basis"])}</dd></div>
+ <h3>{e(p["name"])}</h3><p class="amt">{e(amt(p))}</p>
+ <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>
  <div><dt>Source</dt><dd><a href="{e(p["source"])}" rel="noopener" target="_blank">{e(p["src_label"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["verified"])}</dd></div></dl>
  <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
 </li>""" for p in programs())
+    pts = "".join("<li>%s<span>%s</span></li>" % (icon("check"), e(t)) for t in (
+        "Amounts vary by town, utility and program.",
+        "The two programs cannot be combined.",
+        "Your utility and the program administrator confirm eligibility."))
     return f"""<section class="blk" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
  <h2 id="h-inc">Massachusetts battery incentives</h2>
- <p class="sub">{INC_SUB}</p>
- {rail("programs", "Programs", "".join(cards), "pgs")}
- <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
+ <p class="sub">{INC_HOME_SUB}</p>
+ <div class="inc-g">
+  <div class="inc-hl" data-prog-hl="csplus">
+   <p class="inc-k">Best case today</p>
+   <p class="inc-fig"><span class="inc-up">Up to</span> <span class="inc-n">{e(F.CSPLUS_MAX_UP)}</span></p>
+   <p class="inc-cap">Installation rebate with ConnectedSolutions+, in select National Grid areas</p>
+   <ul class="inc-pts">{pts}</ul>
+   <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
+  </div>
+  {rail("programs", "Programs", cards, "pgs")}
+ </div>
 </div></section>"""
 
 
@@ -661,8 +680,9 @@ def b12(home="#"):
 <div class="wrap">
  <div class="vc">
   <div class="vc-t"><h2 id="h-close">Talk to our local team</h2>
+  <p class="sub">Questions about your home, your utility or a program? Call, text or email us.</p>
   <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a></div>
-  <div class="vc-b" aria-labelledby="vc-h"><h3 id="vc-h">UtiliWatt</h3>
+  <div class="vc-b" aria-label="UtiliWatt contact details">
    <ul class="vc-l">
     <li>{icon("phone", "ic ib")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a><small>Call or <a href="sms:{F.PHONE_TEL}">text</a></small></span></li>
     <li>{icon("mail", "ic ib")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li>
@@ -946,7 +966,7 @@ def city_programs(c):
                           src=src or base["source"], lab=util, vd=vd, exp=None))
     li = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["exp"]) if p["exp"] else ""}>
  <h3>{e(p["name"])}</h3><p class="amt">{e(p["amt"])}</p>
- <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Paid on</dt><dd>{e(p["basis"])}</dd></div>{p["dl"]}
+ <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>{p["dl"]}
  <div><dt>Source</dt><dd><a href="{e(p["src"])}" rel="noopener" target="_blank">{e(p["lab"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["vd"])}</dd></div></dl>
  <p class="pg-pend" hidden>Verification pending. Check your address for the current terms.</p>
 </li>""" for p in cards)
