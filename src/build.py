@@ -595,6 +595,18 @@ def srcs(p):
     return ", ".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(l)}<span class="sr"> (opens in a new tab)</span></a>' for u, l in links)
 
 
+def inc_tiers():
+    """Owner, Dec 19: the best-case figures large, without town names (towns live in the carousel and the city pages).
+    Amounts come only from the verified city records; the first must be the headline figure."""
+    amts = sorted({c["up"] for c in CITIES if c["program"] == "csplus" and c.get("up") and not (c.get("pending") or c.get("hold"))},
+                  key=lambda a: -int(re.sub(r"\D", "", a)))
+    assert amts and amts[0] == F.CSPLUS_MAX_UP, "the headline figure must be the highest verified town amount"
+    labels = ["Highest installation rebate", "In more select areas"]
+    tiers = "".join(f'<div class="inc-t inc-t{i + 1}"><span class="inc-up">Up to</span><span class="inc-n">{e(a)}</span><span class="inc-l">{labels[min(i, 1)]}</span></div>'
+                    for i, a in enumerate(amts[:2]))
+    return f'<div class="inc-fig inc-tiers">{tiers}</div>'
+
+
 def inc_where():
     """Dot, Dec 19: the qualification under the figure, generated from the verified city records (no town left out)."""
     by = {}
@@ -632,10 +644,9 @@ def b09():
  <div class="inc-g">
   <div class="inc-hl unv" data-prog-hl="csplus">
    <p class="inc-k">Best-case rebates right now</p>
-   <p class="inc-fig"><span class="inc-up">Up to</span> <span class="inc-n">{e(F.CSPLUS_MAX_UP)}</span></p>
-   <p class="inc-q">{e(inc_where())}</p>
+   {inc_tiers()}
+   <p class="inc-cap">ConnectedSolutions+ installation rebates in select National Grid areas</p>
    <p class="inc-q inc-all">{e(INC_ALL)}</p>
-   <p class="inc-cap">ConnectedSolutions+ installation rebate, National Grid</p>
    <ul class="inc-pts">{pts}</ul>
    <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
   </div>
@@ -660,15 +671,14 @@ def town_card(c, top=False):
     figure, only a positive invitation to check the address. The card opens the town's own page."""
     util = c["utility"].split(" (")[0]
     if c.get("pending") or c.get("hold"):
-        badge, fig, prog = "We check for you", "Your address decides", util if util != "Confirmed by address" else "Utility confirmed by address"
+        badge, fig, prog = "We check for you", "Check your address", util if util != "Confirmed by address" else "Utility confirmed by address"
     elif c["program"] == "csplus" and c.get("up"):
         badge, fig, prog = "Top rebate", "Up to %s" % c["up"], "ConnectedSolutions+ &middot; select %s areas" % e(util)
     else:
-        badge, fig, prog = "Incentives available", "%s/kW per summer" % F.BASE_RATE, "ConnectedSolutions &middot; %s" % e(util)
+        badge, fig, prog = "Incentives", "%s/kW per summer" % F.BASE_RATE, "ConnectedSolutions &middot; %s" % e(util)
     return (f'<a class="tw{" tw-top" if top else ""}" href="cities/{c["slug"]}.html" data-town="{e(c["name"].lower())}">'
-            f'<span class="tw-b">{e(badge)}</span><span class="tw-n">{e(c["name"])}</span>'
-            f'<span class="tw-f">{e(fig)}</span><span class="tw-p">{prog}</span>'
-            f'<span class="tw-d">Checked {e(_date(town_checked(c)))}</span></a>')
+            f'<span class="tw-b sr">{e(badge)}: </span><span class="tw-n">{e(c["name"])}</span>'
+            f'<span class="tw-f">{e(fig)}</span></a>')
 
 
 def towns_live():
@@ -693,8 +703,8 @@ def towns_live():
     return f"""<section class="blk tw-sec" id="communities" aria-labelledby="h-com">
 <div class="wrap">
  <div class="tw-h">
-  <div><p class="tw-k">Checked every week</p><h2 id="h-com">{e(F.AREAS_HEADING)}</h2>
-  <p class="sub">Every town is checked on its own day each week. Tap a town to see its incentives.</p></div>
+  <div><p class="tw-k">Live</p><h2 id="h-com">{e(F.AREAS_HEADING)}</h2>
+  <p class="sub">Checked every week. Tap a town to see its incentives.</p></div>
   <div class="tw-s" role="search">
    <label for="tw-q" class="sr">Find your town</label>
    <span class="tw-s-ic" aria-hidden="true">{icon("pin")}</span>
@@ -704,8 +714,8 @@ def towns_live():
   </div>
  </div>
 </div>
-<div class="tw-rows">{"".join(row(cs, t, k) for k, (cs, t) in enumerate(rows))}</div>
 <div class="wrap">
+ <div class="tw-rows">{"".join(row(cs, t, k) for k, (cs, t) in enumerate(rows))}</div>
  <p class="chip-cta tw-cta"><a href="#check" data-cta>Don&rsquo;t see your town? Check your address</a></p>
 </div>
 <script type="application/json" id="tw-idx">{idx}</script>
