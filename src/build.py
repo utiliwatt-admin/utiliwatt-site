@@ -572,13 +572,20 @@ INC_ALL = "Homeowners across Massachusetts may qualify through their electric ut
 INC_CHECKS = ROOT / "data" / "incentive-checks.json"
 
 
-def inc_checked():
-    """Owner, Dec 19: every incentives box says when its sources were last checked. The older of the automated
-    check and the person's check of National Grid (whose site blocks automated reading) is shown."""
-    d = json.loads(INC_CHECKS.read_text())
-    day = min(d["auto_checked"], d["manual_checked"])
-    return '<p class="fine inc-chk">Incentives last checked %s. Programs can change; your address check confirms the current terms.</p>' % _date(day)
+TOWN_CHECKS = ROOT / "data" / "town-checks.json"   # owner, Dec 19: every town has its own day of the week
 
+
+def town_checked(c):
+    """The date this town's incentive terms were last checked (tools/incentive_check.py, one group of towns a day)."""
+    return json.loads(TOWN_CHECKS.read_text())[c["name"]]["checked"]
+
+
+def inc_checked(c=None):
+    """Owner, Dec 19: every incentives box says when its sources were last checked. Home: the older of the automated
+    check and the person's check of National Grid (whose site blocks automated reading). City page: that town's date."""
+    d = json.loads(INC_CHECKS.read_text())
+    day = town_checked(c) if c else min(d["auto_checked"], d["manual_checked"])
+    return '<p class="fine inc-chk">Incentives last checked %s. Programs can change; your address check confirms the current terms.</p>' % _date(day)
 
 INC_HOME_SUB = "Your address and electric utility determine which incentives may apply."   # Dot, Dec 19
 
@@ -648,7 +655,67 @@ def b10r():
 </div></section>"""
 
 
+def town_card(c, top=False):
+    """One town in the live towns carousel (owner, Dec 19). Only verified figures; held or unverified towns get no
+    figure, only a positive invitation to check the address. The card opens the town's own page."""
+    util = c["utility"].split(" (")[0]
+    if c.get("pending") or c.get("hold"):
+        badge, fig, prog = "We check for you", "Your address decides", util if util != "Confirmed by address" else "Utility confirmed by address"
+    elif c["program"] == "csplus" and c.get("up"):
+        badge, fig, prog = "Top rebate", "Up to %s" % c["up"], "ConnectedSolutions+ &middot; select %s areas" % e(util)
+    else:
+        badge, fig, prog = "Incentives available", "%s/kW per summer" % F.BASE_RATE, "ConnectedSolutions &middot; %s" % e(util)
+    return (f'<a class="tw{" tw-top" if top else ""}" href="cities/{c["slug"]}.html" data-town="{e(c["name"].lower())}">'
+            f'<span class="tw-b">{e(badge)}</span><span class="tw-n">{e(c["name"])}</span>'
+            f'<span class="tw-f">{e(fig)}</span><span class="tw-p">{prog}</span>'
+            f'<span class="tw-d">Checked {e(_date(town_checked(c)))}</span></a>')
+
+
+def towns_live():
+    """Home: three rows of towns drifting slowly in alternating directions, best rebates on the top row, a search that
+    lights up the matching towns as you type. New city pages join the rows automatically (owner, Dec 19)."""
+    def rank(c):
+        return -int(re.sub(r"\D", "", c["up"])) if c["program"] == "csplus" and c.get("up") and not (c.get("pending") or c.get("hold")) else 0
+    pool = sorted(CITIES, key=lambda c: (rank(c), c["name"]))
+    top = [c for c in pool if rank(c)]
+    rest = [c for c in pool if not rank(c)]
+    rows = [(top, True), (rest[0::2], False), (rest[1::2], False)]
+    def row(cs, is_top, k):
+        cards = [town_card(c, is_top) for c in cs]
+        reps = max(1, -(-12 // max(1, len(cards))))          # fill a wide screen before the loop point
+        one = "".join(cards * reps)
+        dup = re.sub(r'<a class="tw', '<a tabindex="-1" class="tw', one)
+        return (f'<div class="tw-row{" tw-r-top" if is_top else ""}" data-dir="{"l" if k % 2 == 0 else "r"}" style="--dur:{[150, 190, 175][k]}s">'
+                f'<div class="tw-track"><div class="tw-set">{one}</div><div class="tw-set" aria-hidden="true">{dup}</div></div></div>')
+    pages = {c["name"]: c["slug"] for c in CITIES}
+    allt = json.loads((ROOT / "baseline" / "data" / "towns-matrix-351.gg.json").read_text())["towns"]
+    idx = json.dumps([[t["city"], pages.get(t["city"], "")] for t in sorted(allt, key=lambda r: r["city"])], separators=(",", ":"))
+    return f"""<section class="blk tw-sec" id="communities" aria-labelledby="h-com">
+<div class="wrap">
+ <div class="tw-h">
+  <div><p class="tw-k">Checked every week</p><h2 id="h-com">{e(F.AREAS_HEADING)}</h2>
+  <p class="sub">Every town is checked on its own day each week. Tap a town to see its incentives.</p></div>
+  <div class="tw-s" role="search">
+   <label for="tw-q" class="sr">Find your town</label>
+   <span class="tw-s-ic" aria-hidden="true">{icon("pin")}</span>
+   <input id="tw-q" type="search" placeholder="Find your town" autocomplete="off" spellcheck="false" enterkeyhint="search">
+   <ul class="tw-res" id="tw-res" hidden></ul>
+   <p class="sr" id="tw-live" aria-live="polite"></p>
+  </div>
+ </div>
+</div>
+<div class="tw-rows">{"".join(row(cs, t, k) for k, (cs, t) in enumerate(rows))}</div>
+<div class="wrap">
+ <p class="chip-cta tw-cta"><a href="#check" data-cta>Don&rsquo;t see your town? Check your address</a></p>
+</div>
+<script type="application/json" id="tw-idx">{idx}</script>
+</section>
+""" + faq_block()
+
+
 def b11(city=None):
+    if city is None:
+        return towns_live()
     pool = [c for c in CITIES if city is None or c["slug"] in city["nearby"]]
     pre = "" if city is None else "../cities/"
     chips = "".join(f'<li><a class="cc" href="{pre if city else "cities/"}{c["slug"]}.html"><span class="cc-n">{e(c["name"])}</span>'
@@ -1215,7 +1282,7 @@ def city_programs(c):
  <h2 id="h-inc">Battery incentives in {e(c["name"])}</h2>
  <p class="sub">{INC_SUB if len(cards) > 1 else INC_SUB.split(". ", 1)[1]}</p>
  {rail("programs", "Programs", li, "pgs" + (" pgs-1" if len(cards) == 1 else ""))}
- {inc_checked()}
+ {inc_checked(c)}
 </div></section>"""
 
 

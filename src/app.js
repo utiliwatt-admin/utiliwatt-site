@@ -1051,3 +1051,40 @@
   if (!CO && S.step === 1 && !S.property_ref) { bindStep1(); if (S.addrText) $('#addr').value = S.addrText; render(); } else render();
   window.__uw = {state: function () { return JSON.parse(JSON.stringify(S)); }, go: go};
 })();
+
+/* Live towns carousel (owner, Dec 19): search lights up matching towns as you type; the rows pause while searching. */
+(function () {
+  var sec = document.querySelector('.tw-sec'), q = document.getElementById('tw-q');
+  if (!sec || !q) return;
+  var idx = []; try { idx = JSON.parse(document.getElementById('tw-idx').textContent); } catch (x) {}
+  var res = document.getElementById('tw-res'), live = document.getElementById('tw-live');
+  var cards = [].slice.call(sec.querySelectorAll('.tw'));
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function mark(name, v) {
+    var i = norm(name).indexOf(v);
+    return i < 0 ? esc(name) : esc(name.slice(0, i)) + '<b>' + esc(name.slice(i, i + v.length)) + '</b>' + esc(name.slice(i + v.length));
+  }
+  function run() {
+    var v = norm(q.value);
+    sec.classList.toggle('q', !!v);
+    cards.forEach(function (a) { var hit = v && a.getAttribute('data-town').indexOf(v) === 0; a.classList.toggle('hit', !!hit); a.classList.toggle('dim', !!v && !hit); });
+    if (!v) { res.hidden = true; res.innerHTML = ''; live.textContent = ''; return; }
+    var m = idx.filter(function (t) { return norm(t[0]).indexOf(v) === 0; });
+    if (m.length < 6) m = m.concat(idx.filter(function (t) { var n = norm(t[0]); return n.indexOf(v) > 0 && m.indexOf(t) < 0; }));
+    m.sort(function (a, b) { return (b[1] ? 1 : 0) - (a[1] ? 1 : 0); });   // towns with their own page first
+    var shown = m.slice(0, 6);
+    res.innerHTML = shown.length ? shown.map(function (t) {
+      return t[1] ? '<li><a href="cities/' + t[1] + '.html"><span>' + mark(t[0], v) + '</span><em>See incentives</em></a></li>'
+                  : '<li><a href="#check" data-cta><span>' + mark(t[0], v) + '</span><em>Check your address</em></a></li>';
+    }).join('') : '<li class="tw-none">Not a Massachusetts town we know. <a href="#check" data-cta>Check your address</a></li>';
+    res.hidden = false;
+    live.textContent = m.length ? m.length + (m.length === 1 ? ' town matches' : ' towns match') : 'No town matches';
+  }
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { q.value = ''; run(); }
+    if (ev.key === 'Enter') { var a = res.querySelector('a'); if (a) { ev.preventDefault(); a.click(); } }
+  });
+  res.addEventListener('click', function (ev) { if (ev.target.closest('a[href="#check"]')) { q.value = ''; run(); } });
+})();

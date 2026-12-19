@@ -1,0 +1,1406 @@
+{
+ "Abington": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Acton": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Acushnet": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Adams": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Agawam": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Alford": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Amesbury": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Amherst": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Andover": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Aquinnah": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Arlington": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Ashburnham": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Ashby": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Ashfield": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Ashland": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Athol": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Attleboro": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Auburn": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Avon": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Ayer": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Barnstable": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Barre": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Becket": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Bedford": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Belchertown": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Bellingham": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Belmont": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Berkley": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Berlin": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Bernardston": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Beverly": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Billerica": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Blackstone": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Blandford": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Bolton": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Boston": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Bourne": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Boxborough": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Boxford": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Boylston": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Braintree": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Brewster": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Bridgewater": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Brimfield": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Brockton": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Brookfield": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Brookline": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Buckland": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Burlington": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Cambridge": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Canton": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Carlisle": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Carver": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Charlemont": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Charlton": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Chatham": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Chelmsford": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Chelsea": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Cheshire": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Chester": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Chesterfield": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Chicopee": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Chilmark": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Clarksburg": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Clinton": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Cohasset": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Colrain": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Concord": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Conway": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Cummington": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Dalton": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Danvers": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Dartmouth": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Dedham": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Deerfield": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Dennis": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Dighton": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Douglas": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Dover": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Dracut": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Dudley": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Dunstable": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Duxbury": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "East Bridgewater": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "East Brookfield": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "East Longmeadow": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Eastham": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Easthampton": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Easton": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Edgartown": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Egremont": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Erving": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Essex": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Everett": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Fairhaven": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Fall River": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Falmouth": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Fitchburg": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Florida": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Foxborough": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Framingham": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Franklin": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Freetown": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Gardner": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Georgetown": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Gill": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Gloucester": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Goshen": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Gosnold": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Grafton": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Granby": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Granville": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Great Barrington": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Greenfield": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Groton": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Groveland": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Hadley": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Halifax": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Hamilton": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Hampden": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Hancock": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Hanover": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Hanson": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Hardwick": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Harvard": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Harwich": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Hatfield": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Haverhill": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Hawley": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Heath": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Hingham": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Hinsdale": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Holbrook": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Holden": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Holland": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Holliston": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Holyoke": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Hopedale": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Hopkinton": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Hubbardston": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Hudson": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Hull": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Huntington": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Ipswich": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Kingston": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Lakeville": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Lancaster": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Lanesborough": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Lawrence": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Lee": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Leicester": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Lenox": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Leominster": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Leverett": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Lexington": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Leyden": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Lincoln": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Littleton": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Longmeadow": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Lowell": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Ludlow": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Lunenburg": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Lynn": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Lynnfield": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Malden": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Manchester-By-The-Sea": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Mansfield": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Marblehead": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Marion": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Marlborough": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Marshfield": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Mashpee": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Mattapoisett": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Maynard": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Medfield": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Medford": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Medway": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Melrose": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Mendon": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Merrimac": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Methuen": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Middleborough": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Middlefield": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Middleton": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Milford": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Millbury": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Millis": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Millville": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Milton": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Monroe": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Monson": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Montague": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Monterey": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Montgomery": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Mount Washington": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Nahant": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Nantucket": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Natick": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Needham": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "New Ashford": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "New Bedford": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "New Braintree": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "New Marlborough": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "New Salem": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Newbury": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Newburyport": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Newton": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Norfolk": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "North Adams": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "North Andover": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "North Attleborough": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "North Brookfield": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "North Reading": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Northampton": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Northborough": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Northbridge": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Northfield": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Norton": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Norwell": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Norwood": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Oak Bluffs": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Oakham": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Orange": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Orleans": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Otis": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Oxford": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Palmer": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Paxton": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Peabody": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Pelham": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Pembroke": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Pepperell": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Peru": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Petersham": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Phillipston": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Pittsfield": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Plainfield": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Plainville": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Plymouth": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Plympton": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Princeton": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Provincetown": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Quincy": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Randolph": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Raynham": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Reading": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Rehoboth": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Revere": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Richmond": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Rochester": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Rockland": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Rockport": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Rowe": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Rowley": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Royalston": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Russell": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Rutland": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Salem": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Salisbury": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Sandisfield": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Sandwich": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Saugus": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Savoy": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Scituate": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Seekonk": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Sharon": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Sheffield": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Shelburne": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Sherborn": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Shirley": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Shrewsbury": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Shutesbury": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Somerset": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Somerville": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "South Hadley": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Southampton": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Southborough": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Southbridge": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Southwick": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Spencer": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Springfield": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Sterling": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Stockbridge": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Stoneham": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Stoughton": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Stow": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Sturbridge": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Sudbury": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Sunderland": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Sutton": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Swampscott": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Swansea": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Taunton": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Templeton": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Tewksbury": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Tisbury": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Tolland": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Topsfield": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Townsend": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Truro": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Tyngsborough": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Tyringham": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Upton": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Uxbridge": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Wakefield": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Wales": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Walpole": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Waltham": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Ware": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Wareham": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Warren": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Warwick": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Washington": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Watertown": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Wayland": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Webster": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Wellesley": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Wellfleet": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Wendell": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Wenham": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "West Boylston": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "West Bridgewater": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "West Brookfield": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "West Newbury": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "West Springfield": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "West Stockbridge": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "West Tisbury": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Westborough": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Westfield": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Westford": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Westhampton": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Westminster": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Weston": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Westport": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Westwood": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Weymouth": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Whately": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Whitman": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Wilbraham": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Williamsburg": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Williamstown": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Wilmington": {
+  "checked": "2026-12-16",
+  "day": 5
+ },
+ "Winchendon": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Winchester": {
+  "checked": "2026-12-16",
+  "day": 0
+ },
+ "Windsor": {
+  "checked": "2026-12-16",
+  "day": 1
+ },
+ "Winthrop": {
+  "checked": "2026-12-16",
+  "day": 2
+ },
+ "Woburn": {
+  "checked": "2026-12-16",
+  "day": 3
+ },
+ "Worcester": {
+  "checked": "2026-12-16",
+  "day": 4
+ },
+ "Worthington": {
+  "checked": "2026-12-19",
+  "day": 5
+ },
+ "Wrentham": {
+  "checked": "2026-12-16",
+  "day": 6
+ },
+ "Yarmouth": {
+  "checked": "2026-12-16",
+  "day": 0
+ }
+}

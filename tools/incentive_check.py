@@ -3,7 +3,8 @@ the saved baseline. All 351 towns depend on a handful of official pages, so ever
 
   python3 tools/incentive_check.py            report only; exit 0 = no change, 1 = a change, 2 = a source unreachable
   python3 tools/incentive_check.py --accept   save today's facts as the baseline (only after a person or the rules allow)
-  python3 tools/incentive_check.py --stamp    no change: write today's date as auto_checked in data/incentive-checks.json
+  python3 tools/incentive_check.py --stamp    no change: today's date as auto_checked, and on today's group of towns
+                                              (each town has its own weekday, data/town-checks.json)
   python3 tools/incentive_check.py --stamp-manual   a person confirmed the National Grid pages today
 
 The facts compared are the dollar amounts on each page, and on the ConnectedSolutions+ page the towns it names.
@@ -15,6 +16,27 @@ ROOT = Path(__file__).resolve().parent.parent
 MATRIX = ROOT / "baseline" / "data" / "towns-matrix-351.gg.json"
 BASE = ROOT / "data" / "incentive-baseline.json"
 CHECKS = ROOT / "data" / "incentive-checks.json"
+TOWNS = ROOT / "data" / "town-checks.json"   # owner, Dec 19: every town has its own day of the week
+
+
+def auto_ok(t):
+    """A town whose terms the automated sources confirm: the base program of National Grid or Eversource (Mass Save,
+    Eversource and Cape Light pages state $275/kW for all sponsors), and Belmont Light (its own page)."""
+    u = t["utility"]
+    return (t["program"] == "ConnectedSolutions" and u.startswith(("National Grid", "Eversource"))) or u.startswith("Belmont Light")
+
+
+def stamp_towns(today, manual=False):
+    towns = json.loads(MATRIX.read_text())["towns"]
+    d = json.loads(TOWNS.read_text()) if TOWNS.exists() else {}
+    for i, t in enumerate(sorted(towns, key=lambda r: r["city"])):
+        rec = d.setdefault(t["city"], {"day": i % 7, "checked": t.get("date_last_verified")})
+        if manual:
+            if t["program"] == "ConnectedSolutions+":
+                rec["checked"] = today
+        elif rec["day"] == datetime.date.fromisoformat(today).weekday() and auto_ok(t):
+            rec["checked"] = today
+    TOWNS.write_text(json.dumps(d, indent=1, sort_keys=True) + "\n")
 EXTRA = [   # program cards on the home page (src/build.py programs())
     "https://www.nationalgrid.com/us/ma/connectedsolutionsplus",
     "https://www.nationalgrid.com/us/ma/electric/home/ways-to-save/energy-saving-programs/connectedsolutions/battery-program",
@@ -107,9 +129,11 @@ def main(argv):
         CHECKS.parent.mkdir(exist_ok=True)
         d = json.loads(CHECKS.read_text()); d["auto_checked"] = today
         CHECKS.write_text(json.dumps(d, indent=1) + "\n")
+        stamp_towns(today)   # today's group of towns (about 50), when its terms are confirmed by the automated sources
     if "--stamp-manual" in argv:   # only when a person has looked at every National Grid page in a normal browser
         d = json.loads(CHECKS.read_text()); d["manual_checked"] = today
         CHECKS.write_text(json.dumps(d, indent=1) + "\n")
+        stamp_towns(today, manual=True)   # every ConnectedSolutions+ town
     print(json.dumps({"date": today, "result": ["no change", "change", "unreachable"][worst], "sources": report}, indent=1))
     return worst
 
