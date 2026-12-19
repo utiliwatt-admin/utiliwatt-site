@@ -580,6 +580,22 @@
     dg.classList.remove('run', 'flick'); dg.getBoundingClientRect();
     if (!rm) { dg.classList.add('run'); if (sit === 'outage' && wasOn) dg.classList.add('flick'); }
   }
+  /* Dec 19 (Drayton): no jumps — the caption and the scene box keep the height of their tallest state, so changing
+     situation never moves the page below */
+  function dgReserve() {
+    if (!dg || !CFG.dg) return; var box = $('.dg-box'), q = $('#dg-q'), vs = $$('.dg-s .v'), html = cap.innerHTML, qh = q.hidden,
+      vh = vs.map(function (v) { return v.hidden; }), mc = 0, mb = 0;
+    cap.style.minHeight = ''; box.style.minHeight = ''; cap.style.height = '';
+    Object.keys(CFG.dg).forEach(function (k) { var st = CFG.dg[k];
+      cap.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]);
+      vs.forEach(function (v) { v.hidden = v.getAttribute('data-k').split(' ').indexOf(k) < 0; });
+      q.hidden = k.split('|')[1] !== 'on' || /evening/.test(k);
+      mc = Math.max(mc, cap.offsetHeight); mb = Math.max(mb, box.offsetHeight); });
+    cap.innerHTML = html; q.hidden = qh; vs.forEach(function (v, i) { v.hidden = vh[i]; });
+    cap.style.minHeight = mc + 'px'; box.style.minHeight = mb + 'px';
+  }
+  if (dg) { dgReserve(); var dgRw = innerWidth; addEventListener('resize', function () { if (innerWidth !== dgRw) { dgRw = innerWidth; dgReserve(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(dgReserve); }
   var scPick = scBs.length ? radios($('.dg-ctl .sc'), function (b) { sit = b.dataset.sit; dgApply(); }) : null;
   function solSet(on) { sol = on; sw.setAttribute('aria-checked', String(on)); }
   if (sw) sw.addEventListener('click', function (ev) { if (ev.isTrusted) tourSet(false); solSet(!sol); dgApply(); });
@@ -688,12 +704,6 @@
     if (bar && on) { var f = ul.clientWidth / ul.scrollWidth; bar.style.width = (f * 100) + '%'; bar.style.transform = 'translateX(' + ((x / max) * (1 / f - 1) * 100) + '%)'; }
     var cnt = $('.rail-c', w), kids = ul.children, n = kids.length;
     if (cnt && on && n) { var st = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : 1, i = Math.min(n, Math.round(x / st) + 1); if (cnt.__i !== i) { cnt.__i = i; cnt.textContent = i + ' of ' + n; } }
-    /* phone carousels of uneven cards fit their height to the card in view: no empty band, nothing stretched */
-    if (ul.hasAttribute('data-fit')) {
-      if (on && innerWidth < 600 && n) { var sp = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : 1, k = Math.min(n - 1, Math.max(0, Math.round(x / sp))), cs = getComputedStyle(ul);
-        var hh = kids[k].offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); if (ul.__h !== hh) { ul.__h = hh; ul.style.height = hh + 'px'; } }
-      else if (ul.__h) { ul.__h = 0; ul.style.height = ''; }
-    }
     /* brands on phone (one card per screen): moving to another brand closes the open one, so nothing is left expanded off screen */
     if (ul.id === 'rail-brands') { clearTimeout(ul.__t); ul.__t = setTimeout(function () {
       var o = $('#rail-brands .br.sel'); if (!o) return; var r = o.getBoundingClientRect();

@@ -413,7 +413,7 @@ def b07():
     return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
 <div class="wrap">
  <h2 id="h-own">How much of your home needs backup?</h2>
- {rail("levels", "Backup options", "".join(cards), "lvs", fit=True)}
+ {rail("levels", "Backup options", "".join(cards), "lvs")}
 </div></section>"""
 
 
@@ -422,7 +422,7 @@ def b08():
     return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
 <div class="wrap">
  <div class="sh"><h2 id="h-steps">From your address to a working battery</h2></div>
- {rail("steps", "Six steps", s, "steps", tag="ol", fit=True)}
+ {rail("steps", "Six steps", s, "steps", tag="ol")}
  <p class="fine">{e(C.STEPS_NOTE)}</p>
 </div></section>"""
 
@@ -455,7 +455,7 @@ def b09():
 <div class="wrap">
  <h2 id="h-inc">Massachusetts battery incentives</h2>
  <p class="sub">{INC_SUB}</p>
- {rail("programs", "Programs", "".join(cards), "pgs", fit=True)}
+ {rail("programs", "Programs", "".join(cards), "pgs")}
  <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
 </div></section>"""
 
@@ -606,6 +606,7 @@ def b12(home="#"):
  <div class="ft-b"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy">
 </div>
  <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}</ul></nav>
+ <a class="ft-top" href="#main">Back to top{icon("chev-u")}</a>
 </div>
 <div class="wrap ft-fine"><p><a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a> &middot; Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
