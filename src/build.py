@@ -608,7 +608,7 @@ def b12(home="#"):
  <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}</ul></nav>
  <a class="ft-top" href="#main">Back to top{icon("chev-u")}</a>
 </div>
-<div class="wrap ft-fine"><p><a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a> &middot; Not affiliated with National Grid, Eversource or Mass Save.</p>
+<div class="wrap ft-fine"><p class="ft-legal"><a href="privacy-policy.html">{icon("t-own")}Privacy Policy</a><a href="terms.html">{icon("doc")}Terms and Conditions</a></p><p class="ft-na">Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
 </footer>"""
 def NAV(home):
