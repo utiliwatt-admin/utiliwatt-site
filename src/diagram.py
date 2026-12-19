@@ -25,11 +25,16 @@ STATES = {
     # Drayton, Dec 19 (voice): show the normal export step. Proposed copy, pending Dot's wording review.
     ("on", "on", "full"): ("Grid on, battery full",
                      "Your battery is full, so extra solar flows to the grid where your utility allows it. During an outage, nothing is sent to the grid."),
+    # Drayton, Dec 19: show the program payoff (ConnectedSolutions summer events). Proposed copy, pending Dot + Codex review.
+    ("on", "off", "event"): ("Summer grid event, no solar",
+                     "When your utility calls a ConnectedSolutions summer event, your enrolled battery shares stored energy to ease demand on the grid. Payments are based on its average contribution during events."),
+    ("on", "on", "event"): ("Summer grid event, with solar",
+                     "When your utility calls a ConnectedSolutions summer event, your enrolled battery shares stored energy while solar helps power your home. Payments are based on the battery's average contribution during events."),
     ("off", "on"):  ("Power outage, with solar",
                      "Your home stays isolated from the grid. Solar powers selected circuits and charges the battery with any surplus it can store."),
 }
 from icons import icon
-SITS = [("day", "c-grid", "Normal day"), ("storm", "s-storm", "Storm ahead"), ("outage", "t-backup", "Outage"), ("evening", "s-evening", "Evening")]
+SITS = [("day", "c-grid", "Normal day"), ("storm", "s-storm", "Storm ahead"), ("outage", "t-backup", "Outage"), ("event", "s-event", "Grid event"), ("evening", "s-evening", "Evening")]
 QUALIFIER = "These examples assume enough sunlight and compatible controls."   # Dot: shown only for the solar states, beneath the illustration
 
 
@@ -41,7 +46,7 @@ def svg():
 
 
 def controls():
-    """Dec 19 (Drayton): a Solar panels switch and four situations; every combination is one tap away.
+    """Dec 19 (Drayton): a Solar panels switch and five situations; every combination is one tap away.
     Icons drawn in Dot's 48-grid line grammar (same as the FAQ topics)."""
     bs = "".join('<button type="button" role="radio" aria-checked="%s" data-sit="%s">%s<span>%s</span></button>'
                  % ("true" if i == 0 else "false", k, icon(ic, "ic sc-i"), lab) for i, (k, ic, lab) in enumerate(SITS))
@@ -63,12 +68,12 @@ def states_json():
 # aria-hidden: the live caption above already states the situation, so screen readers do not hear it twice.
 # one line per card value: the states (grid|solar|phase) in which it shows
 CARDS = [("c-grid", "Grid", [("Connected", "on|off"), ("Charging battery", "on|off|storm on|on|storm"),
-                             ("On standby", "on|on on|off|evening on|on|evening"), ("Receiving extra solar", "on|on|full"),
+                             ("On standby", "on|on on|off|evening on|on|evening"), ("Receiving extra solar", "on|on|full"), ("Receiving battery energy", "on|off|event on|on|event"),
                              ("Disconnected", "off|off off|on", "off")]),
          ("c-home", "Home", [("On grid power", "on|off on|off|storm"), ("On solar power", "on|on on|on|full on|on|storm off|on"),
-                             ("On battery power", "off|off on|off|evening on|on|evening")]),
+                             ("On battery power", "off|off on|off|evening on|on|evening on|off|event"), ("On solar and battery", "on|on|event")]),
          ("t-backup", "Battery", [("Ready", "on|off"), ("Charging", "on|on on|off|storm on|on|storm off|on"), ("Full", "on|on|full"),
-                                  ("Powering home", "off|off on|off|evening on|on|evening")])]
+                                  ("Powering home", "off|off on|off|evening on|on|evening"), ("Supporting the grid", "on|off|event on|on|event")])]
 
 
 def cards():

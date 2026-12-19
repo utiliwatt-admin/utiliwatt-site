@@ -96,6 +96,23 @@ CSS = """
  #dg.live .aura{animation:dg-aura 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
  #dg.live .led{animation:dg-led 2.4s ease-in-out infinite}
 }
+
+/* v11 (Drayton, Dec 19): summer grid event + evening that starts in late afternoon */
+#dg[data-phase=event] .using,#dg[data-phase=event] .export{display:inline}
+#dg[data-phase=event] .mains,#dg[data-phase=event] .waiting,#dg[data-phase=event] .charging,#dg[data-phase=event] .full{display:none}
+#dg .heat{opacity:0;transition:opacity 1s ease}#dg[data-phase=event] .heat{opacity:1}
+#dg .tower-ring{opacity:0}#dg[data-phase=event] .tower-ring{opacity:1}
+#dg .sunset{opacity:0}
+#dg[data-phase=evening] .dusk{transition:opacity 2.8s ease .2s}
+#dg[data-phase=evening] .moon{transition:opacity 1.4s ease 2.2s}
+#dg[data-phase=evening] .night{transition:opacity 2.6s ease .4s}
+@keyframes dg-set{0%{opacity:1;transform:translate(0,0)}85%{opacity:1}100%{opacity:0;transform:translate(-18px,262px)}}
+@keyframes dg-ring{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+@media(prefers-reduced-motion:no-preference){
+ #dg.live[data-phase=evening] .sunset{animation:dg-set 3s cubic-bezier(.45,.05,.55,.95) both}
+ #dg.live[data-phase=event] .tower-ring circle{animation:dg-ring 2.2s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+ #dg.live[data-phase=event] .tower-ring circle+circle{animation-delay:-1.1s}
+}
 """
 
 DEFS = """<defs>
@@ -109,6 +126,8 @@ DEFS = """<defs>
 <linearGradient id="dg-lv" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0A8F3C"/><stop offset="1" stop-color="#4FD07D"/></linearGradient>
 <linearGradient id="dg-pnl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B5A80"/><stop offset="1" stop-color="#0E2D47"/></linearGradient>
 <linearGradient id="dg-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3E5C"/><stop offset="1" stop-color="#0E2D47"/></linearGradient>
+<radialGradient id="dg-sunset"><stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#F28C3A"/></radialGradient>
+<linearGradient id="dg-heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE7C8" stop-opacity=".75"/><stop offset=".7" stop-color="#FFF6E8" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 <radialGradient id="dg-sun"><stop offset="0" stop-color="#FFE48A"/><stop offset="1" stop-color="#FFC23D"/></radialGradient>
 <filter id="dg-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="380"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="dg-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -119,7 +138,8 @@ DEFS = """<defs>
 
 BODY = """
 <g clip-path="url(#dg-card)">
- <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/><rect class="dusk" width="960" height="380" fill="url(#dg-sky3)"/><rect class="sky-flash" width="960" height="380" fill="#FFFFFF"/>
+ <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/><rect class="dusk" width="960" height="380" fill="url(#dg-sky3)"/><rect class="sky-flash" width="960" height="380" fill="#FFFFFF"/><rect class="heat" width="960" height="380" fill="url(#dg-heat)"/>
+ <g class="sunset"><circle cx="836" cy="70" r="40" fill="#FFC27A" opacity=".35" filter="url(#dg-blur)"/><circle cx="836" cy="70" r="22" fill="url(#dg-sunset)"/></g>
  <g class="moon"><circle cx="836" cy="70" r="30" fill="#FFF3D6" opacity=".45" filter="url(#dg-blur)"/><circle cx="836" cy="70" r="22" fill="#F7E7C0" mask="url(#dg-moon)"/><g class="stars" fill="#FFFFFF"><circle cx="760" cy="40" r="2"/><circle cx="700" cy="78" r="1.6"/><circle cx="900" cy="110" r="1.8"/><circle cx="640" cy="30" r="1.5"/><circle cx="420" cy="40" r="1.7"/></g></g>
  <path d="M0 304C170 290 320 296 480 304S800 292 960 300V380H0z" fill="#EAF3EC"/>
  <path d="M0 318C200 310 340 314 480 318S790 308 960 314" fill="none" stroke="#D9E9DD" stroke-width="2"/>
@@ -140,6 +160,7 @@ BODY = """
  <g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M836 26v10M836 104v10M792 70h10M870 70h10M805 39l7 7M860 94l7 7M805 101l7-7M860 46l7-7"/></g>
  <circle cx="836" cy="70" r="22" fill="url(#dg-sun)"/>
  <path class="beam" d="M812 84 566 140"/></g>
+<g class="tower-ring" fill="none" stroke="#2FBF62" stroke-width="3"><circle cx="106" cy="124" r="34"/><circle cx="106" cy="124" r="34"/></g>
 <g class="tower">
  <path class="ln" d="M76 312 98 104h16l22 208M86 210h40M81 260h50M92 156h28M86 210l40 50M126 210l-40 50M94 156l30 54M118 156l-30 54"/>
  <path class="ln" d="M60 120h92M70 138h72"/>

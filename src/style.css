@@ -1346,3 +1346,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 #systems .br-lg[data-brand=eg4] img{height:19px}
 #systems .br-lg[data-brand=solark] img{height:26px}
 #systems .br-lg[data-brand=tesla] img{height:12px}
+
+/* five situations: one row at every width, equal segments */
+#how-it-works .sc{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:599px){#how-it-works .sc button{font-size:12px;padding:8px 2px;min-height:76px}#how-it-works .sc-i{width:24px;height:24px}}

@@ -574,7 +574,7 @@
     var wasOn = dg.getAttribute('data-grid') === 'on';
     dg.setAttribute('data-grid', sit === 'outage' ? 'off' : 'on'); dg.setAttribute('data-solar', sol ? 'on' : 'off');
     clearTimeout(dgPT);
-    if (sit === 'storm' || sit === 'evening') dg.setAttribute('data-phase', sit); else dg.removeAttribute('data-phase');
+    if (sit === 'storm' || sit === 'evening' || sit === 'event') dg.setAttribute('data-phase', sit); else dg.removeAttribute('data-phase');
     if (sit === 'day' && sol) dgPT = setTimeout(function () { dg.setAttribute('data-phase', 'full'); dgShow(); }, 3200);   // the battery fills, then extra solar goes to the grid
     dgShow();
     dg.classList.remove('run', 'flick'); dg.getBoundingClientRect();
@@ -611,7 +611,7 @@
   }
   /* guided tour: while on screen the scene walks through six moments; any choice by the visitor, or Pause, stops it.
      Never under reduced motion; the live caption is quiet during the tour. */
-  var tour = [['day', 0], ['storm', 0], ['outage', 0], ['outage', 1], ['day', 1], ['evening', 1]], ti = 0, play = $('.dg-play');
+  var tour = [['day', 0], ['storm', 0], ['outage', 0], ['outage', 1], ['day', 1], ['event', 1], ['evening', 1]], ti = 0, play = $('.dg-play');
   function dgGo(t) { solSet(!!t[1]); var b = $('.dg-ctl .sc [data-sit=' + t[0] + ']'); if (b.getAttribute('aria-checked') === 'true') { sit = t[0]; dgApply(); } else scPick(b); }
   function tourSet(on) { if (!play) return; play.setAttribute('aria-pressed', String(on)); $('.dg-pl', play).textContent = on ? 'Pause tour' : 'Play tour';
     cap.setAttribute('aria-live', on ? 'off' : 'polite'); clearTimeout(dgAuto); dgAuto = null; if (on) step(); }
