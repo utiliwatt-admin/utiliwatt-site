@@ -645,8 +645,8 @@ def b09():
   <div class="inc-hl unv" data-prog-hl="csplus">
    <p class="inc-k">Best-case rebates right now</p>
    {inc_tiers()}
-   <p class="inc-cap">ConnectedSolutions+ installation rebates in select National Grid areas</p>
-   <p class="inc-q inc-all">{e(INC_ALL)}</p>
+   <p class="inc-cap">{icon("bolt")}<span>ConnectedSolutions+ installation rebates in select National Grid areas</span></p>
+   <p class="inc-q inc-all">{icon("pin")}<span><strong>{e(INC_ALL.split(" may ")[0])}</strong> may {e(INC_ALL.split(" may ", 1)[1])}</span></p>
    <ul class="inc-pts">{pts}</ul>
    <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
   </div>
