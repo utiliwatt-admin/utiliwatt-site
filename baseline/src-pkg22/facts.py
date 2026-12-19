@@ -74,13 +74,14 @@ def figures_allowed():
 # ---- Social profiles (GG verdict 17/12) ---------------------------------------------------
 # Only profiles that are LIVE, complete and presentable. Footer + contact section only, never the hero.
 # Add a network here the moment GG verifies it complete; nothing else on the site changes.
-# Not linked yet: YouTube (cover not approved), LinkedIn (OWNER RULING 17/12: NEVER, profile exists but stays off the site),
+# Not linked yet: LinkedIn (OWNER RULING 17/12: NEVER, profile exists but stays off the site),
 # Google Business (unverified), Nextdoor (parked by owner).
 SOCIAL = [
     ("Facebook", "https://www.facebook.com/utiliwatt"),
     ("TikTok", "https://www.tiktok.com/@utiliwatt"),
     ("Instagram", "https://www.instagram.com/utiliwatt"),   # GG live audit 17/12: public business account
     ("Threads", "https://www.threads.com/@utiliwatt"),     # GG live audit 17/12: public, active
+    ("YouTube", "https://www.youtube.com/@utiliwatt"),     # owner Dec 19; GG verified 200, channel "UtiliWatt" (@tvwatch is NOT ours)
 ]
 
 # ---- Reviews (GG ruling 17/12: "everything real") ------------------------------------------

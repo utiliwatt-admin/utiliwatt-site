@@ -634,15 +634,50 @@
   window.addEventListener('hashchange', function () { closeMenu(false); });
 
   /* ------------------------------------------------------------------ one floating back-to-top (Drayton, Dec 19: the footer link is gone) */
-  var tt = $('#totop');
-  if (tt) {
-    var ttS = function () { tt.classList.toggle('on', window.scrollY > window.innerHeight * 1.2); };
+  /* GG live audit, Dec 19: on phones and tablets the button sits in the header (#totop-h), never over content */
+  var tts = $$('#totop, #totop-h');
+  if (tts.length) {
+    var ttS = function () { var on = window.scrollY > window.innerHeight * 1.2;
+      tts.forEach(function (t) { t.classList.toggle('on', on); if (t.id === 'totop-h') { t.tabIndex = on ? 0 : -1; t.setAttribute('aria-hidden', on ? 'false' : 'true'); } }); };
     window.addEventListener('scroll', ttS, { passive: true }); ttS();
-    tt.addEventListener('click', function (e) {
+    tts.forEach(function (tt) { tt.addEventListener('click', function (e) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       var mn = $('#main'); if (mn) mn.focus({ preventScroll: true });
-    });
+    }); });
+  }
+
+  /* GG live audit, Dec 19 (the bar was approved only if it never covers fields or content): the quick-actions bar steps
+     aside while the form card (same actions) is on screen, and whenever a control, heading or text sits in the band it
+     would cover. It hides at once and comes back only after scrolling settles over a clear band. */
+  var bb = $('.bbar');
+  if (bb) {
+    var BLOCK = 'a,button,input,select,textarea,label,summary,legend,[role=tab],[role=button],h1,h2,h3,h4,h5,p,dt,dd,figcaption,img,svg,picture,video,canvas,iframe,small,strong,blockquote';
+    var bbShowT = 0, bbRaf = 0;
+    var bbBlocked = function () {
+      if (window.innerWidth >= 900) return false;
+      var ck = $('#check'); if (ck && !ck.closest('[hidden]')) { var r = ck.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) return true; }
+      var h = bb.offsetHeight || 64, W = window.innerWidth, H = window.innerHeight, ys = [H - h - 2, H - h / 2, H - 3];
+      for (var yi = 0; yi < ys.length; yi++) for (var k = 0; k <= 10; k++) {
+        var st = document.elementsFromPoint(4 + (W - 8) * k / 10, ys[yi]);
+        for (var i = 0; i < st.length; i++) { if (bb.contains(st[i])) continue; if (st[i].closest(BLOCK)) return true; break; }
+      }
+      return false;
+    };
+    var bbOff = function (off) { bb.classList.toggle('off', off); document.body.classList.toggle('bb-off', off); };
+    /* before showing, an exact check: no listed element's box may reach into the band the bar occupies */
+    var bbClear = function () {
+      var H = window.innerHeight, top = H - (bb.offsetHeight || 64) - 1, W = window.innerWidth, els = document.querySelectorAll(BLOCK);
+      for (var i = 0; i < els.length; i++) { var el = els[i]; if (bb.contains(el)) continue;
+        var q = el.getBoundingClientRect(); if (q.width < 1 || q.height < 1 || q.bottom <= top || q.top >= H || q.right <= 0 || q.left >= W) continue;
+        if (getComputedStyle(el).visibility === 'hidden') continue; return false; }
+      return true;
+    };
+    var bbCheck = function () { bbRaf = 0; clearTimeout(bbShowT); if (bbBlocked()) bbOff(true); else bbShowT = setTimeout(function () { if (!bbBlocked() && bbClear()) bbOff(false); else bbOff(true); }, 220); };
+    var bbQ = function () { if (!bbRaf) bbRaf = requestAnimationFrame(bbCheck); };
+    window.addEventListener('scroll', bbQ, { passive: true }); window.addEventListener('resize', bbQ);
+    document.addEventListener('click', function () { setTimeout(bbQ, 350); }, true);
+    bbOff(true); setTimeout(bbQ, 60); window.addEventListener('load', bbQ);
   }
 
   /* ------------------------------------------------------------------ tabs (equipment, installation) */

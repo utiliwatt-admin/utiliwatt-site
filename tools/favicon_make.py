@@ -25,21 +25,22 @@ def band(line, hw):
 
 
 def svg(p=None):
-    p = dict(dict(top=9, bot=55, hw=4.0, xs=(7, 17.5, 30, 42.5, 55), ym=31, jog=4.4, bolt=LIGHT), **(p or {}))
-    top, bot, hw, xs, ym, jg = p["top"], p["bot"], p["hw"], p["xs"], p["ym"], p["jog"]
-    # stroke 2 (peak down to the left join) IS the lightning bolt: two parallel halves offset sideways by the jog,
-    # which cuts a notch into each side (the lightning cut), in the light brand green
-    x1 = (xs[2] * (bot - ym) + (xs[1] - jg) * (ym - top)) / (bot - top)   # keeps both halves parallel
-    s1 = band([(xs[0], top), (xs[1], bot)], hw)
-    s2 = band([(xs[2], top), (x1, ym)], hw) + band([(x1 + jg, ym), (xs[1], bot)], hw)
-    s34 = band([(xs[2], top), (xs[3], bot), (xs[4], top)], hw)
-    allp = s1 + s2 + s34
-    xmin = min(lean(x, y)[0] for q in allp for x, y in q); xmax = max(lean(x, y)[0] for q in allp for x, y in q)
+    """GG live audit, Dec 19: the bolt must read at 48px. A bold W in brand green, cut through by a full lightning bolt:
+    the bolt is drawn in the light brand green and a transparent gap (the cut) separates it from the W, so the bolt shape
+    shows on any tab colour. Dark mode swaps to the light green W and a white bolt."""
+    p = dict(dict(top=8, bot=56, hw=5.2, xs=(6, 17, 30, 43, 56), gap=2.2, bolt=LIGHT), **(p or {}))
+    top, bot, hw, xs = p["top"], p["bot"], p["hw"], p["xs"]
+    strokes = band([(xs[0], top), (xs[1], bot), (xs[2], top), (xs[3], bot), (xs[4], top)], hw)
+    xmin = min(lean(x, y)[0] for q in strokes for x, y in q); xmax = max(lean(x, y)[0] for q in strokes for x, y in q)
     dx = (64 - xmax - xmin) / 2
     P = lambda qs: "".join('<polygon points="%s"/>' % poly(q, dx) for q in qs)
+    # the bolt (upright, not sheared), centred on the W's middle peak
+    bolt = "39,2 22,35 31,35 26,62 44,27 35,27 44.5,2"
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
             '<style>.w{fill:%s}.b{fill:%s}@media (prefers-color-scheme:dark){.w{fill:%s}.b{fill:#fff}}</style>'
-            '<g class="w">%s%s</g><g class="b">%s</g></svg>') % (GREEN, p["bolt"], LIGHT, P(s1), P(s34), P(s2))
+            '<defs><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">'
+            '<rect width="64" height="64" fill="#fff"/><polygon points="%s" fill="#000" stroke="#000" stroke-width="%.1f" stroke-linejoin="round"/></mask></defs>'
+            '<g class="w" mask="url(#cut)">%s</g><polygon class="b" points="%s"/></svg>') % (GREEN, p["bolt"], LIGHT, bolt, 2 * p["gap"], P(strokes), bolt)
 
 
 def raster(svg_text, size, page):

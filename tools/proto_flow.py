@@ -57,7 +57,7 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='#faq'"); pg.wait_for_timeout(200)
     pg.go_back(); pg.wait_for_timeout(300)
     ok("hash change + Back keeps step 2", pg.evaluate("__uw.state().step") == 2, pg.evaluate("__uw.state().step"))
-    pg.click(".bb-main"); pg.wait_for_timeout(500)
+    pg.eval_on_selector(".bb-main", "e => e.click()"); pg.wait_for_timeout(500)   # Dec 19: the bar steps aside while the form is on screen; the tap still has to work
     ok("bottom-bar CTA returns to current step (no reset)", pg.evaluate("__uw.state().step") == 2 and pg.is_visible("#wz-body .tg"))
     pg.reload(); pg.wait_for_load_state("networkidle")
     ok("reload keeps step and loads", pg.evaluate("__uw.state().step") == 2 and pg.get_attribute("#wz-body .tg[data-load=medical]", "aria-pressed") == "true")

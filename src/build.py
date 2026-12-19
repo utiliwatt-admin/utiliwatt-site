@@ -209,7 +209,7 @@ def pend(note="GG approval"):
 
 
 def b01(made, h1="Power goes out. Your life goes on.",
-        lead="Home battery backup in Massachusetts, planned around what you need to keep on."):
+        lead="Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar."):
     ben = "".join('<li>%s<span><strong>%s</strong></span></li>' % (icon(i), e(t)) for i, t in C.BENEFITS)
     return f"""<section class="hero" id="top-hero" aria-labelledby="h1">
 {hero_picture()}
@@ -704,7 +704,7 @@ def vcard_text():
     soc = dict((n.lower(), u) for n, u in F.SOCIAL)
     lines = ["BEGIN:VCARD", "VERSION:3.0", "N:;;;;", "FN:UtiliWatt", "ORG:UtiliWatt", "X-ABShowAs:COMPANY",
              "TEL;TYPE=WORK,VOICE:" + F.PHONE_TEL, "EMAIL;TYPE=WORK:" + F.EMAIL, "URL:https://utiliwatt.com"]
-    lines += ["X-SOCIALPROFILE;TYPE=%s:%s" % (k, soc[k]) for k in ("facebook", "instagram", "threads", "tiktok")]
+    lines += ["X-SOCIALPROFILE;TYPE=%s:%s" % (k, soc[k]) for k in ("facebook", "instagram", "threads", "tiktok", "youtube")]
     return "\r\n".join(lines + ["END:VCARD"]) + "\r\n"
 
 
@@ -741,7 +741,7 @@ LOGO_INNER = re.sub(r"<title>.*?</title>", "", re.search(r"(?s)<svg[^>]*>(.*)</s
 assert LOGO_INNER.count("<path") == 5 and "qr-w-shape" in LOGO_INNER, "official logo changed shape: review the QR badge"
 
 
-SOCIAL_ORDER = ["Facebook", "Instagram", "Threads", "TikTok"]
+SOCIAL_ORDER = ["Facebook", "Instagram", "Threads", "TikTok", "YouTube"]
 
 
 def social_icons(cls):
@@ -909,8 +909,12 @@ def support_page(fn):
 b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Close':'Menu';if(o)m.querySelector('a').focus();}});
 m.addEventListener('click',function(e){{if(e.target.closest('a'))c(false);}});document.addEventListener('click',function(e){{if(!m.hidden&&!e.target.closest('#hd')){{e.preventDefault();e.stopPropagation();c(false);}}}},true);document.addEventListener('keydown',function(e){{if(e.key==='Escape')c(true);}});
 var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
-var t=document.getElementById('totop');if(t){{var f=function(){{t.classList.toggle('on',scrollY>innerHeight*1.2);}};addEventListener('scroll',f,{{passive:true}});f();
-t.addEventListener('click',function(e){{e.preventDefault();scrollTo({{top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}});var mn=document.getElementById('main');if(mn)mn.focus({{preventScroll:true}});}});}}}})();</script>
+var T=[document.getElementById('totop'),document.getElementById('totop-h')].filter(Boolean);if(T.length){{var f=function(){{var on=scrollY>innerHeight*1.2;T.forEach(function(t){{t.classList.toggle('on',on);if(t.id==='totop-h'){{t.tabIndex=on?0:-1;t.setAttribute('aria-hidden',on?'false':'true');}}}});}};addEventListener('scroll',f,{{passive:true}});f();
+T.forEach(function(t){{t.addEventListener('click',function(e){{e.preventDefault();scrollTo({{top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}});var mn=document.getElementById('main');if(mn)mn.focus({{preventScroll:true}});}});}});}}
+var bb=document.querySelector('.bbar');if(bb){{var K='a,button,input,select,textarea,label,summary,legend,[role=tab],[role=button],h1,h2,h3,h4,h5,p,dt,dd,figcaption,img,svg,picture,video,canvas,iframe,small,strong,blockquote',st=0,rq=0;
+var blk=function(){{if(innerWidth>=900)return false;var h=bb.offsetHeight||64,W=innerWidth,H=innerHeight,ys=[H-h-2,H-h/2,H-3];for(var a=0;a<3;a++)for(var k=0;k<=10;k++){{var s=document.elementsFromPoint(4+(W-8)*k/10,ys[a]);for(var i=0;i<s.length;i++){{if(bb.contains(s[i]))continue;if(s[i].closest(K))return true;break;}}}}return false;}};
+var clr=function(){{var H=innerHeight,tp=H-(bb.offsetHeight||64)-1,W=innerWidth,E=document.querySelectorAll(K);for(var i=0;i<E.length;i++){{var el=E[i];if(bb.contains(el))continue;var r=el.getBoundingClientRect();if(r.width<1||r.height<1||r.bottom<=tp||r.top>=H||r.right<=0||r.left>=W)continue;if(getComputedStyle(el).visibility==='hidden')continue;return false;}}return true;}};var off=function(o){{bb.classList.toggle('off',o);}};var chk=function(){{rq=0;clearTimeout(st);if(blk())off(true);else st=setTimeout(function(){{if(!blk()&&clr())off(false);else off(true);}},220);}};var q=function(){{if(!rq)rq=requestAnimationFrame(chk);}};
+addEventListener('scroll',q,{{passive:true}});addEventListener('resize',q);document.addEventListener('click',function(){{setTimeout(q,350);}},true);off(true);setTimeout(q,60);addEventListener('load',q);}}}})();</script>
 </body></html>"""
     if fn == "404.html":   # served from any depth: every local URL from the root
         htm = re.sub(r'(?:(?<=href=")|(?<=src="))(?!https?:|#|/|tel:|sms:|mailto:|data:)(\./)?', "/", htm)
@@ -1058,6 +1062,7 @@ def header(home="#"):
  <a class="logo" href="./" aria-label="UtiliWatt home"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32"></a>
  <nav class="dnav" aria-label="Main"><ul>{links}</ul></nav>
  <div class="dact"><a class="btn primary sm" href="#check" data-cta>Check My Incentives</a><a class="btn ghost sm" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></div>
+ <a class="hd-top" id="totop-h" href="#main" aria-label="Back to top" title="Back to top" tabindex="-1" aria-hidden="true">{icon("chev-u")}</a>
  <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i class="mb-l" aria-hidden="true"><b></b><b></b></i></button>
 </div>
 <div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{mlinks}</ul></nav>
@@ -1275,7 +1280,7 @@ def guard_text(htm, label):
     """Copy and claim rules shared by every public page (landing, city, guides)."""
     EQ.leak_guard(htm)
     txt = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "data:", htm)   # embedded art bytes are not copy
-    for bad in ("857", "BYD", "LinkedIn", "YouTube", "Nextdoor", "$400"):
+    for bad in ("857", "BYD", "LinkedIn", "tvwatch", "TVWatch", "Nextdoor", "$400"):   # Dec 19: YouTube @utiliwatt approved; @tvwatch is not ours
         assert bad not in txt, "banned content in %s: %s" % (label, bad)
     assert not re.search(r"(?i)\b(authori[sz]ed|certified|official) (dealer|partner|installer|reseller)\b", re.sub(r"<[^>]+>", " ", htm)), "no manufacturer affiliation claimed: " + label
     assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
@@ -1313,7 +1318,7 @@ def guard_guide(htm, label):
 def guard(htm, label):
     EQ.leak_guard(htm)
     txt = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "data:", htm)   # embedded art bytes are not copy
-    for bad in ("857", "BYD", "LinkedIn", "YouTube", "Nextdoor", "$400"):
+    for bad in ("857", "BYD", "LinkedIn", "tvwatch", "TVWatch", "Nextdoor", "$400"):   # Dec 19: YouTube @utiliwatt approved; @tvwatch is not ours
         assert bad not in txt, "banned content in %s: %s" % (label, bad)
     assert 'class="pend"' not in htm and "GG approval" not in htm, "staging approval marks must not be in markup: " + label
     for stem, _, _ in HERO_FILES.values():

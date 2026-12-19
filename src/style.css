@@ -35,7 +35,7 @@ a{color:var(--green-d)}
 .btn[aria-busy=true]{opacity:.75;cursor:progress}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 /* header */
-.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line-2)}
+.hd{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line-2)}
 .hd-in{display:flex;align-items:center;gap:16px;min-height:56px}
 .logo img{width:124px;height:auto}
 .dnav,.dact{display:none}
@@ -2037,3 +2037,32 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 @media(min-width:900px){.gd-home .rail.gd-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
 
 #roof-note .attr{display:block;margin-top:4px;font-size:12px;opacity:.75}
+
+/* == GG live audit, Dec 19 ==================================================================================== */
+/* (2) the sticky header is fully opaque at every width: nothing scrolls visibly through it */
+.hd,#hd{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* (1) the quick-actions bar steps aside (script) whenever it would sit over a control, a heading or text, and while the
+   form card with its own actions is on screen; it never covers content at rest */
+@media(max-width:899px){
+ .bbar{transition:transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s}
+ .bbar.off{transform:translateY(calc(100% + 2px));visibility:hidden;pointer-events:none;transition:transform .16s ease-in,visibility 0s .16s}
+}
+@media(prefers-reduced-motion:reduce){.bbar,.bbar.off{transition:none}}
+/* (3) back to top: on phones and tablets it lives in the header (never over content); the floating one is desktop only */
+.hd-top{display:none}
+@media(max-width:899px){
+ .totop{display:none!important}
+ .hd-top{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;border:1.5px solid var(--line);border-radius:12px;color:var(--navy);background:#fff;
+  opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--t),transform var(--t),visibility 0s var(--t)}
+ .hd-top.on{opacity:1;visibility:visible;transform:none;transition:opacity var(--t),transform var(--t),visibility 0s}
+ .hd-top .ic{width:20px;height:20px;stroke-width:1.8}
+ .hd-top~.menu-b{margin-left:8px}
+}
+/* (4) every carousel says it scrolls: position "2 of 6" and arrows on touch screens too, not only with a mouse */
+@media(max-width:899px){
+ .rail-w.scrolls .rail-n{display:flex}
+ .rail-w.scrolls .rail-c{display:inline;font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .rail-w.scrolls .rail-b{display:grid}
+}
+/* (5) incentives headline while figures are pending: no empty band above the points */
+#incentives .inc-hl.unv>.inc-pts,#incentives .inc-hl.expired>.inc-pts{margin-top:0;padding-top:0;border-top:0}
