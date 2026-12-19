@@ -1086,3 +1086,4 @@ input[aria-invalid=true]{border-color:var(--err)}
  .ft .ft-l{display:grid;grid-template-columns:repeat(3,max-content);gap:0 24px}
 }
 /* == end WS-D == */
+#how-it-works .dg-box:has(#dg[data-grid=on][data-solar=on][data-phase=full]) .k-onon{display:none}#how-it-works .dg-box:has(#dg[data-grid=on][data-solar=on][data-phase=full]) .k-full{display:block}

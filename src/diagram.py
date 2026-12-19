@@ -13,6 +13,9 @@ STATES = {
                      "Solar powers your home and charges the battery with surplus energy. The grid is available if needed."),
     ("off", "off"): ("Power outage, no solar",
                      "The gateway disconnects your home from the grid. Stored energy supplies your selected circuits until the usable charge runs out."),
+    # Drayton, Dec 19 (voice): show the normal export step. Proposed copy, pending Dot's wording review.
+    ("on", "on", "full"): ("Grid on, battery full",
+                     "Your battery is full, so extra solar flows to the grid where your utility allows it. During an outage, nothing is sent to the grid."),
     ("off", "on"):  ("Power outage, with solar",
                      "Your home stays isolated from the grid. Solar powers selected circuits and charges the battery with any surplus it can store."),
 }
@@ -45,14 +48,14 @@ def caption_only():
 
 
 def states_json():
-    return {"%s|%s" % k: [v[0], v[1]] for k, v in STATES.items()}
+    return {"|".join(k): [v[0], v[1]] for k, v in STATES.items()}
 
 
 # Status cards beneath the scene (Drayton, Dec 19, from the live reference): one word or short phrase per node.
 # aria-hidden: the live caption above already states the situation, so screen readers do not hear it twice.
-CARDS = [("grid", "Grid", [("Connected", "k-onoff"), ("On standby", "k-onon"), ("Disconnected", "k-offoff k-offon off")]),
-         ("home", "Home", [("On grid power", "k-onoff"), ("On solar power", "k-onon k-offon"), ("On battery power", "k-offoff")]),
-         ("battery", "Battery", [("Ready", "k-onoff"), ("Charging", "k-onon k-offon"), ("Powering home", "k-offoff")])]
+CARDS = [("grid", "Grid", [("Connected", "k-onoff"), ("On standby", "k-onon"), ("Receiving extra solar", "k-full"), ("Disconnected", "k-offoff k-offon off")]),
+         ("home", "Home", [("On grid power", "k-onoff"), ("On solar power", "k-onon k-offon k-full"), ("On battery power", "k-offoff")]),
+         ("battery", "Battery", [("Ready", "k-onoff"), ("Charging", "k-onon k-offon"), ("Full", "k-full"), ("Powering home", "k-offoff")])]
 
 
 def cards():

@@ -20,7 +20,8 @@ CSS = """
 #dg[data-grid="off"] .wire-grid{stroke:#C3CDD5;stroke-dasharray:2 9}
 #dg .ln{fill:none;stroke:#0E2D47;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #dg .track{fill:none;stroke:#D5DEE5;stroke-width:5;stroke-linecap:round}
-#dg .flow{fill:none;stroke:url(#dg-fg);stroke-width:5;stroke-linecap:round;stroke-dasharray:3 15;filter:url(#dg-glow)}
+#dg .flow{fill:none;stroke:url(#dg-fg);stroke-width:7.5;stroke-linecap:round;stroke-dasharray:0 18;filter:url(#dg-glow)}
+#dg .export,#dg .full{display:none}#dg[data-phase=full] .export,#dg[data-phase=full] .full{display:inline}#dg[data-phase=full] .charging{display:none}
 #dg .beam{fill:none;stroke:#F5B83D;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 12;opacity:.9}
 #dg .win{fill:url(#dg-win)}
 #dg .halo{fill:#FFD978;opacity:.35;filter:url(#dg-blur)}
@@ -29,7 +30,7 @@ CSS = """
 #dg .lvl-c{transform:scaleY(.62)}#dg .lvl-u{transform:scaleY(.55)}
 #dg text{text-anchor:middle;fill:#0E2D47;font-weight:700;font-size:21px;letter-spacing:.2px}
 #dg .dot{fill:#2FBF62}
-@media(max-width:599px){#dg text.tag{display:none}#dg .flow{stroke-width:7}#dg .ln{stroke-width:4}#dg .track{stroke-width:6}}
+@media(max-width:599px){#dg text.tag{display:none}#dg .flow{stroke-width:10}#dg .ln{stroke-width:4}#dg .track{stroke-width:6}}
 #dg .pv-off{display:inline}#dg[data-solar="on"] .pv-off{display:none}
 #dg .ghost{fill:none;stroke:#8CA3B5;stroke-width:2;stroke-dasharray:5 5}
 #dg .arr{fill:none;stroke:#0A8F3C;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
@@ -116,6 +117,7 @@ BODY = """
 </g>
 <path class="track wire-grid" d="M152 124C200 160 252 176 272 218"/>
 <g class="mains"><path class="flow" marker-end="url(#dg-ah)" d="M152 124C200 160 252 176 272 216"/></g>
+<g class="export"><path class="flow" marker-end="url(#dg-ah)" d="M272 216C252 176 200 160 156 127"/></g>
 <g class="isolated xm"><circle cx="214" cy="164" r="15"/><path d="m207 157 14 14m0-14-14 14"/></g>
 <g filter="url(#dg-sh)">
  <rect x="526" y="88" width="22" height="40" rx="3" fill="#1B3E5C"/>
@@ -151,6 +153,7 @@ BODY = """
 <rect x="710" y="214" width="32" height="84" rx="8" fill="#EEF3F6"/>
 <rect class="lvl waiting" x="710" y="220" width="32" height="78" rx="8"/>
 <rect class="lvl lvl-c charging" x="710" y="220" width="32" height="78" rx="8"/>
+<rect class="lvl full" x="710" y="218" width="32" height="80" rx="8"/>
 <rect class="lvl lvl-u using" x="710" y="220" width="32" height="78" rx="8"/>
 <path d="m730 236-9 15h11l-9 15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle class="dot" cx="726" cy="308" r="3"/>
