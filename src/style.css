@@ -955,3 +955,57 @@ input[aria-invalid=true]{border-color:var(--err)}
 #how-it-works .dg-play{position:static;align-self:flex-end;margin-top:12px;box-shadow:0 1px 2px rgba(9,40,62,.08);border:1px solid #DDE5EB;background:#fff}
 #how-it-works .dg-box #dg-q{align-self:center;margin-top:-28px;margin-right:130px}
 @media(max-width:599px){#how-it-works .dg-box #dg-q{margin:10px 0 0;align-self:stretch}#how-it-works .dg-play{order:3}}
+
+/* == WS-B: #protect, #systems, #seasons == */
+/* Premium pass (Drayton, Dec 19). Protect: the lead reads on one line wherever it fits; on tablet the count and the
+   action share one quiet bar; phone tiles align their icons on one line per row. */
+#protect .sub{max-width:none;text-wrap:pretty}
+#protect .pr-a .tg-count{color:var(--ink-2)}
+@media(max-width:599px){
+ #protect .tg{justify-content:flex-start;padding:12px 6px 10px}
+ #protect .pr-h{gap:12px}
+ #protect .tgs{margin-top:14px}}
+@media(min-width:600px) and (max-width:899px){
+ #protect .pr-h{gap:16px}
+ #protect .pr-a{padding:10px 10px 10px 18px;border-radius:16px;background:#F4F7F5}
+ #protect .pr-a .to-wz{min-height:46px}
+ #protect .tgs{margin-top:16px;gap:10px}
+ #protect .tg{border-radius:14px}}
+@media(min-width:900px){
+ #protect .pr-h{column-gap:48px}
+ #protect .pr-a{gap:20px}}
+/* Systems: the lead without a hyphen break; cards crop only the white margin around each product (the full
+   product stays in frame), so the photo band is shorter, most of all on the phone; figures and the model button
+   sit on one line across all five cards; the fine print uses the full width on desktop. */
+#systems .sh{max-width:none}
+#systems .sub{max-width:68ch;text-wrap:pretty}
+#systems .br .br-f{aspect-ratio:3/2;max-height:none}
+#systems .br .br-f img.br-p{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#systems .br .br-shown{text-wrap:pretty}
+#systems .br .br-h .tag{text-wrap:balance}
+#systems .br-k{column-gap:10px;grid-template-columns:minmax(0,58%) minmax(0,1fr)}
+#systems .br-k>div:first-child dd{white-space:nowrap}
+#systems .br-k dd{letter-spacing:-.005em}
+#systems .wrap>.fine{text-wrap:pretty}
+/* one header height per layout (the tallest card's), so the figures and the model button line up card to card */
+#systems .br .br-h{min-height:101px}
+@media(min-width:600px) and (max-width:899px),(min-width:1200px){#systems .br .br-h{min-height:122px}}
+@media(max-width:599px){
+ #systems .br .br-f{aspect-ratio:16/9}
+ #systems .br{gap:9px}}
+@media(min-width:900px){
+ #systems .sub{max-width:none}
+ #systems .wrap>.fine{max-width:none}}
+/* Seasons: on desktop the scene takes the larger share and the season note reads larger, so the frame has no
+   empty panel; tablet keeps the side-by-side frame with a calmer measure. */
+#seasons .season-copy p{text-wrap:pretty}
+@media(min-width:600px) and (max-width:899px){
+ #seasons .sea-p{grid-template-columns:50% minmax(0,1fr)}
+ #seasons .season-copy{padding:20px 24px}}
+@media(min-width:900px){
+ #seasons .sea-p{grid-template-columns:58% minmax(0,1fr)}
+ #seasons .season-copy{padding:36px 48px}
+ #seasons .season-copy p{font-size:20px;line-height:1.55;max-width:30ch;color:var(--navy)}
+ #seasons .now-t{margin-bottom:14px}
+ #seasons .season-copy small{margin-top:16px}}
+/* == end WS-B == */
