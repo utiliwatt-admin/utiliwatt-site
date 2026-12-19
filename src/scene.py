@@ -78,12 +78,32 @@ CSS = """
  #dg.live .cloud-l{animation:dg-drift 14s ease-in-out infinite}
  #dg.live .tree-s{animation:dg-sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 }
+
+/* v10 (Drayton, Dec 19): a more finished scene */
+#dg .sky-flash{opacity:0;pointer-events:none}
+#dg .night{opacity:0;transition:opacity .8s ease}#dg[data-phase=evening] .night{opacity:.10}
+#dg[data-phase=evening] .halo{opacity:.62}
+#dg .stars circle{opacity:.85}
+#dg .aura{opacity:.9}
+@keyframes dg-sky-flash{0%,86%,100%{opacity:0}88%{opacity:.32}90%{opacity:.06}92%{opacity:.22}95%{opacity:0}}
+@keyframes dg-twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes dg-aura{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes dg-led{0%,100%{opacity:1}50%{opacity:.45}}
+@media(prefers-reduced-motion:no-preference){
+ #dg.live[data-grid="off"] .sky-flash{animation:dg-sky-flash 4.2s linear infinite}
+ #dg.live .stars circle{animation:dg-twinkle 3.2s ease-in-out infinite}
+ #dg.live .stars circle:nth-child(2n){animation-delay:-1.1s}#dg.live .stars circle:nth-child(3n){animation-delay:-2.2s}
+ #dg.live .aura{animation:dg-aura 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+ #dg.live .led{animation:dg-led 2.4s ease-in-out infinite}
+}
 """
 
 DEFS = """<defs>
 <linearGradient id="dg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F2FB"/><stop offset=".72" stop-color="#F7FBFE"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
 <linearGradient id="dg-sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E8EF"/><stop offset=".72" stop-color="#F5F7FA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
-<linearGradient id="dg-sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6E1F3"/><stop offset=".6" stop-color="#F6EEF0"/><stop offset="1" stop-color="#FDF6EE"/></linearGradient>
+<linearGradient id="dg-sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFCBEA"/><stop offset=".45" stop-color="#E9E2F1"/><stop offset=".8" stop-color="#F8EDEC"/><stop offset="1" stop-color="#FDF3E8"/></linearGradient>
+<mask id="dg-moon"><rect width="960" height="380" fill="#fff"/><circle cx="849" cy="61" r="20" fill="#000"/></mask>
+<radialGradient id="dg-aura"><stop offset="0" stop-color="#2FBF62" stop-opacity=".45"/><stop offset="1" stop-color="#2FBF62" stop-opacity="0"/></radialGradient>
 <linearGradient id="dg-fg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="0"><stop offset="0" stop-color="#2FBF62"/><stop offset="1" stop-color="#0A8F3C"/></linearGradient>
 <linearGradient id="dg-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset="1" stop-color="#FFC95C"/></linearGradient>
 <linearGradient id="dg-lv" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0A8F3C"/><stop offset="1" stop-color="#4FD07D"/></linearGradient>
@@ -99,8 +119,8 @@ DEFS = """<defs>
 
 BODY = """
 <g clip-path="url(#dg-card)">
- <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/><rect class="dusk" width="960" height="380" fill="url(#dg-sky3)"/>
- <g class="moon"><circle cx="836" cy="70" r="22" fill="#F4E6C4"/><circle cx="848" cy="62" r="20" fill="#E6E1F3"/><g fill="#C7BFE3"><circle cx="760" cy="40" r="2"/><circle cx="700" cy="78" r="1.6"/><circle cx="900" cy="110" r="1.8"/><circle cx="640" cy="30" r="1.5"/><circle cx="420" cy="40" r="1.7"/></g></g>
+ <rect width="960" height="380" fill="url(#dg-sky)"/><rect class="sky-out" width="960" height="380" fill="url(#dg-sky2)"/><rect class="dusk" width="960" height="380" fill="url(#dg-sky3)"/><rect class="sky-flash" width="960" height="380" fill="#FFFFFF"/>
+ <g class="moon"><circle cx="836" cy="70" r="30" fill="#FFF3D6" opacity=".45" filter="url(#dg-blur)"/><circle cx="836" cy="70" r="22" fill="#F7E7C0" mask="url(#dg-moon)"/><g class="stars" fill="#FFFFFF"><circle cx="760" cy="40" r="2"/><circle cx="700" cy="78" r="1.6"/><circle cx="900" cy="110" r="1.8"/><circle cx="640" cy="30" r="1.5"/><circle cx="420" cy="40" r="1.7"/></g></g>
  <path d="M0 304C170 290 320 296 480 304S800 292 960 300V380H0z" fill="#EAF3EC"/>
  <path d="M0 318C200 310 340 314 480 318S790 308 960 314" fill="none" stroke="#D9E9DD" stroke-width="2"/>
  <g class="cloud-l" fill="#fff" opacity=".95"><ellipse cx="600" cy="62" rx="44" ry="14"/><ellipse cx="624" cy="52" rx="26" ry="15"/><ellipse cx="584" cy="55" rx="19" ry="11"/></g>
@@ -136,6 +156,7 @@ BODY = """
 </g>
 <path d="M336 210h288" stroke="#2B5A80" stroke-width="3" stroke-linecap="round"/>
 <path d="M360 232h240M360 252h240M360 272h240M360 292h240" stroke="#EEF2F5" stroke-width="1.5"/>
+<path class="night" d="M360 210h240v108H360z" fill="#5B5F95"/>
 <g class="pv-off"><path class="ghost" d="M398.0 130.0 552.0 130.0 584.0 194.0 366.0 194.0z"/></g>
 <g class="pv pnl"><path d="M398.0 130.0 552.0 130.0 584.0 194.0 366.0 194.0z" fill="#E9EEF2" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
  <path class="cell" d="M398.9 132.0 426.3 132.0 417.6 160.0 385.2 160.0z M430.1 132.0 457.5 132.0 454.4 160.0 422.0 160.0z M461.3 132.0 488.7 132.0 491.2 160.0 458.8 160.0z M492.5 132.0 519.9 132.0 528.0 160.0 495.6 160.0z M523.7 132.0 551.1 132.0 564.8 160.0 532.4 160.0z M383.3 164.0 416.3 164.0 407.6 192.0 369.6 192.0z M420.9 164.0 453.9 164.0 450.8 192.0 412.8 192.0z M458.5 164.0 491.5 164.0 494.0 192.0 456.0 192.0z M496.1 164.0 529.1 164.0 537.2 192.0 499.2 192.0z M533.7 164.0 566.7 164.0 580.4 192.0 542.4 192.0z"/>
@@ -157,6 +178,7 @@ BODY = """
 <rect x="270" y="226" width="28" height="16" rx="3" fill="#E6EDF1"/><path d="m286 229-5 6h6l-5 5" fill="none" stroke="#0A8F3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle class="connected led" cx="284" cy="262" r="4.5" fill="#2FBF62"/><circle class="isolated led" cx="284" cy="262" r="4.5" fill="#C9832E"/>
 <text class="tag" x="252" y="300">Gateway</text>
+<ellipse class="aura charging" cx="726" cy="254" rx="70" ry="92" fill="url(#dg-aura)"/><ellipse class="aura using" cx="726" cy="254" rx="70" ry="92" fill="url(#dg-aura)"/>
 <g filter="url(#dg-sh)"><rect x="688" y="190" width="76" height="128" rx="16" fill="#fff"/></g>
 <rect x="688" y="190" width="76" height="128" rx="16" fill="none" stroke="#D5DEE5" stroke-width="1.5"/>
 <path d="M692 206h68" stroke="#EEF2F5" stroke-width="2"/>
