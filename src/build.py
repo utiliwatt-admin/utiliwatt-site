@@ -484,13 +484,17 @@ def faq_block():
             body = f'{e(a)}<span class="qa-rel">Related: <a class="qa-to" href="{dest}">{e(C.FAQ_LINKS[dest])}</a></span>'
         else:
             body = e(a)
-        faq.append(f'<div class="qa{" qa-x" if i >= FAQ_SHOWN else ""}" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span class="qa-n" aria-hidden="true">{i + 1:02d}</span><span class="qa-q">{e(q)}</span>{icon("plus")}</button></h3>'
+        faq.append(f'<div class="qa{" qa-x" if i >= FAQ_SHOWN else ""}" id="q-{i + 1}" style="order:{i}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span class="qa-n" aria-hidden="true">{i + 1:02d}</span><span class="qa-q">{e(q)}</span>{icon("plus")}</button></h3>'
                    f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{body}</p></div></div>')
+    # two fixed columns on desktop (an opened answer only pushes its own column); shown and hidden halves each split
+    h, n = FAQ_SHOWN // 2, len(faq)
+    rest = FAQ_SHOWN + (n - FAQ_SHOWN + 1) // 2
+    left, right = faq[:h] + faq[FAQ_SHOWN:rest], faq[h:FAQ_SHOWN] + faq[rest:]
     return f"""<section class="blk" id="faq" aria-labelledby="h-faq">
 <div class="wrap faq-g">
  <div class="faq-h"><p class="faq-k">FAQ</p><h2 id="h-faq">Straight answers</h2>
  <button type="button" class="faq-more" aria-expanded="false" aria-controls="faq-l"><span>See all {len(C.FAQ)} questions</span>{icon("chev-d")}</button></div>
- <div class="faq" id="faq-l">{"".join(faq)}</div>
+ <div class="faq" id="faq-l"><div class="faq-c">{"".join(left)}</div><div class="faq-c">{"".join(right)}</div></div>
 </div></section>"""
 
 

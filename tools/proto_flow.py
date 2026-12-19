@@ -220,12 +220,15 @@ with sync_playwright() as p:
        len(set(dp.evaluate("[...document.querySelectorAll('.lv')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and len(set(dp.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and dp.locator("#trust, .cm, #rail-commit").count() == 0)
-    ok("desktop faq (Drayton, Dec 19 refined): heading column beside one numbered list, no answer open by default, no reading pane",
+    ok("desktop faq (Drayton, Dec 19 full width): heading row above a two-column numbered list filling the width, no answer open by default",
        dp.locator(".qa-a:visible").count() == 0 and dp.locator("#faq .qa-n").count() == 15
-       and dp.evaluate("document.querySelector('#faq .faq-h').getBoundingClientRect().right < document.getElementById('faq-l').getBoundingClientRect().left")
-       and len(set(dp.evaluate("[...document.querySelectorAll('.qa:not(.qa-x)')].map(e => Math.round(e.getBoundingClientRect().x))"))) == 1)
-    dp.click("#qb-3"); ok("desktop faq: answer opens under its question", dp.is_visible("#qa-3")
-       and dp.evaluate("document.getElementById('qa-3').getBoundingClientRect().top >= document.getElementById('qb-3').getBoundingClientRect().bottom - 1"))
+       and dp.evaluate("document.querySelector('#faq .faq-h').getBoundingClientRect().bottom <= document.getElementById('faq-l').getBoundingClientRect().top")
+       and dp.evaluate("(()=>{const h=document.querySelector('#faq .faq-h').getBoundingClientRect(),l=document.getElementById('faq-l').getBoundingClientRect();return Math.abs(h.width-l.width)<2})()")
+       and len(set(dp.evaluate("[...document.querySelectorAll('.qa:not(.qa-x)')].map(e => Math.round(e.getBoundingClientRect().x))"))) == 2)
+    y2 = dp.evaluate("document.getElementById('q-2').getBoundingClientRect().top - document.getElementById('faq-l').getBoundingClientRect().top")
+    dp.click("#qb-3"); ok("desktop faq: answer opens under its question; the other column does not move", dp.is_visible("#qa-3")
+       and dp.evaluate("document.getElementById('qa-3').getBoundingClientRect().top >= document.getElementById('qb-3').getBoundingClientRect().bottom - 1")
+       and abs(dp.evaluate("document.getElementById('q-2').getBoundingClientRect().top - document.getElementById('faq-l').getBoundingClientRect().top") - y2) < 1)
     dp.click("#qb-3"); ok("desktop faq: clicking again closes it", dp.is_hidden("#qa-3"))
     dp.evaluate("location.hash='#q-12'"); dp.wait_for_timeout(150); ok("faq deep link to a hidden question reveals and opens it", dp.is_visible("#qa-11") and dp.locator(".qa-a:visible").count() == 1)
     ok("brand photos: five, one size, 4:3", dp.evaluate("[...document.querySelectorAll('.br-p')].map(i => i.naturalWidth + 'x' + i.naturalHeight).join()") == ",".join(["1200x900"] * 5))
