@@ -1,29 +1,203 @@
 {
-  "_note": "SYNTHETIC FIXTURES for staging only. Every address, reference and number below is invented for interface testing and must never reach a customer. Shapes follow docs/api/UW-WEB-API-v1-PROPOSAL.md. The production build refuses to copy this folder and the runtime refuses fixture mode on utiliwatt.com.",
-  "data_version": "fixture-2026-12-18.1",
-  "addresses": [
-    {"candidate_ref": "c_fx_001", "line1": "10 Fixture Lane", "town": "Dedham", "zip": "02026", "precision": "address", "utility": "Eversource", "programs": ["cs"], "status": "verified"},
-    {"candidate_ref": "c_fx_002", "line1": "22 Synthetic Road", "town": "Medford", "zip": "02155", "precision": "address", "utility": "National Grid", "programs": ["csplus"], "status": "verified"},
-    {"candidate_ref": "c_fx_003", "line1": "35 Sample Street", "town": "East Bridgewater", "zip": "02333", "precision": "address", "utility": "National Grid", "programs": [], "status": "pending"},
-    {"candidate_ref": "c_fx_004", "line1": "4 Placeholder Avenue", "town": "Newton", "zip": "02458", "precision": "address", "utility": "Eversource", "programs": ["cs"], "status": "verified"},
-    {"candidate_ref": "c_fx_005", "line1": "Fixture Lane", "town": "Dedham", "zip": "02026", "precision": "street", "utility": "Eversource", "programs": ["cs"], "status": "pending"}
-  ],
-  "reverse": {"candidate_ref": "c_fx_001"},
-  "sizing": {
-    "status": "ok", "engine_version": "fixture",
-    "kw": {"min": 7.0, "max": 9.0}, "kwh_required": {"min": 15, "max": 25},
-    "runtime_hours": {"no_solar": {"min": 12, "max": 20}, "with_solar": {"min": 18, "max": 36, "basis": "Synthetic solar scenario for interface testing"}},
-    "assumptions": ["Synthetic numbers for interface testing only.", "Typical usage for the loads chosen.", "Battery starts full."],
-    "review_flags": []
+ "_note": "SYNTHETIC FIXTURES for staging only. Every address, reference and number below is invented for interface testing and must never reach a customer. Shapes follow docs/api/UW-WEB-API-v1-PROPOSAL.md. The production build refuses to copy this folder and the runtime refuses fixture mode on utiliwatt.com.",
+ "data_version": "fixture-2026-12-18.1",
+ "addresses": [
+  {
+   "candidate_ref": "c_fx_001",
+   "line1": "10 Fixture Lane",
+   "town": "Dedham",
+   "zip": "02026",
+   "precision": "address",
+   "utility": "Eversource",
+   "programs": [
+    "cs"
+   ],
+   "status": "verified",
+   "amounts": {
+    "cs": "$275/kW of average summer event contribution (synthetic test text)"
+   }
   },
-  "options": [
-    {"option_id": "o_fx_1", "title": "Essentials", "components": [{"model_id": "franklin-apower2", "qty": 1, "role": "battery"}, {"model_id": "franklin-agate", "qty": 1, "role": "gateway"}], "usable_kwh": 15, "continuous_kw_ac": 10, "why": "Synthetic option A for interface testing."},
-    {"option_id": "o_fx_2", "title": "Expanded", "components": [{"model_id": "enphase-10c", "qty": 2, "role": "battery"}, {"model_id": "enphase-combiner", "qty": 1, "role": "controller"}], "usable_kwh": 20, "continuous_kw_ac": 14.16, "why": "Synthetic option B for interface testing."},
-    {"option_id": "o_fx_3", "title": "Whole home", "components": [{"model_id": "tesla-pw3", "qty": 2, "role": "battery"}, {"model_id": "tesla-gateway", "qty": 1, "role": "gateway"}], "usable_kwh": 27, "continuous_kw_ac": 23, "why": "Synthetic option C for interface testing."}
+  {
+   "candidate_ref": "c_fx_002",
+   "line1": "22 Synthetic Road",
+   "town": "Medford",
+   "zip": "02155",
+   "precision": "address",
+   "utility": "National Grid",
+   "programs": [
+    "csplus"
+   ],
+   "status": "verified",
+   "amounts": {
+    "csplus": "Up to $7,500 installation rebate, plus up to $300/kW per summer (synthetic test text)"
+   }
+  },
+  {
+   "candidate_ref": "c_fx_003",
+   "line1": "35 Sample Street",
+   "town": "East Bridgewater",
+   "zip": "02333",
+   "precision": "address",
+   "utility": "National Grid",
+   "programs": [],
+   "status": "pending",
+   "amounts": {}
+  },
+  {
+   "candidate_ref": "c_fx_004",
+   "line1": "4 Placeholder Avenue",
+   "town": "Newton",
+   "zip": "02458",
+   "precision": "address",
+   "utility": "Eversource",
+   "programs": [
+    "cs"
+   ],
+   "status": "verified",
+   "amounts": {
+    "cs": "$275/kW of average summer event contribution (synthetic test text)"
+   }
+  },
+  {
+   "candidate_ref": "c_fx_005",
+   "line1": "Fixture Lane",
+   "town": "Dedham",
+   "zip": "02026",
+   "precision": "street",
+   "utility": "Eversource",
+   "programs": [
+    "cs"
+   ],
+   "status": "pending",
+   "amounts": {
+    "cs": "$275/kW of average summer event contribution (synthetic test text)"
+   }
+  },
+  {
+   "candidate_ref": "c_fx_006",
+   "line1": "6 Sample Street",
+   "town": "Worcester",
+   "zip": "01609",
+   "precision": "address",
+   "utility": "National Grid",
+   "programs": [
+    "csplus"
+   ],
+   "status": "verified",
+   "amounts": {
+    "csplus": "Up to $5,000 installation rebate, plus up to $300/kW per summer (synthetic test text)"
+   }
+  }
+ ],
+ "reverse": {
+  "candidate_ref": "c_fx_001"
+ },
+ "sizing": {
+  "status": "ok",
+  "engine_version": "fixture",
+  "kw": {
+   "min": 7.0,
+   "max": 9.0
+  },
+  "kwh_required": {
+   "min": 15,
+   "max": 25
+  },
+  "runtime_hours": {
+   "no_solar": {
+    "min": 12,
+    "max": 20
+   },
+   "with_solar": {
+    "min": 18,
+    "max": 36,
+    "basis": "Synthetic solar scenario for interface testing"
+   }
+  },
+  "assumptions": [
+   "Synthetic numbers for interface testing only.",
+   "Typical usage for the loads chosen.",
+   "Battery starts full."
   ],
-  "component_names": {"franklin-apower2": "FranklinWH aPower 2", "franklin-agate": "FranklinWH aGate", "enphase-10c": "Enphase IQ Battery 10C", "enphase-combiner": "Enphase IQ Combiner 6C", "tesla-pw3": "Tesla Powerwall 3", "tesla-gateway": "Tesla Gateway"},
-  "programs": [
-    {"program_id": "csplus", "status": "active", "expires_at": "2027-01-01T00:00:00-05:00"},
-    {"program_id": "cs", "status": "active", "expires_at": null}
-  ]
+  "review_flags": []
+ },
+ "options": [
+  {
+   "option_id": "o_fx_1",
+   "title": "Essentials",
+   "components": [
+    {
+     "model_id": "franklin-apower2",
+     "qty": 1,
+     "role": "battery"
+    },
+    {
+     "model_id": "franklin-agate",
+     "qty": 1,
+     "role": "gateway"
+    }
+   ],
+   "usable_kwh": 15,
+   "continuous_kw_ac": 10,
+   "why": "Synthetic option A for interface testing."
+  },
+  {
+   "option_id": "o_fx_2",
+   "title": "Expanded",
+   "components": [
+    {
+     "model_id": "enphase-10c",
+     "qty": 2,
+     "role": "battery"
+    },
+    {
+     "model_id": "enphase-combiner",
+     "qty": 1,
+     "role": "controller"
+    }
+   ],
+   "usable_kwh": 20,
+   "continuous_kw_ac": 14.16,
+   "why": "Synthetic option B for interface testing."
+  },
+  {
+   "option_id": "o_fx_3",
+   "title": "Whole home",
+   "components": [
+    {
+     "model_id": "tesla-pw3",
+     "qty": 2,
+     "role": "battery"
+    },
+    {
+     "model_id": "tesla-gateway",
+     "qty": 1,
+     "role": "gateway"
+    }
+   ],
+   "usable_kwh": 27,
+   "continuous_kw_ac": 23,
+   "why": "Synthetic option C for interface testing."
+  }
+ ],
+ "component_names": {
+  "franklin-apower2": "FranklinWH aPower 2",
+  "franklin-agate": "FranklinWH aGate",
+  "enphase-10c": "Enphase IQ Battery 10C",
+  "enphase-combiner": "Enphase IQ Combiner 6C",
+  "tesla-pw3": "Tesla Powerwall 3",
+  "tesla-gateway": "Tesla Gateway"
+ },
+ "programs": [
+  {
+   "program_id": "csplus",
+   "status": "active",
+   "expires_at": "2027-01-01T00:00:00-05:00"
+  },
+  {
+   "program_id": "cs",
+   "status": "active",
+   "expires_at": null
+  }
+ ]
 }

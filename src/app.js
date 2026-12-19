@@ -62,7 +62,7 @@
             case '/incentives/check':
               var c = byRef(F, String(body.property_ref).replace(/^p_/, ''));
               if (!c) return {status: 'pending', programs: [], data_version: F.data_version};
-              return {status: c.status, programs: c.programs.map(function (id) { return {program_id: id}; }), data_version: F.data_version};
+              return {status: c.status, programs: c.programs.map(function (id) { return {program_id: id, amount_text: (c.amounts || {})[id] || ''}; }), data_version: F.data_version};
             case '/sizing':
               var z = JSON.parse(JSON.stringify(F.sizing));
               z.sizing_ref = 'z_fx_1';
@@ -157,9 +157,11 @@
     nav.hidden = n === 1 || S.receipt;
     var next = nav.querySelector('[data-act=next]');
     next.textContent = n === 5 ? 'See my options' : (n === 6 ? 'Send my request' : 'Continue');
+    ready(n !== 5 && n !== 6);
     say('');
     [null, r1, r2, r3, r4, r5, r6][n]();
   }
+  function ready(on) { var b = nav.querySelector('[data-act=next]'); if (!b) return; b.disabled = !on; if (on) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); }
   window.addEventListener('popstate', function (e) {
     if (e.state && e.state.uwStep) go(e.state.uwStep, {fromPop: true, focus: false});
     // A hash-only entry has no uwStep: the wizard keeps its current step (never resets).
@@ -254,9 +256,13 @@
     var inc = S.inc || {status: 'unknown', programs: []};
     var P = {}; (CFG.programs || []).forEach(function (p) { P[p.id] = p; });
     var progs = (inc.programs || []).map(function (p) { return P[p.program_id]; }).filter(Boolean).filter(function (p) { return !expired(p); });
-    var head = inc.status === 'verified' && progs.length ? 'Programs that may apply to your home' : 'Incentives: verification pending';
+    var ok = inc.status === 'verified' && S.match !== 'manual_unverified';
+    var AMT = {}; (inc.programs || []).forEach(function (p) { if (p && p.program_id) AMT[p.program_id] = p.amount_text || ''; });
+    if (!ok) progs = [];
+    var head = ok && progs.length ? 'Programs that may apply to your home' : 'Incentives: verification pending';
     var listHtml = progs.length ? '<ul class="cfgs">' + progs.map(function (p) {
-      return '<li class="cfg"><h4>' + esc(p.name) + '</h4><p>' + esc(p.amount) + '</p><p>' + esc(p.geo) + '</p><p><a href="' + esc(p.source) + '" target="_blank" rel="noopener">Source: ' + esc(p.src_label) + '</a>, verified ' + esc(p.verified) + '</p></li>';
+      var amt = AMT[p.id];
+      return '<li class="cfg"><h4>' + esc(p.name) + '</h4>' + (amt ? '<p>' + esc(amt) + '</p>' : '<p>Amount confirmed for your address during your review.</p>') + '<p>' + esc(p.geo) + '</p><p><a href="' + esc(p.source) + '" target="_blank" rel="noopener">Source: ' + esc(p.src_label) + '</a>, verified ' + esc(p.verified) + '</p></li>';
     }).join('') + '</ul>' : msg('', ico('info') + '<span>We\u2019ll confirm which programs apply to this address during your review. No figure is shown until it\u2019s verified.</span>');
     body.innerHTML = '<div class="st" data-step="1">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RESULT</span>' : '') +
       '<h3>' + esc(head) + '</h3><p class="hint">' + esc(S.display) + (S.utility && S.utility.name ? ' · ' + esc(S.utility.name) : '') +
@@ -360,13 +366,22 @@
     };
     $('#f-sol').addEventListener('change', more); more();
   }
-  function collect4() { var s = S.solar; s.status = val('sol') || s.status; s.inverter = val('inv') || s.inverter; var k = $('#kwdc'); if (k) s.kw_dc = k.value ? +k.value : null; save(); }
+  function collect4() { var s = S.solar; s.status = val('sol') || s.status;
+    if (s.status !== 'existing') { delete s.inverter; s.kw_dc = null; save(); return; }
+    s.inverter = val('inv') || s.inverter; var k = $('#kwdc');
+    if (k) { var v = parseFloat(k.value); s.kw_dc = isFinite(v) && v > 0 && v <= 50 ? Math.round(v * 10) / 10 : null; }
+    save(); }
 
   /* ------------------------------------------------------------------ step 5: sizing (Codex only) */
+  var seq5 = 0, seq6 = 0;
   function r5() {
     body.innerHTML = '<div class="st" data-step="5"><h3>Your backup estimate</h3><p class="hint" data-focus>Calculating from your answers\u2026</p></div>';
-    var req = {property_ref: S.property_ref, loads: {selected: S.loads.slice(), details: S.details}, home: S.home, solar: S.solar};
+    var my = ++seq5, DK = {heat: 'heating_cooling', well: 'well_pump', ev: 'ev'}, det = {};
+    Object.keys(S.details || {}).forEach(function (k) { if (!DK[k] || S.loads.indexOf(DK[k]) >= 0) det[k] = S.details[k]; });
+    var sol = S.solar.status === 'existing' ? S.solar : {status: S.solar.status};
+    var req = {property_ref: S.property_ref, loads: {selected: S.loads.slice(), details: det}, home: S.home, solar: sol};
     API.call('/sizing', req, {timeout: 10000}).then(function (z) {
+      if (my !== seq5) return;
       S.sizing = z; S.sizing_ref = z.sizing_ref; save();
       if (S.step !== 5) return;
       var rt = z.runtime_hours || {};
@@ -379,8 +394,9 @@
         (z.conditional_loads || []).map(function (c) { return msg('warn', ico('info') + '<span><strong>' + esc(LOADNAME[c.load] || c.load) + ':</strong> ' + esc(c.reason) + '</span>'); }).join('') +
         (z.review_flags || []).map(function (f) { return msg('warn', ico('warn') + '<span>' + esc(f) + '</span>'); }).join('') +
         '<p class="fine">' + (z.assumptions || []).map(esc).join(' ') + ' Estimates, not guarantees.</p></div>';
-      S.max = Math.max(S.max, 6); save();
+      S.max = Math.max(S.max, 6); save(); ready(true);
     }, function (e) {
+      if (my !== seq5 || S.step !== 5) return;
       body.innerHTML = '<div class="st" data-step="5"><h3>Your backup estimate</h3>' + msg('err', ico('warn') + '<span>' + esc(e.message) + ' Your answers are saved.</span>') + '<button type="button" class="btn ghost" id="retry5" style="width:100%;margin-top:10px">Try again</button></div>';
       $('#retry5').addEventListener('click', r5);
     });
@@ -389,8 +405,10 @@
   /* ------------------------------------------------------------------ step 6: options + contact + receipt */
   function r6() {
     if (S.receipt) return receipt(S.receipt);
-    body.innerHTML = '<div class="st" data-step="6"><h3>Your options</h3><p class="hint" data-focus>Loading three configurations\u2026</p></div>';
+    body.innerHTML = '<div class="st" data-step="6"><h3>Your options</h3><p class="hint" data-focus>Checking your options\u2026</p></div>';
+    var my = ++seq6;
     API.call('/recommendations', {sizing_ref: S.sizing_ref}, {timeout: 10000}).then(function (r) {
+      if (my !== seq6) return;
       S.reco_ref = r.reco_ref; save();
       if (S.step !== 6) return;
       var list = (r.options || []).slice(0, 3);
@@ -412,8 +430,11 @@
         '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>' +
         '<p class="fine">See our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
         '<div id="send-err"></div></div>';
+      ready(true);
       if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; }
     }, function (e) {
+      if (my !== seq6 || S.step !== 6) return;
+      ready(false);
       body.innerHTML = '<div class="st" data-step="6"><h3>Your options</h3>' + msg('err', ico('warn') + '<span>' + esc(e.message) + '</span>') + '<button type="button" class="btn ghost" id="retry6" style="width:100%;margin-top:10px">Try again</button></div>';
       $('#retry6').addEventListener('click', r6);
     });
@@ -422,6 +443,7 @@
   function send() {
     if (sending) return;
     var fn = $('#fn'), ph = $('#ph'), auth = $('#auth');
+    if (!fn || !ph || !auth) return;
     CONTACT = {fn: fn.value.trim(), ph: ph.value.trim(), pref: val('pref'), cb: val('cb'), auth: auth.checked, auto: $('#auto').checked};
     S.chosen = val('opt'); save();
     var bad = [];
@@ -598,7 +620,7 @@
     dg.setAttribute('data-grid', sit === 'outage' ? 'off' : 'on'); dg.setAttribute('data-solar', sol ? 'on' : 'off');
     clearTimeout(dgPT);
     if (sit === 'storm' || sit === 'evening' || sit === 'event') dg.setAttribute('data-phase', sit); else dg.removeAttribute('data-phase');
-    if (sit === 'day' && sol) dgPT = setTimeout(function () { dg.setAttribute('data-phase', 'full'); dgShow(); }, 3200);   // the battery fills, then extra solar goes to the grid
+    if (sit === 'day' && sol && !rm) dgPT = setTimeout(function () { dg.setAttribute('data-phase', 'full'); dgShow(); }, 3200);   // the battery fills, then extra solar goes to the grid
     dgShow();
     dg.classList.remove('run', 'flick'); dg.getBoundingClientRect();
     if (!rm) { dg.classList.add('run'); if (sit === 'outage' && wasOn) dg.classList.add('flick'); }
@@ -642,7 +664,7 @@
       tour[ti][0] === 'evening' ? 11000 : tour[ti][0] === 'day' && tour[ti][1] ? 8000 : 4600); }   // evening holds until night has fallen   // the sunny day holds longer: charging, then battery full and export
   if (dg && play && scPick && !rm) {
     play.hidden = false; tourSet(true);
-    play.addEventListener('click', function () { tourSet(play.getAttribute('aria-pressed') !== 'true'); });
+    play.addEventListener('click', function () { var on = play.getAttribute('aria-pressed') !== 'true'; if (!on) clearTimeout(dgPT); tourSet(on); });   // Pause freezes the scene too (Dot, Dec 19)
     scBs.forEach(function (b) { b.addEventListener('click', function (ev) { if (ev.isTrusted) tourSet(false); });
       b.addEventListener('keydown', function () { tourSet(false); }); });
   }
