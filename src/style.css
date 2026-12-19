@@ -1319,3 +1319,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 .ft .ft-na{font-size:12.5px}
 @media(min-width:900px){.ft .ft-fine{align-items:center}}
 @media(max-width:899px){.ft .ft-fine{display:grid;gap:10px}.ft .ft-fine p{margin-top:0}}
+/* One card language across the page, at every width: the same hairline border and soft depth as the battery cards */
+#ownership .lv,#incentives .pg,#installation .ip,#steps .steps>li{border-color:rgba(9,40,62,.10);box-shadow:0 1px 2px rgba(9,40,62,.04),0 10px 28px -14px rgba(9,40,62,.16)}
+@media(min-width:900px){#steps .steps>li{box-shadow:none}}
+#incentives .pg{border-top-color:var(--green)}
