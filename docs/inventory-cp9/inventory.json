@@ -1725,35 +1725,11 @@
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Lexington Eversource"
-     ],
-     [
-      "li",
-      "Winchester Eversource"
-     ],
-     [
-      "a",
-      "Winchester Eversource"
-     ],
-     [
-      "li",
-      "Newton Eversource"
-     ],
-     [
-      "a",
-      "Newton Eversource"
-     ],
-     [
-      "li",
-      "Needham Eversource"
-     ],
-     [
-      "a",
-      "Needham Eversource"
+      "Weston Eversource"
      ],
      [
       "li",
@@ -1765,6 +1741,14 @@
      ],
      [
       "li",
+      "Winchester Eversource"
+     ],
+     [
+      "a",
+      "Winchester Eversource"
+     ],
+     [
+      "li",
       "Lynn National Grid"
      ],
      [
@@ -1773,43 +1757,11 @@
      ],
      [
       "li",
-      "Worcester National Grid"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Worcester National Grid"
-     ],
-     [
-      "li",
-      "Malden National Grid"
-     ],
-     [
-      "a",
-      "Malden National Grid"
-     ],
-     [
-      "li",
-      "Weston Eversource"
-     ],
-     [
-      "a",
-      "Weston Eversource"
-     ],
-     [
-      "li",
-      "Nantucket National Grid"
-     ],
-     [
-      "a",
-      "Nantucket National Grid"
-     ],
-     [
-      "li",
-      "Foxborough National Grid"
-     ],
-     [
-      "a",
-      "Foxborough National Grid"
+      "Lexington Eversource"
      ],
      [
       "li",
@@ -1821,11 +1773,27 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
+      "Malden National Grid"
      ],
      [
       "a",
-      "Bridgewater National Grid"
+      "Malden National Grid"
+     ],
+     [
+      "li",
+      "Worcester National Grid"
+     ],
+     [
+      "a",
+      "Worcester National Grid"
+     ],
+     [
+      "li",
+      "Newton Eversource"
+     ],
+     [
+      "a",
+      "Newton Eversource"
      ],
      [
       "li",
@@ -1837,11 +1805,43 @@
      ],
      [
       "li",
+      "Foxborough National Grid"
+     ],
+     [
+      "a",
+      "Foxborough National Grid"
+     ],
+     [
+      "li",
+      "Nantucket National Grid"
+     ],
+     [
+      "a",
+      "Nantucket National Grid"
+     ],
+     [
+      "li",
+      "Needham Eversource"
+     ],
+     [
+      "a",
+      "Needham Eversource"
+     ],
+     [
+      "li",
       "Cohasset National Grid"
      ],
      [
       "a",
       "Cohasset National Grid"
+     ],
+     [
+      "li",
+      "Bridgewater National Grid"
+     ],
+     [
+      "a",
+      "Bridgewater National Grid"
      ],
      [
       "button",
@@ -3197,14 +3197,6 @@
      ],
      [
       "li",
-      "Cohasset National Grid"
-     ],
-     [
-      "a",
-      "Cohasset National Grid"
-     ],
-     [
-      "li",
       "Plainville National Grid"
      ],
      [
@@ -3218,6 +3210,14 @@
      [
       "a",
       "Foxborough National Grid"
+     ],
+     [
+      "li",
+      "Cohasset National Grid"
+     ],
+     [
+      "a",
+      "Cohasset National Grid"
      ],
      [
       "p",
@@ -4557,11 +4557,11 @@
      ],
      [
       "li",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Needham Eversource"
+      "Dover Eversource"
      ],
      [
       "li",
@@ -4573,11 +4573,11 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Needham Eversource"
      ],
      [
       "p",
@@ -7289,19 +7289,19 @@
      ],
      [
       "li",
-      "Plainville National Grid"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Plainville National Grid"
+      "Dover Eversource"
      ],
      [
       "li",
-      "Dover Eversource"
+      "Plainville National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Plainville National Grid"
      ],
      [
       "p",
@@ -8641,19 +8641,19 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Newton Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Newton Eversource"
      ],
      [
       "li",
-      "Newton Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Newton Eversource"
+      "Weston Eversource"
      ],
      [
       "li",
@@ -11397,19 +11397,19 @@
      ],
      [
       "li",
-      "Winchester Eversource"
+      "Lynn National Grid"
      ],
      [
       "a",
-      "Winchester Eversource"
+      "Lynn National Grid"
      ],
      [
       "li",
-      "Lynn National Grid"
+      "Winchester Eversource"
      ],
      [
       "a",
-      "Lynn National Grid"
+      "Winchester Eversource"
      ],
      [
       "p",
@@ -12765,6 +12765,14 @@
      ],
      [
       "li",
+      "Winchester Eversource"
+     ],
+     [
+      "a",
+      "Winchester Eversource"
+     ],
+     [
+      "li",
       "Malden National Grid"
      ],
      [
@@ -12778,14 +12786,6 @@
      [
       "a",
       "Lexington Eversource"
-     ],
-     [
-      "li",
-      "Winchester Eversource"
-     ],
-     [
-      "a",
-      "Winchester Eversource"
      ],
      [
       "p",
@@ -14133,14 +14133,6 @@
      ],
      [
       "li",
-      "Bridgewater National Grid"
-     ],
-     [
-      "a",
-      "Bridgewater National Grid"
-     ],
-     [
-      "li",
       "Foxborough National Grid"
      ],
      [
@@ -14154,6 +14146,14 @@
      [
       "a",
       "Cohasset National Grid"
+     ],
+     [
+      "li",
+      "Bridgewater National Grid"
+     ],
+     [
+      "a",
+      "Bridgewater National Grid"
      ],
      [
       "p",
@@ -16877,19 +16877,19 @@
      ],
      [
       "li",
-      "Weston Eversource"
+      "Lexington Eversource"
      ],
      [
       "a",
-      "Weston Eversource"
+      "Lexington Eversource"
      ],
      [
       "li",
-      "Lexington Eversource"
+      "Weston Eversource"
      ],
      [
       "a",
-      "Lexington Eversource"
+      "Weston Eversource"
      ],
      [
       "p",
@@ -18257,19 +18257,19 @@
      ],
      [
       "li",
-      "Dover Eversource"
+      "Foxborough National Grid"
      ],
      [
       "a",
-      "Dover Eversource"
+      "Foxborough National Grid"
      ],
      [
       "li",
-      "Foxborough National Grid"
+      "Dover Eversource"
      ],
      [
       "a",
-      "Foxborough National Grid"
+      "Dover Eversource"
      ],
      [
       "p",
@@ -20977,14 +20977,6 @@
      ],
      [
       "li",
-      "Lexington Eversource"
-     ],
-     [
-      "a",
-      "Lexington Eversource"
-     ],
-     [
-      "li",
       "Malden National Grid"
      ],
      [
@@ -20998,6 +20990,14 @@
      [
       "a",
       "Medford National Grid"
+     ],
+     [
+      "li",
+      "Lexington Eversource"
+     ],
+     [
+      "a",
+      "Lexington Eversource"
      ],
      [
       "p",
@@ -22353,6 +22353,14 @@
      ],
      [
       "li",
+      "Foxborough National Grid"
+     ],
+     [
+      "a",
+      "Foxborough National Grid"
+     ],
+     [
+      "li",
       "Plainville National Grid"
      ],
      [
@@ -22366,14 +22374,6 @@
      [
       "a",
       "Weston Eversource"
-     ],
-     [
-      "li",
-      "Foxborough National Grid"
-     ],
-     [
-      "a",
-      "Foxborough National Grid"
      ],
      [
       "p",

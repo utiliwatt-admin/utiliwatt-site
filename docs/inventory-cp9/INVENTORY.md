@@ -1,6 +1,6 @@
 # UtiliWatt site inventory
 
-Generated from the built pages by `tools/inventory.py` on 2026-12-18. Do not edit by hand: rebuild, then re-run.
+Generated from the built pages by `tools/inventory.py` on 2026-12-19. Do not edit by hand: rebuild, then re-run.
 Every section, in page order, with every piece of content inside it, the pattern each device gets, its height, and the spacing audit.
 
 ## Page length (px)
@@ -347,36 +347,36 @@ Content (17 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
-- `li` Lexington Eversource
-- `a` Lexington Eversource
-- `li` Winchester Eversource
-- `a` Winchester Eversource
-- `li` Newton Eversource
-- `a` Newton Eversource
-- `li` Needham Eversource
-- `a` Needham Eversource
-- `li` Medford National Grid
-- `a` Medford National Grid
-- `li` Lynn National Grid
-- `a` Lynn National Grid
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Malden National Grid
-- `a` Malden National Grid
 - `li` Weston Eversource
 - `a` Weston Eversource
-- `li` Nantucket National Grid
-- `a` Nantucket National Grid
-- `li` Foxborough National Grid
-- `a` Foxborough National Grid
+- `li` Medford National Grid
+- `a` Medford National Grid
+- `li` Winchester Eversource
+- `a` Winchester Eversource
+- `li` Lynn National Grid
+- `a` Lynn National Grid
+- `li` Lexington Eversource
+- `a` Lexington Eversource
 - `li` Plainville National Grid
 - `a` Plainville National Grid
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
+- `li` Malden National Grid
+- `a` Malden National Grid
+- `li` Worcester National Grid
+- `a` Worcester National Grid
+- `li` Newton Eversource
+- `a` Newton Eversource
 - `li` Dover Eversource
 - `a` Dover Eversource
+- `li` Foxborough National Grid
+- `a` Foxborough National Grid
+- `li` Nantucket National Grid
+- `a` Nantucket National Grid
+- `li` Needham Eversource
+- `a` Needham Eversource
 - `li` Cohasset National Grid
 - `a` Cohasset National Grid
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
