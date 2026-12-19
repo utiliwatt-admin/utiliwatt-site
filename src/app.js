@@ -498,7 +498,7 @@
         fs('Best time', opts('cb', [['asap', 'As soon as possible'], ['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening']], CONTACT.cb || 'asap')) +
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
         '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>' +
-        '<p class="fine">See our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
+        '<p class="fine">By sending this request, you agree that UtiliWatt may review public property records and use data providers to prepare for your consultation, as described in our <a href="privacy-policy.html">Privacy Policy</a>. See also our <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
         '<div id="send-err"></div>';
   }
   function refill() { if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }

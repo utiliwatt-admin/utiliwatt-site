@@ -78,11 +78,10 @@ if MODE == "production" and not OFFLINE:
 OUT = pathlib.Path(OPTS["out"]).resolve() if "out" in OPTS else ROOT / "out" / MODE
 IMG_SRC = pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/official/v3")
 LIVE = ROOT / "baseline" / "pkg21-live"
-# --privacy=v2-draft: staging preview of the Privacy Policy additions for Drayton + counsel. Production refuses it until approved.
-PRIVACY = OPTS.get("privacy", "live")
-assert PRIVACY in ("live", "v2-draft"), PRIVACY
-if MODE == "production" and PRIVACY != "live":
-    raise SystemExit("production build refused: the Privacy Policy draft is not approved yet (Drayton + counsel)")
+# Privacy Policy v2 (public records + data providers) approved by Drayton + counsel on 2026-12-19. --privacy=live builds the old text.
+PRIVACY = OPTS.get("privacy", "v2")
+if PRIVACY == "v2-draft": PRIVACY = "v2"   # old flag name
+assert PRIVACY in ("live", "v2"), PRIVACY
 e = html.escape
 YEAR = datetime.date.today().year
 
@@ -818,7 +817,7 @@ def _legal_words(h):
 
 
 def legal_main(fn):
-    src = ((ROOT / "baseline" / "privacy-v2-draft") if (fn == "privacy-policy.html" and PRIVACY == "v2-draft") else LIVE).joinpath(fn).read_text()
+    src = ((ROOT / "baseline" / "privacy-v2-draft") if (fn == "privacy-policy.html" and PRIVACY == "v2") else LIVE).joinpath(fn).read_text()
     m = re.search(r"(?s)<main[^>]*>(.*)</main>", src).group(1)
     m = re.sub(r'<a href="(tel:[^"]+)"><a href="\1">(.*?)</a></a>', r'<a href="\1">\2</a>', m)   # nested link in the live file (markup fix, same words)
     title, ic = LEGAL_DOCS[fn]
