@@ -1693,3 +1693,60 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 .cmp-f{background:#fff;border:1px solid var(--line-2)}
 .cmp-f .cmp-th{mix-blend-mode:normal}
 @media (min-width:900px){.cmp-th{height:170px}}
+/* comparison v3 (Dec 19, Drayton): compact game-style cards, a leader strip, stat bars that show who leads */
+.cmpbox{padding:20px 18px 16px}
+.cmp-hd{margin-bottom:14px}
+.cmp-hl{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.cmp-hl li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#E8F3EC,#F4F9F5);border:1px solid #CFE5D6}
+.hl-i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff}
+.hl-i .ic{width:18px;height:18px}
+.cmp-hl em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green-d)}
+.cmp-hl strong{display:block;font-size:14px;line-height:1.3;color:var(--navy)}
+.gcs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.gc{position:relative;display:grid;grid-template-rows:auto auto 1fr;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(9,40,62,.05),0 12px 26px -18px rgba(9,40,62,.35)}
+.gc-f{background:radial-gradient(120% 90% at 50% 100%,#EAF1EC 0,#fff 70%);border-bottom:1px solid var(--line-2);padding:10px}
+.gc-f img{display:block;width:100%;height:130px;object-fit:contain}
+.gc-id{display:grid;gap:4px;padding:12px 14px 10px}
+.gc-m{margin:0;font-size:15.5px;line-height:1.25;color:var(--navy)}
+.gc-t{justify-self:start;font-size:11.5px;font-weight:700;color:var(--ink-2);background:#F1F5F3;border-radius:999px;padding:2px 9px}
+.gc-s{display:grid;align-content:start;gap:0;padding:0 14px 14px}
+.gs{display:grid;gap:3px;padding:10px 0;border-top:1px solid var(--line-2)}
+.gs-h{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gs-k{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.gs-k .ic{width:14px;height:14px;color:var(--green)}
+.gs-b{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:999px;padding:2px 8px}
+.gs-v{font-size:20px;line-height:1.15;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.gs.top .gs-v{color:var(--green-d)}
+.gs-n{font-size:12px;line-height:1.35;color:var(--ink-2)}
+.gs-bar{display:block;height:8px;margin-top:4px;border-radius:8px;background:repeating-linear-gradient(90deg,#E6ECE8 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+.gs-bar i{display:block;height:100%;width:var(--w);border-radius:8px;background:repeating-linear-gradient(90deg,#8FA2B2 0 calc(100%/var(--seg,10) - 2px),transparent 0 calc(100%/var(--seg,10)));-webkit-mask:linear-gradient(#000 0 0);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.gs.top .gs-bar i{background:linear-gradient(90deg,var(--green),#3FA45E)}
+.gs-bar.na{opacity:.5}
+.gc .cmp-rm{top:8px;right:8px;z-index:1}
+.gc .cmp-b{min-height:22px}
+.cmp-add{min-height:100%;border-radius:18px}
+.cmp-det{margin-top:14px;border-top:1px solid var(--line-2)}
+.cmp-det .r{grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:12px;padding:12px 0}
+.cmp-det .r:first-child{border-top:0}
+.cmp-det .v{font-size:14px}
+.cmp-ft{margin-top:2px}
+@media (min-width:900px){.cmpbox{padding:24px 26px 18px}.gcs{gap:16px}.gc-f img{height:150px}.gc-id{padding:14px 18px 10px}.gc-s{padding:0 18px 16px}.gc-m{font-size:17px}.gs-v{font-size:24px}.cmp-det .r{column-gap:16px}}
+@media (max-width:599px){.cmpbox{padding:16px 12px 12px}.cmp-hl{grid-template-columns:1fr;gap:6px}.cmp-hl li{padding:8px 10px}.cmp-hl strong{font-size:13px}.hl-i{width:28px;height:28px}
+ .gcs{gap:6px}.gc{border-radius:14px}.gc-f{padding:6px}.gc-f img{height:72px}.gc-id{padding:8px 8px 6px}.gc-m{font-size:12.5px}.gc-t{font-size:10px;padding:1px 6px}.gc-s{padding:0 8px 10px}
+ .gs{padding:7px 0}.gs-k{font-size:9px;letter-spacing:.03em}.gs-k .ic{display:none}.gs-b{font-size:8.5px;padding:1px 5px}.gs-v{font-size:15px}.gs-n{font-size:10.5px}.gs-bar{height:6px}
+ .gc .cmp-rm{width:26px;height:26px;top:4px;right:4px}.cmp-det .r{column-gap:6px}.cmp-det .v{font-size:12.5px}}
+.gc-f{background:#fff}
+.gs-n{min-height:1.35em}
+.gs-n:empty{visibility:hidden}
+@media (max-width:599px){.gs-n{min-height:2.7em}}
+/* rows line up across the cards (photo, name, each stat) */
+.gc{grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.gc-s{display:contents}
+.gs{margin:0 14px}
+.gs:last-child{padding-bottom:14px}
+.gs-n{min-height:0}
+.cmp-add{grid-row:span 5}
+@media (min-width:900px){.gs{margin:0 18px}.gs:last-child{padding-bottom:16px}}
+@media (max-width:599px){.gs{margin:0 8px}.gs:last-child{padding-bottom:10px}.gs-n{min-height:0}}
+.gs-n{overflow-wrap:anywhere}
+@media (max-width:599px){.cmp-hl{gap:4px;margin-bottom:10px}.cmp-hl li{padding:6px 10px;gap:8px;border-radius:10px}.hl-i{width:24px;height:24px;border-radius:7px}.hl-i .ic{width:14px;height:14px}.cmp-hl em{font-size:9.5px}.cmp-hl strong{font-size:12.5px}}

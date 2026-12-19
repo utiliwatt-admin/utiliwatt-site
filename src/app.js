@@ -750,26 +750,55 @@
   /* 04 compare up to three */
   var cmpBox = $('#cmpbox'), cmpT = $('#cmpt'), cmpNote = $('#cmp-note');
   function compare() {
-    var on = $$('[data-cmp]:checked').map(function (c) { return JSON.parse(c.closest('.eq').querySelector('.eq-j').textContent); });
-    cmpBox.hidden = !on.length;
-    $$('[data-cmp]').forEach(function (c) { c.disabled = !c.checked && on.length >= 3; });
-    cmpNote.textContent = on.length >= 3 ? 'Comparing three systems, the most at once. Clear one to add another.' : on.length + ' of 3 selected.';
-    var rows = [['Type', 'cat', 'b-system'], ['Stored energy', 'kwh', 'b-energy', 1], ['Continuous power', 'kw', 'b-power', 1], ['Warranty', 'warranty', 'b-warranty'], ['Also needs', 'needs', 'plus'], ['Existing solar', 'solar', 'sun']];
+    // images come from the page itself (the model thumbnail, else the brand photo; the brand's logo), so they show
+    // wherever the page is opened, including the single-file preview
+    var on = $$('[data-cmp]:checked').map(function (c) {
+      var eq = c.closest('.eq'), br = c.closest('.br'), x = JSON.parse(eq.querySelector('.eq-j').textContent);
+      var th = eq.querySelector('.eq-th') || br.querySelector('.br-p'), lg = br.querySelector('.br-lg img');
+      x.pic = th ? th.currentSrc || th.src : ''; x.logo = lg ? lg.currentSrc || lg.src : ''; x.slug = br.querySelector('.br-lg').getAttribute('data-brand');
+      return x;
+    });
     var n = on.length, slots = n < 3 ? 1 : 0;
+    cmpBox.hidden = !n;
+    $$('[data-cmp]').forEach(function (c) { c.disabled = !c.checked && n >= 3; });
+    cmpNote.textContent = n >= 3 ? 'Three systems, the most at once. Remove one to add another.' : n === 1 ? 'Add one or two more to see who leads.' : n + ' of 3 selected.';
+    var STATS = [['kwh', 'Stored energy', 'b-energy', /([\d.]+)\s*kWh/, ' kWh'], ['kw', 'Continuous power', 'b-power', /([\d.]+)\s*kW(?!h)/, ' kW'], ['warranty', 'Warranty', 'b-warranty', /(\d+)\s*years?/, ' years']];
+    function stat(x, st) {
+      var raw = String(x[st[0]]), m = raw.match(st[3]);
+      if (!m) return {v: 0, big: '', note: raw};
+      var note = raw.replace(m[0], '').replace(/\(about\s*\)/, '').replace(/[()]/g, '').replace(/^[\s,·]+|[\s,·]+$/g, '');
+      return {v: parseFloat(m[1]), big: m[1] + st[4], note: note};
+    }
+    var best = STATS.map(function (st) {
+      var vs = on.map(function (x) { return stat(x, st).v; }), max = Math.max.apply(null, vs.concat([0]));
+      var lead = vs.filter(function (v) { return v === max; }).length;
+      return {max: max, top: n > 1 && max > 0 && lead < vs.filter(function (v) { return v > 0; }).length ? max : null};
+    });
     cmpT.style.setProperty('--n', n + slots);
-    var num = function (v, u) { var m = String(v).match(u === 'kwh' ? /([\d.]+)\s*kWh/ : /([\d.]+)\s*kW(?!h)/); return m ? parseFloat(m[1]) : 0; };
-    var head = '<div class="r r-h">' + on.map(function (x) {
-      var pic = '<span class="cmp-f"><img class="cmp-th" src="' + esc(x.img) + '" alt="" width="1200" height="900" loading="lazy"></span>';
-      return '<div class="cmp-c">' + pic + '<span class="cmp-b" data-brand="' + esc(x.brand.toLowerCase().replace(/-/g, '')) + '"><img class="cmp-logo" src="' + esc(x.logo) + '" alt="" width="' + x.lw + '" height="' + x.lh + '" loading="lazy"><span class="sr">' + esc(x.brand) + '</span></span><strong class="cmp-m">' + esc(x.model) + '</strong>' +
-        '<button type="button" class="cmp-rm" data-rm="' + esc(x.id) + '" aria-label="Remove ' + esc(x.name) + ' from the comparison">' + ico('close') + '</button></div>';
-    }).join('') + (slots ? '<a class="cmp-add" href="#rail-brands">' + ico('plus') + '<span>Add a system</span><em>Up to three</em></a>' : '') + '</div>';
-    cmpT.innerHTML = head + rows.map(function (r) {
-      var max = r[3] ? Math.max.apply(null, on.map(function (x) { return num(x[r[1]], r[1]); })) : 0;
-      return '<div class="r"><span class="k">' + ico(r[2]) + r[0] + '</span>' + on.map(function (x) {
-        var nv = r[3] ? num(x[r[1]], r[1]) : 0, bar = nv && max ? '<i class="cmp-bar" style="--w:' + Math.round(nv / max * 100) + '%"></i>' : '';
-        return '<span class="v' + (r[3] ? ' v-n' : '') + '">' + esc(x[r[1]]) + bar + '</span>';
-      }).join('') + (slots ? '<span class="v v-e" aria-hidden="true"></span>' : '') + '</div>';
+    var hl = n > 1 ? STATS.map(function (st, i) {
+      if (best[i].top === null) return '';
+      var who = on.filter(function (x) { return stat(x, st).v === best[i].top; }).map(function (x) { return esc(x.brand + ' ' + x.model); });
+      return '<li><span class="hl-i">' + ico(st[2]) + '</span><span><em>' + {kwh: 'Most stored energy', kw: 'Most continuous power', warranty: 'Longest warranty'}[st[0]] + '</em><strong>' + who.join(' &amp; ') + '</strong></span></li>';
+    }).join('') : '';
+    var cards = on.map(function (x) {
+      var rows = STATS.map(function (st, i) {
+        var t = stat(x, st), top = best[i].top !== null && t.v === best[i].top, w = t.v && best[i].max ? Math.round(t.v / best[i].max * 100) : 0;
+        return '<div class="gs' + (top ? ' top' : '') + '"><div class="gs-h"><span class="gs-k">' + ico(st[2]) + st[1] + '</span>' + (top ? '<span class="gs-b">Top</span>' : '') + '</div>' +
+          (t.big ? '<strong class="gs-v">' + esc(t.big) + '</strong>' : '') + '<span class="gs-n">' + esc(t.note) + '</span>' +
+          '<span class="gs-bar' + (w ? '' : ' na') + '" aria-hidden="true"><i style="--w:' + w + '%"></i></span></div>';
+      }).join('');
+      return '<article class="gc" aria-label="' + esc(x.name) + '">' +
+        '<button type="button" class="cmp-rm" data-rm="' + esc(x.id) + '" aria-label="Remove ' + esc(x.name) + ' from the comparison">' + ico('close') + '</button>' +
+        '<div class="gc-f"><img src="' + esc(x.pic) + '" alt="" width="1200" height="900"></div>' +
+        '<div class="gc-id"><span class="cmp-b" data-brand="' + esc(x.slug) + '"><img class="cmp-logo" src="' + esc(x.logo) + '" alt=""><span class="sr">' + esc(x.brand) + '</span></span>' +
+        '<h4 class="gc-m">' + esc(x.model) + '</h4><span class="gc-t">' + esc(x.cat.split(' \u00b7 ')[0]) + '</span></div>' +
+        '<div class="gc-s">' + rows + '</div></article>';
+    }).join('') + (slots ? '<a class="cmp-add" href="#rail-brands">' + ico('plus') + '<span>Add a system</span><em>Compare up to three</em></a>' : '');
+    var DET = [['Also needs', 'needs', 'plus'], ['Works with solar', 'solar', 'sun']];
+    var det = DET.map(function (r) {
+      return '<div class="r"><span class="k">' + ico(r[2]) + r[0] + '</span>' + on.map(function (x) { return '<span class="v">' + esc(x[r[1]]) + '</span>'; }).join('') + (slots ? '<span class="v v-e" aria-hidden="true"></span>' : '') + '</div>';
     }).join('');
+    cmpT.innerHTML = (hl ? '<ul class="cmp-hl" aria-label="Who leads">' + hl + '</ul>' : '') + '<div class="gcs">' + cards + '</div><div class="cmp-det">' + det + '</div>';
   }
   if (cmpBox) {   // block 04 exists on the homepage only
     document.addEventListener('change', function (e) { if (e.target.matches('[data-cmp]')) compare(); });

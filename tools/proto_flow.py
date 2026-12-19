@@ -203,7 +203,7 @@ with sync_playwright() as p:
     for i in range(3): boxes.nth(i).check()
     pg.click("#br-0 .br-x"); ok("one brand open at a time", pg.is_visible("#brm-0") and pg.is_hidden("#brm-2"))
     ok("4th compare disabled at three", pg.is_disabled("#brm-0 [data-cmp]"))
-    ok("comparison shows three", pg.locator("#cmpt .r-h .cmp-c").count() == 3)
+    ok("comparison shows three", pg.locator("#cmpt .gcs .gc").count() == 3)
     pg.click("#br-0 .br-x"); ok("the same button collapses the models", pg.is_hidden("#brm-0") and pg.get_attribute("#br-0 .br-x", "aria-expanded") == "false")
     # faq + more
     ok("one address check on the page, in the hero; every other check CTA is a slim link back to it (Drayton, Dec 18)",

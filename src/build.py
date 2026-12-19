@@ -355,7 +355,7 @@ def b04():
             models.append(f"""<li class="eq{' has-th' if thumbs else ''}">{th}<div class="eq-r"><h4>{e(r["model"])}</h4>
  <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"><span>Compare</span></label></div>
  <p class="eq-s"><span>{e(short(r["kwh"]))}</span><span>{e(kw)}</span></p>{needs}
- <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "brand": r["brand"], "model": r["model"], "img": ("assets/img/" + model_slug(b, r["model"])) if thumbs else "assets/img/brand-%s.webp" % b.lower().replace("-", ""), "logo": "assets/img/" + lg[b][0], "lw": round(lg[b][1]), "lh": round(lg[b][2]), "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>
+ <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "brand": r["brand"], "model": r["model"], "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>
 </li>""")
         if common and not named:
             models.append(f'<li class="eq-c">Also needs {e(items[0]["needs"])}</li>')
@@ -381,10 +381,10 @@ def b04():
  <p class="sub">Kilowatts (kW) measure how much power a system can deliver at once. Kilowatt-hours (kWh) measure how much energy it stores.</p></div>
  {rail("brands", "Five manufacturers", "".join(cards), "br-g")}
  <div class="cmpbox" id="cmpbox" role="region" aria-labelledby="h-cmp" hidden>
-  <div class="cmp-hd"><span class="cmp-hi">{icon("b-system")}</span><div><h3 id="h-cmp">Your comparison</h3><p class="cmp-note" id="cmp-note" aria-live="polite"></p></div>
+  <div class="cmp-hd"><span class="cmp-hi">{icon("b-system")}</span><div><h3 id="h-cmp">Side by side</h3><p class="cmp-note" id="cmp-note" aria-live="polite"></p></div>
   <button type="button" class="cmp-clr" id="cmp-clear">{icon("restart")}<span>Clear all</span></button></div>
   <div class="cmpt" id="cmpt"></div>
-  <p class="cmp-ft">{icon("info")}<span>Figures as published by each manufacturer. Which system fits depends on your home; your local team confirms it on site.</span></p>
+  <p class="cmp-ft">{icon("info")}<span>Manufacturer figures. Bars compare only the systems you picked. The right fit depends on your home, and your local team confirms it on site.</span></p>
  </div>
  <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Equipment images are not to scale.</p>
 </div></section>"""
