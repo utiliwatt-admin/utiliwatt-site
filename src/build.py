@@ -243,7 +243,14 @@ def b03():
 </div></section>"""
 
 BRANDS = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]
-BRAND_PHOTOS = pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/brand5/x")   # Dot's UtiliWatt_5_Brand_Cards_GG_REVIEW (verified 20/20)
+BRAND_PHOTOS = HERE / "vendor" / "brand-cards"   # Dot's UtiliWatt_5_Brand_Cards package, vendored byte for byte (SHA256SUMS)
+# Owner decision (Drayton via GG, Dec 18): publish the five manufacturer cards WITH these photos as built; no placeholders,
+# no holding the cards back. If removal is ever required, it happens then. Dot's own production rules still apply: one card
+# per brand, the image never links off-site, no affiliation claimed, images not to scale (systems fine print).
+BRAND_ALT = {"FranklinWH": "FranklinWH aPower 2 battery and aGate", "Enphase": "Enphase IQ Battery 10C and IQ Battery 5P",
+             "EG4": "EG4 WallMount 314Ah All Weather battery", "Sol-Ark": "Sol-Ark 15K inverter with a Pytes battery bank",
+             "Tesla": "Tesla Powerwall 3"}
+BRAND_CAP = {"Sol-Ark": "Shown with a Pytes battery bank."}   # Dot: "The bank is Pytes, not Sol-Ark."
 BRAND_FILES = {"FranklinWH": "UtiliWatt_01_FranklinWH_aPower2_aGate_1200x900.webp", "Enphase": "UtiliWatt_02_Enphase_IQ_Battery_10C_5P_1200x900.webp",
                "EG4": "UtiliWatt_03_EG4_WallMount_314Ah_All_Weather_1200x900.webp", "Sol-Ark": "UtiliWatt_04_Sol-Ark_15K_Pytes_V5_Bank_1200x900.webp",
                "Tesla": "UtiliWatt_05_Tesla_Powerwall_3_1200x900.webp"}
@@ -263,7 +270,8 @@ def _span(vals):
 
 
 def brand_photos(copy_to=None):
-    """All five or none. Each file must match Dot's SHA256SUMS; served byte for byte (no re-encode)."""
+    """All five, always (owner decision, Dec 18). Each file must match Dot's SHA256SUMS; served byte for byte (no re-encode).
+    A missing photo stops the build: the cards are never published without them."""
     from PIL import Image
     sums = {}
     if (BRAND_PHOTOS / "SHA256SUMS").exists():
@@ -273,8 +281,7 @@ def brand_photos(copy_to=None):
     have = {}
     for b, n in BRAND_FILES.items():
         p = BRAND_PHOTOS / "WebP" / n
-        if not p.exists():
-            return {}
+        assert p.exists(), "brand photo missing (owner decision: the cards ship WITH the photos): " + n
         assert sums.get(n) == hashlib.sha256(p.read_bytes()).hexdigest(), "brand photo hash mismatch: " + n
         have[b] = (p, Image.open(p).size)
     assert len({v[1] for v in have.values()}) == 1, "brand photos must share one size"
@@ -314,7 +321,8 @@ def b04():
         n = len(items)
         slug = b.lower().replace("-", "")
         w, h = photos[b][1] if photos else (0, 0)
-        photo = (f'<div class="br-f"><img class="br-p" src="assets/img/brand-{slug}.webp" alt="{e(b)} equipment" width="{w}" height="{h}" loading="lazy" decoding="async"></div>' if photos else "")
+        cap = f'<p class="br-cap">{e(BRAND_CAP[b])}</p>' if b in BRAND_CAP else ""
+        photo = f'<div class="br-f"><img class="br-p" src="assets/img/brand-{slug}.webp" alt="{e(BRAND_ALT[b])}" width="{w}" height="{h}" loading="lazy" decoding="async">{cap}</div>'
         key = ("Power", short(_span([r["kw"] for r in items]))) if b == "Sol-Ark" else ("Stored energy", short(_span([r["kwh"] for r in items])))
         cards.append(f"""<li class="br" id="br-{i}">{photo}
  <div class="br-h"><h3>{e(b)}</h3><span class="tag">{cat}</span></div>
@@ -764,6 +772,11 @@ def guard(htm, label):
     assert htm.count('autocomplete="street-address"') == 1 and hero and 'autocomplete="street-address"' in hero.group(0) and "<form" in hero.group(0), \
         "Drayton, Dec 18: the hero form is the ONLY address check; elsewhere only slim buttons back to it: " + label
     assert not re.search(r"(?i)find out what your home qualifies", htm), "the repeated check block must not return: " + label
+    if 'id="systems"' in htm:   # owner decision (Dec 18): the five manufacturer cards ship with their photos, Dot's rules kept
+        sysm = re.search(r'(?s)<section[^>]*id="systems".*?</section>', htm).group(0)
+        assert sysm.count('class="br-p"') == 5, "five brand cards, each with its photo: " + label
+        assert not re.search(r'(?s)<a\b[^>]*>(?:(?!</a>).)*class="br-p"', sysm), "brand photos never link off-site: " + label
+        assert not re.search(r"(?i)\b(authori[sz]ed|certified|official) (dealer|partner|installer|reseller)\b", re.sub(r"<[^>]+>", " ", htm)), "no manufacturer affiliation claimed: " + label
     assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
     lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)

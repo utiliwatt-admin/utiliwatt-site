@@ -147,11 +147,11 @@ Content (13 items):
 | Pattern | carousel | carousel | carousel | grid | grid |
 | Height | 760 | 760 | 691 | 1156 | 662 |
 
-Content (53 items):
+Content (54 items):
 
 - `h2` Explore battery systems.
 - `p` kW is how much can run at the same time. kWh is how much energy is stored.
-- `img` [image] FranklinWH equipment <brand-franklinwh.webp>
+- `img` [image] FranklinWH aPower 2 battery and aGate <brand-franklinwh.webp>
 - `h3` FranklinWH
 - `dt` Stored energy
 - `dd` 15 kWh
@@ -162,7 +162,7 @@ Content (53 items):
 - `label` Compare
 - `p` 15 kWh10 kW
 - `li` Also needs FranklinWH aGate (required)
-- `img` [image] Enphase equipment <brand-enphase.webp>
+- `img` [image] Enphase IQ Battery 10C and IQ Battery 5P <brand-enphase.webp>
 - `h3` Enphase
 - `dd` 5–10 kWh
 - `button` See all 2 models
@@ -172,7 +172,7 @@ Content (53 items):
 - `h4` IQ Battery 5P
 - `p` 5 kWh3.84 kW
 - `p` Also needs IQ System Controller 3/3G + IQ Combiner 5/5C
-- `img` [image] EG4 equipment <brand-eg4.webp>
+- `img` [image] EG4 WallMount 314Ah All Weather battery <brand-eg4.webp>
 - `h3` EG4
 - `dd` 11.4–12.86 kWh
 - `dd` 10 years
@@ -183,7 +183,8 @@ Content (53 items):
 - `h4` PowerPro WallMount All Weather 280Ah
 - `p` 11.4 kWh140 A (about 7.2 kW)
 - `li` Also needs A 48 V hybrid inverter (EG4 or Sol-Ark)
-- `img` [image] Sol-Ark equipment <brand-solark.webp>
+- `img` [image] Sol-Ark 15K inverter with a Pytes battery bank <brand-solark.webp>
+- `p` Shown with a Pytes battery bank.
 - `h3` Sol-Ark
 - `dt` Power
 - `dd` 10–12 kW
@@ -193,7 +194,7 @@ Content (53 items):
 - `h4` 12K-2P-LL Limitless
 - `p` Set by the paired 48 V battery bank10 kW
 - `li` Also needs A 48 V battery bank (EG4 in our line)
-- `img` [image] Tesla equipment <brand-tesla.webp>
+- `img` [image] Tesla Powerwall 3 <brand-tesla.webp>
 - `h3` Tesla
 - `dd` 13.5 kWh
 - `h4` Powerwall 3
@@ -347,36 +348,36 @@ Content (17 items):
 Content (34 items):
 
 - `h2` Some of the Communities We Serve
-- `li` Weston Eversource
-- `a` Weston Eversource
-- `li` Medford National Grid
-- `a` Medford National Grid
-- `li` Winchester Eversource
-- `a` Winchester Eversource
-- `li` Lynn National Grid
-- `a` Lynn National Grid
-- `li` Lexington Eversource
-- `a` Lexington Eversource
-- `li` Plainville National Grid
-- `a` Plainville National Grid
-- `li` Malden National Grid
-- `a` Malden National Grid
-- `li` Worcester National Grid
-- `a` Worcester National Grid
-- `li` Newton Eversource
-- `a` Newton Eversource
-- `li` Dover Eversource
-- `a` Dover Eversource
-- `li` Foxborough National Grid
-- `a` Foxborough National Grid
-- `li` Nantucket National Grid
-- `a` Nantucket National Grid
+- `li` Bridgewater National Grid
+- `a` Bridgewater National Grid
 - `li` Needham Eversource
 - `a` Needham Eversource
 - `li` Cohasset National Grid
 - `a` Cohasset National Grid
-- `li` Bridgewater National Grid
-- `a` Bridgewater National Grid
+- `li` Plainville National Grid
+- `a` Plainville National Grid
+- `li` Foxborough National Grid
+- `a` Foxborough National Grid
+- `li` Malden National Grid
+- `a` Malden National Grid
+- `li` Lexington Eversource
+- `a` Lexington Eversource
+- `li` Weston Eversource
+- `a` Weston Eversource
+- `li` Worcester National Grid
+- `a` Worcester National Grid
+- `li` Nantucket National Grid
+- `a` Nantucket National Grid
+- `li` Dover Eversource
+- `a` Dover Eversource
+- `li` Winchester Eversource
+- `a` Winchester Eversource
+- `li` Lynn National Grid
+- `a` Lynn National Grid
+- `li` Newton Eversource
+- `a` Newton Eversource
+- `li` Medford National Grid
+- `a` Medford National Grid
 - `button` See all cities
 - `p` Don’t see yours? Check your address
 - `a` Don’t see yours? Check your address
