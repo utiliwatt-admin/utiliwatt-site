@@ -1258,3 +1258,12 @@ input[aria-invalid=true]{border-color:var(--err)}
 #seasons .sea-t .sea-i{width:20px;height:20px;flex:none;color:var(--navy)}
 #seasons .sea-t button[aria-selected=true] .sea-i{color:var(--navy)}
 @media(max-width:599px){#seasons .sea-t button{flex-direction:column;gap:3px;min-height:58px}#seasons .sea-t .sea-i{width:22px;height:22px;display:block}}
+/* == WS-E: #systems (brand card icons) == */
+/* Dot 48-grid icons on the brand cards: one in the category tag, one beside each key-figure label. Navy line,
+   green accent; the tag keeps its line count and the figures keep their column, so nothing reflows. */
+#systems .br .br-h .tag{display:inline-flex;align-items:flex-start;gap:5px;padding:3px 7px 3px 6px}
+#systems .br .br-h .tag .br-ti{width:15px;height:15px;flex:none;margin-top:2.3px;color:var(--navy)}
+#systems .br-k dt{display:flex;align-items:center;gap:5px;line-height:1.35}
+#systems .br-k dt .br-ki{width:15px;height:15px;flex:none;color:var(--navy)}
+#systems .br-k>div{gap:3px}
+/* == end WS-E == */

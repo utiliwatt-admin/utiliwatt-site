@@ -99,6 +99,13 @@ D48 = {
  "sea-summer": ('<circle cx="24" cy="24" r="8"/>', '<path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/>'),
  "sea-fall":   ('<path d="M41 7C23 7 9 17 9 32c0 3 1 6 2 8 15 0 30-11 30-33z"/>', '<path d="M5 43 30 18M17 31h9M22 26v-9"/>'),
  "t-own":     ('<path d="M24 4 8 10v11c0 9.5 6.8 17 16 21 9.2-4 16-11.5 16-21V10z"/>', '<path d="m17 23 5 5 9-10"/>'),
+ # Explore battery systems (brand cards): key-figure labels and the category tag
+ "b-energy":   ('<rect x="4" y="13" width="36" height="22" rx="4.5"/><path d="M44 20.5v7"/>', '<path d="M11.5 20v8M18.5 20v8M25.5 20v8"/>'),
+ "b-power":    ('<path d="M6 36a18 18 0 1 1 36 0"/><path d="M14.1 26.1l2.1 2.1M24 22v3M33.9 26.1l-2.1 2.1"/>', '<path d="M24 36l7-10"/><circle cx="24" cy="36" r="2.6"/>'),
+ "b-warranty": ('<circle cx="24" cy="19" r="13"/><path d="M17 29.5 14 44l5-3 3.5 3.5 1.5-12.7M31 29.5 34 44l-5-3-3.5 3.5-1.5-12.7"/>', '<path d="m18.5 19.5 4 4 7.5-8"/>'),
+ "b-system":   ('<rect x="12" y="4" width="24" height="40" rx="4.5"/><path d="M12 18h24M19 26h10M19 31.5h10M19 37h10"/>', '<path d="M16.5 11.5c2.5-4 5-4 7.5 0s5 4 7.5 0"/>'),
+ "b-battery":  ('<rect x="5" y="13" width="38" height="28" rx="4.5"/><path d="M12 13V8.5h7V13M29 13V8.5h7V13"/>', '<path d="M12.5 27h7M16 23.5v7M28.5 27h7"/>'),
+ "b-inverter": ('<rect x="7" y="5" width="34" height="38" rx="4.5"/><path d="M15 35h5M28 35h5"/>', '<path d="M13 21c2.75-6 8.25-6 11 0s8.25 6 11 0"/>'),
 }
 
 
