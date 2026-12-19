@@ -371,10 +371,10 @@
       if (S.step !== 5) return;
       var rt = z.runtime_hours || {};
       var rows = [['Power to run your loads together', range(z.kw, 'kW')], ['Stored energy needed', range(z.kwh_required, 'kWh')], ['Runtime without solar', range(rt.no_solar, 'hours')]];
-      var solar = rt.with_solar ? '<h4 class="h3" style="font-size:16px">With your solar</h4><dl class="res"><div><dt>Runtime with solar</dt><dd>' + range(rt.with_solar, 'hours') + '</dd></div></dl><p class="hint">' + esc(rt.with_solar.basis || '') + '</p>' : '';
+      var solar = rt.with_solar ? '<h4 class="h3 res-sh">' + ico('sun') + 'With your solar</h4><dl class="res res-s"><div><dt>Runtime with solar</dt><dd>' + range(rt.with_solar, 'hours') + '</dd></div></dl><p class="hint">' + esc(rt.with_solar.basis || '') + '</p>' : '';
       body.innerHTML = '<div class="st" data-step="5">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RESULT</span>' : '') + '<h3>Your backup estimate</h3>' +
         (z.status === 'professional_review' ? msg('warn', ico('info') + '<span>Your home needs a professional review before we can size it.</span>') : '') +
-        '<dl class="res">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' + solar +
+        '<dl class="res res-t">' + rows.map(function (r, i) { return '<div>' + ico(['bolt', 'battery', 'clock'][i]) + '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' + solar +
         (z.supported_loads && z.supported_loads.length ? '<p class="fine"><strong>Supported:</strong> ' + z.supported_loads.map(function (k) { return esc(LOADNAME[k] || k); }).join(', ') + '.</p>' : '') +
         (z.conditional_loads || []).map(function (c) { return msg('warn', ico('info') + '<span><strong>' + esc(LOADNAME[c.load] || c.load) + ':</strong> ' + esc(c.reason) + '</span>'); }).join('') +
         (z.review_flags || []).map(function (f) { return msg('warn', ico('warn') + '<span>' + esc(f) + '</span>'); }).join('') +
@@ -394,14 +394,16 @@
       S.reco_ref = r.reco_ref; save();
       if (S.step !== 6) return;
       var list = (r.options || []).slice(0, 3);
-      var cards = list.map(function (o) {
+      var cards = list.map(function (o, k) {
         var comp = o.components.map(function (c) { return c.qty + ' \u00d7 ' + esc((r.names || {})[c.model_id] || c.model_id); }).join(', ');
-        return '<li><label class="opt"><input type="radio" name="opt" value="' + o.option_id + '"' + (S.chosen === o.option_id ? ' checked' : '') + '><span style="display:block"><strong>' + esc(o.title) + '</strong><br>' + comp + '<br>' + o.usable_kwh + ' kWh usable · ' + o.continuous_kw_ac + ' kW<br><em>' + esc(o.why) + '</em></span></label></li>';
+        return '<li><label class="opt cfg-o"><input type="radio" name="opt" value="' + o.option_id + '"' + (S.chosen === o.option_id ? ' checked' : '') + '><span class="cfg-c">' + ico('tier-' + (k + 1)) +
+          '<span class="cfg-b"><span class="cfg-h"><strong>' + esc(o.title) + '</strong><span class="cfg-k">' + o.usable_kwh + ' kWh usable · ' + o.continuous_kw_ac + ' kW</span></span>' +
+          '<span class="cfg-p">' + comp + '</span><em>' + esc(o.why) + '</em></span></span></label></li>';
       }).join('');
       body.innerHTML = '<div class="st" data-step="6">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RESULT</span>' : '') + '<h3>Your options</h3>' +
         (list.length < 3 ? msg('', ico('info') + '<span>Fewer than three systems fit your home as described. We\u2019ll explain why in your review.</span>') : '') +
         fs('Choose one to discuss (optional)', '<ul class="cfgs">' + cards + '</ul>') +
-        '<h3 class="h3" style="font-size:18px">How should we reach you?</h3>' +
+        '<h3 class="h3 wz-sub">How should we reach you?</h3>' +
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
         '<div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
         fs('Preferred response', opts('pref', [['call', 'Call me'], ['text', 'Text me']], CONTACT.pref || 'call')) +
@@ -452,7 +454,7 @@
     nav.hidden = true;
     var note = r.notification === 'sent' ? 'Our team has been notified.' : 'Your request is saved. Our team notification is still on its way.';
     body.innerHTML = '<div class="st receipt" data-step="6">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RECEIPT · no real request was sent</span>' : '') +
-      ico('check') + '<h3>Request received</h3><p>Reference <strong>' + esc(r.id) + '</strong>. ' + esc(note) + '</p>' +
+      '<span class="ok-b">' + ico('check') + '</span><h3>Request received</h3><p>Reference <strong>' + esc(r.id) + '</strong>. ' + esc(note) + '</p>' +
       '<p class="hint">We\u2019ll reach out as you asked. Questions now? Call or text ' + esc(CFG.contact.txt) + '.</p>' +
       '<button type="button" class="btn ghost" data-restart style="width:100%;margin-top:14px">Start over</button></div>';
   }
