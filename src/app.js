@@ -417,7 +417,7 @@
   function r4() {
     var s = S.solar, hint = !s.status && S.roof && S.roof.solar_detected;
     if (hint) s.status = 'existing';
-    body.innerHTML = '<div class="st" data-step="4"><h3>Solar</h3>' + (hint ? '<p class="msg" id="roof-note">' + ico('info') + '<span>Aerial imagery suggests solar panels on this roof. Please confirm or change your answer.</span></p>' : '') + fs('Do you have solar panels?', opts('sol', [['existing', 'Yes, I have solar'], ['planned', 'I\u2019m planning solar'], ['none', 'No solar']], s.status), 'f-sol') +
+    body.innerHTML = '<div class="st" data-step="4"><h3>Solar</h3>' + (hint ? '<p class="msg" id="roof-note">' + ico('info') + '<span>Aerial imagery suggests solar panels on this roof. Please confirm or change your answer.<small class="attr">Includes data from Google Maps</small></span></p>' : '') + fs('Do you have solar panels?', opts('sol', [['existing', 'Yes, I have solar'], ['planned', 'I\u2019m planning solar'], ['none', 'No solar']], s.status), 'f-sol') +
       '<div id="sol-more"></div></div>';
     var more = function () {
       var v = val('sol') || s.status, m = $('#sol-more');

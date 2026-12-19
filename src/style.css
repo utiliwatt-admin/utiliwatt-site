@@ -2035,3 +2035,5 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 .gd-home .sh,.gd-more .sh{margin-bottom:28px}
 @media(min-width:1024px){.gd-home .sh,.gd-more .sh{margin-bottom:36px}}
 @media(min-width:900px){.gd-home .rail.gd-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+
+#roof-note .attr{display:block;margin-top:4px;font-size:12px;opacity:.75}

@@ -42,7 +42,7 @@ with sync_playwright() as p:
         pg.keyboard.press('ArrowDown'); pg.keyboard.press('Enter'); pg.click('.cta-main'); pg.wait_for_selector('#go2')
         pg.click('#go2'); pg.wait_for_timeout(200); pg.click('#wz-body .tg[data-load=refrigerator]'); pg.click('[data-act=next]'); pg.wait_for_timeout(200)
         pg.click('[data-act=next]'); pg.wait_for_timeout(300)
-        note = pg.query_selector('#roof-note') is not None
+        note = pg.query_selector('#roof-note') is not None and 'Includes data from Google Maps' in pg.inner_text('#roof-note')
         sel = pg.evaluate("(document.querySelector('input[name=sol]:checked')||{}).value||''")
         ok('roof hint %s: note %s, pre-selected %s' % (addr, want, want), note == want and (sel == 'existing') == want, (note, sel))
         ok('roof hint %s: no page errors' % addr, not errs, errs)
