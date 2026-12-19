@@ -8,15 +8,15 @@ Motion runs only after a user changes the state, and never under prefers-reduced
 
 STATES = {
     ("on", "off"):  ("Grid on, no solar",
-                     "The utility powers your home and the battery stays charged and ready."),
+                     "The grid powers your home. In this example, your battery is ready for an outage."),
     ("on", "on"):   ("Grid on, with solar",
-                     "Solar supplies your home first and charges the battery as sunlight allows. The grid covers the rest."),
+                     "Solar powers your home and charges the battery with surplus energy. The grid is available if needed."),
     ("off", "off"): ("Power outage, no solar",
-                     "Your home disconnects from the grid automatically, and the battery powers the loads you chose while its stored energy lasts."),
+                     "The gateway disconnects your home from the grid. Stored energy supplies your selected circuits until the usable charge runs out."),
     ("off", "on"):  ("Power outage, with solar",
-                     "Your home stays disconnected from the grid. Compatible solar helps run the chosen loads and recharges the battery with any surplus. Nothing is sent to the grid."),
+                     "Your home stays isolated from the grid. Solar powers selected circuits and charges the battery with any surplus it can store."),
 }
-QUALIFIER = "The solar views assume compatible solar and controls with enough sunlight."
+QUALIFIER = "These examples assume enough sunlight and compatible controls."   # Dot: shown only for the solar states, beneath the illustration
 
 
 def svg():

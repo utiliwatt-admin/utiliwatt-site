@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg.click("#go2"); pg.wait_for_timeout(200)
     ok("step 2 reached", pg.evaluate("__uw.state().step") == 2)
     ok("step 2 reuses block-02 choices", pg.get_attribute("#wz-body .tg[data-load=refrigerator]", "aria-pressed") == "true")
-    ok("medical note shown", "independent emergency plan" in pg.inner_text("#wz-body"))
+    ok("medical note shown at selection, same text in page and planner (Dot S02)", "cannot replace life-safety support" in pg.inner_text("#wz-body") and pg.is_visible("#protect .pr-med"))
     pg.click("#wz-body .tg[data-load=heating_cooling]")
     ok("toggle in wizard syncs block 02", pg.get_attribute("#protect .tg[data-load=heating_cooling]", "aria-pressed") == "true")
     ok("heating follow-up appears", "What heats your home" in pg.inner_text("#wz-body"))
@@ -180,11 +180,11 @@ with sync_playwright() as p:
 
     # diagram: four states, utility isolated in outage, no export
     pg.click("[data-dg=grid][data-v=off]"); pg.click("[data-dg=solar][data-v=on]"); pg.wait_for_timeout(400)
-    ok("outage+solar caption", "Nothing is sent to the grid" in pg.inner_text("#dg-cap"))
+    ok("outage+solar caption (Dot S03), solar qualifier shown", "isolated from the grid" in pg.inner_text("#dg-cap") and pg.is_visible("#dg-q"))
     vis = lambda sel: pg.evaluate("[...document.querySelectorAll('#dg %s')].some(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0)" % sel)
     ok("utility isolated shown in outage (Dot C_02)", vis(".isolated") and not vis(".connected"))
     ok("no mains route in outage", not vis(".mains"))
-    ok("diagram desc follows state", "Nothing is sent to the grid" in pg.evaluate("document.querySelector('#dg desc').textContent"))
+    ok("diagram desc follows state", "isolated from the grid" in pg.evaluate("document.querySelector('#dg desc').textContent") and pg.locator(".how-o, .how-s").count() == 0)
     for g, s_ in (("on", "off"), ("on", "on"), ("off", "off")):
         pg.click("[data-dg=grid][data-v=%s]" % g); pg.click("[data-dg=solar][data-v=%s]" % s_); pg.wait_for_timeout(150)
         ok("diagram state %s|%s" % (g, s_), pg.evaluate("[document.querySelector('#dg').dataset.grid, document.querySelector('#dg').dataset.solar]") == [g, s_])
@@ -206,10 +206,10 @@ with sync_playwright() as p:
        pg.locator("form").count() == 1 and pg.locator("#top-hero form #addr").count() == 1 and pg.locator("input[autocomplete=street-address]").count() == 1
        and pg.evaluate("[...document.querySelectorAll('a[href$=\"#check\"]')].every(a => a.offsetHeight < 80 && !a.querySelector('input,form'))")
        and pg.evaluate("![...document.querySelectorAll('h1,h2,h3')].some(h => /qualifies for/i.test(h.textContent))"))
-    ok("faq has 7 questions, none repeating another section; no topic chips (Drayton, Dec 18)", pg.locator(".qa").count() == 7 and pg.locator(".fls, .fl").count() == 0)
+    ok("faq has Dot's 15 questions (GG, Dec 18); related sections linked by name, not copied", pg.locator(".qa").count() == 15 and pg.locator(".qa-to").count() == 8 and pg.locator(".qa-a a[href$='privacy-policy.html']").count() == 1)
     pg.click("#qb-1"); ok("faq expands with aria-expanded", pg.get_attribute("#qb-1", "aria-expanded") == "true" and pg.is_visible("#qa-1"))
     pg.click("#qb-2"); ok("faq: one open at a time", pg.is_hidden("#qa-1") and pg.is_visible("#qa-2"))
-    ok("phone faq: all seven questions listed", pg.locator(".qa:visible").count() == 7)
+    ok("phone faq: all fifteen questions listed", pg.locator(".qa:visible").count() == 15)
     ok("cities in random order with all 15", pg.locator("#rail-cities .cc").count() == 15)
     dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
     ok("desktop: grids, no carousel", dp.evaluate("[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]') && r.scrollWidth > r.clientWidth).length") == 0)
@@ -235,9 +235,9 @@ with sync_playwright() as p:
        q["n"] == 1 and q["inContact"] and q["label"] == "Add our contact" and q["frame"] == "rgb(8, 124, 51)", q)
     ok("vCard download matches the QR payload", vcf == json.load(open(OUT.parent.parent / "src/vendor/contact-qr.json"))["payload"])
     ok("installation: Garage and Exterior cards plus one checklist of four", pg.locator(".ip").count() == 2 and pg.locator(".ichk li").count() == 4)
-    ok("ownership (Drayton rework): three equal level cards, none outlined or emphasized over another, each with icons; no separate ownership band (its points are said once elsewhere)",
+    ok("coverage levels (Dot S07): three equal cards with decorative tier marks and one line of copy each; no ownership checklist",
        pg.locator(".lv").count() == 3 and len(set(pg.evaluate("[...document.querySelectorAll('.lv')].map(e => getComputedStyle(e).borderColor + '|' + getComputedStyle(e).boxShadow)"))) == 1
-       and pg.locator(".lv .lv-l .ic").count() == 11 and pg.locator(".own-b").count() == 0 and pg.locator("#lt-0, .lv.on, .lv-t").count() == 0)
+       and pg.locator(".lv .lv-i .ic").count() == 3 and pg.locator(".lv .lv-p").count() == 3 and pg.locator(".own-b, .lv-l").count() == 0 and pg.locator("#lt-0, .lv.on, .lv-t").count() == 0)
     # menu + Escape restores focus
     pg.click("#menu-b"); pg.keyboard.press("Escape")
     ok("menu Escape restores focus", pg.evaluate("document.activeElement.id") == "menu-b")

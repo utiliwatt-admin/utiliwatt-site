@@ -1,0 +1,9 @@
+/* Preserve actual text size and normal browser zoom. */
+.br .br-f{background:#fff;aspect-ratio:4/3;display:grid;place-items:center}
+.br .br-f img.br-p{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;transform:none}
+.br .br-h{display:flex;align-items:flex-start;flex-direction:column;gap:.4rem;min-height:0}
+.br .br-h h3{font:700 1.125rem/1.25 Manrope,system-ui,sans-serif;letter-spacing:-.015em;margin:0;color:#09283E}
+.br .br-shown{font:500 .9375rem/1.4 Manrope,system-ui,sans-serif;color:#344F60;margin:0}
+.br .br-h .tag{font-size:.875rem;line-height:1.4;white-space:normal}
+.br .br-h>*{overflow-wrap:anywhere;max-width:100%;transform:none}
+.br .br-x{min-height:44px}

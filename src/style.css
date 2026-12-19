@@ -84,7 +84,7 @@ body.kb .bbar{display:none}
  /* Copy and form share the left column; the house, the family and the battery stay clear on the right. */
  .hero-in{grid-template-columns:minmax(0,540px);padding-top:56px;padding-bottom:24px;gap:28px}
  .hero h1{max-width:15ch}.lead{font-size:20px}.wz{margin-top:0;padding:28px}
- .benefits{grid-template-columns:repeat(3,auto);justify-content:space-between;padding:8px var(--gut) 48px;gap:24px}}
+ .benefits{grid-template-columns:repeat(4,auto);justify-content:space-between;padding:8px var(--gut) 48px;gap:24px}}
 /* wizard */
 .lbl{display:block;font-weight:700;color:var(--navy);margin-bottom:8px}
 .cb{position:relative}
@@ -497,25 +497,8 @@ input[aria-invalid=true]{border-color:var(--err)}
 @media(max-width:599px){#systems .rail-c{display:inline}}
 .br{scroll-margin-top:76px}
 /* cp9 section 05 seasons: aligned to the page grid; one quiet frame with pill tabs and a season mark beside the text */
-#seasons .sea{margin-top:18px;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(9,40,62,.04)}
-#seasons .sea-t{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0;padding:6px;background:#fff;border-bottom:1px solid var(--line-2)}
-#seasons .sea-t button{min-height:40px;border:0;margin:0;border-radius:10px;font-size:14px;color:var(--ink-2);gap:7px}
-#seasons .sea-t button:hover{color:var(--navy);background:var(--mist)}
-#seasons .sea-t button[aria-selected=true]{background:var(--navy);color:#fff}
-#seasons .sea-t button[aria-selected=true] .ic{color:#fff;--ic-a:#8FD9A8}
-#seasons .sea-t .ic{width:17px;height:17px;color:var(--navy)}
-#seasons .sea-f{padding:20px 20px 22px}
-#seasons .sea-p{display:flex;gap:16px;align-items:flex-start}
-#seasons .sea-i .ic{width:48px;height:48px;padding:11px;border-radius:14px;background:var(--ok-bg);color:var(--navy)}
-#seasons .sea-p h3{font-size:18px}
-#seasons .sea-p p{margin-top:4px;font-size:15.5px;line-height:1.6}
-@media(max-width:479px){#seasons .sea-t button{font-size:13px;gap:5px;padding:0 2px}#seasons .sea-i{display:none}}
-@media(max-width:379px){#seasons .sea-t .ic{display:none}}
 @media(min-width:900px){
- #seasons .sea-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:center}
- #seasons .sea{margin:0}
- #seasons .sea-f{padding:26px 28px 28px}
- #seasons .sea-p p{font-size:16px}}
+}
 /* Drayton, Dec 18: on phone and tablet the form sits directly on the page's clean background below the scene; no floating
    white card over the image, at any step. */
 @media(max-width:899px){
@@ -587,7 +570,7 @@ input[aria-invalid=true]{border-color:var(--err)}
  .hero:not(:has(.wz-top:not([hidden]))) .benefits strong{font-size:14.5px;line-height:1.3;margin:0}
  .hero:not(:has(.wz-top:not([hidden]))) .benefits li{align-items:center}
  .hero:not(:has(.wz-top:not([hidden]))) .benefits .ic{margin-top:0}}
-@media(min-width:900px) and (max-width:1279px){.hero:not(:has(.wz-top:not([hidden]))) .benefits{grid-template-columns:repeat(3,auto);justify-content:space-between}.hero:not(:has(.wz-top:not([hidden]))) .benefits strong{white-space:nowrap}}
+@media(min-width:900px) and (max-width:1279px){.hero:not(:has(.wz-top:not([hidden]))) .benefits{grid-template-columns:repeat(4,auto);justify-content:space-between}.hero:not(:has(.wz-top:not([hidden]))) .benefits strong{white-space:nowrap}}
 @media(min-width:1600px){.hero-img::after{background:
    linear-gradient(0deg,rgba(var(--veil),.78) 0,rgba(var(--veil),.5) 92px,rgba(var(--veil),0) 190px),
    linear-gradient(90deg,rgba(var(--veil),.9) 0%,rgba(var(--veil),.82) 40%,rgba(var(--veil),.55) 52%,rgba(var(--veil),.16) 62%,rgba(var(--veil),0) 68%)}}
@@ -703,15 +686,6 @@ input[aria-invalid=true]{border-color:var(--err)}
 @media(min-width:600px) and (max-width:899px){.rail-w.all .cc-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Self-review: Seasons. Heading on top like every other section; desktop frame becomes a master-detail (vertical tabs beside the panel), no dead half-column */
 @media(min-width:900px){
- #seasons .sea-g{display:block}
- #seasons .sea{margin-top:22px;display:grid;grid-template-columns:248px minmax(0,1fr)}
- #seasons .sea-t{grid-template-columns:none;grid-auto-rows:min-content;align-content:start;gap:4px;padding:10px;border-bottom:0;border-right:1px solid var(--line-2)}
- #seasons .sea-t button{justify-content:flex-start;min-height:46px;padding:0 16px;font-size:15px;gap:10px}
- #seasons .sea-f{padding:30px 40px;align-content:center}
- #seasons .sea-p{gap:22px;align-items:center}
- #seasons .sea-i .ic{width:58px;height:58px;padding:14px;border-radius:16px}
- #seasons .sea-p h3{font-size:21px}
- #seasons .sea-p p{margin-top:6px;font-size:17px;line-height:1.6;max-width:58ch}
 }
 /* Self-review: Incentives. Each detail row (Where / Paid on / Source) now shares its row line across both cards,
    so neither card ends with an empty band */
@@ -735,7 +709,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 .ft-fine{border-top:0;background:linear-gradient(var(--line-2),var(--line-2)) var(--gut) 0/calc(100% - 2*var(--gut)) 1px no-repeat}
 /* S12 FAQ: the reading pane always runs the full height of the question list */
 @media(min-width:900px){
- .faq{grid-template-rows:repeat(7,min-content) 1fr}
+ .faq{grid-template-rows:repeat(15,min-content) 1fr}
  .qa-a{grid-row:1/-1}
 }
 /* S13 Contact: no orphaned last word in the heading or the lead */
@@ -752,13 +726,8 @@ input[aria-invalid=true]{border-color:var(--err)}
 #ownership .lv{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;box-shadow:0 1px 2px rgba(9,40,62,.04),0 8px 24px rgba(9,40,62,.04)}
 #ownership .lv-h{display:flex;align-items:center;justify-content:space-between}
 #ownership .lv-i .ic{width:48px;height:48px;padding:11px;border-radius:14px;background:var(--ok-bg);color:var(--navy)}
-#ownership .lv-k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d)}
 #ownership .lv h3{margin-top:18px;font-size:22px;letter-spacing:-.015em;color:var(--navy)}
 #ownership .lv-p{margin-top:4px;font-size:16.5px;font-weight:600;line-height:1.45;color:var(--ink)}
-#ownership .lv-s{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-#ownership .lv-l{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
-#ownership .lv-l li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.4;color:var(--ink)}
-#ownership .lv-l .ic{width:28px;height:28px;flex:none;color:var(--navy)}
 @media(min-width:600px){
  #rail-levels{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:24px 0 0;padding:0;gap:16px;align-items:stretch;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none;height:auto!important}
  #ownership .rail-n{display:none!important}
@@ -768,8 +737,6 @@ input[aria-invalid=true]{border-color:var(--err)}
  #ownership .lv-i .ic{width:42px;height:42px;padding:9px}
  #ownership .lv h3{font-size:19px;margin-top:14px}
  #ownership .lv-p{font-size:15px}
- #ownership .lv-l li{font-size:14px;gap:10px}
- #ownership .lv-l .ic{width:24px;height:24px}
 }
 @media(min-width:900px){
  #rail-levels{gap:20px}
@@ -777,64 +744,43 @@ input[aria-invalid=true]{border-color:var(--err)}
 #ownership .lv-i .ic{width:52px;height:52px;padding:10px}
 @media(min-width:600px){
  #rail-levels{row-gap:0}
- #ownership .lv{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
+ #ownership .lv{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
  #ownership .lv-p{align-self:start}
 }
 /* ---- How it works rework (Drayton, Dec 18): compact, three parts. Choose (choices on the heading row), read (caption and
    three separate numbered steps), see (the drawing in its own card). Below 900: heading, choices, caption, drawing, steps ---- */
-#how-it-works .how{display:grid;grid-template-areas:"h" "ctl" "cap" "dg" "o" "f"}
+#how-it-works .how{display:grid;grid-template-areas:"h" "ctl" "cap" "dg"}
 #how-it-works .how>*{min-width:0}
 #how-it-works .how-h{grid-area:h}
 #how-it-works .dg-ctl{grid-area:ctl;display:grid;gap:8px;margin-top:18px}
 #how-it-works .seg{margin:0;border-width:1px}
-#how-it-works .dg-cap{grid-area:cap;margin:14px 0 0;padding:13px 16px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.55;color:var(--ink);overflow:hidden;transition:height .28s cubic-bezier(.2,.7,.2,1)}
+#how-it-works .dg-cap{grid-area:cap;margin:14px 0 0;padding:13px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:15.5px;line-height:1.55;color:var(--ink);overflow:hidden;transition:height .28s cubic-bezier(.2,.7,.2,1)}
 #how-it-works .dg-cap strong{color:var(--navy)}
 #how-it-works .dg-box{grid-area:dg;margin:14px 0 0;padding:16px 14px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(9,40,62,.04)}
-#how-it-works .how-o{grid-area:o;margin-top:22px}
-.how-sl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d)}
-#how-it-works .how-s{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-#how-it-works .hs{display:flex;align-items:center;gap:12px;padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
-#how-it-works .hs-n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok-bg);color:var(--green-d);font-weight:800;font-size:13px}
-#how-it-works .hs p{font-size:15px;line-height:1.4;color:var(--ink)}
-#how-it-works .how-f{grid-area:f;margin-top:16px;max-width:60em}
 @media(prefers-reduced-motion:reduce){#how-it-works .dg-cap{transition:none}}
 @media(min-width:600px){
  #how-it-works .dg-ctl{grid-template-columns:1fr 1fr}
- #how-it-works .how-s{grid-template-columns:repeat(3,minmax(0,1fr))}
- #how-it-works .hs{align-items:flex-start;padding:13px 14px}
  #how-it-works .dg-box{padding:20px 28px 14px}
 }
 @media(min-width:900px){
- #how-it-works .how{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr auto;column-gap:28px;
-  grid-template-areas:"h h" "ctl dg" "cap dg" "o dg" "f f"}
+ #how-it-works .how{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr auto auto 1fr;column-gap:28px;
+  grid-template-areas:"h h" ". dg" "ctl dg" "cap dg" ". dg"}
  #how-it-works .dg-ctl{margin-top:24px}
  #how-it-works .seg button{min-height:40px;font-size:14.5px}
  #how-it-works .dg-cap{margin-top:12px;align-self:start}
  #how-it-works .dg-box{margin-top:24px;display:grid;align-items:center;padding:20px 30px 14px}
- #how-it-works .how-o{margin-top:18px}
- #how-it-works .how-s{grid-template-columns:1fr}
- #how-it-works .hs{align-items:center;padding:10px 14px}
- #how-it-works .how-f{margin-top:18px}
 }
 @media(max-width:599px){
  #how-it-works .dg-cap{padding:12px 14px;font-size:15px}
- #how-it-works .how-o{margin-top:20px}
- #how-it-works .how-s{gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 14px}
- #how-it-works .hs{border:0;border-radius:0;padding:11px 0;background:none;border-top:1px solid var(--line-2)}
- #how-it-works .hs:first-child{border-top:0}
- #how-it-works .hs p{font-size:14.5px}
- #how-it-works .how-f{margin-top:14px}
 }
 @media(min-width:600px) and (max-width:899px){
  #how-it-works .dg-box{padding:14px 24px 10px}
  #how-it-works .dg-box #dg{max-width:560px;margin:0 auto}
- #how-it-works .how-o{margin-top:20px}
 }
-#how-it-works .hs p{text-wrap:pretty}
 @media(max-width:599px){#how-it-works .dg-box{padding:12px 6px 8px}}
 /* Dec 18, no duplicates: the hero strip carries three points. Phone: one clean list; tablet: one row of three */
 @media(max-width:599px){.benefits{grid-template-columns:1fr;gap:12px}}
-@media(min-width:600px) and (max-width:899px){.benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}}
+@media(min-width:600px) and (max-width:899px){.benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}}
 /* Contact QR, final spec (Drayton, Dec 18): ECL H with the logo in the middle is a denser code (version 23, 109 modules),
    so the code is drawn larger to keep every module crisp at native size: 152px on phone and tablet, 148px on desktop */
 #contact .qr{width:152px;height:152px}
@@ -848,4 +794,48 @@ input[aria-invalid=true]{border-color:var(--err)}
 /* Brand cards (owner decision, Dec 18: published with the manufacturer photos). The Sol-Ark photo shows a Pytes battery
    bank; a quiet caption inside the photo frame says so, so the bank is never read as Sol-Ark's */
 .br-f{position:relative}
-.br-cap{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:12px;line-height:1.3;color:var(--ink-2);max-width:none}
+
+
+/* ---- Dot's final copy (Dec 18) ---- */
+.benefits strong{font-weight:700}
+#protect .pr-med{margin-top:16px}
+#how-it-works .dg-box .how-f{margin:10px 0 0;text-align:center}
+#how-it-works .dg-box{align-content:center}
+#ownership .lv-p{font-weight:500}
+/* Dot's S04 cards.css (vendor/brand-cards/cards.css) */
+/* Preserve actual text size and normal browser zoom. */
+.br .br-f{background:#fff;aspect-ratio:4/3;display:grid;place-items:center}
+.br .br-f img.br-p{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;transform:none}
+.br .br-h{display:flex;align-items:flex-start;flex-direction:column;gap:.4rem;min-height:0}
+.br .br-h h3{font:700 1.125rem/1.25 Manrope,system-ui,sans-serif;letter-spacing:-.015em;margin:0;color:#09283E}
+.br .br-shown{font:500 .9375rem/1.4 Manrope,system-ui,sans-serif;color:#344F60;margin:0}
+.br .br-h .tag{font-size:.875rem;line-height:1.4;white-space:normal}
+.br .br-h>*{overflow-wrap:anywhere;max-width:100%;transform:none}
+.br .br-x{min-height:44px}
+/* Dot's S05 seasons.css (vendor/seasons/seasons.css) */
+/* Append after the existing cp9 season rules. */
+#seasons .sea-f {padding:0}
+#seasons .sea-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;background:#F4F7F5}
+#seasons .sea-t button{min-height:46px;padding:6px 0;font-size:.90625rem}
+#seasons .sea-p{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-width:0}
+#seasons .season-scene{aspect-ratio:4/3;width:100%;min-width:0;background:#F4F7F5}
+#seasons picture,#seasons picture img{display:block;width:100%;height:auto}
+#seasons .season-copy{padding:clamp(14px,2vw,24px)}
+#seasons .season-copy p{font-size:1rem;line-height:1.5;text-wrap:pretty;margin:0}
+#seasons .season-copy small{display:block;color:#405A69;font-size:.8125rem;margin-top:12px}
+#seasons .now-t{margin:0 0 10px}
+#seasons .sea-p:focus-visible{outline:3px solid #087C33;outline-offset:-3px}
+@media(min-width:380px){#seasons .sea-p{grid-template-columns:43% minmax(0,1fr)}}
+@media(min-width:380px) and (max-width:599px){#seasons .season-scene{aspect-ratio:941/1672}}
+@media(min-width:900px){#seasons .sea-p{grid-template-columns:50% minmax(0,1fr)}#seasons .season-scene{aspect-ratio:1672/941}}
+@media(prefers-reduced-motion:reduce){#seasons .sea-p{transition:none}}
+/* Visual pass on Dot's copy (Dec 18) */
+@media(min-width:1280px){.hero .benefits strong{white-space:nowrap}}
+@media(min-width:600px) and (max-width:899px){.benefits{grid-template-columns:repeat(2,auto);justify-content:space-between}}
+#seasons .wrap.narrow{max-width:1240px}            /* aligned to the page grid like every other section */
+@media(min-width:900px){#seasons .sea{margin-top:22px}#seasons .season-copy{padding:28px 40px}#seasons .season-copy p{font-size:17px;line-height:1.6;max-width:46ch}}
+@media(min-width:900px){
+ .qa-a{grid-row:1/16;align-self:start;position:sticky;top:96px}
+ .qa-a p{height:auto}
+}
+.qa-rel{display:block;margin-top:10px;font-size:.92em;color:var(--ink-2)}.qa-to{font-weight:600}

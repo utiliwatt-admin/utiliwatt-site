@@ -1,0 +1,16 @@
+/* Append after the existing cp9 season rules. */
+#seasons .sea-f {padding:0}
+#seasons .sea-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;background:#F4F7F5}
+#seasons .sea-t button{min-height:46px;padding:6px 0;font-size:.90625rem}
+#seasons .sea-p{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-width:0}
+#seasons .season-scene{aspect-ratio:4/3;width:100%;min-width:0;background:#F4F7F5}
+#seasons picture,#seasons picture img{display:block;width:100%;height:auto}
+#seasons .season-copy{padding:clamp(14px,2vw,24px)}
+#seasons .season-copy p{font-size:1rem;line-height:1.5;text-wrap:pretty;margin:0}
+#seasons .season-copy small{display:block;color:#405A69;font-size:.8125rem;margin-top:12px}
+#seasons .now-t{margin:0 0 10px}
+#seasons .sea-p:focus-visible{outline:3px solid #087C33;outline-offset:-3px}
+@media(min-width:380px){#seasons .sea-p{grid-template-columns:43% minmax(0,1fr)}}
+@media(min-width:380px) and (max-width:599px){#seasons .season-scene{aspect-ratio:941/1672}}
+@media(min-width:900px){#seasons .sea-p{grid-template-columns:50% minmax(0,1fr)}#seasons .season-scene{aspect-ratio:1672/941}}
+@media(prefers-reduced-motion:reduce){#seasons .sea-p{transition:none}}

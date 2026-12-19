@@ -315,8 +315,8 @@
     if (S.loads.indexOf('heating_cooling') >= 0) extra += fs('What heats your home?', opts('heat', [['gas_forced_air', 'Gas, forced air'], ['gas_boiler', 'Gas or oil boiler'], ['oil', 'Oil furnace'], ['heat_pump', 'Heat pump'], ['electric_baseboard', 'Electric baseboard'], ['unknown', 'I\u2019m not sure']], d.heat));
     if (S.loads.indexOf('well_pump') >= 0) extra += fs('Well pump size, if you know it', opts('well', [['small', 'Under 1 HP'], ['large', '1 HP or more'], ['unknown', 'I\u2019m not sure']], d.well));
     if (S.loads.indexOf('ev') >= 0) extra += fs('EV charging during an outage', opts('ev', [['overnight_only', 'Some charging overnight'], ['full', 'Normal charging'], ['unknown', 'I\u2019m not sure']], d.ev));
-    if (S.loads.indexOf('medical') >= 0) extra += msg('warn', ico('medical') + '<span>Keep an independent emergency plan for medical equipment. A home battery helps, but it isn\u2019t a medical backup.</span>');
-    body.innerHTML = '<div class="st" data-step="2"><h3>What should stay on?</h3><p class="hint">Your choices from the page are already here. Change them any time.</p>' + toggles() + '<p class="tg-count" aria-live="polite"></p>' + extra + '</div>';
+    if (S.loads.indexOf('medical') >= 0) extra += '<p class="msg warn">' + $('#protect .pr-med').innerHTML + '</p>';   // same component as the page (Dot, S02)
+    body.innerHTML = '<div class="st" data-step="2"><h3>What should stay on?</h3><p class="tg-count" aria-live="polite"></p>' + toggles() + extra + '</div>';
     syncToggles();
   }
   function collect2() { var d = S.details; ['heat', 'well', 'ev'].forEach(function (k) { var v = val(k); if (v) d[k] = v; }); save(); }
@@ -330,6 +330,7 @@
     $$('.tg[data-load]').forEach(function (b) { b.setAttribute('aria-pressed', S.loads.indexOf(b.dataset.load) >= 0 ? 'true' : 'false'); });
     var t = S.loads.length ? S.loads.length + ' selected: ' + S.loads.map(function (k) { return LOADNAME[k]; }).join(', ') + '.' : 'Nothing selected yet.';
     $$('.tg-count').forEach(function (p) { p.textContent = t; });
+    $$('[data-med]').forEach(function (p) { p.hidden = S.loads.indexOf('medical') < 0; });   // safety message at the point of selection
   }
   document.addEventListener('click', function (e) { var b = e.target.closest('.tg[data-load]'); if (b) setLoad(b.dataset.load, b.getAttribute('aria-pressed') !== 'true'); });
 
@@ -530,10 +531,6 @@
       if (focus) t.focus();
     }
     tl.__sel = sel;
-    if (tl.classList.contains('sea-t')) {   // desktop seasons: the tabs stand as a vertical list beside the panel
-      var mq = matchMedia('(min-width:900px)'), ori = function () { tl.setAttribute('aria-orientation', mq.matches ? 'vertical' : 'horizontal'); };
-      ori(); mq.addEventListener ? mq.addEventListener('change', ori) : mq.addListener(ori);
-    }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { sel(t); });
       t.addEventListener('keydown', function (e) {
@@ -572,7 +569,8 @@
         if (h1 !== h0) { cap.style.height = h0 + 'px'; cap.getBoundingClientRect(); cap.style.height = h1 + 'px';
           clearTimeout(cap.__t); cap.__t = setTimeout(function () { cap.style.height = ''; }, 320); }
       }
-      dg.querySelector('desc').textContent = st[0] + '. ' + st[1];
+      dg.querySelector('desc').textContent = st[0] + '. ' + st[1];   // description and live caption from the same state record
+      $('#dg-q').hidden = dg.getAttribute('data-solar') !== 'on';
       dg.classList.remove('run');
       dg.getBoundingClientRect();
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) dg.classList.add('run');
@@ -589,6 +587,20 @@
     var k = nySeason(), t = $('#st-' + k), tl = t && t.parentNode; if (!tl) return;
     var pn = $('#sea-' + k); pn.classList.add('now');
     tl.__sel(t); requestAnimationFrame(function () { requestAnimationFrame(function () { $('.sea-f').classList.add('ready'); }); });
+  })();
+  /* Dot's season adapter (vendor/seasons/seasons.js, verbatim): loads only the active picture */
+  /* Run after cp9's New York season initialization. Keep the existing tab handler. */
+  (function attachSeasonArt() {
+    const frame = document.querySelector('#seasons .sea-f');
+    if (!frame) return;
+    const hydrate = () => {
+      const template = frame.querySelector('.sea-p.on template');
+      if (template) template.replaceWith(template.content.cloneNode(true));
+    };
+    hydrate();
+    const observer = new MutationObserver(hydrate);
+    frame.querySelectorAll('.sea-p').forEach(panel =>
+      observer.observe(panel, {attributes:true,attributeFilter:['class']}));
   })();
 
   /* 04 brand cards: the brand's models open in place under the brands, one card per model (one brand at a time) */

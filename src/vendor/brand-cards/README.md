@@ -1,16 +1,13 @@
-# UtiliWatt | Five equipment cards
-Internal review for GG | 18 December 2026 | Not approved for public use.
+# UtiliWatt • S04 • Five equipment card faces
 
-Five primary 1200 x 900 equipment frames in both PNG and WebP. Pure white canvas, consistent optical margins, no house, no added brand marks, no advertisements, no QR. Appearance is sourced from published manufacturer artwork (one distributor photo cross-checked against EG4's matched model). No equipment was generated or cosmetically altered. Source images are cropped only to remove canvas margin, resized proportionally and placed on a common background.
+Open Preview.html locally. It shows the five card faces only. Manufacturer names and captions are HTML. The original markings on the equipment remain intact. Photos share a 4:3 white frame, with each product at its own proportions. Equipment size is illustrative across cards.
 
-- FranklinWH: aPower 2 APR-10K15V2-US and aGate, as visibly distinct components.
-- Enphase: 10C on the left and 5P on the right. They are separate model choices, not a recommendation to combine them. Individual swaps are also provided.
-- EG4: WallMount 314Ah All Weather (WM48314AW family), not the 280Ah or Indoor version.
-- Sol-Ark: 15K inverter and a third-party Pytes V5 battery bank in a V-BOX-OC enclosure. 12K visual swap included. These are examples, not a complete installation diagram or a blanket certification. The Pytes pairing sheet documents example 12k/15k packages; verify exact inverter and battery SKUs, revision, enclosure, quantity and current listing for any offer. The bank is Pytes, not Sol-Ark.
-- Tesla: Powerwall 3 (not Expansion or Powerwall 2), from Tesla's technical Energy Library, not a Tesla Gallery press download.
+## Integration
+1. Copy WebP/ and SHA256SUMS under src/vendor/brand-cards/. Keep this folder out of public static copying. The existing build copies the five verified WebPs into assets/img/.
+2. From the project root, check and apply cards.patch to the cp9 src/build.py using git apply --check and git apply. If the baseline moved, port only the indicated brand resource path, file map, card text, descriptions, captions and type tags. Keep layout changes from later checkpoints. Append cards.css to src/style.css.
+3. Use the updated card images without additional wordmark graphics or whole-card scaling. Preserve all nine model rows, filtering, compare state, detail buttons and existing model data. The Sol-Ark view isolates the 15K from the reviewed source composition, preserving its proportions. Do not show the bank or present it as included. Enphase shows alternatives. EG4 shows only the outdoor 314Ah example. Do not reuse a photo to identify an unpictured SKU.
+4. Check all five active cards at 360, 390, 768 and 1440 px, keyboard focus, 200% text zoom, disclosure, comparison and multi-line labels. Purge or version the previous image cache.
 
-Use one card per brand. Only the QA contact sheet uses labels over the layout; labels in the production UI should be ordinary text and the card image should not link off-site. Visuals are not to scale between systems and make no availability, compatibility, rebate, range, safety or warranty claim. The download includes two formats of five primary images, plus three optional model swaps (PNG/WebP).
+## Rights
 
-Rights gate: the links establish source and model, not permission for a public sales site. Confirm applicable manufacturer/distributor or authorized partner rights for marketing before public use. Replace with original rights-cleared photographs if required. Do not claim any affiliation. The package was prepared and shared privately for review only; no website change was made.
-
-See UtiliWatt_5_Brand_Cards_Manifest.csv for deliverable checksums and ATTRIBUTION.csv for the original assets and model evidence. Verify all files with sha256sum -c SHA256SUMS.
+Internal review only. The equipment in these images comes from the five-brand review pack. ATTRIBUTION.csv identifies the upstream sources. Source identification does not grant marketing rights. GG must record clearance for each image, including the distributor image and the isolated inverter view, before public use. Keep the equipment specs controlled by the catalog.

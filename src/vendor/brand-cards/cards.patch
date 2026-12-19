@@ -1,0 +1,34 @@
+--- a/src/build.py
++++ b/src/build.py
+@@ -241,8 +241,7 @@
+ 
+ BRANDS = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]
+-BRAND_PHOTOS = pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/brand5/x")   # Dot's UtiliWatt_5_Brand_Cards_GG_REVIEW (verified 20/20)
+-BRAND_FILES = {"FranklinWH": "UtiliWatt_01_FranklinWH_aPower2_aGate_1200x900.webp", "Enphase": "UtiliWatt_02_Enphase_IQ_Battery_10C_5P_1200x900.webp",
+-               "EG4": "UtiliWatt_03_EG4_WallMount_314Ah_All_Weather_1200x900.webp", "Sol-Ark": "UtiliWatt_04_Sol-Ark_15K_Pytes_V5_Bank_1200x900.webp",
+-               "Tesla": "UtiliWatt_05_Tesla_Powerwall_3_1200x900.webp"}
++BRAND_PHOTOS = HERE / "vendor" / "brand-cards"
++BRAND_FILES = {'FranklinWH': 'brand-franklinwh.webp', 'Enphase': 'brand-enphase.webp', 'EG4': 'brand-eg4.webp', 'Sol-Ark': 'brand-solark.webp', 'Tesla': 'brand-tesla.webp'}
++CARD_TEXT = {'FranklinWH': ('aPower 2 with aGate', 'White storage unit beside its matching gateway.'), 'Enphase': ('IQ Battery 10C (left) or 5P (right)', 'Two alternative enclosures, one wide and one narrow.'), 'EG4': ('WallMount 314Ah All Weather shown', 'Front view of the outdoor-rated model with its circular display.'), 'Sol-Ark': ('15K inverter shown', 'White inverter with a central screen and side switches.'), 'Tesla': ('Powerwall 3', 'White storage unit with a narrow side profile.')}
+ 
+ 
+@@ -295,5 +294,5 @@
+         items = sorted(by[b], key=lambda r: order_ok[b].index(r["model"]))
+         assert [r["model"] for r in items] == order_ok[b], (b, [r["model"] for r in items])
+-        cat = "Inverter only: needs a battery bank" if b == "Sol-Ark" else ("Battery only: needs a hybrid inverter" if b == "EG4" else "Battery system")
++        cat = "Inverter only · Separate battery bank required" if b == "Sol-Ark" else ("Battery only · Hybrid inverter required" if b == "EG4" else "Battery system")
+         common = len({r["needs"] for r in items}) == 1
+         models = []
+@@ -312,8 +311,10 @@
+         slug = b.lower().replace("-", "")
+         w, h = photos[b][1] if photos else (0, 0)
+-        photo = (f'<div class="br-f"><img class="br-p" src="assets/img/brand-{slug}.webp" alt="{e(b)} equipment" width="{w}" height="{h}" loading="lazy" decoding="async"></div>' if photos else "")
++        shown, description = CARD_TEXT[b]
++        photo = (f'<div class="br-f"><img class="br-p" src="assets/img/brand-{slug}.webp" alt="{e(description)}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>' if photos else "")
++        caption = f'<p class="br-shown">{e(shown)}</p>' if photos else ""
+         key = ("Power", short(_span([r["kw"] for r in items]))) if b == "Sol-Ark" else ("Stored energy", short(_span([r["kwh"] for r in items])))
+         cards.append(f"""<li class="br" id="br-{i}">{photo}
+- <div class="br-h"><h3>{e(b)}</h3><span class="tag">{cat}</span></div>
++ <div class="br-h"><h3>{e(b)}</h3>{caption}<span class="tag">{cat}</span></div>
+  <dl class="br-k">
+   <div><dt>{key[0]}</dt><dd>{e(key[1])}</dd></div>

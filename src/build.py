@@ -166,8 +166,8 @@ def pend(note="GG approval"):
 
 
 def b01(made, h1="Power goes out. Your life goes on.",
-        lead="Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar."):
-    ben = "".join('<li>%s<span><strong>%s</strong> %s</span></li>' % (icon(i), t, d) for i, t, d in C.BENEFITS)
+        lead="Home battery backup for Massachusetts homes."):
+    ben = "".join('<li>%s<span><strong>%s</strong></span></li>' % (icon(i), e(t)) for i, t in C.BENEFITS)
     return f"""<section class="hero" id="top-hero" aria-labelledby="h1">
 {hero_picture()}
 <div class="wrap hero-in">
@@ -205,7 +205,7 @@ def wizard_step1():
    placeholder="Street address, town" required>
   <ul class="sug" id="sug" role="listbox" aria-label="Address suggestions" hidden></ul>
  </div>
- <p class="hint" id="addr-hint">Used only to check programs for your home.</p>
+ <p class="hint" id="addr-hint">See your results before giving us a phone number.</p>
  <div class="row1">
   <button type="submit" class="btn primary cta-main" data-act="next">Check My Incentives</button>
   <button type="button" class="btn ghost geo" id="geo">{icon("locate")}<span>Use my location</span></button>
@@ -219,27 +219,24 @@ def b02():
                 for k, ic, lab in C.LOADS)
     return f"""<section class="blk" id="protect" aria-labelledby="h-protect">
 <div class="wrap">
- <div class="pr-h"><div class="sh"><h2 id="h-protect">Protect what matters most.</h2>
- <p class="sub">Tap what should stay on in an outage. Your choices carry into your plan.</p></div>
+ <div class="pr-h"><div class="sh"><h2 id="h-protect">What should stay on?</h2>
+ <p class="sub">Choose the equipment you rely on during an outage. You can change your choices later.</p></div>
  <div class="pr-a"><p class="tg-count" id="tg-count" aria-live="polite">Nothing selected yet.</p>
  <a class="btn primary to-wz" href="#check" data-cta>Plan my backup</a></div></div>
  <ul class="tgs" aria-label="What should stay on">{t}</ul>
+ <p class="msg warn pr-med" data-med hidden>{icon("medical")}<span>{e(C.MEDICAL)}</span></p>
 </div></section>"""
 
 
 def b03():
-    """How it works (Drayton rework, Dec 18): compact and organized in three parts. Choose (the two choices, on the heading
-    row), read (the live caption and the outage sequence as three separate numbered steps), see (the drawing in its card)."""
-    steps = "".join(f'<li class="hs"><span class="hs-n" aria-hidden="true">{i}</span><p>{e(t)}</p></li>' for i, t in enumerate(C.HOW_STEPS, 1))
+    """How it works (Dot's final copy, Dec 18): two control groups, one inline energy-light.svg, the active caption as the
+    sole explanation. No separate outage list. The solar qualifier shows only in the solar states, beneath the drawing."""
     return f"""<section class="blk alt" id="how-it-works" aria-labelledby="h-how">
 <div class="wrap how">
- <div class="how-h"><h2 id="h-how">How home backup works.</h2>
- <p class="sub">Choose a situation to see where the power comes from.</p></div>
+ <div class="how-h"><h2 id="h-how">How home backup works</h2></div>
  {D.controls()}
  {D.caption_only()}
- <div class="dg-box">{D.svg()}</div>
- <div class="how-o"><p class="how-sl" id="how-sl">In an outage</p><ol class="how-s" aria-labelledby="how-sl">{steps}</ol></div>
- <p class="fine how-f">{e(D.QUALIFIER)}</p>
+ <div class="dg-box">{D.svg()}<p class="fine how-f" id="dg-q" hidden>{e(D.QUALIFIER)}</p></div>
 </div></section>"""
 
 BRANDS = ["FranklinWH", "Enphase", "EG4", "Sol-Ark", "Tesla"]
@@ -247,13 +244,15 @@ BRAND_PHOTOS = HERE / "vendor" / "brand-cards"   # Dot's UtiliWatt_5_Brand_Cards
 # Owner decision (Drayton via GG, Dec 18): publish the five manufacturer cards WITH these photos as built; no placeholders,
 # no holding the cards back. If removal is ever required, it happens then. Dot's own production rules still apply: one card
 # per brand, the image never links off-site, no affiliation claimed, images not to scale (systems fine print).
-BRAND_ALT = {"FranklinWH": "FranklinWH aPower 2 battery and aGate", "Enphase": "Enphase IQ Battery 10C and IQ Battery 5P",
-             "EG4": "EG4 WallMount 314Ah All Weather battery", "Sol-Ark": "Sol-Ark 15K inverter with a Pytes battery bank",
-             "Tesla": "Tesla Powerwall 3"}
-BRAND_CAP = {"Sol-Ark": "Shown with a Pytes battery bank."}   # Dot: "The bank is Pytes, not Sol-Ark."
-BRAND_FILES = {"FranklinWH": "UtiliWatt_01_FranklinWH_aPower2_aGate_1200x900.webp", "Enphase": "UtiliWatt_02_Enphase_IQ_Battery_10C_5P_1200x900.webp",
-               "EG4": "UtiliWatt_03_EG4_WallMount_314Ah_All_Weather_1200x900.webp", "Sol-Ark": "UtiliWatt_04_Sol-Ark_15K_Pytes_V5_Bank_1200x900.webp",
-               "Tesla": "UtiliWatt_05_Tesla_Powerwall_3_1200x900.webp"}
+# Dot's S04 corrected set (Dec 18): Sol-Ark now isolates the 15K (no battery bank shown), so no bank caption is needed.
+BRAND_FILES = {"FranklinWH": "brand-franklinwh.webp", "Enphase": "brand-enphase.webp", "EG4": "brand-eg4.webp", "Sol-Ark": "brand-solark.webp",
+               "Tesla": "brand-tesla.webp"}
+CARD_TEXT = {  # (what is shown, image description) from Dot's cards.patch / Manifest.csv
+    "FranklinWH": ("aPower 2 with aGate", "White storage unit beside its matching gateway."),
+    "Enphase": ("IQ Battery 10C (left) or 5P (right)", "Two alternative enclosures, one wide and one narrow."),
+    "EG4": ("WallMount 314Ah All Weather shown", "Front view of the outdoor-rated model with its circular display."),
+    "Sol-Ark": ("15K inverter shown", "White inverter with a central screen and side switches."),
+    "Tesla": ("Powerwall 3", "White storage unit with a narrow side profile.")}
 
 
 def _span(vals):
@@ -304,28 +303,29 @@ def b04():
     for i, b in enumerate(BRANDS):
         items = sorted(by[b], key=lambda r: order_ok[b].index(r["model"]))
         assert [r["model"] for r in items] == order_ok[b], (b, [r["model"] for r in items])
-        cat = "Inverter only: needs a battery bank" if b == "Sol-Ark" else ("Battery only: needs a hybrid inverter" if b == "EG4" else "Battery system")
+        cat = "Inverter only \u00b7 Separate battery bank required" if b == "Sol-Ark" else ("Battery only \u00b7 Hybrid inverter required" if b == "EG4" else "Battery system")
+        named = b in ("Sol-Ark", "EG4")   # the tag already names the required component: the list adds only model details
         common = len({r["needs"] for r in items}) == 1
         models = []
         for r in items:
             name = "%s %s" % (r["brand"], r["model"])
             kw = r["kw"] if "(" in r["kw"] else short(r["kw"])
-            needs = "" if common else f'<p class="eq-n">Also needs {e(r["needs"])}</p>'
+            needs = "" if (common or named) else f'<p class="eq-n">Also needs {e(r["needs"])}</p>'
             models.append(f"""<li class="eq"><div class="eq-r"><h4>{e(r["model"])}</h4>
  <label class="cmp"><input type="checkbox" data-cmp="{r["id"]}" data-name="{e(name)}"><span>Compare</span></label></div>
  <p class="eq-s"><span>{e(short(r["kwh"]))}</span><span>{e(kw)}</span></p>{needs}
  <script type="application/json" class="eq-j">{json.dumps({"id": r["id"], "name": name, "kwh": r["kwh"], "kw": r["kw"], "warranty": r["warranty"], "needs": r["needs"], "solar": r["solar"], "cat": cat})}</script>
 </li>""")
-        if common:
+        if common and not named:
             models.append(f'<li class="eq-c">Also needs {e(items[0]["needs"])}</li>')
         n = len(items)
         slug = b.lower().replace("-", "")
         w, h = photos[b][1] if photos else (0, 0)
-        cap = f'<p class="br-cap">{e(BRAND_CAP[b])}</p>' if b in BRAND_CAP else ""
-        photo = f'<div class="br-f"><img class="br-p" src="assets/img/brand-{slug}.webp" alt="{e(BRAND_ALT[b])}" width="{w}" height="{h}" loading="lazy" decoding="async">{cap}</div>'
+        shown, desc = CARD_TEXT[b]
+        photo = f'<div class="br-f"><img class="br-p" src="assets/img/brand-{slug}.webp" alt="{e(desc)}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>'
         key = ("Power", short(_span([r["kw"] for r in items]))) if b == "Sol-Ark" else ("Stored energy", short(_span([r["kwh"] for r in items])))
         cards.append(f"""<li class="br" id="br-{i}">{photo}
- <div class="br-h"><h3>{e(b)}</h3><span class="tag">{cat}</span></div>
+ <div class="br-h"><h3>{e(b)}</h3><p class="br-shown">{e(shown)}</p><span class="tag">{cat}</span></div>
  <dl class="br-k">
   <div><dt>{key[0]}</dt><dd>{e(key[1])}</dd></div>
   <div><dt>Warranty</dt><dd>{e(short(_span([r["warranty"] for r in items])))}</dd></div>
@@ -335,15 +335,15 @@ def b04():
 </li>""")
     return f"""<section class="blk" id="systems" aria-labelledby="h-sys">
 <div class="wrap">
- <div class="sh"><h2 id="h-sys">Explore battery systems.</h2>
- <p class="sub"><strong>kW</strong> is how much can run at the same time. <strong>kWh</strong> is how much energy is stored.</p></div>
+ <div class="sh"><h2 id="h-sys">Explore battery systems</h2>
+ <p class="sub">Kilowatts (kW) measure how much power a system can deliver at once. Kilowatt-hours (kWh) measure how much energy it stores.</p></div>
  {rail("brands", "Five manufacturers", "".join(cards), "br-g")}
  <div class="cmpbox" id="cmpbox" hidden>
   <h3>Your comparison</h3><p class="fine" id="cmp-note" aria-live="polite"></p>
   <div class="cmpt" id="cmpt"></div>
   <button type="button" class="btn ghost sm" id="cmp-clear">Clear comparison</button>
  </div>
- <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Product images are illustrative and not to scale.</p>
+ <p class="fine">Manufacturer specifications, checked {e(EQ.CHECKED)}; some battery figures are usable energy at the stated depth of discharge. Equipment images are not to scale.</p>
 </div></section>"""
 
 
@@ -357,24 +357,22 @@ def rail(key, label, items, cls, shuffle=False, tag="ul", fit=False):
             f'<button type="button" class="rail-b" data-dir="1" aria-label="Next" aria-controls="rail-{key}">{icon("chev")}</button></div></div>')
 
 
-SEASON_ICON = {"winter": "snow", "spring": "storm", "summer": "sun", "fall": "leaf"}
+SEASONS_DIR = HERE / "vendor" / "seasons"   # Dot's UtiliWatt_C04_Seasonal_Illustrations_Final (SHA256SUMS verified at build)
+
+
+def seasons_files():
+    sums = dict((n.strip(), h) for h, n in (ln.split(None, 1) for ln in (SEASONS_DIR / "SHA256SUMS").read_text().splitlines() if ln.strip()))
+    for n, h in sums.items():
+        assert hashlib.sha256((SEASONS_DIR / n).read_bytes()).hexdigest() == h, "seasons package hash mismatch: " + n
+    return sorted(n for n in sums if n.startswith("assets/img/seasons/"))
 
 
 def b05(made):
-    # V2.1: one seasonal frame with four small labelled tabs; panels share one grid cell so the height never shifts.
-    keys = list(C.SEASONS)
-    tabs = "".join(f'<button type="button" role="tab" id="st-{k}" aria-controls="sea-{k}" aria-selected="{"true" if k == keys[0] else "false"}" tabindex="{0 if k == keys[0] else -1}">{icon(SEASON_ICON[k])}<span>{v[0]}</span></button>'
-                   for k, v in C.SEASONS.items())
-    panes = "".join(f'<div class="sea-p{" on" if k == keys[0] else ""}" id="sea-{k}" role="tabpanel" aria-labelledby="st-{k}" data-sea="{k}"><span class="sea-i">{icon(SEASON_ICON[k])}</span><div><h3>{v[0]}<span class="now-t">This season</span></h3><p>{v[1]}</p></div></div>'
-                    for k, v in C.SEASONS.items())
-    return f"""<section class="blk alt" id="seasons" aria-labelledby="h-sea">
-<div class="wrap sea-g">
- <div class="sh"><h2 id="h-sea">Ready for every Massachusetts season.</h2></div>
- <div class="sea">
-  <div class="tabs sea-t" role="tablist" aria-label="Seasons" data-fade>{tabs}</div>
-  <div class="sea-f">{panes}</div>
- </div>
-</div></section>"""
+    """S05: Dot's seasons.html verbatim (heading, tabs, copy, image descriptions, Illustration label); keys in date order."""
+    htm = (SEASONS_DIR / "seasons.html").read_text().strip()
+    assert re.findall(r'data-sea="(\w+)"', htm) == C.SEASON_KEYS
+    assert len(seasons_files()) == 12
+    return htm
 
 
 INSTALL_ICON = ["wrench", "car", "door", "drop"]   # same order as content.INSTALL_POINTS
@@ -390,10 +388,10 @@ def b06(made):
     pts = "".join("<li>%s<span>%s</span></li>" % (icon(ic, "ic ib"), e(p)) for ic, p in zip(INSTALL_ICON, C.INSTALL_POINTS))
     return f"""<section class="blk" id="installation" aria-labelledby="h-inst">
 <div class="wrap inst">
- <div class="sh"><h2 id="h-inst">Installed where it belongs, and done safely.</h2></div>
+ <div class="sh"><h2 id="h-inst">Where the battery goes</h2></div>
  <div class="inst-g">
   {rail("install", "Installation locations", "".join(card(k) for k in C.INSTALL), "ips")}
-  <div class="inst-t"><h3>What every installation follows</h3><ul class="ichk">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div>
+  <div class="inst-t"><h3>What we check on site</h3><ul class="ichk">{pts}</ul><p class="inst-n">{e(C.INSTALL_NOTE)}</p></div>
  </div>
 </div></section>"""
 
@@ -403,26 +401,23 @@ def b07():
     glyph, the level, a one-line promise and the loads it typically covers (Dot's C_01 icons). Below, one ownership band
     of four points was removed (Dec 18): every point is stated once elsewhere. Phone: the cards move sideways (fit rail)."""
     cards = []
-    for i, (t, promise, loads) in enumerate(C.LEVELS, 1):
-        li = "".join(f'<li>{icon(ic, "ic lv-li")}<span>{e(lab)}</span></li>' for ic, lab in loads)
-        cards.append(f'<li class="lv" id="lv-{i}"><div class="lv-h"><span class="lv-i">{icon("tier-%d" % i)}</span>'
-                     f'<p class="lv-k">Level {i}</p></div><h3>{e(t)}</h3><p class="lv-p">{e(promise)}</p>'
-                     f'<p class="lv-s">Typically covers</p><ul class="lv-l">{li}</ul></li>')
+    for i, (t, copy) in enumerate(C.LEVELS, 1):   # Dot: the tier marks are decorative (not battery count or runtime)
+        cards.append(f'<li class="lv" id="lv-{i}"><div class="lv-h"><span class="lv-i" aria-hidden="true">{icon("tier-%d" % i)}</span></div>'
+                     f'<h3>{e(t)}</h3><p class="lv-p">{e(copy)}</p></li>')
     return f"""<section class="blk alt" id="ownership" aria-labelledby="h-own">
 <div class="wrap">
- <h2 id="h-own">Your system, your starting point.</h2>
- <p class="sub">{e(C.OWN_SUB)}</p>
- {rail("levels", "Backup levels", "".join(cards), "lvs", fit=True)}
+ <h2 id="h-own">How much of your home needs backup?</h2>
+ {rail("levels", "Backup options", "".join(cards), "lvs", fit=True)}
 </div></section>"""
 
 
 def b08():
-    s = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><h3>{t}</h3><p class="who">{w}</p><p>{d}</p></li>' for i, (t, w, d) in enumerate(C.STEPS, 1))
+    s = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><p class="who">{e(w)}</p><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, w, d) in enumerate(C.STEPS, 1))   # owner above its title
     return f"""<section class="blk" id="steps" aria-labelledby="h-steps">
 <div class="wrap">
- <div class="sh"><h2 id="h-steps">From your address to a working battery.</h2></div>
- {rail("steps", "Six stages", s, "steps", tag="ol", fit=True)}
- <p class="fine">Each stage depends on your home, the permit office and your utility; none comes with a set date.</p>
+ <div class="sh"><h2 id="h-steps">From your address to a working battery</h2></div>
+ {rail("steps", "Six steps", s, "steps", tag="ol", fit=True)}
+ <p class="fine">{e(C.STEPS_NOTE)}</p>
 </div></section>"""
 
 
@@ -440,6 +435,9 @@ def programs():
     ]
 
 
+INC_SUB = "These offers cannot be combined. Your utility and the program administrator confirm eligibility."
+
+
 def b09():
     cards = "".join(f"""<li class="pg" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
  <h3>{e(p["name"])}</h3><p class="amt">{e(p["amount"])}</p>
@@ -449,8 +447,8 @@ def b09():
 </li>""" for p in programs())
     return f"""<section class="blk" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
- <h2 id="h-inc">Massachusetts battery incentives.</h2>
- <p class="sub">These are separate programs, not a combined total.</p>
+ <h2 id="h-inc">Massachusetts battery incentives</h2>
+ <p class="sub">{INC_SUB}</p>
  {rail("programs", "Programs", "".join(cards), "pgs", fit=True)}
  <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
 </div></section>"""
@@ -473,16 +471,21 @@ def b11(city=None):
 
 
 def faq_block():
-    """Seven questions the rest of the page does not answer (Dec 18). Desktop: question list beside one answer panel;
-    phone and tablet: a short accordion. No topic chips: seven questions need no filter."""
+    """Dot's fifteen answers (Dec 18). A related section is linked by name, never copied. Desktop: question list beside
+    one answer panel; phone and tablet: an accordion."""
     faq = []
-    for i, (q, a) in enumerate(C.FAQ):
-        a = a or F.PRIVACY_FAQ
+    for i, (q, a, dest) in enumerate(C.FAQ):
+        if dest == "privacy-policy.html":   # "Privacy Policy" linked once, inside the answer
+            body = e(a).replace("Privacy Policy", '<a href="privacy-policy.html">Privacy Policy</a>', 1)
+        elif dest:
+            body = f'{e(a)}<span class="qa-rel">Related: <a class="qa-to" href="{dest}">{e(C.FAQ_LINKS[dest])}</a></span>'
+        else:
+            body = e(a)
         faq.append(f'<div class="qa" id="q-{i + 1}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{i}" id="qb-{i}"><span>{e(q)}</span>{icon("chev")}</button></h3>'
-                   f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{e(a)}</p></div></div>')
+                   f'<div class="qa-a" id="qa-{i}" role="region" aria-labelledby="qb-{i}"><p>{body}</p></div></div>')
     return f"""<section class="blk" id="faq" aria-labelledby="h-faq">
 <div class="wrap faq-g">
- <div class="faq-h"><h2 id="h-faq">Straight answers.</h2></div>
+ <div class="faq-h"><h2 id="h-faq">Straight answers</h2></div>
  <div class="faq" id="faq-l">{"".join(faq)}</div>
 </div></section>"""
 
@@ -561,8 +564,7 @@ def b12(home="#"):
     return f"""<section class="close" id="contact" aria-labelledby="h-close">
 <div class="wrap">
  <div class="vc">
-  <div class="vc-t"><h2 id="h-close">Ready to protect your home?</h2>
-  <p class="sub">Start with your address, or talk with us directly.</p>
+  <div class="vc-t"><h2 id="h-close">Talk to our local team</h2>
   <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a></div>
   <div class="vc-b" aria-labelledby="vc-h"><h3 id="vc-h">UtiliWatt</h3>
    <ul class="vc-l">
@@ -632,7 +634,7 @@ def city_local(c):
     fl = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in facts)
     return f"""<section class="blk" id="local" aria-labelledby="h-local">
 <div class="wrap narrow">
- <h2 id="h-local">About {e(c["name"])}.</h2>
+ <h2 id="h-local">About {e(c["name"])}</h2>
  <p class="sub">{e(intro)}</p>
  {local}
  <dl class="cfacts"><div><dt>Electric utility</dt><dd>{e(c["utility"])}</dd></div>{fl}</dl>
@@ -668,14 +670,16 @@ def city_programs(c):
 </li>""" for p in cards)
     return f"""<section class="blk" id="incentives" aria-labelledby="h-inc">
 <div class="wrap">
- <h2 id="h-inc">Battery incentives in {e(c["name"])}.</h2>
- <p class="sub">These are separate programs, not a combined total.</p>
+ <h2 id="h-inc">Battery incentives in {e(c["name"])}</h2>
+ <p class="sub">{INC_SUB}</p>
  <ul class="pgs">{li}</ul>
 </div></section>"""
 
 
 def relink_city(htm):
-    """City pages live one folder down: point shared files at the site root."""
+    """City pages live one folder down: point shared files at the site root. An FAQ link to a section the city page
+    does not carry goes to that section on the home page (Dot, Dec 18)."""
+    htm = re.sub(r'class="qa-to" href="#([\w-]+)"', lambda m: m.group(0) if ('id="%s"' % m.group(1)) in htm else 'class="qa-to" href="../#%s"' % m.group(1), htm)
     htm = re.sub(r'(?<=["\s,])(assets/|favicon\.ico|apple-touch-icon\.png|site\.webmanifest|privacy-policy\.html|terms\.html)', r"../\1", htm)
     return htm.replace('href="./"', 'href="../"')
 
@@ -683,7 +687,7 @@ def relink_city(htm):
 def page(made, city=None):
     css = (HERE / "style.css").read_text()
     js_cfg = {"mode": "fixture" if MODE == "staging" else "live", "api": API_BASE or "/v1", "build": MODE, "root": "../" if city else "",
-              "loads": [[k, lab] for k, _, lab in C.LOADS], "dg": D.states_json(), "seasons": list(C.SEASONS),
+              "loads": [[k, lab] for k, _, lab in C.LOADS], "dg": D.states_json(), "seasons": C.SEASON_KEYS,
               "contact": {"tel": F.PHONE_TEL, "txt": F.PHONE_TXT, "email": F.EMAIL}}
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" else ""
     ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
@@ -780,7 +784,7 @@ def guard(htm, label):
     assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
     lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
-    new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|start-?ups?|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
+    new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|(?:a|our|young|small) start-?up|start-?up (?:company|business|team)|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not new_hits, "owner directive: never present UtiliWatt as new (%s): %s" % (label, new_hits)
     vis = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(style|script)[^>]*>.*?</\1>", " ", txt))
     for k, pat in CR.CLAIM_PATTERNS.items():   # owner: invent nothing until the company documents exist
@@ -792,7 +796,7 @@ def guard(htm, label):
         assert "ft-cred" not in htm.split("</style>")[-1] and "legalName" not in htm and '"identifier"' not in htm, "empty credential slots must render nothing: " + label
     for m in re.finditer(r"(?i)licens", re.sub(r"<[^>]+>", " ", re.sub(r'<p class="ft-cred">.*?</p>', "", htm, flags=re.S))):   # GG Dec 18: only the independent installer may be called licensed
         ctx = re.sub(r"<[^>]+>", " ", re.sub(r'<p class="ft-cred">.*?</p>', "", htm, flags=re.S))[max(0, m.start() - 40):m.start()]
-        assert "independent" in ctx and "UtiliWatt" not in ctx, "GATE: 'licensed' must describe only the independent installing contractor: ..." + ctx
+        assert ("independent" in ctx or "electrician\u2019s" in ctx) and "UtiliWatt" not in ctx and "we " not in ctx.lower() and "our " not in ctx.lower(), "GATE: 'licensed' must describe only the independent installing contractor: ..." + ctx
     assert "mask-image" in htm and "setInterval" not in htm and "autoplay" not in htm.lower(), "carousels: dissolving edges, user-controlled only: " + label
     if MODE == "production":
         assert "fixtures/" not in htm and "STAGING" not in htm, label
@@ -854,6 +858,9 @@ def main():
     (OUT / "site.webmanifest").write_text(manifest(""))
     (OUT / "assets" / "brand" / "site.webmanifest").write_text(manifest("../../"))   # privacy, terms and 404 link this one
     (OUT / "sw.js").write_text(SW.replace("__V__", hashlib.sha256((HERE / "app.js").read_bytes() + (HERE / "style.css").read_bytes()).hexdigest()[:12]))
+    shutil.copy2(HERE / "vendor" / "og" / "og-social-1200x630.png", OUT / "assets" / "img" / "og-social-1200x630.png")   # Dot's definitive share image (Dec 18)
+    for n in seasons_files():   # Dot's twelve seasonal illustrations, copied byte for byte
+        (OUT / n).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(SEASONS_DIR / n, OUT / n)
     made = build_images()
     import json as _j
     (OUT / "assets" / "img" / "hero-proof.json").write_text(_j.dumps({"sha256": made["_hero_proof"], "battery_box": HERO_BATTERY, "files": HERO_FILES}, indent=1)) if MODE == "staging" else None
