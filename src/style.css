@@ -1023,3 +1023,66 @@ input[aria-invalid=true]{border-color:var(--err)}
  #seasons .now-t{margin-bottom:14px}
  #seasons .season-copy small{margin-top:16px}}
 /* == end WS-B == */
+/* == WS-D: #incentives, #communities, #contact, footer == */
+/* Incentives. Desktop: the action sits in the heading row (right, on the lead's last line), so the row beside the
+   heading is used and the section is shorter. Phone: tighter detail rows, same content. */
+@media(min-width:900px){
+ #incentives>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end}
+ #incentives>.wrap>*{grid-column:1/-1;min-width:0}
+ #incentives>.wrap>h2,#incentives>.wrap>.sub{grid-column:1}
+ #incentives>.wrap>.to-wz{grid-column:2;grid-row:1/span 2;align-self:end;margin:0 0 2px}
+ #incentives #rail-programs{margin-top:28px}
+}
+@media(max-width:599px){
+ #incentives .sub{font-size:15.5px;line-height:1.5}
+ #incentives .pg{padding:18px 18px 14px}
+ #incentives .pg .amt{font-size:19.5px}
+ #incentives .pg dl{margin-top:10px}
+ #incentives .pg dl>div{padding:7px 0;font-size:14px;line-height:1.45}
+ #incentives .to-wz{margin-top:14px;width:100%}
+}
+/* Communities. Desktop: "Don't see yours?" moves into the heading row, right-aligned on the heading's centre line.
+   Phone and tablet: the two links under the carousel sit closer together (one group, not two islands). */
+@media(min-width:900px){
+ #communities>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center}
+ #communities>.wrap>*{grid-column:1/-1;min-width:0}
+ #communities>.wrap>h2{grid-column:1}
+ #communities>.wrap>.chip-cta:last-child{grid-column:2;grid-row:1;margin:0;align-self:center}
+ #communities .rail{margin-top:24px}
+}
+@media(max-width:899px){
+ #communities .cc-all{margin-top:2px}
+ #communities .chip-cta{margin-top:2px}
+ #communities .chip-cta a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(min-width:600px) and (max-width:899px){
+ #communities>.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:center}
+ #communities>.wrap>*{grid-column:1/-1;min-width:0}
+ #communities>.wrap>.cc-all{grid-column:1}
+ #communities>.wrap>.cc-all+.chip-cta:last-child{grid-column:2;justify-self:end;margin-top:2px}
+}
+/* Contact. Desktop: the two column dividers run the full height of the card, each column centred inside its own
+   zone. Phone: the QR row fits the card's content width exactly (it overhung both sides by 3px). */
+@media(min-width:900px){
+ #contact .vc{align-items:stretch}
+ #contact .vc-t,#contact .vc-b{display:flex;flex-direction:column;justify-content:center}
+ #contact .vc-t{align-items:flex-start}
+ #contact .vc-qr{justify-content:center}
+}
+@media(max-width:599px){
+ #contact .vc{gap:18px;padding:22px 20px}
+ #contact .vc-t .btn{margin-top:14px;width:100%}
+ #contact .soc{margin-top:10px}
+ #contact .vc-qr{grid-template-columns:132px minmax(0,1fr);justify-content:start;column-gap:14px;padding-top:16px}
+ #contact .vc-qr .vc-add{padding:0 14px}
+}
+/* Footer. Desktop: legal line and copyright share one line (copyright right-aligned). Phone: page links in an even
+   three-column grid so the two rows line up. */
+@media(min-width:900px){
+ .ft .ft-fine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;padding-top:14px}
+ .ft .ft-fine p{margin-top:0}
+}
+@media(max-width:599px){
+ .ft .ft-l{display:grid;grid-template-columns:repeat(3,max-content);gap:0 24px}
+}
+/* == end WS-D == */
