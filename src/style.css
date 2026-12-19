@@ -1848,3 +1848,6 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 @media (max-width:599px){.gs-r{justify-content:flex-start;gap:5px}}
 .cmp-hl li{background:#fff;border:1px solid var(--line)}
 .cmp-hl em{color:var(--ink-2)}
+/* one icon language everywhere (Dec 19 sweep): outlined circle on white, navy line + green accent, no green fill */
+#ownership .lv-i .ic,#installation .ip-i,#installation .ichk .ib,#contact .ib,.ib{border-radius:50%!important;background:#fff!important;box-shadow:none!important;border:1.5px solid var(--line);box-sizing:border-box;color:var(--navy)}
+#contact .soc a:hover,#contact .soc a:focus-visible{background:#fff;border-color:var(--navy)}
