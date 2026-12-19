@@ -1793,3 +1793,58 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 .gs-bar{max-width:100%}
 @media (max-width:599px){.gs-h{flex-direction:column;align-items:flex-start}.gs-b{order:-1}}
 @media (max-width:599px){.gc-t{border-radius:6px;background:none;padding:0;color:var(--ink-2);font-weight:700}}
+/* comparison v4 (Dec 19, Drayton's phone review): every row aligned across cards (photo, logo, model, type tag,
+   score, three stats, needs, solar), a quiet crown for each lead, pips for the score, navy for the leader card */
+.gc{grid-row:span 11;grid-template-rows:subgrid;row-gap:0}
+.cmp-add{grid-row:span 11}
+.gc>.cmp-b,.gc>.gc-m,.gc>.gc-t,.gc>.gc-sc,.gc>.gs,.gc>.gd{margin-left:14px;margin-right:14px;min-width:0}
+.gc>.cmp-b{margin-top:12px;align-self:center}
+.gc>.gc-m{margin-top:4px;margin-bottom:0;align-self:start}
+.gc>.gc-t{margin-top:8px;align-self:start;justify-self:stretch;background:none;padding:0;border-radius:0}
+.gc-t>span{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#fff}
+.gc-sc{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 0;border-top:1px solid var(--line-2);font-size:12px;font-weight:700;color:var(--ink-2)}
+.pips{display:inline-flex;gap:3px}
+.pips i{width:14px;height:5px;border-radius:3px;background:#E1E8E4}
+.pips i.on{background:var(--green)}
+.gs{border-top:1px solid var(--line-2);padding:10px 0;display:grid;gap:2px;align-content:start}
+.gs-k{font-size:10.5px}
+.gs-r{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.gs-v{min-width:0}
+.gs-na{color:#9AACBA;font-weight:600}
+.gs-b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid var(--green);color:var(--green);padding:0;font-size:0}
+.crn{width:15px;height:15px}
+.gs.top .gs-v{color:var(--green-d)}
+.gd{display:grid;gap:3px;align-content:start;padding:10px 0;border-top:1px solid var(--line-2)}
+.gd:last-child{padding-bottom:14px}
+.gs:last-child{padding-bottom:10px}
+.gd-k{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.gd-k .ic{width:14px;height:14px;color:var(--navy)}
+.gd-v{font-size:13.5px;line-height:1.45;color:var(--navy);overflow-wrap:anywhere}
+.gc.champ{border:1.5px solid var(--navy);box-shadow:0 18px 36px -20px rgba(9,40,62,.5)}
+.gc-rb{position:absolute;top:10px;left:10px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em}
+.gc-rb .crn{width:13px;height:13px;color:#7CD39A}
+.hl-i .ic{color:var(--navy)}
+.cmp-det{display:none}
+@media (min-width:900px){.gc>.cmp-b,.gc>.gc-m,.gc>.gc-t,.gc>.gc-sc,.gc>.gs,.gc>.gd{margin-left:18px;margin-right:18px}.gd-v{font-size:14px}.gs-k{font-size:11px}}
+@media (max-width:599px){
+ .cmpbox{margin-left:calc(-1*var(--gut) + 8px);margin-right:calc(-1*var(--gut) + 8px);padding:14px 8px 10px}
+ .gcs{gap:5px}
+ .gc>.cmp-b,.gc>.gc-m,.gc>.gc-t,.gc>.gc-sc,.gc>.gs,.gc>.gd{margin-left:7px;margin-right:7px}
+ .gc>.cmp-b{margin-top:8px}
+ .gc-t>span{font-size:9.5px;padding:1px 6px}
+ .gc-sc{flex-direction:column;align-items:flex-start;gap:4px;font-size:10px}
+ .pips i{width:10px;height:4px}
+ .gs-h{flex-direction:row}
+ .gs-k{font-size:8.5px;letter-spacing:.02em}
+ .gs-v{font-size:14px}
+ .gs-b{width:20px;height:20px;border-width:1.2px}.crn{width:12px;height:12px}
+ .gd-k{font-size:8.5px;letter-spacing:.02em}.gd-k .ic{display:none}
+ .gd-v{font-size:11px;line-height:1.4}
+ .gc-rb{top:6px;left:6px;padding:2px 6px 2px 5px;font-size:8.5px;gap:3px}.gc-rb .crn{width:10px;height:10px}
+}
+/* Massachusetts incentives on a phone: one card at the full screen width, swipe for the next */
+@media (max-width:599px){#rail-programs:not(.pgs-1){--cw:calc(100vw - 2*var(--gut))}}
+.gs-b{order:0!important}
+@media (max-width:599px){.gs-r{justify-content:flex-start;gap:5px}}
+.cmp-hl li{background:#fff;border:1px solid var(--line)}
+.cmp-hl em{color:var(--ink-2)}

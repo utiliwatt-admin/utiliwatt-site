@@ -775,30 +775,35 @@
       return {max: max, top: n > 1 && max > 0 && lead < vs.filter(function (v) { return v > 0; }).length ? max : null};
     });
     cmpT.style.setProperty('--n', n + slots);
+    var LBL = {kwh: 'Most stored energy', kw: 'Most continuous power', warranty: 'Longest warranty'};
+    var leads = on.map(function (x) { return STATS.filter(function (st, i) { return best[i].top !== null && stat(x, st).v === best[i].top; }).length; });
+    var most = Math.max.apply(null, leads.concat([0])), solo = most > 0 && leads.filter(function (l) { return l === most; }).length === 1;
+    var crown = '<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5h16M5 15l-1.5-8 5 3.6L12 5l3.5 5.6 5-3.6-1.5 8H5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
     var hl = n > 1 ? STATS.map(function (st, i) {
       if (best[i].top === null) return '';
       var who = on.filter(function (x) { return stat(x, st).v === best[i].top; }).map(function (x) { return esc(x.brand + ' ' + x.model); });
-      return '<li><span class="hl-i">' + ico(st[2]) + '</span><span><em>' + {kwh: 'Most stored energy', kw: 'Most continuous power', warranty: 'Longest warranty'}[st[0]] + '</em><strong>' + who.join(' &amp; ') + '</strong></span></li>';
+      return '<li><span class="hl-i">' + ico(st[2]) + '</span><span><em>' + LBL[st[0]] + '</em><strong>' + who.join(' &amp; ') + '</strong></span></li>';
     }).join('') : '';
-    var cards = on.map(function (x) {
+    var cards = on.map(function (x, k) {
+      var champ = n > 1 && solo && leads[k] === most;
+      var pips = n > 1 ? '<div class="gc-sc" aria-label="Leads in ' + leads[k] + ' of 3"><span class="pips" aria-hidden="true">' + [0, 1, 2].map(function (j) { return '<i' + (j < leads[k] ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span>Leads ' + leads[k] + ' of 3</span></div>' : '<div class="gc-sc" aria-hidden="true"></div>';
       var rows = STATS.map(function (st, i) {
         var t = stat(x, st), top = best[i].top !== null && t.v === best[i].top, w = t.v && best[i].max ? Math.round(t.v / best[i].max * 100) : 0;
-        return '<div class="gs' + (top ? ' top' : '') + '"><div class="gs-h"><span class="gs-k">' + ico(st[2]) + st[1] + '</span>' + (top ? '<span class="gs-b">Top</span>' : '') + '</div>' +
-          (t.big ? '<strong class="gs-v">' + esc(t.big) + '</strong>' : '') + '<span class="gs-n">' + esc(t.note) + '</span>' +
+        return '<div class="gs' + (top ? ' top' : '') + '"><span class="gs-k">' + ico(st[2]) + st[1] + '</span>' +
+          '<div class="gs-r">' + (t.big ? '<strong class="gs-v">' + esc(t.big) + '</strong>' : '<span class="gs-v gs-na">\u2014</span>') + (top ? '<span class="gs-b" title="' + LBL[st[0]] + '">' + crown + '<span class="sr">' + LBL[st[0]] + '</span></span>' : '') + '</div>' +
+          '<span class="gs-n">' + esc(t.note) + '</span>' +
           '<span class="gs-bar' + (w ? '' : ' na') + '" aria-hidden="true"><i style="--w:' + w + '%"></i></span></div>';
       }).join('');
-      return '<article class="gc" aria-label="' + esc(x.name) + '">' +
+      return '<article class="gc' + (champ ? ' champ' : '') + '" aria-label="' + esc(x.name) + '">' +
+        (champ ? '<span class="gc-rb">' + crown + 'Most leads</span>' : '') +
         '<button type="button" class="cmp-rm" data-rm="' + esc(x.id) + '" aria-label="Remove ' + esc(x.name) + ' from the comparison">' + ico('close') + '</button>' +
         '<div class="gc-f"><img src="' + esc(x.pic) + '" alt="" width="1200" height="900"></div>' +
-        '<div class="gc-id"><span class="cmp-b" data-brand="' + esc(x.slug) + '"><img class="cmp-logo" src="' + esc(x.logo) + '" alt=""><span class="sr">' + esc(x.brand) + '</span></span>' +
-        '<h4 class="gc-m">' + esc(x.model) + '</h4><span class="gc-t">' + esc(x.cat.split(' \u00b7 ')[0]) + '</span></div>' +
-        '<div class="gc-s">' + rows + '</div></article>';
+        '<span class="cmp-b" data-brand="' + esc(x.slug) + '"><img class="cmp-logo" src="' + esc(x.logo) + '" alt=""><span class="sr">' + esc(x.brand) + '</span></span>' +
+        '<h4 class="gc-m">' + esc(x.model) + '</h4><span class="gc-t"><span>' + esc(x.cat.split(' \u00b7 ')[0]) + '</span></span>' + pips + rows +
+        '<div class="gd"><span class="gd-k">' + ico('plus') + 'Also needs</span><span class="gd-v">' + esc(x.needs) + '</span></div>' +
+        '<div class="gd"><span class="gd-k">' + ico('sun') + 'Works with solar</span><span class="gd-v">' + esc(x.solar) + '</span></div></article>';
     }).join('') + (slots ? '<a class="cmp-add" href="#rail-brands">' + ico('plus') + '<span>Add a system</span><em>Compare up to three</em></a>' : '');
-    var DET = [['Also needs', 'needs', 'plus'], ['Works with solar', 'solar', 'sun']];
-    var det = DET.map(function (r) {
-      return '<div class="r"><span class="k">' + ico(r[2]) + r[0] + '</span>' + on.map(function (x) { return '<span class="v">' + esc(x[r[1]]) + '</span>'; }).join('') + (slots ? '<span class="v v-e" aria-hidden="true"></span>' : '') + '</div>';
-    }).join('');
-    cmpT.innerHTML = (hl ? '<ul class="cmp-hl" aria-label="Who leads">' + hl + '</ul>' : '') + '<div class="gcs">' + cards + '</div><div class="cmp-det">' + det + '</div>';
+    cmpT.innerHTML = (hl ? '<ul class="cmp-hl" aria-label="Who leads">' + hl + '</ul>' : '') + '<div class="gcs">' + cards + '</div>';
   }
   if (cmpBox) {   // block 04 exists on the homepage only
     document.addEventListener('change', function (e) { if (e.target.matches('[data-cmp]')) compare(); });
