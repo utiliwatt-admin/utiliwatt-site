@@ -189,6 +189,7 @@ def b01(made, h1="Power goes out. Your life goes on.",
     <button type="submit" class="btn primary" data-act="next">Continue</button>
    </div>
   </form>
+  <p class="hero-meta">{icon("phone")}<span>Prefer to talk? <a class="tel" href="tel:{F.PHONE_TEL}">Call</a> or <a class="tel" href="sms:{F.PHONE_TEL}">text</a> <a class="tel" href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a></span></p>
  </div>
 </div>
 <div class="wrap"><ul class="benefits" aria-label="Why UtiliWatt">{ben}</ul></div>
@@ -198,7 +199,8 @@ def b01(made, h1="Power goes out. Your life goes on.",
 def wizard_step1():
     # Server-rendered step 1 (works before JS hydrates). app.js owns every later step in the same <form>.
     return f"""<div class="st st1" data-step="1">
- <label class="lbl" for="addr">Your home address</label>
+ <div class="st1-h"><label class="lbl" for="addr">Your home address</label>
+ <button type="button" class="geo" id="geo">{icon("locate")}<span>Use my location</span></button></div>
  <div class="cb" id="cb">
   <input id="addr" name="address" type="text" inputmode="text" autocomplete="street-address" spellcheck="false"
    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" aria-describedby="addr-hint geo-msg"
@@ -208,7 +210,6 @@ def wizard_step1():
  <p class="hint" id="addr-hint">See your results before giving us a phone number.</p>
  <div class="row1">
   <button type="submit" class="btn primary cta-main" data-act="next">Check My Incentives</button>
-  <button type="button" class="btn ghost geo" id="geo">{icon("locate")}<span>Use my location</span></button>
  </div>
  <p class="geo-msg" id="geo-msg" aria-live="polite" hidden></p>
 </div>"""
@@ -617,7 +618,7 @@ def header(home="#"):
  <a class="logo" href="./" aria-label="UtiliWatt home"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32"></a>
  <nav class="dnav" aria-label="Main"><ul>{links}</ul></nav>
  <div class="dact"><a class="btn primary sm" href="#check" data-cta>Check My Incentives</a><a class="btn ghost sm" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></div>
- <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu">{icon("menu")}<span>Menu</span></button>
+ <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu"><span>Menu</span><i class="mb-i" aria-hidden="true">{icon("menu")}{icon("close")}</i></button>
 </div>
 <div class="menu" id="menu" hidden><nav aria-label="Menu"><ul>{links}</ul></nav>
 <button type="button" class="btn ghost restart" data-restart>{icon("restart")}Start over</button></div>

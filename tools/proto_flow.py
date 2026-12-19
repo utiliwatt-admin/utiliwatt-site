@@ -34,7 +34,8 @@ with sync_playwright() as p:
     # step 1 autocomplete in flow, never covering actions
     pg.click("#addr"); pg.keyboard.type("fixture lane", delay=30); pg.wait_for_selector("#sug li[role=option]:not([aria-disabled])")
     s, g = box(pg, "#sug"), box(pg, "#geo")
-    ok("suggestions never cover Use my location", s["b"] <= g["t"], (s, g))
+    # WS-A Dec 19: "Use my location" moved above the field (label row); the test is now "no overlap", in either position
+    ok("suggestions never cover Use my location", s["b"] <= g["t"] or g["b"] <= s["t"], (s, g))
     pg.screenshot(path=str(SHOTS / "flow-390-suggest.png"))
     pg.keyboard.press("ArrowDown"); pg.keyboard.press("Enter")
     ok("list closes after selection", pg.is_hidden("#sug"))

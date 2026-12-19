@@ -955,3 +955,85 @@ input[aria-invalid=true]{border-color:var(--err)}
 #how-it-works .dg-play{position:static;align-self:flex-end;margin-top:12px;box-shadow:0 1px 2px rgba(9,40,62,.08);border:1px solid #DDE5EB;background:#fff}
 #how-it-works .dg-box #dg-q{align-self:center;margin-top:-28px;margin-right:130px}
 @media(max-width:599px){#how-it-works .dg-box #dg-q{margin:10px 0 0;align-self:stretch}#how-it-works .dg-play{order:3}}
+
+/* == WS-A: header, bottom bar, ribbon, #top-hero (form) == */
+/* header: the action pair gets its own breathing room after the last nav link; the phone menu shows a close mark when open */
+@media(min-width:900px){#hd .dact{margin-left:12px}#hd .dnav a{position:relative;padding:6px 0}
+ #hd .dnav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+ #hd .dnav a:hover::after,#hd .dnav a:focus-visible::after{transform:scaleX(1)}
+ #hd .dact a[href^=tel]{font-variant-numeric:tabular-nums}}
+#hd .menu-b{gap:8px;padding:0 14px 0 12px;border-color:var(--line);transition:border-color var(--t),background var(--t)}
+#hd .menu-b:hover{border-color:var(--navy)}
+#hd .mb-i{order:-1;display:grid;width:20px;height:20px}
+#hd .mb-i .ic{grid-area:1/1;width:20px;height:20px;transition:opacity var(--t),transform var(--t)}
+#hd .mb-i .ic+.ic{opacity:0;transform:rotate(-45deg)}
+#hd .menu-b[aria-expanded=true]{background:var(--mist);border-color:var(--navy)}
+#hd .menu-b[aria-expanded=true] .mb-i .ic:first-child{opacity:0;transform:rotate(45deg)}
+#hd .menu-b[aria-expanded=true] .mb-i .ic+.ic{opacity:1;transform:none}
+#hd .menu a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0;font-size:17px;letter-spacing:-.005em}
+#hd .menu a::after{content:"";width:8px;height:8px;margin-right:4px;border:solid var(--ink-2);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.55}
+#hd .menu li:last-child a{border-bottom:0}
+#hd .menu .restart{margin-top:8px}
+/* bottom bar: a lighter lift, equal-weight secondary actions */
+.bbar{box-shadow:0 -1px 0 rgba(9,40,62,.04),0 -8px 24px -12px rgba(9,40,62,.18);background:rgba(255,255,255,.97);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px)}
+.bbar a{letter-spacing:-.005em;transition:border-color var(--t),background var(--t)}
+.bbar a:not(.bb-main):hover{border-color:var(--navy)}
+.bbar .bb-main{box-shadow:0 4px 14px -6px rgba(8,124,51,.55)}
+@media(min-width:600px) and (max-width:899px){.bbar{grid-template-columns:minmax(0,1fr) 128px 128px}}
+
+/* #top-hero form: "Use my location" moves up beside the field label as a quiet link (one row fewer on phone and tablet;
+   on desktop it no longer sits on the hint's line at a different baseline). "Prefer to talk?" returns under the form. */
+#top-hero .st1-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#top-hero .st1-h .lbl{margin:0}
+#top-hero .geo{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:-8px -8px -8px 0;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--navy);font:600 14.5px/1.2 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;flex:none}
+#top-hero .geo span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(9,40,62,.35);transition:text-decoration-color var(--t)}
+#top-hero .geo:hover span{text-decoration-color:currentColor}
+#top-hero .geo .ic{width:17px;height:17px;color:var(--green)}
+#top-hero .geo:focus-visible{outline:2px solid var(--green);outline-offset:0}
+#top-hero .geo[aria-busy=true]{opacity:.7;cursor:progress}
+#top-hero .st1 .hint{margin-top:8px;font-size:13.5px;line-height:1.4}
+#top-hero .row1{margin-top:14px}
+#top-hero .hero-meta{display:flex;gap:8px;align-items:center;margin:14px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+#top-hero .hero-meta .ic{width:18px;height:18px;flex:none;color:var(--green)}
+#top-hero .hero-meta a{font-weight:700;color:var(--navy);text-underline-offset:3px;text-decoration-color:rgba(9,40,62,.35)}
+#top-hero .hero-meta a:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:899px){
+ #top-hero .lead{text-wrap:balance}
+ #top-hero .wz{margin-top:20px}
+ #top-hero .hero-meta{justify-content:center}
+}
+@media(min-width:600px) and (max-width:899px){#top-hero .hero-meta{justify-content:flex-start}}
+@media(max-width:599px){
+ #top-hero .benefits{grid-template-columns:1fr;gap:9px;padding:18px 0 2px;border-top:1px solid var(--line-2);margin-top:16px}
+ #top-hero .benefits li{align-items:center;gap:10px}
+ #top-hero .benefits strong{font-size:14px;line-height:1.35}
+}
+@media(min-width:900px){
+ #top-hero .st1 .st1-h{grid-column:1/-1}
+ #top-hero .st1 .geo{margin:-8px -8px -8px 0;padding:0 8px;min-height:40px;color:#fff;font-size:14px}
+ #top-hero .st1 .geo span{text-decoration-color:rgba(255,255,255,.5)}
+ #top-hero .st1 .geo .ic{color:#fff}
+ #top-hero .st1 .hint{grid-column:1/-1;margin-top:10px}
+ #top-hero .hero-meta{margin-top:10px;color:#fff;font-size:14px;text-shadow:0 1px 2px rgba(3,16,28,.6),0 2px 12px rgba(3,16,28,.5)}
+ #top-hero .hero-meta a{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+ #top-hero .hero-meta .ic{color:#fff}
+ #top-hero .wz:has(.wz-top:not([hidden])) .hero-meta{color:var(--ink-2);text-shadow:none}
+ #top-hero .wz:has(.wz-top:not([hidden])) .hero-meta a{color:var(--navy);text-decoration-color:rgba(9,40,62,.35)}
+ #top-hero .wz:has(.wz-top:not([hidden])) .hero-meta .ic{color:var(--green)}
+ #top-hero .wz:has(.wz-top:not([hidden])) .geo{color:var(--navy);text-shadow:none}
+}
+/* tablet: field and action share one row, as on desktop (one tall full-width button fewer) */
+@media(min-width:600px) and (max-width:899px){
+ #top-hero .st1{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
+ #top-hero .st1>*{grid-column:1/-1}
+ #top-hero .st1 .cb{grid-column:1;grid-row:2}
+ #top-hero .st1 .row1{display:contents}
+ #top-hero .st1 .cta-main{grid-column:2;grid-row:2;margin:0;min-height:52px;padding-inline:24px}
+ #top-hero .st1 .hint{grid-row:3}
+ #top-hero .sug{position:absolute;left:0;right:0;top:100%;z-index:30;box-shadow:0 14px 34px rgba(9,40,62,.18)}
+}
+@media(min-width:900px){#top-hero .st1>*:not(.cb):not(.row1){grid-column:1/-1}}
+/* planner steps: the step title leads, questions follow one size down */
+#top-hero .st h3{font-size:22px;font-weight:800;letter-spacing:-.012em;margin-bottom:8px}
+#top-hero .st legend{font-size:16px}
+/* == end WS-A == */
