@@ -144,6 +144,6 @@ def heat_faq():
 
 # Service areas framing (owner direction, Dec 17, 2026): the 15 towns are a SHOWCASE SAMPLE, never the
 # complete or exclusive area. The live address check (town data) decides whether a home qualifies.
-AREAS_HEADING = "Some of the Communities We Serve"      # owner final v2, Dec 17, 2026 (exact)
+AREAS_HEADING = "Some of the communities we serve"      # owner, Dec 20, 2026: sentence case like every other heading
 AREAS_CTA = "Don't see yours? Check your address"     # one linked line under the grid -> address check
 FOOTER_AREAS_HEADING = AREAS_HEADING

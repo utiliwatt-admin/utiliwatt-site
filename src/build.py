@@ -1130,7 +1130,7 @@ function step(i){f.querySelectorAll('.ca-step').forEach(function(x){x.hidden=x.g
  if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:'start',behavior:'auto'});if(q&&i===2)q.focus({preventScroll:true});}
 step(1);
 f.querySelector('.ca-next').addEventListener('click',function(){f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});f.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');});var bad=check().filter(function(k){return S1.indexOf(k)>=0;});
- var e1=document.getElementById('ca-err1');if(bad.length){bad.forEach(function(k){mark(k,true);});e1.textContent='Please check the highlighted fields.';e1.hidden=false;var fi=f.querySelector('.bad input');if(fi)fi.focus();return;}e1.hidden=true;e1.textContent='';step(2);});
+ var e1=document.getElementById('ca-err1');if(bad.length){bad.forEach(function(k){mark(k,true);});e1.textContent='Please check: '+bad.map(function(k){return FN[k]||k;}).join(', ')+'.';e1.hidden=false;var fi=f.querySelector('.bad input');if(fi)fi.focus();return;}e1.hidden=true;e1.textContent='';step(2);});
 f.querySelector('.ca-back').addEventListener('click',function(){show('');step(1);});
 f.querySelector('.ca-step[data-step="1"]').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();f.querySelector('.ca-next').click();}});
 function area(){var a=f.querySelector('input[name=area]:checked');return a?a.value:'';}
@@ -1138,8 +1138,9 @@ f.addEventListener('change',function(e){if(e.target.name==='area'){var on=area()
  var fl=e.target.closest('.ca-f,.ca-ok');if(fl)fl.classList.remove('bad');});
 msg.addEventListener('input',function(){n.textContent=msg.value.length;});
 cv.addEventListener('change',function(){var x=cv.files[0];cvn.textContent=x?x.name:'';cv.closest('.ca-file').classList.toggle('has',!!x);cv.closest('.ca-file').classList.remove('bad');});
-function mark(name,on){if(/^lic/.test(name))name='ma_elec';var el=f.querySelector('[name='+name+']');if(!el)return;var w=el.closest('.ca-file,.ca-ok,.ca-f');if(w)w.classList.toggle('bad',on);if(el.tagName==='INPUT'&&el.type!=='radio'||el.tagName==='TEXTAREA'){if(on)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}}
-function show(m){err.textContent=m;err.hidden=!m;}
+function mark(name,on){if(/^lic/.test(name))name='ma_elec';var el=f.querySelector('[name='+name+']');if(!el)return;var w=el.closest('.ca-file,.ca-ok,.ca-f');if(w)w.classList.toggle('bad',on);f.querySelectorAll('[name='+name+']').forEach(function(x){if(on)x.setAttribute('aria-invalid','true');else x.removeAttribute('aria-invalid');});}
+function show(m,foc){err.textContent=m;err.hidden=!m;if(m&&foc){err.setAttribute('tabindex','-1');err.focus();}}
+var FN={first_name:'First name',last_name:'Last name',town:'Town',email:'Email',mobile:'Mobile',experience:'Experience',area:'Area of work',ma_elec:'Electrical credential',consent:'Consent',resume:'Resume'};
 function check(){var bad=[],v=function(k){return (f.elements[k].value||'').trim();};
  ['first_name','last_name','town'].forEach(function(k){if(!v(k))bad.push(k);});
  if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v('email')))bad.push('email');
@@ -1152,15 +1153,14 @@ function check(){var bad=[],v=function(k){return (f.elements[k].value||'').trim(
 function fin(ref,m){f.hidden=true;document.getElementById('ca-ref').textContent=ref;if(m)document.getElementById('ca-done-m').textContent=m;done.hidden=false;done.focus();
  done.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 f.addEventListener('submit',function(e){e.preventDefault();f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});
- var bad=check();if(bad.length){if(bad.some(function(k){return S1.indexOf(k)>=0;}))step(1);bad.forEach(function(k){mark(k,true);});show(bad.indexOf('resume')>=0&&bad.length===1?'Attach a PDF or Word file up to 5 MB, or remove it.':'Please check the highlighted fields.');
+ var bad=check();if(bad.length){if(bad.some(function(k){return S1.indexOf(k)>=0;}))step(1);bad.forEach(function(k){mark(k,true);});show(bad.indexOf('resume')>=0&&bad.length===1?'Attach a PDF or Word file up to 5 MB, or remove it.':'Please check: '+bad.map(function(k){return FN[k]||k;}).join(', ')+'.');
   var first=f.querySelector('.bad input,.bad select,.bad textarea');if(first)first.focus();return;}
  show('');var fd=new FormData(f);fd.set('t',String(Date.now()-t0));fd.set('consent_text','"""+CAREERS_CONSENT.replace("'", "\\'")+r"""');fd.set('page','careers');
  if(!cv.files[0])fd.delete('resume');go.disabled=true;go.classList.add('busy');
  /*STAGE*/
  fetch(api+'/careers/apply',{method:'POST',body:fd,credentials:'omit'}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});}).then(function(o){
   if(o.s===201&&o.j.reference){fin(o.j.reference,o.j.message);return;}
-  var er=(o.j&&o.j.error)||{};if(er.fields)Object.keys(er.fields).forEach(function(k){mark(k,true);});show(er.message||'Something went wrong. Please email info@utiliwatt.com.');
-  go.disabled=false;go.classList.remove('busy');}).catch(function(){show('We could not send your details. Please try again or email info@utiliwatt.com.');go.disabled=false;go.classList.remove('busy');});});})();"""
+  var er=(o.j&&o.j.error)||{};if(er.fields)Object.keys(er.fields).forEach(function(k){mark(k,true);});go.disabled=false;go.classList.remove('busy');show(er.message||'Something went wrong. Please email info@utiliwatt.com.',true);}).catch(function(){go.disabled=false;go.classList.remove('busy');show('We could not send your details. Please try again or email info@utiliwatt.com.',true);});});})();"""
 
 
 def careers_js():

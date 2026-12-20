@@ -225,6 +225,7 @@
     $$('li', prog).forEach(function (li, i) { li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'cur' : ''); li.firstChild.innerHTML = i + 1 < n ? ico('check') : String(i + 1); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     leaveAsk(false);
     stepTxt.textContent = 'Step ' + n + ' of ' + NSTEPS + ' · ' + TITLES[n - 1];
+    if (S.receipt) { $$('li', prog).forEach(function (li) { li.className = 'done'; li.firstChild.innerHTML = ico('check'); li.removeAttribute('aria-current'); }); stepTxt.textContent = 'Request received'; }
     nav.hidden = n === 1 || S.receipt;
     var next = nav.querySelector('[data-act=next]');
     next.textContent = SHORT ? (n === 5 ? 'Send my request' : 'Continue') : (n === 5 ? 'See my options' : (n === 6 ? 'Send my request' : 'Continue'));
@@ -367,7 +368,7 @@
     top.hidden = false;
     var chg = function () { ['property_ref', 'display', 'town', 'utility', 'match', 'inc', 'geoAuto'].forEach(function (k) { delete S[k]; }); save(); picked = null; render(); $('#addr').focus(); };
     $('#chg').addEventListener('click', chg);
-    if ($('#chg-geo')) $('#chg-geo').addEventListener('click', chg);
+    if ($('#chg-geo')) $('#chg-geo').addEventListener('click', function () { S.addrText = ''; chg(); var a = $('#addr'); if (a) a.value = ''; });
     $('#go2').addEventListener('click', function () { S.max = Math.max(S.max, 2); go(2); });
   }
   function busy(btn, on) { if (!btn) return; btn.setAttribute('aria-busy', on ? 'true' : 'false'); btn.disabled = !!on; }
@@ -431,11 +432,11 @@
     syncToggles();
   }
   function collect2() { var d = S.details; ['heat', 'well', 'ev'].forEach(function (k) { var v = val(k); if (v) d[k] = v; }); save(); }
-  function setLoad(id, on) {
+  function setLoad(id, on, inForm) {
     var i = S.loads.indexOf(id);
     if (on && i < 0) S.loads.push(id); if (!on && i >= 0) S.loads.splice(i, 1);
     save(); syncToggles();
-    if (S.step === 2 && !S.receipt) { collect2(); r2(); var b = body.querySelector('.tg[data-load="' + id + '"]'); if (b) b.focus(); }
+    if (S.step === 2 && !S.receipt) { collect2(); r2(); if (inForm) { var b = body.querySelector('.tg[data-load="' + id + '"]'); if (b) b.focus(); } }
   }
   function syncToggles() {
     $$('.tg[data-load]').forEach(function (b) { b.setAttribute('aria-pressed', S.loads.indexOf(b.dataset.load) >= 0 ? 'true' : 'false'); });
@@ -443,7 +444,7 @@
     $$('.tg-count').forEach(function (p) { p.textContent = t; });
     $$('[data-med]').forEach(function (p) { p.hidden = S.loads.indexOf('medical') < 0; });   // safety message at the point of selection
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest('.tg[data-load]'); if (b) setLoad(b.dataset.load, b.getAttribute('aria-pressed') !== 'true'); });
+  document.addEventListener('click', function (e) { var b = e.target.closest('.tg[data-load]'); if (b) setLoad(b.dataset.load, b.getAttribute('aria-pressed') !== 'true', body.contains(b)); });
 
   /* ------------------------------------------------------------------ step 3: home */
   function r3() {
@@ -473,7 +474,7 @@
     var more = function () {
       var v = val('sol') || s.status, m = $('#sol-more');
       m.innerHTML = v === 'existing' ? fs('Solar inverter brand', opts('inv', [['enphase', 'Enphase', 'inverter'], ['tesla', 'Tesla', 'inverter'], ['other', 'Another brand', 'inverter'], ['unknown', 'I\u2019m not sure', 'unsure']], s.inverter)) +
-        '<div class="q"><label class="lbl" for="kwdc">System size in kW, if you know it</label><input id="kwdc" name="kwdc" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="' + (s.kw_dc || '') + '"><p class="hint">Leave it blank if you\u2019re not sure.</p></div>' : '';
+        '<div class="q"><label class="lbl" for="kwdc">System size in kW, if you know it</label><input id="kwdc" name="kwdc" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="' + (s.kw_dc || '') + '"><p class="hint nb">Leave it blank if you\u2019re not sure.</p></div>' : '';
     };
     $('#f-sol').addEventListener('change', more); more();
   }
@@ -550,7 +551,7 @@
         fs('Best time', opts('cb', [['asap', 'Right away', 'bolt'], ['morning', 'Morning', 'sunrise'], ['afternoon', 'Afternoon', 'sun'], ['evening', 'Evening', 'moon']], CONTACT.cb || 'asap')) +
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
         '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to opt out.</span></label>' +
-        '<p class="fine">When you confirm an address, we review public property records and use data providers, including a contact data provider, as our <a href="privacy-policy.html">Privacy Policy</a> explains. <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
+        '<p class="fine">When you confirm an address, we review public property records and use data providers, including a contact data provider, as our <a href="' + CFG.root + 'privacy-policy.html">Privacy Policy</a> explains. <a href="' + CFG.root + 'terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
         '<div id="send-err"></div>';
   }
   function refill() { if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; if ($('#em')) $('#em').value = CONTACT.em || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }
@@ -593,7 +594,7 @@
       var em = (e.code === 'TIMEOUT' || /confirm/i.test(e.message || '')) ? 'We couldn\u2019t confirm your request.' : (e.message || 'Your request didn\u2019t go through.');
       $('#send-err').innerHTML = msg('err', ico('warn') + '<span>' + esc(em) + ' Please retry or call us.</span>') +
         '<div class="alt-acts"><button type="button" class="btn primary" id="retry-send">Retry</button><a class="btn ghost" href="tel:' + CFG.contact.tel + '">Call</a><a class="btn ghost" href="sms:' + CFG.contact.tel + '">Text</a></div>' +
-        '<p class="hint"><a href="mailto:' + CFG.contact.email + '">Email ' + CFG.contact.email + '</a></p>';
+        '<p class="hint"><a href="mailto:' + CFG.contact.email + '">Email ' + CFG.contact.email + '</a></p>'; var rb = $('#retry-send'); if (rb) rb.focus();
       $('#retry-send').addEventListener('click', send);
       say('Your request didn\u2019t go through. Retry, call, text or email.');
     });
@@ -604,6 +605,7 @@
     return {own: S.own || null, loads: {selected: S.loads.slice(), details: det}, home: S.home, solar: S.solar.status === 'existing' ? S.solar : {status: S.solar.status}};
   }
   function receipt(r) {
+    $$('li', prog).forEach(function (li) { li.className = 'done'; li.firstChild.innerHTML = ico('check'); li.removeAttribute('aria-current'); }); stepTxt.textContent = 'Request received';
     nav.hidden = true;
     var note = r.notification === 'sent' ? 'Our team has been notified.' : 'Your request is saved. Our team will be notified shortly.';
     body.innerHTML = '<div class="st receipt" data-step="6">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RECEIPT · no real request was sent</span>' : '') +
@@ -617,7 +619,7 @@
     var L = {}; (CFG.loads || []).forEach(function (l) { L[l[0]] = l[1]; });
     var M = {overnight: 'Overnight', '1_day': 'About a day', '2_3_days': '2 to 3 days', essentials: 'The essentials', most: 'Most of the home', whole: 'The whole home',
       single_family: 'Single-family', multi: 'Multi-family', condo: 'Condo or townhouse', existing: 'Has solar', planned: 'Planning solar', none: 'No solar',
-      call: 'Call', text: 'Text', asap: 'Right away', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', yes: 'Owns the home', no: 'Rents'};
+      call: 'Call', text: 'Text', asap: 'Right away', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', yes: 'Owns the home', no: 'Rents', unknown: 'Not sure yet', not_sure: 'Not sure yet'};
     var h = S.home || {}, rows = [];
     function add(k, v) { if (v) rows.push([k, v]); }
     add('Address', S.display || S.addrText);
@@ -637,7 +639,7 @@
       '<h2 id="dn-h">Request received</h2>' +
       '<p class="dn-ref">Reference <strong>' + esc(r.id) + '</strong></p>' +
       '<p class="dn-lead">Thank you' + (snap.name ? ', ' + esc(snap.name) : '') + '. Our local team ' + (r.notification === 'sent' ? 'has your request' : 'will have your request shortly') + ' and will reach out the way you chose.' +
-      (snap.email ? ' A confirmation copy is on its way to <strong>' + esc(snap.email) + '</strong>.' : '') + '</p>' +
+      (snap.email ? ' A confirmation copy will be sent to <strong>' + esc(snap.email) + '</strong>.' : '') + '</p>' +
       '<dl class="dn-s">' + snap.rows.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<ol class="dn-n"><li><b>1</b><span>We review your answers.</span></li><li><b>2</b><span>We contact you to plan a site visit.</span></li><li><b>3</b><span>You get a written quote. You decide.</span></li></ol>' +
       '<div class="dn-a"><button type="button" class="btn primary" data-dn-x>Done</button><a class="btn ghost" href="tel:' + CFG.contact.tel + '">' + ico('phone') + '<span>' + esc(CFG.contact.txt) + '</span></a></div>' +
@@ -663,13 +665,14 @@
     if (n === 1) return S.property_ref ? go(2) : submit1();
     if (n === 2) { if (!S.loads.length) { say('Choose at least one thing to keep on.'); var f = body.querySelector('.tg'); if (f) f.focus(); return; } collect2(); S.max = Math.max(S.max, 3); return go(3); }
     if (n === 3) { collect3(); S.max = Math.max(S.max, 4); return go(4); }
-    if (n === 4) { collect4(); if (!S.solar.status) { say('Choose one solar option.'); return; } S.max = Math.max(S.max, 5); delete S.sizing_ref; return go(5); }
+    if (n === 4) { collect4(); if (!S.solar.status) { say('Choose one solar option.'); var r0 = body.querySelector('input[name=sol]'); if (r0) r0.focus(); return; } S.max = Math.max(S.max, 5); delete S.sizing_ref; return go(5); }
     if (SHORT && n === 5) return send();
     if (n === 5) { if (!S.sizing_ref) { say('Your estimate isn\u2019t ready yet.'); return; } return go(6); }
     if (n === 6) return send();
   });
   nav.querySelector('[data-act=back]').addEventListener('click', function () {
     if (S.step === 2) collect2(); if (S.step === 3) collect3(); if (S.step === 4) collect4();
+    if (S.step === 5 && $('#fn')) { var em0 = $('#em'); CONTACT = {fn: $('#fn').value.trim(), ph: $('#ph').value.trim(), em: em0 ? em0.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: $('#auth').checked, auto: $('#auto').checked}; }   // audit: Back keeps what was typed
     go(S.step - 1);
   });
 
@@ -689,12 +692,13 @@
   function lvMark() { $$('.lv-go[data-prio]').forEach(function (g) { var on = S.home.prio === g.dataset.prio; g.closest('.lv').classList.toggle('sel', on); if (on) g.setAttribute('aria-current', 'true'); else g.removeAttribute('aria-current'); }); }
   lvMark();
   document.addEventListener('change', function (e) { if (e.target.name === 'prio') { S.home.prio = e.target.value; lvMark(); } });
-  body.addEventListener('change', function (e) { if (e.target.matches('input[type=radio],input[type=checkbox]') && [2, 3, 4].indexOf(S.step) >= 0) collectCur(); });
+  body.addEventListener('change', function (e) { if (e.target.matches('input[type=radio],input[type=checkbox],#kwdc') && [2, 3, 4].indexOf(S.step) >= 0) collectCur(); });
+  body.addEventListener('input', function (e) { if (e.target.id === 'kwdc' && S.step === 4) collectCur(); });
 
   /* ------------------------------------------------------------------ start over (confirmed) */
   var dlg = $('#dlg-restart'), dlgFrom = null;
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-restart]')) { dlgFrom = document.activeElement; closeMenu(); openDlg(); }
+    if (e.target.closest('[data-restart]')) { closeMenu(); if (!S.property_ref && !S.loads.length && !S.addrText && S.step === 1 && !S.receipt) { $('#check').scrollIntoView(); var a0 = $('#addr'); if (a0) a0.focus(); return; } dlgFrom = document.activeElement; openDlg(); }
     var d = e.target.closest('[data-dlg]'); if (!d) return;
     setDlg(false);
     if (d.dataset.dlg === 'yes') {

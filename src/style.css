@@ -2575,7 +2575,7 @@ body:has(.nf-go){min-height:100vh;min-height:100dvh;display:flex;flex-direction:
 .ca-done-ic{background:#fff;color:var(--green);box-shadow:0 0 0 2px #0B1620,0 0 0 10px rgba(11,22,32,.05)}
 #top-hero h3[tabindex="-1"]:focus{outline:none}
 /* P1 */
-.nf-go .btn{flex:0 0 240px;white-space:nowrap}
+@media(min-width:600px){.nf-go .btn{flex:0 0 240px;max-width:none;white-space:nowrap}}
 @media(max-width:359px){#top-hero .st1-h{flex-wrap:wrap;row-gap:4px}.ol-ha{white-space:normal}}
 .st .q-row{align-items:start}.st .q-row .lbl{min-height:24px;display:flex;align-items:center}
 #top-hero #check .opts.ig5{grid-auto-rows:auto}
@@ -2586,3 +2586,65 @@ main.gd,main.lg{padding-bottom:0}
 @media(min-width:900px){#incentives .inc-hl.unv>.inc-pts{margin-top:0;padding-top:0;border-top:0}
  #incentives .inc-hl.unv>.inc-all{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(9,40,62,.16)}
  #incentives .inc-hl.unv>.to-wz{align-self:end}}
+
+@media(max-width:359px){#top-hero #check #wz-body .tg .tg-l{font-size:10.5px;hyphens:auto;-webkit-hyphens:auto;padding:0 2px}}
+
+/* ===== v3.3: remaining visual audit items + premium recommendations ===== */
+/* #11 battery cards: spec rows share one line across the row (subgrid), 1024-1199 balanced 3 + 2 */
+@media(min-width:1024px){
+ .br-g:not(:has(.sel)){grid-auto-rows:auto;align-items:stretch}
+ .br-g:not(:has(.sel))>.br{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:10px;height:auto;align-content:start}
+ .br-g:not(:has(.sel))>.br>.br-m{display:none}
+ .br-g:not(:has(.sel))>.br>.br-h{align-self:start}
+ .br-g:not(:has(.sel))>.br>.br-k{align-self:start}
+ .br-g:not(:has(.sel))>.br>.br-x{align-self:end;margin-top:0}
+}
+@media(min-width:1024px) and (max-width:1199px){
+ .br-g{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .br-g>.br{grid-column:span 2}
+ .br-g>.br:nth-child(4):nth-last-child(2){grid-column:2 / span 2}
+}
+/* careers: side panel starts level with the form card */
+@media(min-width:900px){.ca-side{margin-top:0}}
+/* careers contact buttons: no clipping at 360-439 */
+@media(max-width:439px){.ca-ct a{padding:0 6px;gap:5px;font-size:13.5px}.ca-ct .ic{width:15px;height:15px}}
+/* privacy/terms switch at narrow widths: both tabs inside the toggle */
+@media(max-width:379px){.lg-sw{display:flex;width:100%}.lg-sw a{flex:1 1 auto;text-align:center;padding:9px 8px;font-size:13.5px}}
+/* city pages: 3 nearby communities fill the row */
+@media(min-width:900px){#communities .cc-g:not(:has(>li:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* FAQ active count badge: neutral, not filled green */
+#faq .faq-tab[aria-selected=true] .faq-c-n{background:#EEF1F4;color:#0B1620}
+/* consent boxes navy */
+.chk input,#top-hero .chk input[type=checkbox]{accent-color:#0B1620}
+/* How it works: left column starts at the top of the diagram */
+@media(min-width:900px){
+ #how-it-works .how{grid-template-rows:auto auto auto 1fr;grid-template-areas:"h h" "ctl dg" "cap dg" ". dg"}
+}
+/* success window: compact on phones, Done visible without scrolling */
+.dn-n b{border-radius:7px}.dn-x{border-radius:12px}
+@media(max-width:599px){
+ .dn-c{padding:18px 16px 14px}
+ .dn-ok{width:56px;height:56px;margin-bottom:6px}
+ .dn-c h2{font-size:21px}
+ .dn-lead{margin-top:8px;font-size:14.5px}
+ .dn-s{margin-top:12px;padding:2px 12px}
+ .dn-s div{grid-template-columns:72px minmax(0,1fr);gap:8px;padding:6px 0}
+ .dn-n{margin-top:10px;gap:6px}
+ .dn-a{margin-top:12px}.dn-a .btn{min-height:46px}
+ .ca-done{gap:6px;padding:14px 4px 4px}
+ .ca-done-ic{width:56px;height:56px}.ca-done-ic .ic{width:28px;height:28px}
+ .ca-done h2{font-size:21px;margin-top:4px}
+}
+/* text links match "Choose Essential ›" */
+.chip-cta a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:800;color:var(--green-d);text-decoration:none}
+.chip-cta a::after{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5.5 6.5 6.5L9 18.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5.5 6.5 6.5L9 18.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--t)}
+.chip-cta a:hover::after{transform:translateX(3px)}
+.chip-cta a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.chip-cta a::after{transition:none}}
+/* #14 kW label = the fieldset legend style (measured legend: 14px / 800) */
+#top-hero #check .st label.lbl[for=kwdc]{font-size:14px;font-weight:800;line-height:1.35;min-height:0;margin-bottom:10px}
+/* in-step hints are plain notes, not a green check */
+#top-hero #check .st .hint:not(#addr-hint){padding-left:0}#top-hero #check .st .hint:not(#addr-hint)::before{content:none}
+/* 2-option tiles: badge in the top-right corner like every other tile */
+#top-hero #check .ig2 .opt>span::before{top:6px;right:6px;bottom:auto;margin-top:0}
+.crumb a{display:inline-flex;align-items:center;min-height:24px}
