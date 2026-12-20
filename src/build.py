@@ -227,7 +227,12 @@ def b01(made, h1="Power goes out. Your life goes on.",
   <form id="uwf" class="wz-form" novalidate autocomplete="on">
    <div class="wz-top" hidden>
     <ol class="prog" aria-label="Progress"></ol>
+    <button type="button" class="wz-x" data-act="close" aria-label="Close the form" aria-controls="wz-leave" aria-expanded="false">{icon("close")}</button>
     <p class="wz-step" id="wz-step" aria-live="polite"></p>
+   </div>
+   <div class="wz-leave" id="wz-leave" role="alertdialog" aria-labelledby="wz-leave-t" hidden>
+    <p id="wz-leave-t"><strong>Leave the form?</strong> Your answers are not sent.</p>
+    <div class="wz-leave-b"><button type="button" class="btn ghost" data-act="stay">Keep going</button><button type="button" class="btn primary" data-act="leave">Leave</button></div>
    </div>
    <div class="wz-body" id="wz-body">{wizard_step1()}</div>
    <p class="wz-status" id="wz-status" role="status" aria-live="polite"></p>

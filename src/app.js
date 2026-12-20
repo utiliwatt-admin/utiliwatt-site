@@ -176,10 +176,14 @@
   function say(t) { clearTimeout(sayT); status.textContent = ''; if (t && CO) return; if (t) sayT = setTimeout(function () { status.textContent = t; }, 30); }
   function msg(tone, html) { return '<p class="msg ' + tone + '">' + html + '</p>'; }
   function ico(n) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+  /* Choice tiles (owner, Dec 20: professional icons, compact). An option is [value, label, icon]; with icons the
+     choices become tiles: 2 options side by side, 3 or 4 in one row, 5 or more three per row. */
   function opts(name, list, val, type) {
-    return '<div class="opts">' + list.map(function (o) {
+    var ig = list.some(function (o) { return o[2]; }), n = list.length;
+    var cls = ig ? ' ig ig' + (n === 2 ? '2' : n === 3 ? '3' : n === 4 ? '4' : 'm') : '';
+    return '<div class="opts' + cls + '">' + list.map(function (o) {
       var on = type === 'checkbox' ? (val || []).indexOf(o[0]) >= 0 : val === o[0];
-      return '<label class="opt"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>';
+      return '<label class="opt"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span>' + (o[2] ? ico(o[2]) : '') + '<b>' + esc(o[1]) + '</b></span></label>';
     }).join('') + '</div>';
   }
   function fs(legend, inner, id) { return '<fieldset' + (id ? ' id="' + id + '"' : '') + '><legend>' + legend + '</legend>' + inner + '</fieldset>'; }
@@ -192,7 +196,7 @@
   // Short flow (Dec 19, owner): five steps, no estimate screen; the team sizes the system at the site visit.
   // It needs only sessions, address, incentives, programs and leads from the backend.
   var SHORT = CFG.flow === 'short', NSTEPS = SHORT ? 5 : 6;
-  prog.innerHTML = Array.apply(null, Array(NSTEPS)).map(function () { return '<li></li>'; }).join('');
+  prog.innerHTML = Array.apply(null, Array(NSTEPS)).map(function (x, i) { return '<li><span>' + (i + 1) + '</span></li>'; }).join('');
   var TITLES = SHORT ? ['Your home', 'What stays on', 'Your home details', 'Solar', 'How to reach you'] : ['Your home', 'What stays on', 'Your home details', 'Solar', 'Your backup estimate', 'Your options'];
 
   function go(n, opt) {
@@ -215,7 +219,8 @@
     if (CO) return paintCO(false);   // contact-only: no normal step renders
     var n = S.step;
     top.hidden = n === 1 && !S.property_ref;
-    $$('li', prog).forEach(function (li, i) { li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'cur' : ''); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    $$('li', prog).forEach(function (li, i) { li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'cur' : ''); li.firstChild.innerHTML = i + 1 < n ? ico('check') : String(i + 1); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    leaveAsk(false);
     stepTxt.textContent = 'Step ' + n + ' of ' + NSTEPS + ' · ' + TITLES[n - 1];
     nav.hidden = n === 1 || S.receipt;
     var next = nav.querySelector('[data-act=next]');
@@ -225,6 +230,24 @@
     (SHORT ? [null, r1, r2, r3, r4, rContact] : [null, r1, r2, r3, r4, r5, r6])[n]();
   }
   function ready(on) { var b = nav.querySelector('[data-act=next]'); if (!b) return; b.disabled = !on; if (on) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); }
+  /* X close (owner, Dec 20): a soft confirm, then the exit is reported at once (anonymous: session + step only),
+     and the form starts over. Nothing typed is kept or sent. */
+  var leave = $('#wz-leave');
+  function leaveAsk(on) { if (!leave) return; leave.hidden = !on; var x = $('.wz-x'); if (x) x.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { var k = leave.querySelector('[data-act=stay]'); if (k) k.focus(); } }
+  function leaveNow() {
+    if (S.property_ref && !S.receipt && !CFG.offline) API.call('/progress', {step: S.step, step_name: TITLES[S.step - 1].toLowerCase(), closed: true}, {probe: true, timeout: 4000}).catch(function () {});
+    S = fresh(); CONTACT = {}; picked = null; save();
+    history.replaceState({uwStep: 1}, '', location.pathname + location.search + location.hash);
+    leaveAsk(false); render(); say('You left the form. Nothing was sent.');
+    var a = $('#addr'); if (a) a.focus();
+  }
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'close') { e.preventDefault(); leaveAsk(leave.hidden); }
+    else if (b.dataset.act === 'stay') { e.preventDefault(); leaveAsk(false); var x = $('.wz-x'); if (x) x.focus(); }
+    else if (b.dataset.act === 'leave') { e.preventDefault(); leaveNow(); }
+  });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leave && !leave.hidden) { e.preventDefault(); leaveAsk(false); } });
   window.addEventListener('popstate', function (e) {
     if (e.state && e.state.uwStep) go(e.state.uwStep, {fromPop: true, focus: false});
     // A hash-only entry has no uwStep: the wizard keeps its current step (never resets).
@@ -331,11 +354,14 @@
     }).join('') + '</ul>' : msg('', ico('info') + '<span>We\u2019ll confirm which programs apply to this address during your review. No figure is shown until it\u2019s verified.</span>');
     body.innerHTML = '<div class="st" data-step="1">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RESULT</span>' : '') +
       '<h3>' + esc(head) + '</h3><p class="hint">' + esc(S.display) + (S.utility && S.utility.name ? ' · ' + esc(S.utility.name) : '') +
-      (S.match === 'manual_unverified' ? ' · address not yet verified' : '') + '</p>' + listHtml +
+      (S.match === 'manual_unverified' ? ' · address not yet verified' : '') + '</p>' +
+      (S.geoAuto ? '<p class="geo-auto">' + ico('locate') + '<span>Found from your location. <button type="button" class="lnk" id="chg-geo">Not your address? Change</button></span></p>' : '') + listHtml +
       '<p class="fine">Not guaranteed until the program confirms it. Sending this form doesn\u2019t start interconnection or enrollment.</p>' +
       '<div class="row1"><button type="button" class="btn ghost" id="chg">Change address</button><button type="button" class="btn primary cta-main" id="go2">Continue</button></div></div>';
     top.hidden = false;
-    $('#chg').addEventListener('click', function () { ['property_ref', 'display', 'town', 'utility', 'match', 'inc'].forEach(function (k) { delete S[k]; }); save(); picked = null; render(); $('#addr').focus(); });
+    var chg = function () { ['property_ref', 'display', 'town', 'utility', 'match', 'inc', 'geoAuto'].forEach(function (k) { delete S[k]; }); save(); picked = null; render(); $('#addr').focus(); };
+    $('#chg').addEventListener('click', chg);
+    if ($('#chg-geo')) $('#chg-geo').addEventListener('click', chg);
     $('#go2').addEventListener('click', function () { S.max = Math.max(S.max, 2); go(2); });
   }
   function busy(btn, on) { if (!btn) return; btn.setAttribute('aria-busy', on ? 'true' : 'false'); btn.disabled = !!on; }
@@ -360,6 +386,12 @@
             var c = (r.candidates || [])[0];
             if (!c) return geo('warn', 'We couldn\u2019t find an address at your location. Type it instead.');
             lastList = r.candidates; choose(0);
+            // Precise fix and one exact address: confirm it for them (owner, Dec 20), with a one-tap way to change it.
+            if (r.candidates.length === 1 && c.precision === 'address' && c.candidate_ref && (pos.coords.accuracy || 999) <= 50) {
+              geo('ok', 'Found ' + c.line1 + ', ' + c.town + '. Checking your incentives\u2026');
+              S.geoAuto = true; save();
+              return confirmAddr({candidate_ref: c.candidate_ref});
+            }
             geo('ok', 'Found ' + c.line1 + ', ' + c.town + '. Check it, then tap Check My Incentives.');
           });
         }, function () { done(function () { geo('warn', 'We found your location but couldn\u2019t look up the address. Type it instead.'); }); });
@@ -383,9 +415,9 @@
   function r2() {
     var d = S.details;
     var extra = '';
-    if (S.loads.indexOf('heating_cooling') >= 0) extra += fs('What heats your home?', opts('heat', [['gas_forced_air', 'Gas, forced air'], ['gas_boiler', 'Gas or oil boiler'], ['oil', 'Oil furnace'], ['heat_pump', 'Heat pump'], ['electric_baseboard', 'Electric baseboard'], ['unknown', 'I\u2019m not sure']], d.heat));
-    if (S.loads.indexOf('well_pump') >= 0) extra += fs('Well pump size, if you know it', opts('well', [['small', 'Under 1 HP'], ['large', '1 HP or more'], ['unknown', 'I\u2019m not sure']], d.well));
-    if (S.loads.indexOf('ev') >= 0) extra += fs('EV charging during an outage', opts('ev', [['overnight_only', 'Some charging overnight'], ['full', 'Normal charging'], ['unknown', 'I\u2019m not sure']], d.ev));
+    if (S.loads.indexOf('heating_cooling') >= 0) extra += fs('What heats your home?', opts('heat', [['gas_forced_air', 'Gas, forced air', 'flame'], ['gas_boiler', 'Gas or oil boiler', 'boiler'], ['oil', 'Oil furnace', 'furnace'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric_baseboard', 'Electric baseboard', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], d.heat));
+    if (S.loads.indexOf('well_pump') >= 0) extra += fs('Well pump size, if you know it', opts('well', [['small', 'Under 1 HP', 'g-1'], ['large', '1 HP or more', 'g-3'], ['unknown', 'I\u2019m not sure', 'unsure']], d.well));
+    if (S.loads.indexOf('ev') >= 0) extra += fs('EV charging during an outage', opts('ev', [['overnight_only', 'Some charging overnight', 'moon'], ['full', 'Normal charging', 'bolt'], ['unknown', 'I\u2019m not sure', 'unsure']], d.ev));
     if (S.loads.indexOf('medical') >= 0) extra += '<p class="msg warn">' + $('#protect .pr-med').innerHTML + '</p>';   // same component as the page (Dot, S02)
     body.innerHTML = '<div class="st" data-step="2"><h3>What should stay on?</h3><p class="tg-count" aria-live="polite"></p>' + toggles() + extra + '</div>';
     syncToggles();
@@ -409,15 +441,16 @@
   function r3() {
     var h = S.home, askHeat = S.loads.indexOf('heating_cooling') < 0;
     body.innerHTML = '<div class="st" data-step="3"><h3>About your home</h3><p class="hint">Answer what you know. \u201cI\u2019m not sure\u201d is always fine.</p>' +
-      fs('How long should backup last?', opts('hours', [['overnight', 'Overnight'], ['1_day', 'About a day'], ['2_3_days', '2 to 3 days'], ['unknown', 'I\u2019m not sure']], h.hours)) +
-      fs('What matters most?', opts('prio', [['essentials', 'The essentials'], ['most', 'Most of the home'], ['whole', 'The whole home'], ['unknown', 'I\u2019m not sure']], h.prio)) +
-      fs('Do you own this home?', opts('own', [['yes', 'Yes, I own it'], ['no', 'No, I rent']], S.own)) + '<p class="msg" id="own-note"' + (S.own === 'no' ? '' : ' hidden') + '>' + ico('info') + '<span>The property owner needs to approve a battery. You can still continue, and we\u2019ll explain what the owner needs.</span></p>' +
-      fs('Home type', opts('htype', [['single_family', 'Single-family'], ['multi', 'Multi-family'], ['condo', 'Condo or townhouse'], ['unknown', 'I\u2019m not sure']], h.type)) +
-      (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas'], ['oil', 'Oil or propane'], ['heat_pump', 'Heat pump'], ['electric', 'Electric baseboard'], ['unknown', 'I\u2019m not sure']], h.heat)) : '') +
-      fs('Cooling', opts('cool', [['central', 'Central air'], ['heat_pump', 'Heat pump'], ['window', 'Window units'], ['none', 'None'], ['unknown', 'I\u2019m not sure']], h.cool)) +
-      fs('Main electrical panel', opts('amps', [['100', '100 amps'], ['150', '150 amps'], ['200', '200 amps'], ['unknown', 'I\u2019m not sure']], h.amps) + '<p class="hint">Only if you already know. Please don\u2019t open electrical equipment to check.</p>') +
-      fs('Other large equipment', opts('big', [['range', 'Electric range'], ['dryer', 'Electric dryer'], ['water_heater', 'Electric water heater'], ['pool', 'Pool or spa pump']], h.big, 'checkbox')) +
-      '</div>';
+      fs('How long should backup last?', opts('hours', [['overnight', 'Overnight', 'moon'], ['1_day', 'About a day', 'sun'], ['2_3_days', '2 to 3 days', 'calendar'], ['unknown', 'I\u2019m not sure', 'unsure']], h.hours)) +
+      fs('What matters most?', opts('prio', [['essentials', 'The essentials', 'tier-1'], ['most', 'Most of the home', 'tier-2'], ['whole', 'The whole home', 'tier-3'], ['unknown', 'I\u2019m not sure', 'unsure']], h.prio)) +
+      fs('Do you own this home?', opts('own', [['yes', 'Yes, I own it', 'key'], ['no', 'No, I rent', 'door']], S.own)) + '<p class="msg" id="own-note"' + (S.own === 'no' ? '' : ' hidden') + '>' + ico('info') + '<span>The property owner needs to approve a battery. You can still continue, and we\u2019ll explain what the owner needs.</span></p>' +
+      fs('Home type', opts('htype', [['single_family', 'Single-family', 'home'], ['multi', 'Multi-family', 'building'], ['condo', 'Condo or townhouse', 'townhouse'], ['unknown', 'I\u2019m not sure', 'unsure']], h.type)) +
+      (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas', 'flame'], ['oil', 'Oil or propane', 'drop'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric', 'Electric baseboard', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], h.heat)) : '') +
+      fs('Cooling', opts('cool', [['central', 'Central air', 'snow'], ['heat_pump', 'Heat pump', 'heat-pump'], ['window', 'Window units', 'window-ac'], ['none', 'None', 'none'], ['unknown', 'I\u2019m not sure', 'unsure']], h.cool)) +
+      '<details class="more"' + (h.amps || (h.big && h.big.length) ? ' open' : '') + '><summary>' + ico('plus') + '<span>Electrical panel and large equipment</span><em>Optional</em></summary>' +
+      fs('Main electrical panel', opts('amps', [['100', '100 amps', 'g-1'], ['150', '150 amps', 'g-2'], ['200', '200 amps', 'g-3'], ['unknown', 'I\u2019m not sure', 'unsure']], h.amps) + '<p class="hint">Only if you already know. Please don\u2019t open electrical equipment to check.</p>') +
+      fs('Other large equipment', opts('big', [['range', 'Electric range', 'range'], ['dryer', 'Electric dryer', 'dryer'], ['water_heater', 'Electric water heater', 'water-heater'], ['pool', 'Pool or spa pump', 'pool']], h.big, 'checkbox')) +
+      '</details></div>';
   }
   function collect3() { S.own = val('own') || S.own; var h = S.home; h.type = val('htype') || h.type; h.heat = val('hheat') || h.heat; h.cool = val('cool') || h.cool; h.amps = val('amps') || h.amps; h.big = vals('big'); h.hours = val('hours') || h.hours; h.prio = val('prio') || h.prio; save(); }
 
@@ -427,11 +460,11 @@
   function r4() {
     var s = S.solar, hint = !s.status && S.roof && S.roof.solar_detected;
     if (hint) s.status = 'existing';
-    body.innerHTML = '<div class="st" data-step="4"><h3>Solar</h3>' + (hint ? '<p class="msg" id="roof-note">' + ico('info') + '<span>Aerial imagery suggests solar panels on this roof. Please confirm or change your answer.<small class="attr">Includes data from Google Maps</small></span></p>' : '') + fs('Do you have solar panels?', opts('sol', [['existing', 'Yes, I have solar'], ['planned', 'I\u2019m planning solar'], ['none', 'No solar']], s.status), 'f-sol') +
+    body.innerHTML = '<div class="st" data-step="4"><h3>Solar</h3>' + (hint ? '<p class="msg" id="roof-note">' + ico('info') + '<span>Aerial imagery suggests solar panels on this roof. Please confirm or change your answer.<small class="attr">Includes data from Google Maps</small></span></p>' : '') + fs('Do you have solar panels?', opts('sol', [['existing', 'Yes, I have solar', 'panel'], ['planned', 'I\u2019m planning solar', 'clipboard'], ['none', 'No solar', 'sun-off']], s.status), 'f-sol') +
       '<div id="sol-more"></div></div>';
     var more = function () {
       var v = val('sol') || s.status, m = $('#sol-more');
-      m.innerHTML = v === 'existing' ? fs('Solar inverter brand', opts('inv', [['enphase', 'Enphase (microinverters)'], ['tesla', 'Tesla'], ['other', 'Another brand'], ['unknown', 'I\u2019m not sure']], s.inverter)) +
+      m.innerHTML = v === 'existing' ? fs('Solar inverter brand', opts('inv', [['enphase', 'Enphase (microinverters)', 'inverter'], ['tesla', 'Tesla', 'inverter'], ['other', 'Another brand', 'inverter'], ['unknown', 'I\u2019m not sure', 'unsure']], s.inverter)) +
         '<div class="q"><label class="lbl" for="kwdc">System size in kW, if you know it</label><input id="kwdc" name="kwdc" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="' + (s.kw_dc || '') + '"><p class="hint">Leave it blank if you\u2019re not sure.</p></div>' : '';
     };
     $('#f-sol').addEventListener('change', more); more();
@@ -504,8 +537,8 @@
     return '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you the way you chose to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
         '<div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
-        fs('Preferred response', opts('pref', [['call', 'Call me'], ['text', 'Text me']], CONTACT.pref || 'call')) +
-        fs('Best time', opts('cb', [['asap', 'As soon as possible'], ['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening']], CONTACT.cb || 'asap')) +
+        fs('Preferred response', opts('pref', [['call', 'Call me', 'phone'], ['text', 'Text me', 'text']], CONTACT.pref || 'call')) +
+        fs('Best time', opts('cb', [['asap', 'As soon as possible', 'bolt'], ['morning', 'Morning', 'sunrise'], ['afternoon', 'Afternoon', 'sun'], ['evening', 'Evening', 'moon']], CONTACT.cb || 'asap')) +
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
         '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>' +
         '<p class="fine">To prepare your visit, we use public property records and trusted data sources, as our <a href="privacy-policy.html">Privacy Policy</a> explains. <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
