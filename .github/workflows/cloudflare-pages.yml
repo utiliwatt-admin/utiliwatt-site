@@ -1,0 +1,48 @@
+# Publish the built site to Cloudflare Pages (project "utiliwatt-site").
+#   main        -> production (utiliwatt.com once DNS points to Cloudflare)
+#   publish/**  -> a preview at <branch>.utiliwatt-site.pages.dev, behind Cloudflare Access (team logins only)
+# The branch already holds the built site (made and checked by the site gates before it is pushed); this job only
+# copies it, adds the security headers (_headers, CSP hashes computed from the HTML being shipped) and uploads it.
+# Secrets (repository secrets, set by GG): CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit, this account only),
+# CLOUDFLARE_ACCOUNT_ID. Until they exist the job is skipped, and GitHub Pages keeps serving main as before.
+name: cloudflare-pages
+on:
+  push:
+    branches: [main, "publish/**"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  deployments: write
+concurrency:
+  group: cf-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    env:
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - name: Skip until Cloudflare is set up
+        if: env.HAS_CF != 'true'
+        run: echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set yet; nothing deployed."
+      - uses: actions/checkout@v4
+        if: env.HAS_CF == 'true'
+      - name: Assemble the site (no repository files beyond the site itself)
+        if: env.HAS_CF == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dist"
+          git ls-files -z | grep -zvE '^(\.github/|\.gitignore$|\.nojekyll$|CNAME$|README|_headers$)' | xargs -0 cp --parents -t "$RUNNER_TEMP/dist"
+          test -f "$RUNNER_TEMP/dist/index.html" && test -f "$RUNNER_TEMP/dist/404.html"
+          python3 .github/cf/make_headers.py "$RUNNER_TEMP/dist" > /dev/null
+          if grep -rlE 'sk_live|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH) PRIVATE' "$RUNNER_TEMP/dist"; then echo "secret-like text in the site"; exit 1; fi
+          echo "files: $(find "$RUNNER_TEMP/dist" -type f | wc -l)"
+      - name: Upload to Cloudflare Pages
+        if: env.HAS_CF == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: >-
+            pages deploy ${{ runner.temp }}/dist --project-name=utiliwatt-site
+            --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }} --commit-dirty=true
