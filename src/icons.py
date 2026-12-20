@@ -104,6 +104,10 @@ for _n, _h in VENDOR_SHA.items():
 # frontend glyphs with the same ids. Everything else in the sprite stays the frontend set.
 DOT = {m.group(2): m.group(1) for m in _re.finditer(r'(<symbol id="i-([a-z-]+)".*?</symbol>)', (_VD / "dot-loads.svg").read_text(), _re.S)}
 assert sorted(DOT) == sorted(["heat", "fridge", "well", "sump", "medical", "bulb", "wifi", "garage", "ev"]), sorted(DOT)
+# Form v3 (owner, Dec 20): same drawing and the same default colors, but the line follows currentColor and the accent
+# follows --ic-a, so a selected tile can show the glyph white on its black circle. The vendor file stays untouched.
+DOT = {k: v.replace('stroke="#09283E"', 'stroke="currentColor"').replace('stroke="#087C33"', 'style="stroke:var(--ic-a,#087C33)"')
+       for k, v in DOT.items()}
 
 
 # FAQ topic icons (Dec 19), drawn by the frontend in Dot's exact C_01 grammar so they sit with her load icons:

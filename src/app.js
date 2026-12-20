@@ -206,7 +206,10 @@
     track(n);
     if (!opt.fromPop) history.pushState({uwStep: n}, '', location.pathname + location.search + location.hash);
     render();
-    if (opt.focus !== false) { var h = body.querySelector('h3,[data-focus]'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: false}); } }
+    /* Form v3 (owner, Dec 20): every step opens with the form's top under the header, so the step fits the screen. */
+    var wzc = $('#check'), hd = $('header'), off = (hd ? hd.getBoundingClientRect().height : 64) + 8;
+    if (wzc && n > 1) { var y = wzc.getBoundingClientRect().top + pageYOffset - off; if (Math.abs(y - pageYOffset) > 4) window.scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+    if (opt.focus !== false) { var h = body.querySelector('h3,[data-focus]'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); } }
   }
   /* Funnel (owner, Dec 19): tell the API the furthest step reached, so the team sees where visitors stop. Anonymous
      (session ref + step only), fire-and-forget, never blocks the form or switches it to contact-only. */
@@ -444,7 +447,7 @@
       fs('How long should backup last?', opts('hours', [['overnight', 'Overnight', 'moon'], ['1_day', 'About a day', 'sun'], ['2_3_days', '2 to 3 days', 'calendar'], ['unknown', 'I\u2019m not sure', 'unsure']], h.hours)) +
       fs('What matters most?', opts('prio', [['essentials', 'The essentials', 'tier-1'], ['most', 'Most of the home', 'tier-2'], ['whole', 'The whole home', 'tier-3'], ['unknown', 'I\u2019m not sure', 'unsure']], h.prio)) +
       fs('Do you own this home?', opts('own', [['yes', 'I own it', 'key'], ['no', 'I rent', 'door']], S.own)) + '<p class="msg" id="own-note"' + (S.own === 'no' ? '' : ' hidden') + '>' + ico('info') + '<span>The property owner needs to approve a battery. You can still continue, and we\u2019ll explain what the owner needs.</span></p>' +
-      fs('Home type', opts('htype', [['single_family', 'Single-family', 'home'], ['multi', 'Multi-family', 'building'], ['condo', 'Condo or townhouse', 'townhouse'], ['unknown', 'I\u2019m not sure', 'unsure']], h.type)) +
+      fs('Home type', opts('htype', [['single_family', 'Single-family', 'home'], ['multi', 'Multi-family', 'building'], ['condo', 'Condo or town\u00ADhouse', 'townhouse'], ['unknown', 'I\u2019m not sure', 'unsure']], h.type)) +
       (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas', 'flame'], ['oil', 'Oil or propane', 'drop'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric', 'Electric', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], h.heat)) : '') +
       fs('Cooling', opts('cool', [['central', 'Central air', 'snow'], ['heat_pump', 'Heat pump', 'heat-pump'], ['window', 'Window units', 'window-ac'], ['none', 'None', 'none'], ['unknown', 'I\u2019m not sure', 'unsure']], h.cool)) +
       '<details class="more"' + (h.amps || (h.big && h.big.length) ? ' open' : '') + '><summary>' + ico('plus') + '<span>Electrical panel and large equipment</span><em>Optional</em></summary>' +
@@ -579,7 +582,7 @@
       sending = false; busy(btn, false);
       if (!r.receipt_id || (r._status !== 201 && r._status !== 200)) throw Object.assign(new Error('We couldn\u2019t confirm your request was saved.'), {retryable: true});
       S.receipt = {id: r.receipt_id, at: r.accepted_at, notification: r.notification}; save();
-      CONTACT = {}; idemKey = null; say(''); receipt(S.receipt);   // the receipt replaces the sending notice
+      var snap = doneSummary(); CONTACT = {}; idemKey = null; say(''); receipt(S.receipt); showDone(S.receipt, snap);   // the receipt replaces the sending notice
     }).catch(function (e) {
       sending = false; busy(btn, false);
       var em = (e.code === 'TIMEOUT' || /confirm/i.test(e.message || '')) ? 'We couldn\u2019t confirm your request.' : (e.message || 'Your request didn\u2019t go through.');
@@ -602,6 +605,50 @@
       '<span class="ok-b">' + ico('check') + '</span><h3>Request received</h3><p>Reference <strong>' + esc(r.id) + '</strong>. ' + esc(note) + '</p>' +
       '<p class="hint">We\u2019ll reach out as you asked. Questions now? Call or text ' + esc(CFG.contact.txt) + '.</p>' +
       '<button type="button" class="btn ghost" data-restart style="width:100%;margin-top:14px">Start over</button></div>';
+  }
+
+  /* Success window (owner, Dec 20): a calm, professional confirmation with what the homeowner told us and what happens next. */
+  function doneSummary() {
+    var L = {}; (CFG.loads || []).forEach(function (l) { L[l[0]] = l[1]; });
+    var M = {overnight: 'Overnight', '1_day': 'About a day', '2_3_days': '2 to 3 days', essentials: 'The essentials', most: 'Most of the home', whole: 'The whole home',
+      single_family: 'Single-family', multi: 'Multi-family', condo: 'Condo or townhouse', existing: 'Has solar', planning: 'Planning solar', none: 'No solar',
+      call: 'Call', text: 'Text', asap: 'Right away', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', yes: 'Owns the home', no: 'Rents'};
+    var h = S.home || {}, rows = [];
+    function add(k, v) { if (v) rows.push([k, v]); }
+    add('Address', S.addrText);
+    add('Keep on', (S.loads || []).map(function (x) { return L[x] || x; }).join(', '));
+    add('Backup', M[h.hours]); add('Priority', M[h.prio]);
+    add('Home', [M[h.type], M[S.own]].filter(Boolean).join(' \u00b7 '));
+    add('Solar', M[(S.solar || {}).status]);
+    add('Contact', [CONTACT.fn, M[CONTACT.pref], M[CONTACT.cb]].filter(Boolean).join(' \u00b7 '));
+    return {rows: rows, email: CONTACT.em || '', name: CONTACT.fn || ''};
+  }
+  function showDone(r, snap) {
+    var old = $('#done'); if (old) old.remove();
+    var last = document.activeElement, d = document.createElement('div');
+    d.id = 'done'; d.className = 'dn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'dn-h');
+    d.innerHTML = '<div class="dn-bg" data-dn-x></div><div class="dn-c" tabindex="-1">' +
+      '<svg class="dn-ok" viewBox="0 0 64 64" aria-hidden="true"><circle class="dn-r" cx="32" cy="32" r="29"/><path class="dn-t" d="M20 33l8 8 16-17"/></svg>' +
+      '<h2 id="dn-h">Request received</h2>' +
+      '<p class="dn-ref">Reference <strong>' + esc(r.id) + '</strong></p>' +
+      '<p class="dn-lead">Thank you' + (snap.name ? ', ' + esc(snap.name) : '') + '. Our local team ' + (r.notification === 'sent' ? 'has your request' : 'will have your request shortly') + ' and will reach out the way you chose.' +
+      (snap.email ? ' A confirmation copy is on its way to <strong>' + esc(snap.email) + '</strong>.' : '') + '</p>' +
+      '<dl class="dn-s">' + snap.rows.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<ol class="dn-n"><li><b>1</b><span>We review your answers.</span></li><li><b>2</b><span>We contact you to plan a site visit.</span></li><li><b>3</b><span>You get a written quote. You decide.</span></li></ol>' +
+      '<div class="dn-a"><button type="button" class="btn primary" data-dn-x>Done</button><a class="btn ghost" href="tel:' + CFG.contact.tel + '">' + ico('phone') + '<span>' + esc(CFG.contact.txt) + '</span></a></div>' +
+      '<button type="button" class="dn-x" data-dn-x aria-label="Close">' + ico('close') + '</button></div>';
+    document.body.appendChild(d); document.documentElement.classList.add('dn-open');
+    requestAnimationFrame(function () { d.classList.add('in'); });
+    var c = d.querySelector('.dn-c'); c.focus();
+    function close() { d.classList.remove('in'); document.documentElement.classList.remove('dn-open'); setTimeout(function () { d.remove(); }, 220); var t = $('#wz-body h3') || last; if (t && t.focus) { t.setAttribute('tabindex', '-1'); t.focus(); } }
+    d.addEventListener('click', function (e) { if (e.target.closest('[data-dn-x]')) close(); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      var f = $$('button, a[href]', d); if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
   }
 
   /* ------------------------------------------------------------------ form submit / back */

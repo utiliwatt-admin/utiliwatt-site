@@ -27,9 +27,9 @@ STATES = {
                      "If your utility allows it, extra solar power goes to the grid. During an outage, nothing is sent to the grid."),
     # Drayton, Dec 19: show the program payoff (ConnectedSolutions summer events). Proposed copy, pending Dot + Codex review.
     ("on", "off", "event"): ("Summer grid event, no solar",
-                     "When your utility calls a ConnectedSolutions summer event, your enrolled battery shares stored energy to ease demand on the grid. Payments are based on its average contribution during events."),
+                     "When your utility calls a ConnectedSolutions summer event, your enrolled battery shares stored energy to ease demand on the grid."),
     ("on", "on", "event"): ("Summer grid event, with solar",
-                     "When your utility calls a ConnectedSolutions summer event, your enrolled battery shares stored energy while solar helps power your home. Payments are based on the battery's average contribution during events."),
+                     "On a ConnectedSolutions summer event, your enrolled battery shares stored energy while solar helps power your home."),
     ("off", "on"):  ("Power outage, with solar",
                      "Your home stays isolated from the grid. Solar powers selected circuits and charges the battery with any surplus it can store."),
 }

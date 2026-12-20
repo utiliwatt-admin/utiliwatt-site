@@ -1042,9 +1042,9 @@ def nf_main():
 </div></div>"""
 
 
-CAREERS_AREAS = (("advisor", "people", "Energy advisor / sales"), ("install", "wrench", "Installation & electrical"),
+CAREERS_AREAS = (("advisor", "people", "Energy advisor"), ("install", "wrench", "Installation & electrical"),
                  ("operations", "clipboard", "Operations & office"), ("other", "plus", "Other"))
-CAREERS_EXP = (("0-1", "Less than 1 year"), ("1-3", "1-3 years"), ("3-5", "3-5 years"), ("5-10", "5-10 years"), ("10+", "10+ years"))
+CAREERS_EXP = (("0-1", "Under 1"), ("1-3", "1–3"), ("3-5", "3–5"), ("5-10", "5–10"), ("10+", "10+"))
 CAREERS_CONSENT = "UtiliWatt may contact me by phone, text or email about job opportunities."
 
 
@@ -1083,7 +1083,7 @@ def careers_main():
     <fieldset class="ca-f ca-areas"><legend>What interests you?</legend><div class="ca-tiles">{areas}</div></fieldset>
     <fieldset class="ca-f ca-lic" hidden><legend>Do you hold a Massachusetts electrician’s license?</legend>
      <div class="ca-yn"><label><input type="radio" name="ma_elec" value="yes"><span>Yes</span></label><label><input type="radio" name="ma_elec" value="no"><span>No</span></label></div></fieldset>
-    <fieldset class="ca-f ca-exp"><legend>Experience</legend><div class="ca-pills">{exp}</div></fieldset>
+    <fieldset class="ca-f ca-exp"><legend>Experience, in years</legend><div class="ca-pills">{exp}</div></fieldset>
     <div class="ca-opt">
      <details class="ca-more"><summary>{icon("text")}<span class="ca-file-t"><b>Message</b><small>optional</small></span></summary>
       <div class="ca-f"><label for="ca-msg" class="sr">Message</label><textarea id="ca-msg" name="message" rows="3" maxlength="600" placeholder="What you do and what you are looking for"></textarea><p class="ca-cnt"><span id="ca-n">0</span>/600</p></div></details>
