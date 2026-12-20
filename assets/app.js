@@ -1,6 +1,4 @@
-/* UtiliWatt v2 frontend (staging prototype). One app state, one form, one wizard.
-   Business results come only from Codex's API (live) or isolated synthetic fixtures (staging). No sizing,
-   catalog, incentive or send logic lives here. Contact details never touch storage or URLs. */
+
 (function () {
   'use strict';
   var CFG = window.UW || {};
@@ -9,25 +7,24 @@
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
   var LOADNAME = {}; (CFG.loads || []).forEach(function (l) { LOADNAME[l[0]] = l[1]; });
 
-  /* ------------------------------------------------------------------ guard: fixtures never in production */
+  
   var PROD_HOST = /(^|\.)utiliwatt\.com$/i.test(location.hostname);
   var FIXTURE_BLOCKED = CFG.mode === 'fixture' && (PROD_HOST || CFG.build === 'production');
   var CO = false, coGen = 0, INFLIGHT = [], CORE = /^\/(sessions|address\/|incentives\/|sizing|recommendations)/;
-  function HALT() { return new Promise(function () {}); }   // a superseded operation: its handlers never run
+  function HALT() { return new Promise(function () {}); }
   function isDown(e) { return !!e && e.name !== 'AbortError' && (e.code === 'UNAVAILABLE' || e.code === 'TIMEOUT' || /^HTTP_5/.test(e.code || '')); }
   try { if (sessionStorage.getItem('uw-co') === '1') CO = true; } catch (x) {}
-  if (FIXTURE_BLOCKED || CFG.offline) CO = true;   // offline build: no API yet, the form shows call / text / email only
+  if (FIXTURE_BLOCKED || CFG.offline) CO = true;
 
-  /* ------------------------------------------------------------------ state (tab-scoped session only) */
+  
   var KEY = 'uw-v2';
   var S = load() || fresh();
   function fresh() { return {v: 1, step: 1, max: 1, loads: [], details: {}, home: {}, solar: {}, season: null}; }
   function load() { try { var s = JSON.parse(sessionStorage.getItem(KEY)); return s && s.v === 1 ? s : null; } catch (e) { return null; } }
-  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: state stays in memory */ } }
-  // Contact fields live only in this object (memory) so a failed send keeps them; never saved.
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {  } }
   var CONTACT = {};
 
-  /* ------------------------------------------------------------------ API adapter: live | fixture */
+  
   var API = (function () {
     var fx = null;
     function fixtures() {
@@ -80,14 +77,14 @@
             case '/recommendations':
               return {reco_ref: 'r_fx_1', options: F.options, names: F.component_names};
             case '/leads':
-              if (window.__uwTest) window.__uwTest.push(JSON.parse(JSON.stringify(body)));   // staging gate hook (fixture mode only)
+              if (window.__uwTest) window.__uwTest.push(JSON.parse(JSON.stringify(body)));
               if (sc === 'lead-fail') throw err('PERSIST_FAILED', 'We could not save your request.', true);
               return {receipt_id: 'L-FX-' + (1000 + Math.floor(Math.random() * 9000)), accepted_at: new Date().toISOString(), notification: sc === 'notify-pending' ? 'queued' : 'sent', _status: 201};
             case '/progress':
               return {ok: true};
             case '/content/programs':
               return {programs: F.programs, data_version: F.data_version};
-            case '/content/reviews':   // synthetic reviews only under the 'reviews' scenario; default: none, so nothing renders
+            case '/content/reviews':
               return sc === 'reviews' ? F.reviews : {source: 'google', total: 0, reviews: []};
           }
           throw err('NOT_FOUND', 'Unknown fixture ' + path, false);
@@ -117,15 +114,13 @@
         opt = opt || {};
         if (FIXTURE_BLOCKED || CFG.offline) return Promise.reject(err('UNAVAILABLE', 'This service is not available right now.', false));
         var content = /^\/content\//.test(path);
-        if (CO && !opt.probe && !content) return HALT();   // contact-only: no new operation starts
+        if (CO && !opt.probe && !content) return HALT();
         if (path !== '/sessions' && !content && body && !body.session_ref) {
           return session().then(function (ref) { body.session_ref = ref; return API.call(path, body, opt); });
         }
         var g = coGen, p = CFG.mode === 'live' ? live(path, body, opt) : fixture(path, body, opt);
         if (opt.probe || content) return p;
-        /* Dot, Dec 19: a core call that finds the service down switches the whole form to contact-only, and any
-           operation still pending when that happens never reaches its handlers (no half-rendered steps). /leads keeps
-           its own retry card so typed contact details are not lost. */
+        
         return p.then(function (r) { return g !== coGen ? HALT() : r; },
           function (e) { if (g !== coGen) return HALT(); if (CORE.test(path) && isDown(e)) { contactOnly(); return HALT(); } throw e; });
       }
@@ -135,15 +130,13 @@
     if (S.session_ref) return Promise.resolve(S.session_ref);
     return API.call('/sessions', {}, {timeout: 4000}).then(function (r) { S.session_ref = r.session_ref; save(); return r.session_ref; });
   }
-  /* Contact-only state (council item 5; Dot, Dec 19): a persistent application state. Entering it stops pending
-     operations, blocks every normal step from rendering and survives a reload in this tab; Try again first asks the
-     service for a new session and leaves the state only when that succeeds. Nothing is simulated. */
+  
   function enterCO() { CO = true; coGen++; INFLIGHT.splice(0).forEach(function (c) { try { c.abort(); } catch (x) {} }); clearTimeout(sugT); try { sessionStorage.setItem('uw-co', '1'); } catch (x) {} }
   function contactOnly() { var had = form.contains(document.activeElement); if (!CO) enterCO(); paintCO(had); }
   function paintCO(had) {
     var c = CFG.contact || {}, t = esc(c.tel || ''), m = esc(c.email || '');
     $('.wz-top').hidden = true; $('.wz-nav').hidden = true; say('');
-    $('#check').classList.add('co-on');   // the hero's "Prefer to talk?" line would repeat these actions
+    $('#check').classList.add('co-on');
     body.innerHTML = '<div class="co" data-focus><div class="co-h"><span class="co-i">' + ico('phone') + '</span>' +
       '<div><h3>Online checks are temporarily unavailable.</h3><p>Call or text us about your home.</p></div></div>' +
       '<div class="co-a"><a class="btn primary" href="tel:' + t + '">' + ico('phone') + 'Call ' + esc(c.txt || '') + '</a>' +
@@ -151,7 +144,7 @@
       '<a class="btn ghost" href="mailto:' + m + '">' + ico('mail') + 'Email</a></div>' +
       (FIXTURE_BLOCKED || CFG.offline ? '' : '<button type="button" class="co-r">' + ico('restart') + '<span>Try again</span></button><p class="co-m" role="status" aria-live="polite"></p>') + '</div>';
     var r = $('.co-r', body); if (r) r.addEventListener('click', retryCO);
-    var h = $('.co h3', body); if (had && h) { h.tabIndex = -1; h.focus({preventScroll: true}); }   // keep keyboard users in place; never steal focus on load
+    var h = $('.co h3', body); if (had && h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
   }
   function retryCO() {
     var r = $('.co-r', body), m = $('.co-m', body); if (!r || r.disabled) return;
@@ -160,7 +153,7 @@
       if (!x || !x.session_ref) throw new Error('no session');
       CO = false; coGen++; try { sessionStorage.removeItem('uw-co'); } catch (y) {}
       S.session_ref = x.session_ref; save(); $('#check').classList.remove('co-on');
-      if (typeof loadPrograms === 'function') loadPrograms();   // statuses that failed during the outage are fetched again
+      if (typeof loadPrograms === 'function') loadPrograms();
       render(); var f = body.querySelector('#addr,h3,[data-focus]'); if (f) { if (f.tagName !== 'INPUT') f.tabIndex = -1; f.focus(); }
     }, function () {
       if (!$('.co-r', body)) return;
@@ -169,17 +162,20 @@
   }
   function uuid() { return (crypto.randomUUID && crypto.randomUUID()) || 'k' + Date.now() + Math.random().toString(16).slice(2); }
 
-  /* ------------------------------------------------------------------ helpers */
+  
   var form = $('#uwf'), body = $('#wz-body'), status = $('#wz-status');
   var STEP1 = body.innerHTML;
-  var sayT = 0;   // a newer message (or a clear) always cancels a pending one
+  var sayT = 0;
   function say(t) { clearTimeout(sayT); status.textContent = ''; if (t && CO) return; if (t) sayT = setTimeout(function () { status.textContent = t; }, 30); }
   function msg(tone, html) { return '<p class="msg ' + tone + '">' + html + '</p>'; }
   function ico(n) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+  
   function opts(name, list, val, type) {
-    return '<div class="opts">' + list.map(function (o) {
+    var ig = list.some(function (o) { return o[2]; }), n = list.length;
+    var cls = ig ? ' ig ig' + (n === 2 ? '2' : n === 3 ? '3' : n === 4 ? '4' : n === 5 ? '5' : 'm') : '';
+    return '<div class="opts' + cls + '">' + list.map(function (o) {
       var on = type === 'checkbox' ? (val || []).indexOf(o[0]) >= 0 : val === o[0];
-      return '<label class="opt"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>';
+      return '<label class="opt"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span>' + (o[2] ? ico(o[2]) : '') + '<b>' + esc(o[1]) + '</b></span></label>';
     }).join('') + '</div>';
   }
   function fs(legend, inner, id) { return '<fieldset' + (id ? ' id="' + id + '"' : '') + '><legend>' + legend + '</legend>' + inner + '</fieldset>'; }
@@ -187,12 +183,10 @@
   function vals(name) { return $$('[name="' + name + '"]:checked', form).map(function (x) { return x.value; }); }
   function range(o, unit) { return o ? (o.min === o.max ? o.min : o.min + '–' + o.max) + ' ' + unit : '—'; }
 
-  /* ------------------------------------------------------------------ navigation shell */
+  
   var top = $('.wz-top'), nav = $('.wz-nav'), prog = $('.prog'), stepTxt = $('#wz-step');
-  // Short flow (Dec 19, owner): five steps, no estimate screen; the team sizes the system at the site visit.
-  // It needs only sessions, address, incentives, programs and leads from the backend.
   var SHORT = CFG.flow === 'short', NSTEPS = SHORT ? 5 : 6;
-  prog.innerHTML = Array.apply(null, Array(NSTEPS)).map(function () { return '<li></li>'; }).join('');
+  prog.innerHTML = Array.apply(null, Array(NSTEPS)).map(function (x, i) { return '<li><span>' + (i + 1) + '</span></li>'; }).join('');
   var TITLES = SHORT ? ['Your home', 'What stays on', 'Your home details', 'Solar', 'How to reach you'] : ['Your home', 'What stays on', 'Your home details', 'Solar', 'Your backup estimate', 'Your options'];
 
   function go(n, opt) {
@@ -202,21 +196,25 @@
     track(n);
     if (!opt.fromPop) history.pushState({uwStep: n}, '', location.pathname + location.search + location.hash);
     render();
-    if (opt.focus !== false) { var h = body.querySelector('h3,[data-focus]'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: false}); } }
+    
+    var wzc = $('#check'), hd = $('header'), off = (hd ? hd.getBoundingClientRect().height : 64) + 8;
+    if (wzc && n > 1) { var y = wzc.getBoundingClientRect().top + pageYOffset - off; if (Math.abs(y - pageYOffset) > 4) window.scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+    if (opt.focus !== false) { var h = body.querySelector('h3,[data-focus]'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); } }
   }
-  /* Funnel (owner, Dec 19): tell the API the furthest step reached, so the team sees where visitors stop. Anonymous
-     (session ref + step only), fire-and-forget, never blocks the form or switches it to contact-only. */
+  
   function track(n) {
     if (!S.property_ref || n <= (S.rep || 1) || CFG.offline) return;
     S.rep = n; save();
     API.call('/progress', {step: n, step_name: TITLES[n - 1].toLowerCase()}, {probe: true, timeout: 4000}).catch(function () {});
   }
   function render() {
-    if (CO) return paintCO(false);   // contact-only: no normal step renders
+    if (CO) return paintCO(false);
     var n = S.step;
     top.hidden = n === 1 && !S.property_ref;
-    $$('li', prog).forEach(function (li, i) { li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'cur' : ''); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    $$('li', prog).forEach(function (li, i) { li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'cur' : ''); li.firstChild.innerHTML = i + 1 < n ? ico('check') : String(i + 1); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    leaveAsk(false);
     stepTxt.textContent = 'Step ' + n + ' of ' + NSTEPS + ' · ' + TITLES[n - 1];
+    if (S.receipt) { $$('li', prog).forEach(function (li) { li.className = 'done'; li.firstChild.innerHTML = ico('check'); li.removeAttribute('aria-current'); }); stepTxt.textContent = 'Request received'; }
     nav.hidden = n === 1 || S.receipt;
     var next = nav.querySelector('[data-act=next]');
     next.textContent = SHORT ? (n === 5 ? 'Send my request' : 'Continue') : (n === 5 ? 'See my options' : (n === 6 ? 'Send my request' : 'Continue'));
@@ -225,12 +223,31 @@
     (SHORT ? [null, r1, r2, r3, r4, rContact] : [null, r1, r2, r3, r4, r5, r6])[n]();
   }
   function ready(on) { var b = nav.querySelector('[data-act=next]'); if (!b) return; b.disabled = !on; if (on) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); }
+  
+  var leave = $('#wz-leave');
+  function leaveAsk(on) { if (!leave) return; leave.hidden = !on; var x = $('.wz-x'); if (x) x.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { var k = leave.querySelector('[data-act=stay]'); if (k) k.focus(); } }
+  function leaveNow() {
+    if (S.property_ref && !S.receipt && !CFG.offline) API.call('/progress', {step: S.step, step_name: TITLES[S.step - 1].toLowerCase(), closed: true}, {probe: true, timeout: 4000}).catch(function () {});
+    S = fresh(); CONTACT = {}; picked = null; save(); syncToggles(); lvMark();
+    history.replaceState({uwStep: 1}, '', location.pathname + location.search + location.hash);
+    leaveAsk(false); render(); say('You left the form. Nothing was sent.');
+    var a = $('#addr'); if (a) a.focus();
+  }
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'close') { e.preventDefault(); leaveAsk(leave.hidden); }
+    else if (b.dataset.act === 'stay') { e.preventDefault(); leaveAsk(false); var x = $('.wz-x'); if (x) x.focus(); }
+    else if (b.dataset.act === 'leave') { e.preventDefault(); leaveNow(); }
+  });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leave && !leave.hidden) { e.preventDefault(); leaveAsk(false); var x = $('.wz-x'); if (x) x.focus(); } });
+  function collectCur() { if (CO || S.receipt) return; if ($('#fn') && $('#ph')) { var e1 = $('#em'); CONTACT = {fn: $('#fn').value.trim(), ph: $('#ph').value.trim(), em: e1 ? e1.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: $('#auth').checked, auto: $('#auto').checked}; } if (S.step === 2) collect2(); if (S.step === 3) collect3(); if (S.step === 4) collect4(); }
   window.addEventListener('popstate', function (e) {
-    if (e.state && e.state.uwStep) go(e.state.uwStep, {fromPop: true, focus: false});
-    // A hash-only entry has no uwStep: the wizard keeps its current step (never resets).
+    
+    if (S.receipt) { history.replaceState({uwStep: S.step}, '', location.pathname + location.search + location.hash); return; }
+    if (e.state && e.state.uwStep) { collectCur(); go(e.state.uwStep, {fromPop: true, focus: false}); }
   });
 
-  /* ------------------------------------------------------------------ step 1: address */
+  
   var sugCtl = null, sugT = null, picked = null, active = -1, lastList = [];
   function r1() {
     if (S.property_ref) return r1Result();
@@ -288,7 +305,6 @@
     var inp = $('#addr');
     if (!inp.value.trim()) { inp.setAttribute('aria-invalid', 'true'); say('Enter your home address to continue.'); inp.focus(); return; }
     if (picked) return confirmAddr({candidate_ref: picked.candidate_ref});
-    // Nothing picked: show matches (if any) and offer to continue as typed.
     var btn = form.querySelector('.cta-main'); busy(btn, true);
     suggest(inp.value).then(function (r) {
       busy(btn, false);
@@ -310,7 +326,6 @@
     var btn = form.querySelector('.cta-main'); busy(btn, true);
     API.call('/address/confirm', req, {timeout: 6000}).then(function (r) {
       S.property_ref = r.property_ref; S.display = r.display; S.town = r.town; S.utility = r.utility; S.match = r.match;
-      // Optional, from the backend's roof lookup: only a yes/no hint is shown, and only to pre-select the solar answer.
       S.roof = r.roof && r.roof.solar_detected === true ? {solar_detected: true} : null;
       save();
       return API.call('/incentives/check', {property_ref: r.property_ref}, {timeout: 6000}).then(function (x) { S.inc = x; }, function () { S.inc = {status: 'unknown', programs: []}; });
@@ -331,16 +346,19 @@
     }).join('') + '</ul>' : msg('', ico('info') + '<span>We\u2019ll confirm which programs apply to this address during your review. No figure is shown until it\u2019s verified.</span>');
     body.innerHTML = '<div class="st" data-step="1">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RESULT</span>' : '') +
       '<h3>' + esc(head) + '</h3><p class="hint">' + esc(S.display) + (S.utility && S.utility.name ? ' · ' + esc(S.utility.name) : '') +
-      (S.match === 'manual_unverified' ? ' · address not yet verified' : '') + '</p>' + listHtml +
+      (S.match === 'manual_unverified' ? ' · address not yet verified' : '') + '</p>' +
+      (S.geoAuto ? '<p class="geo-auto">' + ico('locate') + '<span>Found from your location. <button type="button" class="lnk" id="chg-geo">Not your address? Change</button></span></p>' : '') + listHtml +
       '<p class="fine">Not guaranteed until the program confirms it. Sending this form doesn\u2019t start interconnection or enrollment.</p>' +
       '<div class="row1"><button type="button" class="btn ghost" id="chg">Change address</button><button type="button" class="btn primary cta-main" id="go2">Continue</button></div></div>';
     top.hidden = false;
-    $('#chg').addEventListener('click', function () { ['property_ref', 'display', 'town', 'utility', 'match', 'inc'].forEach(function (k) { delete S[k]; }); save(); picked = null; render(); $('#addr').focus(); });
+    var chg = function () { ['property_ref', 'display', 'town', 'utility', 'match', 'inc', 'geoAuto'].forEach(function (k) { delete S[k]; }); save(); picked = null; render(); $('#addr').focus(); };
+    $('#chg').addEventListener('click', chg);
+    if ($('#chg-geo')) $('#chg-geo').addEventListener('click', function () { S.addrText = ''; chg(); var a = $('#addr'); if (a) a.value = ''; });
     $('#go2').addEventListener('click', function () { S.max = Math.max(S.max, 2); go(2); });
   }
   function busy(btn, on) { if (!btn) return; btn.setAttribute('aria-busy', on ? 'true' : 'false'); btn.disabled = !!on; }
 
-  /* GPS: every state is announced in #geo-msg (live region) and shown as text, never by color alone. */
+  
   function geo(tone, text) { var m = $('#geo-msg'); if (!m) return; m.hidden = false; m.dataset.tone = tone; m.innerHTML = ico(tone === 'ok' ? 'check' : tone === 'warn' ? 'warn' : 'locate') + '<span>' + esc(text) + '</span>'; }
   function locate() {
     var b = $('#geo');
@@ -360,6 +378,11 @@
             var c = (r.candidates || [])[0];
             if (!c) return geo('warn', 'We couldn\u2019t find an address at your location. Type it instead.');
             lastList = r.candidates; choose(0);
+            if (r.candidates.length === 1 && c.precision === 'address' && c.candidate_ref && (pos.coords.accuracy || 999) <= 50) {
+              geo('ok', 'Found ' + c.line1 + ', ' + c.town + '. Checking your incentives\u2026');
+              S.geoAuto = true; save();
+              return confirmAddr({candidate_ref: c.candidate_ref});
+            }
             geo('ok', 'Found ' + c.line1 + ', ' + c.town + '. Check it, then tap Check My Incentives.');
           });
         }, function () { done(function () { geo('warn', 'We found your location but couldn\u2019t look up the address. Type it instead.'); }); });
@@ -373,76 +396,79 @@
     } catch (e) { done(function () { geo('warn', 'Your location isn\u2019t available right now. Type your address instead.'); }); }
   }
 
-  /* ------------------------------------------------------------------ step 2: loads (shared with block 02) */
+  
   function toggles() {
     return '<ul class="tgs" aria-label="What should stay on">' + (CFG.loads || []).map(function (l) {
+      
       var src = document.querySelector('#protect .tg[data-load="' + l[0] + '"]');
-      return '<li>' + src.outerHTML + '</li>';
+      if (src) return '<li>' + src.outerHTML + '</li>';
+      return '<li><button type="button" class="tg" data-load="' + l[0] + '" aria-pressed="false">' + ico(l[2] || 'check') + '<span class="tg-l">' + esc(l[1]) + '</span><span class="tg-s" aria-hidden="true"><svg class="ic ck"><use href="#i-check"/></svg></span></button></li>';
     }).join('') + '</ul>';
   }
   function r2() {
     var d = S.details;
     var extra = '';
-    if (S.loads.indexOf('heating_cooling') >= 0) extra += fs('What heats your home?', opts('heat', [['gas_forced_air', 'Gas, forced air'], ['gas_boiler', 'Gas or oil boiler'], ['oil', 'Oil furnace'], ['heat_pump', 'Heat pump'], ['electric_baseboard', 'Electric baseboard'], ['unknown', 'I\u2019m not sure']], d.heat));
-    if (S.loads.indexOf('well_pump') >= 0) extra += fs('Well pump size, if you know it', opts('well', [['small', 'Under 1 HP'], ['large', '1 HP or more'], ['unknown', 'I\u2019m not sure']], d.well));
-    if (S.loads.indexOf('ev') >= 0) extra += fs('EV charging during an outage', opts('ev', [['overnight_only', 'Some charging overnight'], ['full', 'Normal charging'], ['unknown', 'I\u2019m not sure']], d.ev));
-    if (S.loads.indexOf('medical') >= 0) extra += '<p class="msg warn">' + $('#protect .pr-med').innerHTML + '</p>';   // same component as the page (Dot, S02)
+    if (S.loads.indexOf('heating_cooling') >= 0) extra += fs('What heats your home?', opts('heat', [['gas_forced_air', 'Gas, forced air', 'flame'], ['gas_boiler', 'Gas or oil boiler', 'boiler'], ['oil', 'Oil furnace', 'furnace'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric_baseboard', 'Electric baseboard', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], d.heat));
+    if (S.loads.indexOf('well_pump') >= 0) extra += fs('Well pump size, if you know it', opts('well', [['small', 'Under 1 HP', 'pump-s'], ['large', '1 HP or more', 'pump-l'], ['unknown', 'I\u2019m not sure', 'unsure']], d.well));
+    if (S.loads.indexOf('ev') >= 0) extra += fs('EV charging during an outage', opts('ev', [['overnight_only', 'Some charging overnight', 'moon'], ['full', 'Normal charging', 'bolt'], ['unknown', 'I\u2019m not sure', 'unsure']], d.ev));
+    if (S.loads.indexOf('medical') >= 0) extra += '<p class="msg warn">' + ($('#protect .pr-med') ? $('#protect .pr-med').innerHTML : ico('medical') + '<span>' + esc(CFG.medical || '') + '</span>') + '</p>';
     body.innerHTML = '<div class="st" data-step="2"><h3>What should stay on?</h3><p class="tg-count" aria-live="polite"></p>' + toggles() + extra + '</div>';
     syncToggles();
   }
   function collect2() { var d = S.details; ['heat', 'well', 'ev'].forEach(function (k) { var v = val(k); if (v) d[k] = v; }); save(); }
-  function setLoad(id, on) {
+  function setLoad(id, on, inForm) {
     var i = S.loads.indexOf(id);
     if (on && i < 0) S.loads.push(id); if (!on && i >= 0) S.loads.splice(i, 1);
     save(); syncToggles();
-    if (S.step === 2 && !S.receipt) { collect2(); r2(); var b = body.querySelector('.tg[data-load="' + id + '"]'); if (b) b.focus(); }
+    if (S.step === 2 && !S.receipt) { collect2(); r2(); if (inForm) { var b = body.querySelector('.tg[data-load="' + id + '"]'); if (b) b.focus(); } }
   }
   function syncToggles() {
     $$('.tg[data-load]').forEach(function (b) { b.setAttribute('aria-pressed', S.loads.indexOf(b.dataset.load) >= 0 ? 'true' : 'false'); });
     var t = S.loads.length ? S.loads.length + ' selected: ' + S.loads.map(function (k) { return LOADNAME[k]; }).join(', ') + '.' : 'Nothing selected yet.';
     $$('.tg-count').forEach(function (p) { p.textContent = t; });
-    $$('[data-med]').forEach(function (p) { p.hidden = S.loads.indexOf('medical') < 0; });   // safety message at the point of selection
+    $$('[data-med]').forEach(function (p) { p.hidden = S.loads.indexOf('medical') < 0; });
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest('.tg[data-load]'); if (b) setLoad(b.dataset.load, b.getAttribute('aria-pressed') !== 'true'); });
+  document.addEventListener('click', function (e) { var b = e.target.closest('.tg[data-load]'); if (b) setLoad(b.dataset.load, b.getAttribute('aria-pressed') !== 'true', body.contains(b)); });
 
-  /* ------------------------------------------------------------------ step 3: home */
+  
   function r3() {
     var h = S.home, askHeat = S.loads.indexOf('heating_cooling') < 0;
     body.innerHTML = '<div class="st" data-step="3"><h3>About your home</h3><p class="hint">Answer what you know. \u201cI\u2019m not sure\u201d is always fine.</p>' +
-      fs('How long should backup last?', opts('hours', [['overnight', 'Overnight'], ['1_day', 'About a day'], ['2_3_days', '2 to 3 days'], ['unknown', 'I\u2019m not sure']], h.hours)) +
-      fs('What matters most?', opts('prio', [['essentials', 'The essentials'], ['most', 'Most of the home'], ['whole', 'The whole home'], ['unknown', 'I\u2019m not sure']], h.prio)) +
-      fs('Do you own this home?', opts('own', [['yes', 'Yes, I own it'], ['no', 'No, I rent']], S.own)) + '<p class="msg" id="own-note"' + (S.own === 'no' ? '' : ' hidden') + '>' + ico('info') + '<span>The property owner needs to approve a battery. You can still continue, and we\u2019ll explain what the owner needs.</span></p>' +
-      fs('Home type', opts('htype', [['single_family', 'Single-family'], ['multi', 'Multi-family'], ['condo', 'Condo or townhouse'], ['unknown', 'I\u2019m not sure']], h.type)) +
-      (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas'], ['oil', 'Oil or propane'], ['heat_pump', 'Heat pump'], ['electric', 'Electric baseboard'], ['unknown', 'I\u2019m not sure']], h.heat)) : '') +
-      fs('Cooling', opts('cool', [['central', 'Central air'], ['heat_pump', 'Heat pump'], ['window', 'Window units'], ['none', 'None'], ['unknown', 'I\u2019m not sure']], h.cool)) +
-      fs('Main electrical panel', opts('amps', [['100', '100 amps'], ['150', '150 amps'], ['200', '200 amps'], ['unknown', 'I\u2019m not sure']], h.amps) + '<p class="hint">Only if you already know. Please don\u2019t open electrical equipment to check.</p>') +
-      fs('Other large equipment', opts('big', [['range', 'Electric range'], ['dryer', 'Electric dryer'], ['water_heater', 'Electric water heater'], ['pool', 'Pool or spa pump']], h.big, 'checkbox')) +
-      '</div>';
+      fs('How long should backup last?', opts('hours', [['overnight', 'Overnight', 'moon'], ['1_day', 'About a day', 'sun'], ['2_3_days', '2 to 3 days', 'calendar'], ['unknown', 'I\u2019m not sure', 'unsure']], h.hours)) +
+      fs('What matters most?', opts('prio', [['essentials', 'The essentials', 'tier-1'], ['most', 'Most of the home', 'tier-2'], ['whole', 'The whole home', 'tier-3'], ['unknown', 'I\u2019m not sure', 'unsure']], h.prio)) +
+      fs('Do you own this home?', opts('own', [['yes', 'I own it', 'key'], ['no', 'I rent', 'door']], S.own)) + '<p class="msg" id="own-note"' + (S.own === 'no' ? '' : ' hidden') + '>' + ico('info') + '<span>The property owner needs to approve a battery. You can still continue, and we\u2019ll explain what the owner needs.</span></p>' +
+      fs('Home type', opts('htype', [['single_family', 'Single-family', 'home'], ['multi', 'Multi-family', 'building'], ['condo', 'Condo or town\u00ADhouse', 'townhouse'], ['unknown', 'I\u2019m not sure', 'unsure']], h.type)) +
+      (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas', 'flame'], ['oil', 'Oil or propane', 'drop'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric', 'Electric', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], h.heat)) : '') +
+      fs('Cooling', opts('cool', [['central', 'Central air', 'snow'], ['heat_pump', 'Heat pump', 'heat-pump'], ['window', 'Window units', 'window-ac'], ['none', 'None', 'none'], ['unknown', 'I\u2019m not sure', 'unsure']], h.cool)) +
+      '<details class="more"' + (h.amps || (h.big && h.big.length) ? ' open' : '') + '><summary>' + ico('plus') + '<span>Electrical panel and large equipment</span><em>Optional</em></summary>' +
+      fs('Main electrical panel', opts('amps', [['100', '100 amps', 'g-1'], ['150', '150 amps', 'g-2'], ['200', '200 amps', 'g-3'], ['unknown', 'I\u2019m not sure', 'unsure']], h.amps) + '<p class="hint">Only if you already know. Please don\u2019t open electrical equipment to check.</p>') +
+      fs('Other large equipment', opts('big', [['range', 'Electric range', 'range'], ['dryer', 'Electric dryer', 'dryer'], ['water_heater', 'Electric water heater', 'water-heater'], ['pool', 'Pool or spa pump', 'pool']], h.big, 'checkbox')) +
+      '</details></div>';
   }
   function collect3() { S.own = val('own') || S.own; var h = S.home; h.type = val('htype') || h.type; h.heat = val('hheat') || h.heat; h.cool = val('cool') || h.cool; h.amps = val('amps') || h.amps; h.big = vals('big'); h.hours = val('hours') || h.hours; h.prio = val('prio') || h.prio; save(); }
 
   body.addEventListener('change', function (ev) { if (ev.target && ev.target.name === 'own') { var n = $('#own-note'); if (n) n.hidden = ev.target.value !== 'no'; } });
 
-  /* ------------------------------------------------------------------ step 4: solar */
+  
   function r4() {
     var s = S.solar, hint = !s.status && S.roof && S.roof.solar_detected;
     if (hint) s.status = 'existing';
-    body.innerHTML = '<div class="st" data-step="4"><h3>Solar</h3>' + (hint ? '<p class="msg" id="roof-note">' + ico('info') + '<span>Aerial imagery suggests solar panels on this roof. Please confirm or change your answer.<small class="attr">Includes data from Google Maps</small></span></p>' : '') + fs('Do you have solar panels?', opts('sol', [['existing', 'Yes, I have solar'], ['planned', 'I\u2019m planning solar'], ['none', 'No solar']], s.status), 'f-sol') +
+    body.innerHTML = '<div class="st" data-step="4"><h3>Solar</h3>' + (hint ? '<p class="msg" id="roof-note">' + ico('info') + '<span>Aerial imagery suggests solar panels on this roof. Please confirm or change your answer.<small class="attr">Includes data from Google Maps</small></span></p>' : '') + fs('Do you have solar panels?', opts('sol', [['existing', 'Yes, I have solar', 'panel'], ['planned', 'I\u2019m planning solar', 'clipboard'], ['none', 'No solar', 'sun-off']], s.status), 'f-sol') +
       '<div id="sol-more"></div></div>';
     var more = function () {
       var v = val('sol') || s.status, m = $('#sol-more');
-      m.innerHTML = v === 'existing' ? fs('Solar inverter brand', opts('inv', [['enphase', 'Enphase (microinverters)'], ['tesla', 'Tesla'], ['other', 'Another brand'], ['unknown', 'I\u2019m not sure']], s.inverter)) +
-        '<div class="q"><label class="lbl" for="kwdc">System size in kW, if you know it</label><input id="kwdc" name="kwdc" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="' + (s.kw_dc || '') + '"><p class="hint">Leave it blank if you\u2019re not sure.</p></div>' : '';
+      m.innerHTML = v === 'existing' ? fs('Solar inverter brand', opts('inv', [['enphase', 'Enphase', 'inverter'], ['tesla', 'Tesla', 'inverter'], ['other', 'Another brand', 'inverter'], ['unknown', 'I\u2019m not sure', 'unsure']], s.inverter)) +
+        '<div class="q"><label class="lbl" for="kwdc">System size in kW, if you know it</label><input id="kwdc" name="kwdc" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="' + (s.kw_dc || '') + '"><p class="hint nb">Leave it blank if you\u2019re not sure.</p></div>' : '';
     };
     $('#f-sol').addEventListener('change', more); more();
   }
   function collect4() { var s = S.solar; s.status = val('sol') || s.status;
     if (s.status !== 'existing') { delete s.inverter; s.kw_dc = null; save(); return; }
     s.inverter = val('inv') || s.inverter; var k = $('#kwdc');
-    if (k) { var v = parseFloat(k.value); s.kw_dc = isFinite(v) && v > 0 && v <= 50 ? Math.round(v * 10) / 10 : null; }
+    if (k) { var v = parseFloat(k.value); s.kw_dc = isFinite(v) && v > 0 && v <= 50 ? Math.round(v * 100) / 100 : null; }
     save(); }
 
-  /* ------------------------------------------------------------------ step 5: sizing (Codex only) */
+  
   var seq5 = 0, seq6 = 0;
   function r5() {
     body.innerHTML = '<div class="st" data-step="5"><h3>Your backup estimate</h3><p class="hint" data-focus>Calculating from your answers\u2026</p></div>';
@@ -472,7 +498,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------ step 6: options + contact + receipt */
+  
   function r6() {
     if (S.receipt) return receipt(S.receipt);
     body.innerHTML = '<div class="st" data-step="6"><h3>Your options</h3><p class="hint" data-focus>Checking your options\u2026</p></div>';
@@ -501,18 +527,19 @@
     });
   }
   function contactFields() {
-    return '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you the way you chose to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
+    return '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you, the way you chose, to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
-        '<div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
-        fs('Preferred response', opts('pref', [['call', 'Call me'], ['text', 'Text me']], CONTACT.pref || 'call')) +
-        fs('Best time', opts('cb', [['asap', 'As soon as possible'], ['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening']], CONTACT.cb || 'asap')) +
+        '<div class="q-row"><div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
+        '<div class="q"><label class="lbl" for="em">Email <span class="opt-t">optional</span></label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="em-h"><p class="hint" id="em-h">Used only for this request.</p></div></div>' +
+        fs('Preferred response', opts('pref', [['call', 'Call me', 'phone'], ['text', 'Text me', 'text']], CONTACT.pref || 'call')) +
+        fs('Best time', opts('cb', [['asap', 'Right away', 'bolt'], ['morning', 'Morning', 'sunrise'], ['afternoon', 'Afternoon', 'sun'], ['evening', 'Evening', 'moon']], CONTACT.cb || 'asap')) +
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
-        '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>' +
-        '<p class="fine">To prepare your visit, we use public property records and trusted data sources, as our <a href="privacy-policy.html">Privacy Policy</a> explains. <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
+        '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to opt out.</span></label>' +
+        '<p class="fine">When you confirm an address, we review public property records and use data providers, including a contact data provider, as our <a href="' + CFG.root + 'privacy-policy.html">Privacy Policy</a> explains. <a href="' + CFG.root + 'terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
         '<div id="send-err"></div>';
   }
-  function refill() { if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }
-  function rContact() {   // short flow, step 5
+  function refill() { if (CONTACT.fn || CONTACT.ph || CONTACT.em) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; if ($('#em')) $('#em').value = CONTACT.em || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }
+  function rContact() {
     if (S.receipt) return receipt(S.receipt);
     body.innerHTML = '<div class="st" data-step="5"><h3>How should we reach you?</h3>' + contactFields() + '</div>';
     ready(true); refill();
@@ -520,76 +547,124 @@
   var idemKey = null, sending = false;
   function send() {
     if (sending) return;
-    var fn = $('#fn'), ph = $('#ph'), auth = $('#auth');
+    var fn = $('#fn'), ph = $('#ph'), em = $('#em'), auth = $('#auth');
     if (!fn || !ph || !auth) return;
-    CONTACT = {fn: fn.value.trim(), ph: ph.value.trim(), pref: val('pref'), cb: val('cb'), auth: auth.checked, auto: $('#auto').checked};
+    CONTACT = {fn: fn.value.trim(), ph: ph.value.trim(), em: em ? em.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: auth.checked, auto: $('#auto').checked};
     S.chosen = val('opt'); save();
     var bad = [];
-    [fn, ph].forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    [fn, ph].concat(em ? [em] : []).forEach(function (x) { x.removeAttribute('aria-invalid'); });
     if (!CONTACT.fn) { fn.setAttribute('aria-invalid', 'true'); bad.push([fn, 'Enter your first name.']); }
     if (CONTACT.ph.replace(/\D/g, '').replace(/^1/, '').length !== 10) { ph.setAttribute('aria-invalid', 'true'); bad.push([ph, 'Enter a 10-digit US mobile number.']); }
+    if (CONTACT.em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CONTACT.em)) { em.setAttribute('aria-invalid', 'true'); bad.push([em, 'Check the email address, or leave it empty.']); }
     if (!CONTACT.auth) bad.push([auth, 'Check the box so we may contact you.']);
     if (bad.length) { say(bad.map(function (b) { return b[1]; }).join(' ')); bad[0][0].focus(); return; }
-    idemKey = idemKey || uuid();   // one key per request: retries and double taps replay, never duplicate
+    idemKey = idemKey || uuid();
     var btn = nav.querySelector('[data-act=next]'); sending = true; busy(btn, true); say('Sending your request\u2026');
     var req = SHORT ? {property_ref: S.property_ref, answers: answers()} : {property_ref: S.property_ref, sizing_ref: S.sizing_ref, reco_ref: S.reco_ref, selected_option_id: S.chosen,
-      contact: {first_name: CONTACT.fn, mobile: CONTACT.ph, response_preference: CONTACT.pref, callback: CONTACT.cb},
+      contact: {first_name: CONTACT.fn, mobile: CONTACT.ph, email: CONTACT.em || undefined, response_preference: CONTACT.pref, callback: CONTACT.cb},
       authorization: {request_contact: true, text_shown: auth.parentNode.textContent.trim(), version: 'REQ-1'},
-      consent_automated: {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-1'}, page: location.pathname};
-    if (SHORT) { req.contact = {first_name: CONTACT.fn, mobile: CONTACT.ph, response_preference: CONTACT.pref, callback: CONTACT.cb};
+      consent_automated: {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-2'}, page: location.pathname};
+    if (SHORT) { req.contact = {first_name: CONTACT.fn, mobile: CONTACT.ph, email: CONTACT.em || undefined, response_preference: CONTACT.pref, callback: CONTACT.cb};
       req.authorization = {request_contact: true, text_shown: auth.parentNode.textContent.trim(), version: 'REQ-1'};
-      req.consent_automated = {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-1'}; req.page = location.pathname; }
+      req.consent_automated = {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-2'}; req.page = location.pathname; }
+    var hpi = $('#uw-cw'); req.company_website = hpi ? hpi.value : '';
     API.call('/leads', req, {idem: idemKey, timeout: 12000}).then(function (r) {
       sending = false; busy(btn, false);
       if (!r.receipt_id || (r._status !== 201 && r._status !== 200)) throw Object.assign(new Error('We couldn\u2019t confirm your request was saved.'), {retryable: true});
       S.receipt = {id: r.receipt_id, at: r.accepted_at, notification: r.notification}; save();
-      CONTACT = {}; idemKey = null; say(''); receipt(S.receipt);   // the receipt replaces the sending notice
+      var snap = doneSummary(); CONTACT = {}; idemKey = null; say(''); receipt(S.receipt); showDone(S.receipt, snap);
     }).catch(function (e) {
       sending = false; busy(btn, false);
       var em = (e.code === 'TIMEOUT' || /confirm/i.test(e.message || '')) ? 'We couldn\u2019t confirm your request.' : (e.message || 'Your request didn\u2019t go through.');
       $('#send-err').innerHTML = msg('err', ico('warn') + '<span>' + esc(em) + ' Please retry or call us.</span>') +
         '<div class="alt-acts"><button type="button" class="btn primary" id="retry-send">Retry</button><a class="btn ghost" href="tel:' + CFG.contact.tel + '">Call</a><a class="btn ghost" href="sms:' + CFG.contact.tel + '">Text</a></div>' +
-        '<p class="hint"><a href="mailto:' + CFG.contact.email + '">Email ' + CFG.contact.email + '</a></p>';
+        '<p class="hint"><a href="mailto:' + CFG.contact.email + '">Email ' + CFG.contact.email + '</a></p>'; var rb = $('#retry-send'); if (rb) rb.focus();
       $('#retry-send').addEventListener('click', send);
       say('Your request didn\u2019t go through. Retry, call, text or email.');
     });
   }
-  function answers() {   // short flow: what the homeowner told us, for the site visit (same shapes as the sizing request)
+  function answers() {
     var DK = {heat: 'heating_cooling', well: 'well_pump', ev: 'ev'}, det = {};
     Object.keys(S.details || {}).forEach(function (k) { if (!DK[k] || S.loads.indexOf(DK[k]) >= 0) det[k] = S.details[k]; });
     return {own: S.own || null, loads: {selected: S.loads.slice(), details: det}, home: S.home, solar: S.solar.status === 'existing' ? S.solar : {status: S.solar.status}};
   }
   function receipt(r) {
+    $$('li', prog).forEach(function (li) { li.className = 'done'; li.firstChild.innerHTML = ico('check'); li.removeAttribute('aria-current'); }); stepTxt.textContent = 'Request received';
     nav.hidden = true;
-    var note = r.notification === 'sent' ? 'Our team has been notified.' : 'Your request is saved. Our team notification is still on its way.';
+    var note = r.notification === 'sent' ? 'Our team has been notified.' : 'Your request is saved. Our team will be notified shortly.';
     body.innerHTML = '<div class="st receipt" data-step="6">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RECEIPT · no real request was sent</span>' : '') +
       '<span class="ok-b">' + ico('check') + '</span><h3>Request received</h3><p>Reference <strong>' + esc(r.id) + '</strong>. ' + esc(note) + '</p>' +
       '<p class="hint">We\u2019ll reach out as you asked. Questions now? Call or text ' + esc(CFG.contact.txt) + '.</p>' +
       '<button type="button" class="btn ghost" data-restart style="width:100%;margin-top:14px">Start over</button></div>';
   }
 
-  /* ------------------------------------------------------------------ form submit / back */
+  
+  function doneSummary() {
+    var L = {}; (CFG.loads || []).forEach(function (l) { L[l[0]] = l[1]; });
+    var M = {overnight: 'Overnight', '1_day': 'About a day', '2_3_days': '2 to 3 days', essentials: 'The essentials', most: 'Most of the home', whole: 'The whole home',
+      single_family: 'Single-family', multi: 'Multi-family', condo: 'Condo or townhouse', existing: 'Has solar', planned: 'Planning solar', none: 'No solar',
+      call: 'Call', text: 'Text', asap: 'Right away', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', yes: 'Owns the home', no: 'Rents', unknown: 'Not sure yet', not_sure: 'Not sure yet'};
+    var h = S.home || {}, rows = [];
+    function add(k, v) { if (v) rows.push([k, v]); }
+    add('Address', S.display || S.addrText);
+    add('Keep on', (S.loads || []).map(function (x) { return L[x] || x; }).join(', '));
+    add('Backup', M[h.hours]); add('Priority', M[h.prio]);
+    add('Home', [M[h.type], M[S.own]].filter(Boolean).join(' \u00b7 '));
+    add('Solar', M[(S.solar || {}).status]);
+    add('Contact', [CONTACT.fn, M[CONTACT.pref], M[CONTACT.cb]].filter(Boolean).join(' \u00b7 '));
+    return {rows: rows, email: CONTACT.em || '', name: CONTACT.fn || ''};
+  }
+  function showDone(r, snap) {
+    var old = $('#done'); if (old) old.remove();
+    var last = document.activeElement, d = document.createElement('div');
+    d.id = 'done'; d.className = 'dn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'dn-h');
+    d.innerHTML = '<div class="dn-bg" data-dn-x></div><div class="dn-c" tabindex="-1">' +
+      '<svg class="dn-ok" viewBox="0 0 64 64" aria-hidden="true"><circle class="dn-r" cx="32" cy="32" r="29"/><path class="dn-t" d="M20 33l8 8 16-17"/></svg>' +
+      '<h2 id="dn-h">Request received</h2>' +
+      '<p class="dn-ref">Reference <strong>' + esc(r.id) + '</strong></p>' +
+      '<p class="dn-lead">Thank you' + (snap.name ? ', ' + esc(snap.name) : '') + '. Our local team ' + (r.notification === 'sent' ? 'has your request' : 'will have your request shortly') + ' and will reach out the way you chose.' +
+      (snap.email ? ' A confirmation copy will be sent to <strong>' + esc(snap.email) + '</strong>.' : '') + '</p>' +
+      '<dl class="dn-s">' + snap.rows.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<ol class="dn-n"><li><b>1</b><span>We review your answers.</span></li><li><b>2</b><span>We contact you to plan a site visit.</span></li><li><b>3</b><span>You get a written quote. You decide.</span></li></ol>' +
+      '<div class="dn-a"><button type="button" class="btn primary" data-dn-x>Done</button><a class="btn ghost" href="tel:' + CFG.contact.tel + '">' + ico('phone') + '<span>' + esc(CFG.contact.txt) + '</span></a></div>' +
+      '<button type="button" class="dn-x" data-dn-x aria-label="Close">' + ico('close') + '</button></div>';
+    document.body.appendChild(d); document.documentElement.classList.add('dn-open');
+    requestAnimationFrame(function () { d.classList.add('in'); });
+    var c = d.querySelector('.dn-c'); c.focus();
+    function close() { d.classList.remove('in'); document.documentElement.classList.remove('dn-open'); setTimeout(function () { d.remove(); }, 220); var t = $('#wz-body h3') || last; if (t && t.focus) { t.setAttribute('tabindex', '-1'); t.focus(); } }
+    d.addEventListener('click', function (e) { if (e.target.closest('[data-dn-x]')) close(); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      var f = $$('button, a[href]', d); if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+  }
+
+  
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var n = S.step;
     if (n === 1) return S.property_ref ? go(2) : submit1();
     if (n === 2) { if (!S.loads.length) { say('Choose at least one thing to keep on.'); var f = body.querySelector('.tg'); if (f) f.focus(); return; } collect2(); S.max = Math.max(S.max, 3); return go(3); }
     if (n === 3) { collect3(); S.max = Math.max(S.max, 4); return go(4); }
-    if (n === 4) { collect4(); if (!S.solar.status) { say('Choose one solar option.'); return; } S.max = Math.max(S.max, 5); delete S.sizing_ref; return go(5); }
+    if (n === 4) { collect4(); if (!S.solar.status) { say('Choose one solar option.'); var r0 = body.querySelector('input[name=sol]'); if (r0) r0.focus(); return; } S.max = Math.max(S.max, 5); delete S.sizing_ref; return go(5); }
     if (SHORT && n === 5) return send();
     if (n === 5) { if (!S.sizing_ref) { say('Your estimate isn\u2019t ready yet.'); return; } return go(6); }
     if (n === 6) return send();
   });
   nav.querySelector('[data-act=back]').addEventListener('click', function () {
     if (S.step === 2) collect2(); if (S.step === 3) collect3(); if (S.step === 4) collect4();
+    if ($('#fn')) { var em0 = $('#em'); CONTACT = {fn: $('#fn').value.trim(), ph: $('#ph').value.trim(), em: em0 ? em0.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: $('#auth').checked, auto: $('#auto').checked}; }
     go(S.step - 1);
   });
 
-  /* ------------------------------------------------------------------ CTAs return to the current step */
+  
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-cta]'); if (!a) return;
     e.preventDefault(); closeMenu();
-    if (a.dataset.prio) {   // a backup level card presets "What matters most?" (step 3); nothing else changes
+    if (a.dataset.prio) {
       S.home.prio = a.dataset.prio; save(); lvMark();
       var pr = body.querySelector('input[name="prio"][value="' + a.dataset.prio + '"]'); if (pr) pr.checked = true;
     }
@@ -601,11 +676,13 @@
   function lvMark() { $$('.lv-go[data-prio]').forEach(function (g) { var on = S.home.prio === g.dataset.prio; g.closest('.lv').classList.toggle('sel', on); if (on) g.setAttribute('aria-current', 'true'); else g.removeAttribute('aria-current'); }); }
   lvMark();
   document.addEventListener('change', function (e) { if (e.target.name === 'prio') { S.home.prio = e.target.value; lvMark(); } });
+  body.addEventListener('change', function (e) { if (e.target.matches('input[type=radio],input[type=checkbox],#kwdc') && [2, 3, 4].indexOf(S.step) >= 0) collectCur(); });
+  body.addEventListener('input', function (e) { if (e.target.id === 'kwdc' && S.step === 4) collectCur(); });
 
-  /* ------------------------------------------------------------------ start over (confirmed) */
+  
   var dlg = $('#dlg-restart'), dlgFrom = null;
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-restart]')) { dlgFrom = document.activeElement; closeMenu(); openDlg(); }
+    if (e.target.closest('[data-restart]')) { closeMenu(); if (!S.property_ref && !S.loads.length && !S.addrText && S.step === 1 && !S.receipt) { $('#check').scrollIntoView(); var a0 = $('#addr'); if (a0) a0.focus(); return; } dlgFrom = document.activeElement; openDlg(); }
     var d = e.target.closest('[data-dlg]'); if (!d) return;
     setDlg(false);
     if (d.dataset.dlg === 'yes') {
@@ -615,36 +692,36 @@
       render(); $('#check').scrollIntoView(); $('#addr').focus(); say('Started over. Your answers were cleared.');
     } else if (dlgFrom) dlgFrom.focus();
   });
-  /* GG retest: the dialog closes on backdrop tap, Back/hash change, rotation and Escape, wherever focus is.
-     While it is open the page behind is inert, so focus cannot leave it. */
+  
   var dlgBg = $$('#hd, #menu, #main, .ft, .bbar');
   function setDlg(open) { dlg.hidden = !open; dlgBg.forEach(function (n) { if (open) n.setAttribute('inert', ''); else n.removeAttribute('inert'); }); }
   function openDlg() { setDlg(true); dlg.querySelector('[data-dlg=no]').focus(); }
   function closeDlg(restore) { if (dlg.hidden) return; setDlg(false); if (restore && dlgFrom && document.contains(dlgFrom)) dlgFrom.focus(); }
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(true); });          // backdrop tap
-  window.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !dlg.hidden) { e.preventDefault(); closeDlg(true); } }, true);  // capture: Escape wherever focus is
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(true); });
+  window.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !dlg.hidden) { e.preventDefault(); closeDlg(true); } }, true);
   document.addEventListener('focusin', function (e) { if (!dlg.hidden && !dlg.contains(e.target)) dlg.querySelector('[data-dlg=no]').focus(); });
   window.addEventListener('hashchange', function () { closeDlg(false); });
-  window.addEventListener('popstate', function () { closeDlg(false); }, true);                   // Back button
+  window.addEventListener('popstate', function () { closeDlg(false); }, true);
   var dlgOri = window.matchMedia && matchMedia('(orientation: portrait)');
   if (dlgOri) { if (dlgOri.addEventListener) dlgOri.addEventListener('change', function () { closeDlg(false); }); else if (dlgOri.addListener) dlgOri.addListener(function () { closeDlg(false); }); }
-  window.addEventListener('orientationchange', function () { closeDlg(false); });                // rotation
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { closeDlg(false); closeMenu(false); } });  // bfcache restore
+  window.addEventListener('orientationchange', function () { closeDlg(false); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { closeDlg(false); closeMenu(false); } });
   dlg.addEventListener('keydown', function (e) {
     if (e.key === 'Tab') { var b = $$('button', dlg); var i = b.indexOf(document.activeElement); if (e.shiftKey && i === 0) { e.preventDefault(); b[b.length - 1].focus(); } else if (!e.shiftKey && i === b.length - 1) { e.preventDefault(); b[0].focus(); } }
   });
 
-  /* ------------------------------------------------------------------ menu */
+  
   var mb = $('#menu-b'), menu = $('#menu');
-  function closeMenu(restore) { if (menu.hidden) return; menu.hidden = true; mb.setAttribute('aria-expanded', 'false'); mb.querySelector('span').textContent = 'Menu'; if (restore) mb.focus(); }
-  mb.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; mb.setAttribute('aria-expanded', String(open)); mb.querySelector('span').textContent = open ? 'Close' : 'Menu'; if (open) menu.querySelector('a').focus(); });
+  function closeMenu(restore) { if (menu.hidden) return; menu.hidden = true; inertBg(false); mb.setAttribute('aria-expanded', 'false'); mb.querySelector('span').textContent = 'Menu'; if (restore) mb.focus(); }
+  function inertBg(on) { $$('body > *').forEach(function (el) { if (!el.contains(menu) && el.tagName !== 'SCRIPT') { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } }); }
+  mb.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; inertBg(open); mb.setAttribute('aria-expanded', String(open)); mb.querySelector('span').textContent = open ? 'Close' : 'Menu'; if (open) menu.querySelector('a').focus(); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
-  document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('#hd')) { e.preventDefault(); e.stopPropagation(); closeMenu(false); } }, true);   // the dimmed page closes the sheet
+  document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('#hd')) { e.preventDefault(); e.stopPropagation(); closeMenu(false); } }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) closeMenu(true); });
   window.addEventListener('hashchange', function () { closeMenu(false); });
 
-  /* ------------------------------------------------------------------ one floating back-to-top (Drayton, Dec 19: the footer link is gone) */
-  /* GG live audit, Dec 19: on phones and tablets the button sits in the header (#totop-h), never over content */
+  
+  
   var tts = $$('#totop, #totop-h');
   if (tts.length) {
     var ttS = function () { var on = window.scrollY > window.innerHeight * 1.2;
@@ -657,10 +734,8 @@
     }); });
   }
 
-  /* GG live audit, Dec 19 (the bar was approved only if it never covers fields or content): the quick-actions bar steps
-     aside while the form card (same actions) is on screen, and whenever a control, heading or text sits in the band it
-     would cover. It hides at once and comes back only after scrolling settles over a clear band. */
-  var bb = $('.bbar');
+  
+  var bb = null;   
   if (bb) {
     var BLOCK = 'a,button,input,select,textarea,label,summary,legend,[role=tab],[role=button],h1,h2,h3,h4,h5,p,dt,dd,figcaption,img,svg,picture,video,canvas,iframe,small,strong,blockquote';
     var bbShowT = 0, bbRaf = 0;
@@ -675,7 +750,7 @@
       return false;
     };
     var bbOff = function (off) { bb.classList.toggle('off', off); document.body.classList.toggle('bb-off', off); };
-    /* before showing, an exact check: no listed element's box may reach into the band the bar occupies */
+    
     var bbClear = function () {
       var H = window.innerHeight, top = H - (bb.offsetHeight || 64) - 1, W = window.innerWidth, els = document.querySelectorAll(BLOCK);
       for (var i = 0; i < els.length; i++) { var el = els[i]; if (bb.contains(el)) continue;
@@ -690,12 +765,12 @@
     bbOff(true); setTimeout(bbQ, 60); window.addEventListener('load', bbQ);
   }
 
-  /* ------------------------------------------------------------------ tabs (equipment, installation) */
+  
   $$('[role=tablist]').forEach(function (tl) {
     var tabs = $$('[role=tab]', tl);
     function sel(t, focus) {
       tabs.forEach(function (x) { var on = x === t, pn = document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
-        if (/\b(sea-p|ip|lv)\b/.test(pn.className)) pn.classList.toggle('on', on); else pn.hidden = !on; });   // one frame: panels share a cell, so the height never shifts
+        if (/\b(sea-p|ip|lv)\b/.test(pn.className)) pn.classList.toggle('on', on); else pn.hidden = !on; });
       if (focus) t.focus();
     }
     tl.__sel = sel;
@@ -709,7 +784,7 @@
     });
   });
 
-  /* ------------------------------------------------------------------ radio groups made of buttons */
+  
   function radios(group, onPick) {
     var bs = $$('button[role=radio]', group);
     bs.forEach(function (b, i) {
@@ -724,13 +799,12 @@
     return pick;
   }
 
-  /* 03 diagram: user-triggered only */
+  
   var dg = $('#dg'), cap = $('#dg-cap');
   if (dg && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { var was = dg.classList.contains('live'); dg.classList.toggle('live', x.isIntersecting);
-      if (x.isIntersecting && !was && dgAuto) { clearTimeout(dgAuto); step(); } }); }, { threshold: .2 }).observe(dg);   // arriving on the scene gives the current moment its full hold   // motion only while on screen
+      if (x.isIntersecting && !was && dgAuto) { clearTimeout(dgAuto); step(); } }); }, { threshold: .2 }).observe(dg);
   var dgAuto = null, dgPT = null, rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Dec 19 (Drayton): a Solar panels switch plus four situations (Normal day, Storm ahead, Outage, Evening) = eight
-     consistent states; on a normal day with solar the battery fills, then extra solar goes to the grid. */
+  
   var sit = 'day', sol = false, sw = $('.dg-ctl .sol-sw'), scBs = $$('.dg-ctl .sc [data-sit]');
   function dgKey() { var p = dg.getAttribute('data-phase'); return dg.getAttribute('data-grid') + '|' + dg.getAttribute('data-solar') + (p ? '|' + p : ''); }
   function dgShow() {
@@ -744,13 +818,12 @@
     dg.setAttribute('data-grid', sit === 'outage' ? 'off' : 'on'); dg.setAttribute('data-solar', sol ? 'on' : 'off');
     clearTimeout(dgPT);
     if (sit === 'storm' || sit === 'evening' || sit === 'event') dg.setAttribute('data-phase', sit); else dg.removeAttribute('data-phase');
-    if (sit === 'day' && sol && !rm) dgPT = setTimeout(function () { dg.setAttribute('data-phase', 'full'); dgShow(); }, 3200);   // the battery fills, then extra solar goes to the grid
+    if (sit === 'day' && sol && !rm) dgPT = setTimeout(function () { dg.setAttribute('data-phase', 'full'); dgShow(); }, 3200);
     dgShow();
     dg.classList.remove('run', 'flick'); dg.getBoundingClientRect();
     if (!rm) { dg.classList.add('run'); if (sit === 'outage' && wasOn) dg.classList.add('flick'); }
   }
-  /* Dec 19 (Drayton): no jumps — the caption and the scene box keep the height of their tallest state, so changing
-     situation never moves the page below */
+  
   function dgReserve() {
     if (!dg || !CFG.dg) return; var box = $('.dg-box'), q = $('#dg-q'), vs = $$('.dg-s .v'), html = cap.innerHTML, qh = q.hidden,
       vh = vs.map(function (v) { return v.hidden; }), mc = 0, mb = 0;
@@ -771,41 +844,40 @@
   function dgCap(st) {
       var h0 = cap.offsetHeight;
       cap.innerHTML = '<strong>' + esc(st[0]) + '.</strong> ' + esc(st[1]);
-      if (!rm) {   // the caption takes its own height, eased
+      if (!rm) {
         cap.style.height = ''; var h1 = cap.offsetHeight;
         if (h1 !== h0) { cap.style.height = h0 + 'px'; cap.getBoundingClientRect(); cap.style.height = h1 + 'px';
           clearTimeout(cap.__t); cap.__t = setTimeout(function () { cap.style.height = ''; }, 320); }
       }
-      dg.querySelector('desc').textContent = st[0] + '. ' + st[1];   // description and live caption from the same state record
+      dg.querySelector('desc').textContent = st[0] + '. ' + st[1];
   }
-  /* guided tour: while on screen the scene walks through six moments; any choice by the visitor, or Pause, stops it.
-     Never under reduced motion; the live caption is quiet during the tour. */
+  
   var tour = [['day', 0], ['storm', 0], ['outage', 0], ['outage', 1], ['day', 1], ['event', 1], ['evening', 1]], ti = 0, play = $('.dg-play');
   function dgGo(t) { solSet(!!t[1]); var b = $('.dg-ctl .sc [data-sit=' + t[0] + ']'); if (b.getAttribute('aria-checked') === 'true') { sit = t[0]; dgApply(); } else scPick(b); }
   function tourSet(on) { if (!play) return; play.setAttribute('aria-pressed', String(on)); $('.dg-pl', play).textContent = on ? 'Pause tour' : 'Play tour';
     cap.setAttribute('aria-live', on ? 'off' : 'polite'); clearTimeout(dgAuto); dgAuto = null; if (on) step(); }
   function step() { dgAuto = setTimeout(function () { if (dg.classList.contains('live') && !document.hidden) { ti = (ti + 1) % tour.length; dgGo(tour[ti]); } step(); },
-      tour[ti][0] === 'evening' ? 11000 : tour[ti][0] === 'day' && tour[ti][1] ? 8000 : 4600); }   // evening holds until night has fallen   // the sunny day holds longer: charging, then battery full and export
+      tour[ti][0] === 'evening' ? 11000 : tour[ti][0] === 'day' && tour[ti][1] ? 8000 : 4600); }
   if (dg && play && scPick && !rm) {
     play.hidden = false; tourSet(true);
-    play.addEventListener('click', function () { var on = play.getAttribute('aria-pressed') !== 'true'; if (!on) clearTimeout(dgPT); tourSet(on); });   // Pause freezes the scene too (Dot, Dec 19)
+    play.addEventListener('click', function () { var on = play.getAttribute('aria-pressed') !== 'true'; if (!on) clearTimeout(dgPT); tourSet(on); });
     scBs.forEach(function (b) { b.addEventListener('click', function (ev) { if (ev.isTrusted) tourSet(false); });
       b.addEventListener('keydown', function () { tourSet(false); }); });
   }
 
-  /* 05 seasons: four cards; the current America/New_York season is marked "This season" */
+  
   function nySeason(d) {
     var m = +new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', month: 'numeric'}).format(d || new Date());
     return m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'fall';
   }
-  window.__uwSeason = nySeason;   // exposed for boundary tests
-  (function () {   // V2.1: the frame opens on the current Massachusetts season; the crossfade runs on user change only
+  window.__uwSeason = nySeason;
+  (function () {
     var k = nySeason(), t = $('#st-' + k), tl = t && t.parentNode; if (!tl) return;
     var pn = $('#sea-' + k); pn.classList.add('now');
     tl.__sel(t); requestAnimationFrame(function () { requestAnimationFrame(function () { $('.sea-f').classList.add('ready'); }); });
   })();
-  /* Dot's season adapter (vendor/seasons/seasons.js, verbatim): loads only the active picture */
-  /* Run after cp9's New York season initialization. Keep the existing tab handler. */
+  
+  
   (function attachSeasonArt() {
     const frame = document.querySelector('#seasons .sea-f');
     if (!frame) return;
@@ -819,7 +891,7 @@
       observer.observe(panel, {attributes:true,attributeFilter:['class']}));
   })();
 
-  /* 04 brand cards: the brand's models open in place under the brands, one card per model (one brand at a time) */
+  
   function brandLabel(bt, open) { var n = $('#' + bt.getAttribute('aria-controls')).querySelectorAll('.eq').length;
     bt.querySelector('span').textContent = open ? (n === 1 ? 'Hide the model' : 'Hide models') : (n === 1 ? 'See the model' : 'See all ' + n + ' models'); }
   function brandOpen(bt, open, scroll) {
@@ -833,8 +905,7 @@
   }
   $$('.br-x').forEach(function (bt) { bt.addEventListener('click', function () { brandOpen(bt, bt.getAttribute('aria-expanded') !== 'true', true); }); });
 
-  /* random order where asked (communities): once per session, stable on navigation, back and resize; nothing moves by itself.
-     sessionStorage holds only the order of public town slugs (no personal data). */
+  
   $$('[data-shuffle]').forEach(function (ul) {
     var li = [].slice.call(ul.children), key = 'uw.cc', ord = null, slug = function (n) { var a = n.querySelector('a'); return a ? a.getAttribute('href').replace(/^.*\//, '').replace('.html', '') : ''; };
     try { ord = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { ord = null; }
@@ -845,11 +916,10 @@
     }
     li.sort(function (a, b) { var x = ord.indexOf(slug(a)), y = ord.indexOf(slug(b)); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
     li.forEach(function (n) { ul.appendChild(n); });
-    ul.scrollLeft = 0; requestAnimationFrame(function () { ul.scrollLeft = 0; });   // the browser re-snaps to the card that was first; start at the new first card
+    ul.scrollLeft = 0; requestAnimationFrame(function () { ul.scrollLeft = 0; });
   });
 
-  /* carousels (phone/tablet): native swipe with snap; the edges dissolve only where more cards wait;
-     a slim bar shows the position; arrows only where a mouse needs them. Desktop shows the grid. */
+  
   function railInit(ul) {
     if (!ul || ul.dataset.on) { if (ul) railState(ul); return; }
     ul.dataset.on = '1';
@@ -873,7 +943,7 @@
     if (bar && on) { var f = ul.clientWidth / ul.scrollWidth; bar.style.width = (f * 100) + '%'; bar.style.transform = 'translateX(' + ((x / max) * (1 / f - 1) * 100) + '%)'; }
     var cnt = $('.rail-c', w), kids = ul.children, n = kids.length;
     if (cnt && on && n) { var st = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : 1, i = Math.min(n, Math.round(x / st) + 1); if (cnt.__i !== i) { cnt.__i = i; cnt.textContent = i + ' of ' + n; } }
-    /* brands on phone (one card per screen): moving to another brand closes the open one, so nothing is left expanded off screen */
+    
     if (ul.id === 'rail-brands') { clearTimeout(ul.__t); ul.__t = setTimeout(function () {
       var o = $('#rail-brands .br.sel'); if (!o) return; var r = o.getBoundingClientRect();
       if (r.right < 1 || r.left > innerWidth - 1 || (r.left < 0 && -r.left > r.width / 2) || (r.right > innerWidth && r.right - innerWidth > r.width / 2)) brandOpen($('.br-x', o), false);
@@ -883,7 +953,7 @@
   $$('.rail').forEach(function (ul) { if (!ul.closest('[hidden]')) railInit(ul); });
   var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { $$('.rail[data-on]').forEach(railState); }, 120); });
 
-  /* cities: "See all cities" shows the same links without swiping */
+  
   var ccAll = $('.cc-all');
   if (ccAll) ccAll.addEventListener('click', function () {
     var o = ccAll.getAttribute('aria-expanded') !== 'true', w = $('#rail-cities').parentNode;
@@ -893,11 +963,9 @@
     railState($('#rail-cities'));
   });
 
-  /* 04 compare up to three */
+  
   var cmpBox = $('#cmpbox'), cmpT = $('#cmpt'), cmpNote = $('#cmp-note');
   function compare() {
-    // images come from the page itself (the model thumbnail, else the brand photo; the brand's logo), so they show
-    // wherever the page is opened, including the single-file preview
     var on = $$('[data-cmp]:checked').map(function (c) {
       var eq = c.closest('.eq'), br = c.closest('.br'), x = JSON.parse(eq.querySelector('.eq-j').textContent);
       var th = eq.querySelector('.eq-th') || br.querySelector('.br-p'), lg = br.querySelector('.br-lg img');
@@ -933,7 +1001,7 @@
       return '<li><span class="hl-i">' + ico(st[2]) + '</span><span><em>' + LBL[st[0]] + '</em><strong>' + who.join(' &amp; ') + '</strong></span></li>';
     }).join('') : '';
     var cards = on.map(function (x, k) {
-      var champ = false;   // Dec 19 (Drayton + Dot): no overall winner; crowns stay row by row
+      var champ = false;
       var pips = n > 1 ? '<div class="gc-sc" aria-label="Leads in ' + leads[k] + ' of 3"><span class="pips" aria-hidden="true">' + [0, 1, 2].map(function (j) { return '<i' + (j < leads[k] ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span>Leads ' + leads[k] + ' of 3</span></div>' : '<div class="gc-sc" aria-hidden="true"></div>';
       var rows = STATS.map(function (st, i) {
         var t = stat(x, st), top = best[i].top !== null && !t.dep && t.v === best[i].top, w = t.v && best[i].max && !t.dep ? Math.min(100, Math.round(t.v / best[i].max * 100)) : 0;
@@ -953,7 +1021,7 @@
     }).join('') + (slots ? '<a class="cmp-add" href="#rail-brands">' + ico('plus') + '<span>Add a system</span><em>Compare up to three</em></a>' : '');
     cmpT.innerHTML = (hl ? '<ul class="cmp-hl" aria-label="Who leads">' + hl + '</ul>' : '') + '<div class="gcs">' + cards + '</div>';
   }
-  if (cmpBox) {   // block 04 exists on the homepage only
+  if (cmpBox) {
     document.addEventListener('change', function (e) { if (e.target.matches('[data-cmp]')) compare(); });
     $('#cmp-clear').addEventListener('click', function () { $$('[data-cmp]').forEach(function (c) { c.checked = false; }); compare(); var f = $('#rail-brands'); if (f) f.scrollIntoView({ block: 'nearest' }); });
     cmpT.addEventListener('click', function (e) {
@@ -964,18 +1032,17 @@
     });
   }
 
-  /* 10 commitments and 11 FAQ: one open at a time. Answers are readable without JavaScript; they fold once JS runs. */
+  
   function oneOpen(btns, b, open) {
     btns.forEach(function (x) { var on = open && x === b; x.setAttribute('aria-expanded', String(on)); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; var c = x.closest('.ac'); if (c) c.classList.toggle('open', on); });
   }
   var acB = $$('.ac-b');
   acB.forEach(function (b) { b.addEventListener('click', function () { oneOpen(acB, b, b.getAttribute('aria-expanded') !== 'true'); }); });
-  /* 11 FAQ: desktop shows the list beside one answer panel (always one answer open),
-     phone and tablet show a short accordion. Without JavaScript every answer is readable. */
+  
   var qaB = $$('.qa button'), WIDE = matchMedia('(min-width: 900px)');
   qaB.forEach(function (b) { document.getElementById(b.getAttribute('aria-controls')).hidden = true;
     b.addEventListener('click', function () { oneOpen(qaB, b, b.getAttribute('aria-expanded') !== 'true'); }); });
-  var fTabs = $$('.faq-tab');   // FAQ topics: one panel at a time (ARIA tabs, arrow keys move between topics)
+  var fTabs = $$('.faq-tab');
   function faqTab(t, focus) { fTabs.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
       var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = !on; });
     if (focus) t.focus(); }
@@ -986,18 +1053,17 @@
   function qaDeep() { var m = /^#q-(\d+)$/.exec(location.hash), q = m && document.getElementById('q-' + m[1]); if (q) { var p = q.closest('.faq-p'), t = p && document.getElementById(p.getAttribute('aria-labelledby')); if (t) faqTab(t); oneOpen(qaB, q.querySelector('button'), true); } }
   qaDeep(); window.addEventListener('hashchange', qaDeep);
 
-  /* 09 server-controlled expiry (build-time date is only the fallback) */
+  
   function expired(p) { return p.expires && new Date() >= new Date(p.expires + 'T23:59:59-05:00'); }
   function applyPrograms(srv) {
-    /* Dot, Dec 19 (technical hold): a figure shows only once the server confirms its program is active. No answer, an
-       empty answer or an unknown program keeps it suppressed ("Verification pending"). */
+    
     $$('.pg').forEach(function (li) {
       var id = li.dataset.prog, s = srv && srv[id];
       var dead = s ? s.status !== 'active' : false, unv = !s;
       if (s && s.status === 'active' && li.dataset.expires && new Date() >= new Date(li.dataset.expires + 'T23:59:59-05:00')) dead = true;
       li.classList.toggle('expired', !!dead); li.classList.toggle('unv', unv); li.querySelector('.pg-pend').hidden = !(dead || unv);
     });
-    $$('[data-prog-hl]').forEach(function (hl) {   /* the headline figure follows its program */
+    $$('[data-prog-hl]').forEach(function (hl) {   
       var c = document.querySelector('.pg[data-prog="' + hl.dataset.progHl + '"]');
       hl.classList.toggle('expired', !!(c && c.classList.contains('expired'))); hl.classList.toggle('unv', !c || c.classList.contains('unv'));
     });
@@ -1006,9 +1072,7 @@
   function loadPrograms() { if (CFG.offline) return applyPrograms(null); API.call('/content/programs', null, {timeout: 6000}).then(function (r) { var m = null; (r && r.programs || []).forEach(function (p) { if (p && p.program_id) { m = m || {}; m[p.program_id] = p; } }); applyPrograms(m); }, function () { applyPrograms(null); }); }
   loadPrograms();
 
-  /* Google reviews (Drayton, Dec 19): the section stays hidden until the server returns real Google reviews
-     (backend: Places API, cached; contract GET /content/reviews). Text, names and scores are shown exactly as Google
-     returns them, in Google's order, with Google's attribution. Nothing is typed by hand and nothing renders on error. */
+  
   var rvS = $('#reviews');
   function stars(n) { var h = ''; for (var i = 1; i <= 5; i++) h += '<svg class="st' + (n >= i - .25 ? ' on' : (n >= i - .75 ? ' half' : '')) + '" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8L1.6 7.7l5.8-.8z"/></svg>'; return h; }
   function safeUrl(u) { return /^https:\/\/(maps\.app\.goo\.gl|g\.page|www\.google\.com|maps\.google\.com|search\.google\.com|g\.co)\//.test(u || '') ? u : null; }
@@ -1032,27 +1096,27 @@
   }
   if (rvS) API.call('/content/reviews', null, {timeout: 6000}).then(renderReviews, function () {});
 
-  /* virtual keyboard: keep the bottom bar from covering inputs */
+  
   if (window.visualViewport) {
     var vv = window.visualViewport;
     vv.addEventListener('resize', function () { document.body.classList.toggle('kb', vv.height < window.innerHeight * 0.75 && /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)); });
   }
 
-  /* installable web app: register the service worker at the site root (secure contexts only) */
+  
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    var mf = document.querySelector('link[rel=manifest]'), swUrl = new URL('sw.js', mf ? mf.href : location.href);   /* sw.js sits next to the root manifest */
+    var mf = document.querySelector('link[rel=manifest]'), swUrl = new URL('sw.js', mf ? mf.href : location.href);   
     navigator.serviceWorker.register(swUrl.href, {scope: new URL('./', swUrl).pathname}).catch(function () {});
   }
 
 
-  /* ------------------------------------------------------------------ boot */
+  
   syncToggles();
   if (!history.state || !history.state.uwStep) history.replaceState({uwStep: S.step}, '', location.href);
   if (!CO && S.step === 1 && !S.property_ref) { bindStep1(); if (S.addrText) $('#addr').value = S.addrText; render(); } else render();
   window.__uw = {state: function () { return JSON.parse(JSON.stringify(S)); }, go: go};
 })();
 
-/* Live towns carousel (owner, Dec 19): search lights up matching towns as you type; the rows pause while searching. */
+
 (function () {
   var sec = document.querySelector('.tw-sec'), q = document.getElementById('tw-q');
   if (!sec || !q) return;
@@ -1072,14 +1136,15 @@
     if (!v) { res.hidden = true; res.innerHTML = ''; live.textContent = ''; return; }
     var m = idx.filter(function (t) { return norm(t[0]).indexOf(v) === 0; });
     if (m.length < 6) m = m.concat(idx.filter(function (t) { var n = norm(t[0]); return n.indexOf(v) > 0 && m.indexOf(t) < 0; }));
-    m.sort(function (a, b) { return (b[1] ? 1 : 0) - (a[1] ? 1 : 0); });   // towns with their own page first
+    m.sort(function (a, b) { return (b[1] ? 1 : 0) - (a[1] ? 1 : 0); });
     var shown = m.slice(0, 6);
     res.innerHTML = shown.length ? shown.map(function (t) {
       return t[1] ? '<li><a href="cities/' + t[1] + '.html"><span>' + mark(t[0], v) + '</span><em>See incentives</em></a></li>'
                   : '<li><a href="#check" data-cta><span>' + mark(t[0], v) + '</span><em>Check your address</em></a></li>';
     }).join('') : '<li class="tw-none">Not a Massachusetts town we know. <a href="#check" data-cta>Check your address</a></li>';
     res.hidden = false;
-    live.textContent = m.length ? m.length + (m.length === 1 ? ' town matches' : ' towns match') : 'No town matches';
+    if (m.length > 6) res.insertAdjacentHTML('beforeend', '<li class="tw-none">' + (m.length - 6) + ' more. Keep typing to narrow the list.</li>');
+    live.textContent = m.length ? m.length + (m.length === 1 ? ' town matches' : ' towns match') + (m.length > 6 ? ', showing 6' : '') : 'No town matches';
   }
   q.addEventListener('input', run);
   q.addEventListener('keydown', function (ev) {
