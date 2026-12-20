@@ -416,7 +416,7 @@
     var d = S.details;
     var extra = '';
     if (S.loads.indexOf('heating_cooling') >= 0) extra += fs('What heats your home?', opts('heat', [['gas_forced_air', 'Gas, forced air', 'flame'], ['gas_boiler', 'Gas or oil boiler', 'boiler'], ['oil', 'Oil furnace', 'furnace'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric_baseboard', 'Electric baseboard', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], d.heat));
-    if (S.loads.indexOf('well_pump') >= 0) extra += fs('Well pump size, if you know it', opts('well', [['small', 'Under 1 HP', 'g-1'], ['large', '1 HP or more', 'g-3'], ['unknown', 'I\u2019m not sure', 'unsure']], d.well));
+    if (S.loads.indexOf('well_pump') >= 0) extra += fs('Well pump size, if you know it', opts('well', [['small', 'Under 1 HP', 'pump-s'], ['large', '1 HP or more', 'pump-l'], ['unknown', 'I\u2019m not sure', 'unsure']], d.well));
     if (S.loads.indexOf('ev') >= 0) extra += fs('EV charging during an outage', opts('ev', [['overnight_only', 'Some charging overnight', 'moon'], ['full', 'Normal charging', 'bolt'], ['unknown', 'I\u2019m not sure', 'unsure']], d.ev));
     if (S.loads.indexOf('medical') >= 0) extra += '<p class="msg warn">' + $('#protect .pr-med').innerHTML + '</p>';   // same component as the page (Dot, S02)
     body.innerHTML = '<div class="st" data-step="2"><h3>What should stay on?</h3><p class="tg-count" aria-live="polite"></p>' + toggles() + extra + '</div>';

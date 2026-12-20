@@ -1029,47 +1029,53 @@ CAREERS_CONSENT = "UtiliWatt may contact me by phone, text or email about job op
 
 
 def careers_main():
-    """Owner, Dec 20 ("Fazer Carreiras premium"): talent-network form. Still truthful: no openings, no invented roles,
-    team, pay or benefits. Short page: title, one line, the form; the rest opens on tap."""
+    """Owner, Dec 20 ("Fazer Carreiras premium", then "dá para ficar mais premium ainda"): talent-network form in two
+    short steps over a brand hero. Still truthful: no openings, no invented roles, team, pay or benefits."""
     api = "" if OFFLINE else (API_BASE or "/v1")
     mode = "fixture" if MODE == "staging" else "live"
-    areas = "".join(f'<label class="ca-tile"><input type="radio" name="area" value="{v}" required>{icon(ic)}<span>{t}</span></label>'
+    areas = "".join(f'<label class="ca-tile"><input type="radio" name="area" value="{v}" required><span class="ca-ti">{icon(ic)}</span><span class="ca-tt">{t}</span><span class="ca-tk" aria-hidden="true">{icon("check")}</span></label>'
                     for v, ic, t in CAREERS_AREAS)
-    exp = "".join(f'<option value="{v}">{t}</option>' for v, t in CAREERS_EXP)
-    return f"""<div class="lg-hero ca-hero"><div class="wrap">
+    exp = "".join(f'<label class="ca-pill"><input type="radio" name="experience" value="{v}" required><span>{t}</span></label>' for v, t in CAREERS_EXP)
+    fl = lambda i, n, lab, extra="": f'<div class="ca-f ca-fl"><input id="ca-{i}" name="{n}" placeholder=" " {extra} required><label for="ca-{i}">{lab}</label></div>'
+    return f"""<div class="ca-hero"><div class="wrap">
  <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a>{icon("chev")}<span aria-current="page">Careers</span></nav>
- <div class="lg-ht"><span class="lg-ic" aria-hidden="true">{icon("user-plus")}</span><h1>Careers</h1></div>
- <p class="cr-st">{icon("info")}<span>No current openings</span></p>
+ <p class="ca-eye">{icon("user-plus")}<span>Careers at UtiliWatt</span></p>
+ <h1>Build the future of home backup power.</h1>
  <p class="ca-lede">Join our talent network. Leave your details and we will reach out if a role that fits opens.</p>
+ <p class="cr-st">{icon("info")}<span>No current openings</span></p>
 </div></div>
 <div class="wrap ca-g">
  <section class="ca-card" aria-labelledby="ca-h">
-  <div class="ca-head"><h2 id="ca-h">Send your interest</h2><p>About 2 minutes. Fields marked * are required.</p></div>
+  <div class="ca-head">
+   <div><h2 id="ca-h">Join the talent network</h2><p id="ca-sub">Step 1 of 2 · Your contact</p></div>
+   <ol class="ca-dots" aria-hidden="true"><li class="on">1</li><li>2</li></ol>
+  </div>
+  <div class="ca-bar" aria-hidden="true"><span></span></div>
   <form id="ca-form" class="ca-form" novalidate data-api="{api}" data-mode="{mode}">
-   <div class="ca-row">
-    <div class="ca-f"><label for="ca-fn">First name *</label><input id="ca-fn" name="first_name" autocomplete="given-name" maxlength="60" required></div>
-    <div class="ca-f"><label for="ca-ln">Last name *</label><input id="ca-ln" name="last_name" autocomplete="family-name" maxlength="60" required></div>
+   <div class="ca-step" data-step="1">
+    <div class="ca-row">{fl("fn", "first_name", "First name", 'autocomplete="given-name" maxlength="60"')}{fl("ln", "last_name", "Last name", 'autocomplete="family-name" maxlength="60"')}</div>
+    {fl("em", "email", "Email", 'type="email" autocomplete="email" maxlength="120"')}
+    <div class="ca-row">{fl("mo", "mobile", "Mobile", 'type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20"')}{fl("tw", "town", "Town", 'autocomplete="address-level2" maxlength="60"')}</div>
+    <button class="btn primary ca-next" type="button">Continue{icon("chev")}</button>
+    <p class="ca-note">{icon("shield")}<span>About 1 minute. Kept 12 months, then deleted. Never sold or shared.</span></p>
    </div>
-   <div class="ca-row">
-    <div class="ca-f"><label for="ca-em">Email *</label><input id="ca-em" name="email" type="email" autocomplete="email" maxlength="120" required></div>
-    <div class="ca-f"><label for="ca-mo">Mobile *</label><input id="ca-mo" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" required></div>
+   <div class="ca-step" data-step="2" hidden>
+    <fieldset class="ca-f ca-areas"><legend>What interests you?</legend><div class="ca-tiles">{areas}</div></fieldset>
+    <fieldset class="ca-f ca-lic" hidden><legend>Do you hold a Massachusetts electrician’s license?</legend>
+     <div class="ca-yn"><label><input type="radio" name="ma_elec" value="yes"><span>Yes</span></label><label><input type="radio" name="ma_elec" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="ca-f ca-exp"><legend>Experience</legend><div class="ca-pills">{exp}</div></fieldset>
+    <div class="ca-opt">
+     <details class="ca-more"><summary>{icon("text")}<span class="ca-file-t"><b>Message</b><small>optional</small></span></summary>
+      <div class="ca-f"><label for="ca-msg" class="sr">Message</label><textarea id="ca-msg" name="message" rows="3" maxlength="600" placeholder="What you do and what you are looking for"></textarea><p class="ca-cnt"><span id="ca-n">0</span>/600</p></div></details>
+     <label class="ca-file" for="ca-cv">{icon("doc")}<span class="ca-file-t"><b>Resume</b><small>optional · PDF, Word</small></span><span class="ca-file-n" id="ca-cv-n"></span>
+      <input id="ca-cv" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+    </div>
+    <div class="ca-hp" aria-hidden="true"><label for="ca-web">Website</label><input id="ca-web" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="ca-ok"><input type="checkbox" name="consent" value="yes" required><span>{CAREERS_CONSENT}</span></label>
+    <p class="ca-err" id="ca-err" role="alert" hidden></p>
+    <div class="ca-nav"><button class="btn ghost ca-back" type="button">{icon("chev", "ic flip")}<span class="sr">Back</span></button><button class="btn primary ca-go" type="submit">{icon("check")}<span>Send my details</span></button></div>
+    <p class="ca-note">{icon("shield")}<span>Kept 12 months, then deleted. Never sold or shared. <a href="privacy-policy.html">Privacy Policy</a></span></p>
    </div>
-   <div class="ca-row">
-    <div class="ca-f"><label for="ca-tw">Town *</label><input id="ca-tw" name="town" autocomplete="address-level2" maxlength="60" required></div>
-    <div class="ca-f"><label for="ca-ex">Experience *</label><select id="ca-ex" name="experience" required><option value="">Choose</option>{exp}</select></div>
-   </div>
-   <fieldset class="ca-f ca-areas"><legend>Area of interest *</legend><div class="ca-tiles">{areas}</div></fieldset>
-   <fieldset class="ca-f ca-lic" hidden><legend>Do you hold a Massachusetts electrician’s license? *</legend>
-    <div class="ca-yn"><label><input type="radio" name="ma_elec" value="yes"><span>Yes</span></label><label><input type="radio" name="ma_elec" value="no"><span>No</span></label></div></fieldset>
-   <details class="ca-more"><summary>{icon("text")}<span>Add a short message</span><small>optional</small></summary>
-    <div class="ca-f"><label for="ca-msg" class="sr">Message</label><textarea id="ca-msg" name="message" rows="3" maxlength="600" placeholder="What you do and what you are looking for"></textarea><p class="ca-cnt"><span id="ca-n">0</span>/600</p></div></details>
-   <label class="ca-file" for="ca-cv">{icon("doc")}<span class="ca-file-t"><b>Attach a resume</b><small>Optional. PDF or Word, up to 5 MB</small></span><span class="ca-file-n" id="ca-cv-n"></span>
-    <input id="ca-cv" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
-   <div class="ca-hp" aria-hidden="true"><label for="ca-web">Website</label><input id="ca-web" name="website" tabindex="-1" autocomplete="off"></div>
-   <label class="ca-ok"><input type="checkbox" name="consent" value="yes" required><span>{CAREERS_CONSENT} *</span></label>
-   <p class="ca-err" id="ca-err" role="alert" hidden></p>
-   <button class="btn primary ca-go" type="submit">{icon("check")}<span>Send my details</span></button>
-   <p class="ca-note">{icon("shield")}<span>Kept 12 months, then deleted. Never sold or shared. <a href="privacy-policy.html">Privacy Policy</a></span></p>
   </form>
   <div class="ca-done" id="ca-done" hidden tabindex="-1">
    <span class="ca-done-ic">{icon("check")}</span><h2>Thank you</h2>
@@ -1078,14 +1084,16 @@ def careers_main():
   </div>
  </section>
  <aside class="ca-side" aria-label="About working with UtiliWatt">
-  <details class="ca-acc"><summary>{icon("home")}<span>How we work</span></summary>
-   <p>UtiliWatt helps Massachusetts homeowners plan home battery backup: what to keep running, which system fits and which incentives their address qualifies for.</p>
-   <p>Installation is done by independent electrical contractors who work with us as partners. They are separate businesses, not UtiliWatt employees.</p></details>
-  <details class="ca-acc"><summary>{icon("handshake")}<span>Installation contractors</span></summary>
-   <p>Independent electricians and installers who want to talk about partnering can email <a href="mailto:{F.EMAIL}">{F.EMAIL}</a>.</p></details>
-  <details class="ca-acc"><summary>{icon("info")}<span>Openings</span></summary>
-   <p>There are no open positions right now. When a role opens, it will be listed on this page.</p></details>
-  <p class="ca-ct">{icon("mail")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a><span aria-hidden="true">·</span>{icon("phone")}<a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a></p>
+  <div class="ca-info">
+   <details class="ca-acc"><summary><span class="ca-ai">{icon("home")}</span><span>How we work</span></summary>
+    <p>UtiliWatt helps Massachusetts homeowners plan home battery backup: what to keep running, which system fits and which incentives their address qualifies for.</p>
+    <p>Installation is done by independent electrical contractors who work with us as partners. They are separate businesses, not UtiliWatt employees.</p></details>
+   <details class="ca-acc"><summary><span class="ca-ai">{icon("handshake")}</span><span>Installation contractors</span></summary>
+    <p>Independent electricians and installers who want to talk about partnering can email <a href="mailto:{F.EMAIL}">{F.EMAIL}</a>.</p></details>
+   <details class="ca-acc"><summary><span class="ca-ai">{icon("info")}</span><span>Openings</span></summary>
+    <p>There are no open positions right now. When a role opens, it will be listed on this page.</p></details>
+  </div>
+  <p class="ca-ct"><a href="mailto:{F.EMAIL}">{icon("mail")}{F.EMAIL}</a><a href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></p>
  </aside>
 </div>"""
 
@@ -1093,6 +1101,16 @@ def careers_main():
 CAREERS_JS = r"""(function(){var f=document.getElementById('ca-form');if(!f)return;var t0=Date.now(),api=f.getAttribute('data-api'),mode=f.getAttribute('data-mode'),
 err=document.getElementById('ca-err'),done=document.getElementById('ca-done'),lc=f.querySelector('.ca-lic'),cv=document.getElementById('ca-cv'),cvn=document.getElementById('ca-cv-n'),
 msg=document.getElementById('ca-msg'),n=document.getElementById('ca-n'),go=f.querySelector('.ca-go'),MAX=5*1024*1024;
+var S1=['first_name','last_name','email','mobile','town'],sub=document.getElementById('ca-sub'),card=f.closest('.ca-card');
+function step(i){f.querySelectorAll('.ca-step').forEach(function(x){x.hidden=x.getAttribute('data-step')!==String(i);});card.setAttribute('data-step',i);
+ card.querySelectorAll('.ca-dots li').forEach(function(d,k){d.classList.toggle('on',k<i);d.classList.toggle('done',k<i-1);});
+ sub.textContent=i===1?'Step 1 of 2 · Your contact':'Step 2 of 2 · Your interest';var q=f.querySelector('.ca-step[data-step="'+i+'"] input:not([type=hidden])');
+ if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:'start',behavior:'auto'});if(q&&i===2)q.focus({preventScroll:true});}
+step(1);
+f.querySelector('.ca-next').addEventListener('click',function(){f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});var bad=check().filter(function(k){return S1.indexOf(k)>=0;});
+ if(bad.length){bad.forEach(function(k){mark(k,true);});var fi=f.querySelector('.bad input');if(fi)fi.focus();return;}step(2);});
+f.querySelector('.ca-back').addEventListener('click',function(){show('');step(1);});
+f.querySelector('.ca-step[data-step="1"]').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();f.querySelector('.ca-next').click();}});
 function area(){var a=f.querySelector('input[name=area]:checked');return a?a.value:'';}
 f.addEventListener('change',function(e){if(e.target.name==='area'){var on=area()==='install';lc.hidden=!on;if(!on)f.querySelectorAll('input[name=ma_elec]').forEach(function(r){r.checked=false;});}
  var fl=e.target.closest('.ca-f,.ca-ok');if(fl)fl.classList.remove('bad');});
@@ -1112,7 +1130,7 @@ function check(){var bad=[],v=function(k){return (f.elements[k].value||'').trim(
 function fin(ref,m){f.hidden=true;document.getElementById('ca-ref').textContent=ref;if(m)document.getElementById('ca-done-m').textContent=m;done.hidden=false;done.focus();
  done.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 f.addEventListener('submit',function(e){e.preventDefault();f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});
- var bad=check();if(bad.length){bad.forEach(function(k){mark(k,true);});show(bad.indexOf('resume')>=0&&bad.length===1?'Attach a PDF or Word file up to 5 MB, or remove it.':'Please check the highlighted fields.');
+ var bad=check();if(bad.length){if(bad.some(function(k){return S1.indexOf(k)>=0;}))step(1);bad.forEach(function(k){mark(k,true);});show(bad.indexOf('resume')>=0&&bad.length===1?'Attach a PDF or Word file up to 5 MB, or remove it.':'Please check the highlighted fields.');
   var first=f.querySelector('.bad input,.bad select,.bad textarea');if(first)first.focus();return;}
  show('');var fd=new FormData(f);fd.set('t',String(Date.now()-t0));fd.set('consent_text','"""+CAREERS_CONSENT.replace("'", "\\'")+r"""');fd.set('page','careers');
  if(!cv.files[0])fd.delete('resume');go.disabled=true;go.classList.add('busy');
