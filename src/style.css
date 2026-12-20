@@ -2681,3 +2681,18 @@ main.gd,main.lg{padding-bottom:0}
 #hd .menu-b[aria-expanded=true] .mb-l b{top:5.75px;width:22px;background:#0B1620!important}
 /* phones can't scan their own screen: on phones the contact card offers "Save contact" only */
 @media(max-width:599px){#contact .vc-qr .qr-f,#contact .vc-qr .qr-l{display:none}#contact .vc-qr{display:block;padding-top:14px}#contact .vc-qr .vc-add{display:flex;width:100%;justify-content:center;min-height:48px}}
+
+/* ===== final pre-release audit, Dec 20 ===== */
+@media(max-width:899px){html{scroll-padding-top:72px;scroll-padding-bottom:calc(var(--bb) + 24px + env(safe-area-inset-bottom))}
+ body:has(#addr:focus) .bbar,body:has(#sug:not([hidden])) .bbar,body:has(#addr:focus) .totop{visibility:hidden}}
+#contact .vx-t span{white-space:normal}
+.dn-lead strong{overflow-wrap:anywhere}
+#contact .vc-t .btn{white-space:nowrap}
+.bbar{grid-template-columns:minmax(0,1fr) auto auto}.bbar a:not(.bb-main){min-width:88px}
+@media(max-width:374px){.bbar a:not(.bb-main){min-width:62px}}
+@media(max-width:599px){#contact .vc-qr{padding-right:60px}}
+/* one selection badge size everywhere: 18px rounded square */
+#top-hero .ig .opt>span::before{width:18px;height:18px}
+#top-hero .ig2 .opt>span::before{margin-top:-9px}
+.ca-tk{width:18px;height:18px}
+.ca-ok input,.chk input[type=checkbox]{width:18px;height:18px;accent-color:#0B1620}

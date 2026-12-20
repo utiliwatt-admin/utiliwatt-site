@@ -302,7 +302,7 @@ GUIDES = [
                    "A garage can shelter equipment and shorten wiring runs. An outdoor-rated battery on a suitable wall saves indoor space. For any model, check its outdoor rating and operating temperature range on the manufacturer datasheet, with Massachusetts winters in mind."]},
             {"h": "Warranty terms vary",
              "p": ["Warranty length is only part of the picture. Manufacturer terms, per the published specifications:"],
-             "list": ["FranklinWH aPower 2: 15 years.",
+             "list": ["FranklinWH aPower 2: 15 years or 60 MWh throughput.",
                       "Enphase IQ Battery 5P and 10C: 15 years, up to 6,000 cycles.",
                       "EG4 wall-mount batteries: 10 years.",
                       "Sol-Ark: 10 years on the inverter. The battery’s warranty belongs to the paired battery bank.",

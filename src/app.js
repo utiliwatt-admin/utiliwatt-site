@@ -252,7 +252,7 @@
     else if (b.dataset.act === 'leave') { e.preventDefault(); leaveNow(); }
   });
   form.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leave && !leave.hidden) { e.preventDefault(); leaveAsk(false); var x = $('.wz-x'); if (x) x.focus(); } });
-  function collectCur() { if (CO || S.receipt) return; if (S.step === 2) collect2(); if (S.step === 3) collect3(); if (S.step === 4) collect4(); }
+  function collectCur() { if (CO || S.receipt) return; if ($('#fn') && $('#ph')) { var e1 = $('#em'); CONTACT = {fn: $('#fn').value.trim(), ph: $('#ph').value.trim(), em: e1 ? e1.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: $('#auth').checked, auto: $('#auto').checked}; } if (S.step === 2) collect2(); if (S.step === 3) collect3(); if (S.step === 4) collect4(); }
   window.addEventListener('popstate', function (e) {
     /* Audit Dec 20: keep this step's answers on browser Back/Forward; after a send the receipt stays put. */
     if (S.receipt) { history.replaceState({uwStep: S.step}, '', location.pathname + location.search + location.hash); return; }
@@ -481,7 +481,7 @@
   function collect4() { var s = S.solar; s.status = val('sol') || s.status;
     if (s.status !== 'existing') { delete s.inverter; s.kw_dc = null; save(); return; }
     s.inverter = val('inv') || s.inverter; var k = $('#kwdc');
-    if (k) { var v = parseFloat(k.value); s.kw_dc = isFinite(v) && v > 0 && v <= 50 ? Math.round(v * 10) / 10 : null; }
+    if (k) { var v = parseFloat(k.value); s.kw_dc = isFinite(v) && v > 0 && v <= 50 ? Math.round(v * 100) / 100 : null; }
     save(); }
 
   /* ------------------------------------------------------------------ step 5: sizing (Codex only) */
@@ -554,7 +554,7 @@
         '<p class="fine">When you confirm an address, we review public property records and use data providers, including a contact data provider, as our <a href="' + CFG.root + 'privacy-policy.html">Privacy Policy</a> explains. <a href="' + CFG.root + 'terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
         '<div id="send-err"></div>';
   }
-  function refill() { if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; if ($('#em')) $('#em').value = CONTACT.em || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }
+  function refill() { if (CONTACT.fn || CONTACT.ph || CONTACT.em) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; if ($('#em')) $('#em').value = CONTACT.em || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }
   function rContact() {   // short flow, step 5
     if (S.receipt) return receipt(S.receipt);
     body.innerHTML = '<div class="st" data-step="5"><h3>How should we reach you?</h3>' + contactFields() + '</div>';
@@ -672,7 +672,7 @@
   });
   nav.querySelector('[data-act=back]').addEventListener('click', function () {
     if (S.step === 2) collect2(); if (S.step === 3) collect3(); if (S.step === 4) collect4();
-    if (S.step === 5 && $('#fn')) { var em0 = $('#em'); CONTACT = {fn: $('#fn').value.trim(), ph: $('#ph').value.trim(), em: em0 ? em0.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: $('#auth').checked, auto: $('#auto').checked}; }   // audit: Back keeps what was typed
+    if ($('#fn')) { var em0 = $('#em'); CONTACT = {fn: $('#fn').value.trim(), ph: $('#ph').value.trim(), em: em0 ? em0.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: $('#auth').checked, auto: $('#auto').checked}; }   // audit: Back keeps what was typed
     go(S.step - 1);
   });
 
@@ -1173,7 +1173,8 @@
                   : '<li><a href="#check" data-cta><span>' + mark(t[0], v) + '</span><em>Check your address</em></a></li>';
     }).join('') : '<li class="tw-none">Not a Massachusetts town we know. <a href="#check" data-cta>Check your address</a></li>';
     res.hidden = false;
-    live.textContent = m.length ? m.length + (m.length === 1 ? ' town matches' : ' towns match') : 'No town matches';
+    if (m.length > 6) res.insertAdjacentHTML('beforeend', '<li class="tw-none">' + (m.length - 6) + ' more. Keep typing to narrow the list.</li>');
+    live.textContent = m.length ? m.length + (m.length === 1 ? ' town matches' : ' towns match') + (m.length > 6 ? ', showing 6' : '') : 'No town matches';
   }
   q.addEventListener('input', run);
   q.addEventListener('keydown', function (ev) {

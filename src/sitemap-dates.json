@@ -5,7 +5,7 @@
  },
  "careers.html": {
   "date": "2026-12-20",
-  "sha": "7cdc6b39d5829126"
+  "sha": "f661479a45ee1561"
  },
  "cities/bridgewater.html": {
   "date": "2026-12-20",
@@ -29,7 +29,7 @@
  },
  "cities/foxborough.html": {
   "date": "2026-12-20",
-  "sha": "65b47e35ea8112fe"
+  "sha": "c279b9cbb2361036"
  },
  "cities/lexington.html": {
   "date": "2026-12-20",
@@ -49,7 +49,7 @@
  },
  "cities/nantucket.html": {
   "date": "2026-12-20",
-  "sha": "40e83303c973bc45"
+  "sha": "68319fc608cba34c"
  },
  "cities/needham.html": {
   "date": "2026-12-20",
@@ -61,7 +61,7 @@
  },
  "cities/plainville.html": {
   "date": "2026-12-20",
-  "sha": "08dcb76718fccead"
+  "sha": "1c49691b0930e3c4"
  },
  "cities/weston.html": {
   "date": "2026-12-20",
@@ -77,38 +77,38 @@
  },
  "guides/": {
   "date": "2026-12-20",
-  "sha": "757a3dc8255e8efb"
+  "sha": "673082efe760233d"
  },
  "guides/adding-a-battery-to-existing-solar.html": {
   "date": "2026-12-20",
-  "sha": "29e74a4be82f82c7"
+  "sha": "8fa4ca2f4d6743bb"
  },
  "guides/connectedsolutions-massachusetts-explained.html": {
   "date": "2026-12-20",
-  "sha": "67c5c2e206961bdb"
+  "sha": "33cd1e965d5b53a3"
  },
  "guides/franklinwh-enphase-eg4-sol-ark-tesla-compared.html": {
   "date": "2026-12-20",
-  "sha": "d1aa028d04d41845"
+  "sha": "c6895c5bd508e08f"
  },
  "guides/home-battery-storm-prep-noreaster.html": {
   "date": "2026-12-20",
-  "sha": "d743d8a2e521ca5f"
+  "sha": "bb7036005138db34"
  },
  "guides/home-battery-vs-generator-massachusetts.html": {
   "date": "2026-12-20",
-  "sha": "8941a2ef597095dc"
+  "sha": "3935fb41b38fae81"
  },
  "guides/kw-vs-kwh-home-battery-sizing.html": {
   "date": "2026-12-20",
-  "sha": "03b43bc2cbc1dd6a"
+  "sha": "349401b795d2baa6"
  },
  "privacy-policy.html": {
   "date": "2026-12-20",
-  "sha": "84e50e0a696cd74c"
+  "sha": "ba481e1d69c0eb78"
  },
  "terms.html": {
   "date": "2026-12-20",
-  "sha": "3ec1a9b496a21fce"
+  "sha": "7f2f766d2cdd5aad"
  }
 }

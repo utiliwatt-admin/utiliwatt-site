@@ -1132,17 +1132,19 @@ function step(i){f.querySelectorAll('.ca-step').forEach(function(x){x.hidden=x.g
  if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:'start',behavior:'auto'});if(q&&i===2)q.focus({preventScroll:true});}
 step(1);
 f.querySelector('.ca-next').addEventListener('click',function(){f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});f.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');});var bad=check().filter(function(k){return S1.indexOf(k)>=0;});
- var e1=document.getElementById('ca-err1');if(bad.length){bad.forEach(function(k){mark(k,true);});e1.textContent='Please check: '+bad.map(function(k){return FN[k]||k;}).join(', ')+'.';e1.hidden=false;var fi=f.querySelector('.bad input');if(fi)fi.focus();return;}e1.hidden=true;e1.textContent='';step(2);});
+ var e1=document.getElementById('ca-err1');if(bad.length){bad.forEach(function(k){mark(k,true);});e1.textContent='Please check: '+names(bad)+'.';e1.hidden=false;var fi=f.querySelector('.bad input');if(fi)fi.focus();return;}e1.hidden=true;e1.textContent='';step(2);});
 f.querySelector('.ca-back').addEventListener('click',function(){show('');step(1);});
 f.querySelector('.ca-step[data-step="1"]').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();f.querySelector('.ca-next').click();}});
 function area(){var a=f.querySelector('input[name=area]:checked');return a?a.value:'';}
 f.addEventListener('change',function(e){if(e.target.name==='area'){var on=area()==='install';lc.hidden=!on;if(!on)f.querySelectorAll('input[name=ma_elec]').forEach(function(r){r.checked=false;});}
- var fl=e.target.closest('.ca-f,.ca-ok');if(fl)fl.classList.remove('bad');});
+ var fl=e.target.closest('.ca-f,.ca-ok,.ca-q,fieldset');if(fl)fl.classList.remove('bad');if(e.target.name)mark(e.target.name,false);if(!f.querySelector('[aria-invalid=true]')){show('');var e1=document.getElementById('ca-err1');if(e1)e1.hidden=true;}});
+f.addEventListener('input',function(e){if(e.target.name&&e.target.getAttribute('aria-invalid')){mark(e.target.name,false);if(!f.querySelector('[aria-invalid=true]')){show('');var e1=document.getElementById('ca-err1');if(e1)e1.hidden=true;}}});
 msg.addEventListener('input',function(){n.textContent=msg.value.length;});
 cv.addEventListener('change',function(){var x=cv.files[0];cvn.textContent=x?x.name:'';cv.closest('.ca-file').classList.toggle('has',!!x);cv.closest('.ca-file').classList.remove('bad');});
 function mark(name,on){if(/^lic/.test(name))name='ma_elec';var el=f.querySelector('[name='+name+']');if(!el)return;var w=el.closest('.ca-file,.ca-ok,.ca-f');if(w)w.classList.toggle('bad',on);f.querySelectorAll('[name='+name+']').forEach(function(x){if(on)x.setAttribute('aria-invalid','true');else x.removeAttribute('aria-invalid');});}
 function show(m,foc){err.textContent=m;err.hidden=!m;if(m&&foc){err.setAttribute('tabindex','-1');err.focus();}}
-var FN={first_name:'First name',last_name:'Last name',town:'Town',email:'Email',mobile:'Mobile',experience:'Experience',area:'Area of work',ma_elec:'Electrical credential',consent:'Consent',resume:'Resume'};
+var FN={first_name:'First name',last_name:'Last name',town:'Town',email:'Email',mobile:'Mobile',experience:'Experience',area:'Area',ma_elec:'Electrical work question',consent:'Consent',resume:'Resume'};
+var ORD=['first_name','last_name','email','mobile','town','area','ma_elec','experience','resume','consent'];function names(b){return b.slice().sort(function(a,c){return ORD.indexOf(a)-ORD.indexOf(c);}).map(function(k){return FN[k]||k;}).join(', ');}
 function check(){var bad=[],v=function(k){return (f.elements[k].value||'').trim();};
  ['first_name','last_name','town'].forEach(function(k){if(!v(k))bad.push(k);});
  if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v('email')))bad.push('email');
@@ -1155,7 +1157,7 @@ function check(){var bad=[],v=function(k){return (f.elements[k].value||'').trim(
 function fin(ref,m){f.hidden=true;document.getElementById('ca-ref').textContent=ref;if(m)document.getElementById('ca-done-m').textContent=m;done.hidden=false;done.focus();
  done.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 f.addEventListener('submit',function(e){e.preventDefault();f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});
- var bad=check();if(bad.length){if(bad.some(function(k){return S1.indexOf(k)>=0;}))step(1);bad.forEach(function(k){mark(k,true);});show(bad.indexOf('resume')>=0&&bad.length===1?'Attach a PDF or Word file up to 5 MB, or remove it.':'Please check: '+bad.map(function(k){return FN[k]||k;}).join(', ')+'.');
+ var bad=check();if(bad.length){if(bad.some(function(k){return S1.indexOf(k)>=0;}))step(1);bad.forEach(function(k){mark(k,true);});show(bad.indexOf('resume')>=0&&bad.length===1?'Attach a PDF or Word file up to 5 MB, or remove it.':'Please check: '+names(bad)+'.');
   var first=f.querySelector('.bad input,.bad select,.bad textarea');if(first)first.focus();return;}
  show('');var fd=new FormData(f);fd.set('t',String(Date.now()-t0));fd.set('consent_text','"""+CAREERS_CONSENT.replace("'", "\\'")+r"""');fd.set('page','careers');
  if(!cv.files[0])fd.delete('resume');go.disabled=true;go.classList.add('busy');
@@ -1228,8 +1230,8 @@ def support_page(fn):
 </main>
 {ft}
 {('<script>' + careers_js() + '</script>') if fn == "careers.html" else ""}
-<script>(function(){{var b=document.getElementById('menu-b'),m=document.getElementById('menu');if(!b||!m)return;function c(r){{if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false');b.querySelector('span').textContent='Menu';if(r)b.focus();}}
-b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Close':'Menu';if(o)m.querySelector('a').focus();}});
+<script>(function(){{var b=document.getElementById('menu-b'),m=document.getElementById('menu');if(!b||!m)return;function ib(on){{[].forEach.call(document.body.children,function(x){{if(x.id!=='hd'&&!x.contains(b)&&x.tagName!=='SCRIPT')x.inert=on;}});}}function c(r){{if(m.hidden)return;ib(false);m.hidden=true;b.setAttribute('aria-expanded','false');b.querySelector('span').textContent='Menu';if(r)b.focus();}}
+b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Close':'Menu';ib(o);if(o)m.querySelector('a').focus();}});
 m.addEventListener('click',function(e){{if(e.target.closest('a'))c(false);}});document.addEventListener('click',function(e){{if(!m.hidden&&!e.target.closest('#hd')){{e.preventDefault();e.stopPropagation();c(false);}}}},true);document.addEventListener('keydown',function(e){{if(e.key==='Escape')c(true);}});
 var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 var lgo=function(){{var h=location.hash.slice(1),d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){{d.open=true;d.scrollIntoView();}}}};addEventListener('hashchange',lgo);lgo();
@@ -1377,6 +1379,7 @@ def guide_page(g=None):
                         '<link rel="canonical" href="%s">\n<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="https://utiliwatt.com/assets/img/%s">' % (url, e(title), e(desc), url, OG_IMG))
     rest = rest.replace("</head>", "".join('<script type="application/ld+json">%s</script>' % json.dumps(x) for x in ld) + "\n</head>", 1)
     rest = re.sub(r'(?s)<main id="main" tabindex="-1" class="lg">.*</main>', lambda _: '<main id="main" tabindex="-1" class="lg gd">\n%s\n</main>' % main, rest, 1)
+    rest = re.sub(r'(?s)<nav class="bbar".*?</nav>\s*', "", rest)
     rest = re.sub(r"(?s)<header .*?</header>", lambda _: hdr.split('<a class="skip"', 1)[1].split("</a>", 1)[1].strip(), rest, 1)
     rest = re.sub(r'(?s)<footer class="ft">.*?</footer>\s*<a class="totop"[^>]*>.*?</a>', lambda _: ft, rest, 1)
     out = head + "<title>%s</title>" % e(title) + rest
@@ -1505,7 +1508,7 @@ def city_programs(c):
     cards = []
     if c["program"] == "csplus":
         if c.get("pending") or c.get("hold") or not c.get("up"):
-            amt, basis = "Current rate confirmed for your address", "Summer performance payments; we confirm the current terms before any numbers"
+            amt, basis = "Rate confirmed during your address check", "Summer performance payments; we confirm the current terms before any numbers"
         else:
             amt = "Up to %s rebate, plus %s/kW per summer" % (c["up"], c["rate"])
             basis = "The rebate follows program terms. Summer payments follow the average power your battery delivers during events."
