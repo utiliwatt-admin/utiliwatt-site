@@ -95,6 +95,10 @@ with sync_playwright() as p:
     ok("no stale sending notice after the receipt", pg.inner_text("#wz-status").strip() == "")
     ok("page never wider than the screen", pg.evaluate("document.documentElement.scrollWidth") == pg.evaluate("innerWidth"))
     ok("contact not stored after send", "7815550100" not in pg.evaluate("JSON.stringify(sessionStorage)"))
+    ok("success window opens after send", pg.is_visible("#done.in") and "Request received" in pg.inner_text("#done"))
+    ok("success window holds focus", pg.evaluate("document.getElementById('done').contains(document.activeElement)"))
+    pg.click("#done .dn-a [data-dn-x]"); pg.wait_for_timeout(400)
+    ok("Done closes the window and unlocks scroll", pg.is_hidden("#done") and not pg.evaluate("document.documentElement.classList.contains('dn-open')"))
     pg.screenshot(path=str(SHOTS / "flow-390-receipt.png"))
 
     # start over is confirmed
@@ -273,7 +277,8 @@ with sync_playwright() as p:
         return s ? 'svg#dg' : (t ? (t.className && t.className.baseVal !== undefined ? t.className.baseVal : t.className) || t.tagName : 'none'); }));
         return {graphics: document.querySelectorAll('svg#dg').length, hosts: [...hosts]}; }""")
     # owner, Dec 19: the live towns rows (slow marquee + live dot, paused on hover, off for reduced motion) are approved and are not an energy graphic
-    an["hosts"] = [h for h in an["hosts"] if h not in ("tw-k", "tw-track")]
+    # one-shot form step entrance (owner, Dec 20: better transitions) is not an energy graphic
+    an["hosts"] = [h for h in an["hosts"] if h not in ("tw-k", "tw-track") and not h.startswith("st ")]
     ok("exactly one animated energy graphic", an["graphics"] == 1 and an["hosts"] in (["svg#dg"], []), an)
     ok("no runtime errors", not errs, errs)
     ctx.close(); b.close()

@@ -239,7 +239,7 @@
   function leaveAsk(on) { if (!leave) return; leave.hidden = !on; var x = $('.wz-x'); if (x) x.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { var k = leave.querySelector('[data-act=stay]'); if (k) k.focus(); } }
   function leaveNow() {
     if (S.property_ref && !S.receipt && !CFG.offline) API.call('/progress', {step: S.step, step_name: TITLES[S.step - 1].toLowerCase(), closed: true}, {probe: true, timeout: 4000}).catch(function () {});
-    S = fresh(); CONTACT = {}; picked = null; save();
+    S = fresh(); CONTACT = {}; picked = null; save(); syncToggles(); lvMark();
     history.replaceState({uwStep: 1}, '', location.pathname + location.search + location.hash);
     leaveAsk(false); render(); say('You left the form. Nothing was sent.');
     var a = $('#addr'); if (a) a.focus();
@@ -251,8 +251,11 @@
     else if (b.dataset.act === 'leave') { e.preventDefault(); leaveNow(); }
   });
   form.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leave && !leave.hidden) { e.preventDefault(); leaveAsk(false); var x = $('.wz-x'); if (x) x.focus(); } });
+  function collectCur() { if (CO || S.receipt) return; if (S.step === 2) collect2(); if (S.step === 3) collect3(); if (S.step === 4) collect4(); }
   window.addEventListener('popstate', function (e) {
-    if (e.state && e.state.uwStep) go(e.state.uwStep, {fromPop: true, focus: false});
+    /* Audit Dec 20: keep this step's answers on browser Back/Forward; after a send the receipt stays put. */
+    if (S.receipt) { history.replaceState({uwStep: S.step}, '', location.pathname + location.search + location.hash); return; }
+    if (e.state && e.state.uwStep) { collectCur(); go(e.state.uwStep, {fromPop: true, focus: false}); }
     // A hash-only entry has no uwStep: the wizard keeps its current step (never resets).
   });
 
@@ -411,8 +414,10 @@
   /* ------------------------------------------------------------------ step 2: loads (shared with block 02) */
   function toggles() {
     return '<ul class="tgs" aria-label="What should stay on">' + (CFG.loads || []).map(function (l) {
+      /* Audit Dec 20: city pages have no #protect block, so the tile is built from config when there is none to copy. */
       var src = document.querySelector('#protect .tg[data-load="' + l[0] + '"]');
-      return '<li>' + src.outerHTML + '</li>';
+      if (src) return '<li>' + src.outerHTML + '</li>';
+      return '<li><button type="button" class="tg" data-load="' + l[0] + '" aria-pressed="false">' + ico(l[2] || 'check') + '<span class="tg-l">' + esc(l[1]) + '</span><span class="tg-s" aria-hidden="true"><svg class="ic ck"><use href="#i-check"/></svg></span></button></li>';
     }).join('') + '</ul>';
   }
   function r2() {
@@ -421,7 +426,7 @@
     if (S.loads.indexOf('heating_cooling') >= 0) extra += fs('What heats your home?', opts('heat', [['gas_forced_air', 'Gas, forced air', 'flame'], ['gas_boiler', 'Gas or oil boiler', 'boiler'], ['oil', 'Oil furnace', 'furnace'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric_baseboard', 'Electric baseboard', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], d.heat));
     if (S.loads.indexOf('well_pump') >= 0) extra += fs('Well pump size, if you know it', opts('well', [['small', 'Under 1 HP', 'pump-s'], ['large', '1 HP or more', 'pump-l'], ['unknown', 'I\u2019m not sure', 'unsure']], d.well));
     if (S.loads.indexOf('ev') >= 0) extra += fs('EV charging during an outage', opts('ev', [['overnight_only', 'Some charging overnight', 'moon'], ['full', 'Normal charging', 'bolt'], ['unknown', 'I\u2019m not sure', 'unsure']], d.ev));
-    if (S.loads.indexOf('medical') >= 0) extra += '<p class="msg warn">' + $('#protect .pr-med').innerHTML + '</p>';   // same component as the page (Dot, S02)
+    if (S.loads.indexOf('medical') >= 0) extra += '<p class="msg warn">' + ($('#protect .pr-med') ? $('#protect .pr-med').innerHTML : ico('medical') + '<span>' + esc(CFG.medical || '') + '</span>') + '</p>';   // same component as the page (Dot, S02)
     body.innerHTML = '<div class="st" data-step="2"><h3>What should stay on?</h3><p class="tg-count" aria-live="polite"></p>' + toggles() + extra + '</div>';
     syncToggles();
   }
@@ -615,7 +620,7 @@
       call: 'Call', text: 'Text', asap: 'Right away', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', yes: 'Owns the home', no: 'Rents'};
     var h = S.home || {}, rows = [];
     function add(k, v) { if (v) rows.push([k, v]); }
-    add('Address', S.addrText);
+    add('Address', S.display || S.addrText);
     add('Keep on', (S.loads || []).map(function (x) { return L[x] || x; }).join(', '));
     add('Backup', M[h.hours]); add('Priority', M[h.prio]);
     add('Home', [M[h.type], M[S.own]].filter(Boolean).join(' \u00b7 '));
@@ -684,6 +689,7 @@
   function lvMark() { $$('.lv-go[data-prio]').forEach(function (g) { var on = S.home.prio === g.dataset.prio; g.closest('.lv').classList.toggle('sel', on); if (on) g.setAttribute('aria-current', 'true'); else g.removeAttribute('aria-current'); }); }
   lvMark();
   document.addEventListener('change', function (e) { if (e.target.name === 'prio') { S.home.prio = e.target.value; lvMark(); } });
+  body.addEventListener('change', function (e) { if (e.target.matches('input[type=radio],input[type=checkbox]') && [2, 3, 4].indexOf(S.step) >= 0) collectCur(); });
 
   /* ------------------------------------------------------------------ start over (confirmed) */
   var dlg = $('#dlg-restart'), dlgFrom = null;

@@ -65,7 +65,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 OPTS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 MODE = (ARGS[0] if ARGS else "staging")
 assert MODE in ("staging", "production"), MODE
-CITY_MODE = OPTS.get("cities", "pkg21")   # pkg21 = keep the live city pages untouched; v2 = new pattern (after owner approval)
+CITY_MODE = OPTS.get("cities", "v2")   # pkg21 = keep the live city pages untouched; v2 = new pattern (after owner approval)
 assert CITY_MODE in ("pkg21", "v2"), CITY_MODE
 API_BASE = os.environ.get("UW_API_BASE", "")
 FLOW = OPTS.get("flow", "short")   # "short": five steps, no estimate screen (owner, Dec 19: go live on the minimum backend)
@@ -1076,6 +1076,7 @@ def careers_main():
     <div class="ca-row">{fl("fn", "first_name", "First name", 'autocomplete="given-name" maxlength="60"')}{fl("ln", "last_name", "Last name", 'autocomplete="family-name" maxlength="60"')}</div>
     {fl("em", "email", "Email", 'type="email" autocomplete="email" maxlength="120"')}
     <div class="ca-row">{fl("mo", "mobile", "Mobile", 'type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20"')}{fl("tw", "town", "Town", 'autocomplete="address-level2" maxlength="60"')}</div>
+    <p class="ca-err" id="ca-err1" role="alert" hidden></p>
     <button class="btn primary ca-next" type="button">Continue{icon("chev")}</button>
     <p class="ca-note">{icon("shield")}<span>About 1 minute. Kept 12 months, then deleted. Never sold.</span></p>
    </div>
@@ -1127,8 +1128,8 @@ function step(i){f.querySelectorAll('.ca-step').forEach(function(x){x.hidden=x.g
  sub.textContent=i===1?'Step 1 of 2 · Your contact':'Step 2 of 2 · Your interest';var q=f.querySelector('.ca-step[data-step="'+i+'"] input:not([type=hidden])');
  if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:'start',behavior:'auto'});if(q&&i===2)q.focus({preventScroll:true});}
 step(1);
-f.querySelector('.ca-next').addEventListener('click',function(){f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});var bad=check().filter(function(k){return S1.indexOf(k)>=0;});
- if(bad.length){bad.forEach(function(k){mark(k,true);});var fi=f.querySelector('.bad input');if(fi)fi.focus();return;}step(2);});
+f.querySelector('.ca-next').addEventListener('click',function(){f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});f.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');});var bad=check().filter(function(k){return S1.indexOf(k)>=0;});
+ var e1=document.getElementById('ca-err1');if(bad.length){bad.forEach(function(k){mark(k,true);});e1.textContent='Please check the highlighted fields.';e1.hidden=false;var fi=f.querySelector('.bad input');if(fi)fi.focus();return;}e1.hidden=true;e1.textContent='';step(2);});
 f.querySelector('.ca-back').addEventListener('click',function(){show('');step(1);});
 f.querySelector('.ca-step[data-step="1"]').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();f.querySelector('.ca-next').click();}});
 function area(){var a=f.querySelector('input[name=area]:checked');return a?a.value:'';}
@@ -1136,7 +1137,7 @@ f.addEventListener('change',function(e){if(e.target.name==='area'){var on=area()
  var fl=e.target.closest('.ca-f,.ca-ok');if(fl)fl.classList.remove('bad');});
 msg.addEventListener('input',function(){n.textContent=msg.value.length;});
 cv.addEventListener('change',function(){var x=cv.files[0];cvn.textContent=x?x.name:'';cv.closest('.ca-file').classList.toggle('has',!!x);cv.closest('.ca-file').classList.remove('bad');});
-function mark(name,on){if(/^lic/.test(name))name='ma_elec';var el=f.querySelector('[name='+name+']');if(!el)return;var w=el.closest('.ca-file,.ca-ok,.ca-f');if(w)w.classList.toggle('bad',on);}
+function mark(name,on){if(/^lic/.test(name))name='ma_elec';var el=f.querySelector('[name='+name+']');if(!el)return;var w=el.closest('.ca-file,.ca-ok,.ca-f');if(w)w.classList.toggle('bad',on);if(el.tagName==='INPUT'&&el.type!=='radio'||el.tagName==='TEXTAREA'){if(on)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}}
 function show(m){err.textContent=m;err.hidden=!m;}
 function check(){var bad=[],v=function(k){return (f.elements[k].value||'').trim();};
  ['first_name','last_name','town'].forEach(function(k){if(!v(k))bad.push(k);});
@@ -1544,7 +1545,7 @@ def relink_city(htm):
 def page(made, city=None):
     css = (HERE / "style.css").read_text()
     js_cfg = {"mode": "fixture" if MODE == "staging" else "live", "api": "" if OFFLINE else (API_BASE or "/v1"), "offline": OFFLINE, "build": MODE, "root": "../" if city else "",
-              "loads": [[k, lab] for k, _, lab in C.LOADS], "dg": D.states_json(), "seasons": C.SEASON_KEYS,
+              "loads": [[k, lab, ic] for k, ic, lab in C.LOADS], "medical": C.MEDICAL, "dg": D.states_json(), "seasons": C.SEASON_KEYS,
               "contact": {"tel": F.PHONE_TEL, "txt": F.PHONE_TXT, "email": F.EMAIL}, "flow": FLOW}
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" else ""
     ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
