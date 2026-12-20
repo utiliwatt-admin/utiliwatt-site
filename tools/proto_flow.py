@@ -141,7 +141,7 @@ with sync_playwright() as p:
     # owner, Dec 18 11:37: phone/tablet carousels; edges dissolve where more cards wait; user-controlled only
     rails = pg.evaluate("""[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]')).map(r => ({id: r.id, sc: r.scrollWidth > r.clientWidth, mask: getComputedStyle(r).maskImage || getComputedStyle(r).webkitMaskImage}))""")
     ok("phone (cp9, no stacking): brands, installation, process, commitments, programs and cities are carousels; seasons stay one tabbed frame",
-       {r["id"] for r in rails if r["sc"]} >= {"rail-brands", "rail-install", "rail-steps", "rail-programs", "rail-cities"}
+       {r["id"] for r in rails if r["sc"]} >= {"rail-brands", "rail-install", "rail-steps", "rail-programs"}
        and pg.locator("#rail-seasons").count() == 0, rails)
     ok("process: six stage cards side by side on phone", len(set(pg.evaluate("[...document.querySelectorAll('.steps > li')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1
        and pg.locator(".steps > li").count() == 6)
@@ -160,23 +160,25 @@ with sync_playwright() as p:
     ok("only carousels scroll sideways on phone", pg.evaluate("""[...document.querySelectorAll('body *')].filter(e => { const o = getComputedStyle(e).overflowX;
         return (o === 'auto' || o === 'scroll') && e.scrollWidth > e.clientWidth + 1 && !e.classList.contains('rail') && !e.closest('.tabs'); }).length""") == 0)
     fl = lambda rid: pg.evaluate("(id) => [getComputedStyle(document.getElementById(id)).getPropertyValue('--fl').trim(), getComputedStyle(document.getElementById(id)).getPropertyValue('--fr').trim()]", rid)
-    ok("at the start: no fade on the left, fade on the right", fl("rail-cities") == ["0px", "56px"], fl("rail-cities"))
-    x0 = pg.evaluate("document.getElementById('rail-cities').scrollLeft"); pg.wait_for_timeout(2500)
-    ok("nothing moves by itself", pg.evaluate("document.getElementById('rail-cities').scrollLeft") == x0)
-    bar0 = pg.evaluate("getComputedStyle(document.querySelector('[data-rail=cities] .rail-p i')).transform")
-    pg.evaluate("document.getElementById('rail-cities').scrollLeft = 300"); pg.wait_for_timeout(700)
-    ok("mid-carousel: both edges dissolve", fl("rail-cities") == ["56px", "56px"], fl("rail-cities"))
-    ok("position bar follows the swipe", pg.evaluate("getComputedStyle(document.querySelector('[data-rail=cities] .rail-p i')).transform") != bar0)
-    pg.evaluate("const r = document.getElementById('rail-cities'); r.scrollLeft = r.scrollWidth"); pg.wait_for_timeout(700)
-    ok("at the end: no fade on the right", fl("rail-cities")[1] == "0px", fl("rail-cities"))
-    pg.evaluate("document.getElementById('rail-cities').scrollLeft = 0"); pg.wait_for_timeout(300)
+    HAS_CR = pg.locator("#rail-cities").count() > 0   # Dec 20: index uses the towns list; the city rail is on city pages only
+    ok("at the start: no fade on the left, fade on the right", fl("rail-guides") == ["0px", "56px"], fl("rail-guides"))
+    x0 = pg.evaluate("document.getElementById('rail-guides').scrollLeft"); pg.wait_for_timeout(2500)
+    ok("nothing moves by itself", pg.evaluate("document.getElementById('rail-guides').scrollLeft") == x0)
+    bar0 = pg.evaluate("getComputedStyle(document.querySelector('[data-rail=guides] .rail-p i')).transform")
+    pg.evaluate("document.getElementById('rail-guides').scrollLeft = 300"); pg.wait_for_timeout(700)
+    ok("mid-carousel: both edges dissolve", fl("rail-guides") == ["56px", "56px"], fl("rail-guides"))
+    ok("position bar follows the swipe", pg.evaluate("getComputedStyle(document.querySelector('[data-rail=guides] .rail-p i')).transform") != bar0)
+    pg.evaluate("const r = document.getElementById('rail-guides'); r.scrollLeft = r.scrollWidth"); pg.wait_for_timeout(700)
+    ok("at the end: no fade on the right", fl("rail-guides")[1] == "0px", fl("rail-guides"))
+    pg.evaluate("document.getElementById('rail-guides').scrollLeft = 0"); pg.wait_for_timeout(300)
     order = pg.evaluate("[...document.querySelectorAll('#rail-cities .cc-n')].map(e => e.textContent)")
     pg.reload(); pg.wait_for_load_state("networkidle")
-    ok("city order stable within the session (reload)", pg.evaluate("[...document.querySelectorAll('#rail-cities .cc-n')].map(e => e.textContent)") == order)
-    ok("session storage holds only public town slugs", all(x.replace("-", "").isalpha() for x in json.loads(pg.evaluate("sessionStorage.getItem('uw.cc')"))))
-    ok("cities carousel starts at its first card", pg.evaluate("document.getElementById('rail-cities').scrollLeft") == 0)
-    pg.click(".cc-all"); ok("See all cities shows every city without swiping", pg.evaluate("(() => { const r = document.getElementById('rail-cities'); return r.scrollWidth <= r.clientWidth + 1 && [...r.querySelectorAll('.cc')].every(c => { const b = c.getBoundingClientRect(); return b.width > 0 && b.right <= innerWidth; }); })()"))
-    pg.click(".cc-all")
+    if HAS_CR: ok("city order stable within the session (reload)", pg.evaluate("[...document.querySelectorAll('#rail-cities .cc-n')].map(e => e.textContent)") == order)
+    if HAS_CR: ok("session storage holds only public town slugs", all(x.replace("-", "").isalpha() for x in json.loads(pg.evaluate("sessionStorage.getItem('uw.cc')"))))
+    if HAS_CR: ok("cities carousel starts at its first card", pg.evaluate("document.getElementById('rail-cities').scrollLeft") == 0)
+    if HAS_CR:
+        pg.click(".cc-all"); ok("See all cities shows every city without swiping", pg.evaluate("(() => { const r = document.getElementById('rail-cities'); return r.scrollWidth <= r.clientWidth + 1 && [...r.querySelectorAll('.cc')].every(c => { const b = c.getBoundingClientRect(); return b.width > 0 && b.right <= innerWidth; }); })()"))
+    if HAS_CR: pg.click(".cc-all")
     ok("brand cards show type, key figure and warranty", all(pg.is_visible("#br-%d .tag" % i) and pg.locator("#br-%d .br-k > div" % i).count() == 2 for i in range(5)))
 
     # diagram: four states, utility isolated in outage, no export
@@ -222,7 +224,7 @@ with sync_playwright() as p:
        and pg.evaluate("document.activeElement.id") == "ft-install")
     pg.click("#ft-cost")
     NCITY = len(list((pathlib.Path(sys.argv[1]) / "cities").glob("*.html")))   # Dec 19: + East Bridgewater and Dedham (our bases)
-    ok("cities in random order with all %d" % NCITY, pg.locator("#rail-cities .cc").count() == NCITY == 17)
+    if HAS_CR: ok("cities in random order with all %d" % NCITY, pg.locator("#rail-cities .cc").count() == NCITY == 17)
     dp = ctx.new_page(); dp.set_viewport_size({"width": 1440, "height": 900}); dp.goto(URL); dp.wait_for_load_state("networkidle")
     ok("desktop: grids, no carousel", dp.evaluate("[...document.querySelectorAll('.rail')].filter(r => !r.closest('[hidden]') && r.scrollWidth > r.clientWidth).length") == 0)
     ok("desktop: installation shows both images side by side", len(set(dp.evaluate("[...document.querySelectorAll('.ip')].map(e => Math.round(e.getBoundingClientRect().y))"))) == 1 and dp.locator(".ip").count() == 2)
@@ -270,6 +272,8 @@ with sync_playwright() as p:
         const t = a.effect && a.effect.target; const g = t && t.closest && t.closest('svg, [class]'); const s = t && t.closest && t.closest('svg#dg');
         return s ? 'svg#dg' : (t ? (t.className && t.className.baseVal !== undefined ? t.className.baseVal : t.className) || t.tagName : 'none'); }));
         return {graphics: document.querySelectorAll('svg#dg').length, hosts: [...hosts]}; }""")
+    # owner, Dec 19: the live towns rows (slow marquee + live dot, paused on hover, off for reduced motion) are approved and are not an energy graphic
+    an["hosts"] = [h for h in an["hosts"] if h not in ("tw-k", "tw-track")]
     ok("exactly one animated energy graphic", an["graphics"] == 1 and an["hosts"] in (["svg#dg"], []), an)
     ok("no runtime errors", not errs, errs)
     ctx.close(); b.close()
