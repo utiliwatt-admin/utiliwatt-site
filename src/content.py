@@ -7,7 +7,7 @@ BENEFITS = [   # S01 trust strip: one line each; the key line is the only owners
     ("bolt", "Automatic switchover on supported systems"),
     ("key", "You own your system from installation day"),
     ("sun", "Solar is optional"),
-    ("pin", "Based in East Bridgewater and Dedham, MA"),
+    ("pin", "Based in East Bridgewater & Dedham, MA"),
 ]
 
 # Block 02 and wizard step 2 share these ids (one state).
@@ -67,11 +67,11 @@ FAQ = [
     ("What if I sell my home?", "Before closing, check whether financing, warranty registration or program enrollment requires action.", None),
     ("What does the warranty cover?", "Coverage varies by model. Check the warranty period, capacity limits, exclusions and whether labor is included.", None),
     ("What should I ask before signing?", "Ask which circuits will be backed up, what could change the scope and who handles service after installation.", None),
-    ("Is financing available?", "Contact us to check which options are available for your project.", "#own-or-lease"),
+    ("Is financing available?", "Mass Save offers 0% financing for residential batteries enrolled in ConnectedSolutions. Your plan shows the options for your home.", "#own-or-lease"),
     ("Does a battery need maintenance?", "Follow the maintenance and software guidance for your model.", None),
     ("What happens to my information?", "We use your details to prepare your plan and respond to your requests. Our Privacy Policy explains how we use and share them.", "privacy-policy.html"),
 ]
 # named links for the related destinations (each points at the section that already answers it; nothing is copied)
 FAQ_LINKS = {"#steps": "From your address to a working battery", "#how-it-works": "How home backup works", "#systems": "Explore battery systems",
              "#protect": "Plan around what you rely on", "#incentives": "Massachusetts battery incentives", "#installation": "Where the battery goes",
-             "#contact": "Talk to our local team", "#own-or-lease": "Own it or lease it"}
+             "#contact": "Talk to our local team", "#own-or-lease": "Ways to pay"}

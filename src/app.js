@@ -180,7 +180,7 @@
      choices become tiles: 2 options side by side, 3 or 4 in one row, 5 or more three per row. */
   function opts(name, list, val, type) {
     var ig = list.some(function (o) { return o[2]; }), n = list.length;
-    var cls = ig ? ' ig ig' + (n === 2 ? '2' : n === 3 ? '3' : n === 4 ? '4' : 'm') : '';
+    var cls = ig ? ' ig ig' + (n === 2 ? '2' : n === 3 ? '3' : n === 4 ? '4' : n === 5 ? '5' : 'm') : '';
     return '<div class="opts' + cls + '">' + list.map(function (o) {
       var on = type === 'checkbox' ? (val || []).indexOf(o[0]) >= 0 : val === o[0];
       return '<label class="opt"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span>' + (o[2] ? ico(o[2]) : '') + '<b>' + esc(o[1]) + '</b></span></label>';
@@ -247,7 +247,7 @@
     else if (b.dataset.act === 'stay') { e.preventDefault(); leaveAsk(false); var x = $('.wz-x'); if (x) x.focus(); }
     else if (b.dataset.act === 'leave') { e.preventDefault(); leaveNow(); }
   });
-  form.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leave && !leave.hidden) { e.preventDefault(); leaveAsk(false); } });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leave && !leave.hidden) { e.preventDefault(); leaveAsk(false); var x = $('.wz-x'); if (x) x.focus(); } });
   window.addEventListener('popstate', function (e) {
     if (e.state && e.state.uwStep) go(e.state.uwStep, {fromPop: true, focus: false});
     // A hash-only entry has no uwStep: the wizard keeps its current step (never resets).
@@ -443,9 +443,9 @@
     body.innerHTML = '<div class="st" data-step="3"><h3>About your home</h3><p class="hint">Answer what you know. \u201cI\u2019m not sure\u201d is always fine.</p>' +
       fs('How long should backup last?', opts('hours', [['overnight', 'Overnight', 'moon'], ['1_day', 'About a day', 'sun'], ['2_3_days', '2 to 3 days', 'calendar'], ['unknown', 'I\u2019m not sure', 'unsure']], h.hours)) +
       fs('What matters most?', opts('prio', [['essentials', 'The essentials', 'tier-1'], ['most', 'Most of the home', 'tier-2'], ['whole', 'The whole home', 'tier-3'], ['unknown', 'I\u2019m not sure', 'unsure']], h.prio)) +
-      fs('Do you own this home?', opts('own', [['yes', 'Yes, I own it', 'key'], ['no', 'No, I rent', 'door']], S.own)) + '<p class="msg" id="own-note"' + (S.own === 'no' ? '' : ' hidden') + '>' + ico('info') + '<span>The property owner needs to approve a battery. You can still continue, and we\u2019ll explain what the owner needs.</span></p>' +
+      fs('Do you own this home?', opts('own', [['yes', 'I own it', 'key'], ['no', 'I rent', 'door']], S.own)) + '<p class="msg" id="own-note"' + (S.own === 'no' ? '' : ' hidden') + '>' + ico('info') + '<span>The property owner needs to approve a battery. You can still continue, and we\u2019ll explain what the owner needs.</span></p>' +
       fs('Home type', opts('htype', [['single_family', 'Single-family', 'home'], ['multi', 'Multi-family', 'building'], ['condo', 'Condo or townhouse', 'townhouse'], ['unknown', 'I\u2019m not sure', 'unsure']], h.type)) +
-      (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas', 'flame'], ['oil', 'Oil or propane', 'drop'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric', 'Electric baseboard', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], h.heat)) : '') +
+      (askHeat ? fs('Heating', opts('hheat', [['gas', 'Gas', 'flame'], ['oil', 'Oil or propane', 'drop'], ['heat_pump', 'Heat pump', 'heat-pump'], ['electric', 'Electric', 'baseboard'], ['unknown', 'I\u2019m not sure', 'unsure']], h.heat)) : '') +
       fs('Cooling', opts('cool', [['central', 'Central air', 'snow'], ['heat_pump', 'Heat pump', 'heat-pump'], ['window', 'Window units', 'window-ac'], ['none', 'None', 'none'], ['unknown', 'I\u2019m not sure', 'unsure']], h.cool)) +
       '<details class="more"' + (h.amps || (h.big && h.big.length) ? ' open' : '') + '><summary>' + ico('plus') + '<span>Electrical panel and large equipment</span><em>Optional</em></summary>' +
       fs('Main electrical panel', opts('amps', [['100', '100 amps', 'g-1'], ['150', '150 amps', 'g-2'], ['200', '200 amps', 'g-3'], ['unknown', 'I\u2019m not sure', 'unsure']], h.amps) + '<p class="hint">Only if you already know. Please don\u2019t open electrical equipment to check.</p>') +
@@ -464,7 +464,7 @@
       '<div id="sol-more"></div></div>';
     var more = function () {
       var v = val('sol') || s.status, m = $('#sol-more');
-      m.innerHTML = v === 'existing' ? fs('Solar inverter brand', opts('inv', [['enphase', 'Enphase (microinverters)', 'inverter'], ['tesla', 'Tesla', 'inverter'], ['other', 'Another brand', 'inverter'], ['unknown', 'I\u2019m not sure', 'unsure']], s.inverter)) +
+      m.innerHTML = v === 'existing' ? fs('Solar inverter brand', opts('inv', [['enphase', 'Enphase', 'inverter'], ['tesla', 'Tesla', 'inverter'], ['other', 'Another brand', 'inverter'], ['unknown', 'I\u2019m not sure', 'unsure']], s.inverter)) +
         '<div class="q"><label class="lbl" for="kwdc">System size in kW, if you know it</label><input id="kwdc" name="kwdc" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="' + (s.kw_dc || '') + '"><p class="hint">Leave it blank if you\u2019re not sure.</p></div>' : '';
     };
     $('#f-sol').addEventListener('change', more); more();
@@ -537,7 +537,7 @@
     return '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you the way you chose to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
         '<div class="q-row"><div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
-        '<div class="q"><label class="lbl" for="em">Email (optional) \u2014 for your confirmation</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120"></div></div>' +
+        '<div class="q"><label class="lbl" for="em">Email <span class="opt-t">optional</span></label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="em-h"><p class="hint" id="em-h">Used only for this request.</p></div></div>' +
         fs('Preferred response', opts('pref', [['call', 'Call me', 'phone'], ['text', 'Text me', 'text']], CONTACT.pref || 'call')) +
         fs('Best time', opts('cb', [['asap', 'Right away', 'bolt'], ['morning', 'Morning', 'sunrise'], ['afternoon', 'Afternoon', 'sun'], ['evening', 'Evening', 'moon']], CONTACT.cb || 'asap')) +
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
@@ -672,8 +672,9 @@
 
   /* ------------------------------------------------------------------ menu */
   var mb = $('#menu-b'), menu = $('#menu');
-  function closeMenu(restore) { if (menu.hidden) return; menu.hidden = true; mb.setAttribute('aria-expanded', 'false'); mb.querySelector('span').textContent = 'Menu'; if (restore) mb.focus(); }
-  mb.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; mb.setAttribute('aria-expanded', String(open)); mb.querySelector('span').textContent = open ? 'Close' : 'Menu'; if (open) menu.querySelector('a').focus(); });
+  function closeMenu(restore) { if (menu.hidden) return; menu.hidden = true; inertBg(false); mb.setAttribute('aria-expanded', 'false'); mb.querySelector('span').textContent = 'Menu'; if (restore) mb.focus(); }
+  function inertBg(on) { $$('body > *').forEach(function (el) { if (!el.contains(menu) && el.tagName !== 'SCRIPT') { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } }); }
+  mb.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; inertBg(open); mb.setAttribute('aria-expanded', String(open)); mb.querySelector('span').textContent = open ? 'Close' : 'Menu'; if (open) menu.querySelector('a').focus(); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
   document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('#hd')) { e.preventDefault(); e.stopPropagation(); closeMenu(false); } }, true);   // the dimmed page closes the sheet
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) closeMenu(true); });

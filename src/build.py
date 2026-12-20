@@ -27,12 +27,12 @@ def _base_towns():
         dict(slug="dedham", name="Dedham", region="southwest of Boston",
              intro="Dedham is home to one of our two bases. Every address in town is served by Eversource and can take part in Mass Save's ConnectedSolutions program.",
              local="Planning a battery here starts with the same address check as anywhere else: it confirms your utility and program before any numbers.",
-             reasons=["One of UtiliWatt's two bases.", "ConnectedSolutions is open across the whole town.", "Your address check confirms the program before any figure."],
+             reasons=["Every address in town is served by Eversource.", "ConnectedSolutions is open across the whole town.", "Your address check confirms the program before any figure."],
              nearby=["needham", "dover", "newton"]),
         dict(slug="east-bridgewater", name="East Bridgewater", region="on the South Shore",
-             intro="East Bridgewater is home to our base. The electric utility can depend on the exact address, so we confirm yours before showing any program or amount.",
+             intro="East Bridgewater is home to one of our two bases. The electric utility can depend on the exact address, so we confirm yours before showing any program or amount.",
              local="Some addresses here may be outside Mass Save programs, so the address check comes first.",
-             reasons=["Home to our base.", "The utility can depend on the exact address.", "We confirm your program before any figure."],
+             reasons=["One of UtiliWatt's two bases.", "The utility can depend on the exact address.", "We confirm your program before any figure."],
              nearby=["bridgewater", "cohasset", "plainville"]),
     ]
     for d in rows:
@@ -68,7 +68,7 @@ assert MODE in ("staging", "production"), MODE
 CITY_MODE = OPTS.get("cities", "pkg21")   # pkg21 = keep the live city pages untouched; v2 = new pattern (after owner approval)
 assert CITY_MODE in ("pkg21", "v2"), CITY_MODE
 API_BASE = os.environ.get("UW_API_BASE", "")
-FLOW = OPTS.get("flow", "full")   # "short": five steps, no estimate screen (owner, Dec 19: go live on the minimum backend)
+FLOW = OPTS.get("flow", "short")   # "short": five steps, no estimate screen (owner, Dec 19: go live on the minimum backend)
 assert FLOW in ("full", "short"), "flow must be full or short"
 OFFLINE = OPTS.get("api") == "none"
 PEND = "Verification pending. Call or text us for the current terms." if OFFLINE else "Verification pending. Check your address for the current terms."   # owner, Dec 19: publish the front-end now; the form runs contact-only until Codex's API is live
@@ -92,7 +92,9 @@ YEAR = datetime.date.today().year
 def _css_min(s):
     s = re.sub(r"(?s)/\*.*?\*/", "", s)
     return re.sub(r"\n\s*", "\n", s).strip() + "\n"
-CSS_TEXT = _css_min((pathlib.Path(__file__).resolve().parent / "style.css").read_text())
+# Privacy + speed (Dec 20 audit): Manrope is self-hosted (latin + latin-ext), so no visitor request goes to Google Fonts.
+CSS_TEXT = _css_min((pathlib.Path(__file__).resolve().parent / "vendor" / "fonts" / "manrope.css").read_text()
+                    + (pathlib.Path(__file__).resolve().parent / "style.css").read_text())
 OG_IMG = "og-social-1200x630.jpg"
 CSS_FILE = "style.%s.css" % hashlib.sha256(CSS_TEXT.encode()).hexdigest()[:10]
 
@@ -618,7 +620,7 @@ def inc_tiers():
     amts = sorted({c["up"] for c in CITIES if c["program"] == "csplus" and c.get("up") and not (c.get("pending") or c.get("hold"))},
                   key=lambda a: -int(re.sub(r"\D", "", a)))
     assert amts and amts[0] == F.CSPLUS_MAX_UP, "the headline figure must be the highest verified town amount"
-    labels = ["Highest installation rebate", "In more select areas"]
+    labels = ["Highest installation rebate", "In other select areas"]
     tiers = "".join(f'<div class="inc-t inc-t{i + 1}"><span class="inc-up">Up to</span><span class="inc-n">{e(a)}</span><span class="inc-l">{labels[min(i, 1)]}</span></div>'
                     for i, a in enumerate(amts[:2]))
     return f'<div class="inc-fig inc-tiers">{tiers}</div>'
@@ -757,8 +759,10 @@ def towns_live():
     def row(cs, is_top, k):
         cards = [town_card(c, is_top) for c in cs]
         reps = max(1, -(-12 // max(1, len(cards))))          # fill a wide screen before the loop point
-        one = "".join(cards * reps)
-        dup = re.sub(r'<a class="tw', '<a tabindex="-1" class="tw', one)
+        hide = lambda h: re.sub(r'<a class="tw', '<a tabindex="-1" class="tw', h)
+        # a11y (Dec 20 audit): each town is reachable once; the visual repeats are hidden from screen readers and Tab
+        one = "".join(cards) + ('<span class="tw-rep" aria-hidden="true">%s</span>' % hide("".join(cards * (reps - 1))) if reps > 1 else "")
+        dup = hide(one)
         return (f'<div class="tw-row{" tw-r-top" if is_top else ""}" data-dir="{"l" if k % 2 == 0 else "r"}" style="--dur:{[150, 190, 175][k]}s">'
                 f'<div class="tw-track"><div class="tw-set">{one}</div><div class="tw-set" aria-hidden="true">{dup}</div></div></div>')
     pages = {c["name"]: c["slug"] for c in CITIES}
@@ -768,7 +772,7 @@ def towns_live():
 <div class="wrap">
  <div class="tw-h">
   <div><p class="tw-k">Live</p><h2 id="h-com">{e(F.AREAS_HEADING)}</h2>
-  <p class="sub">Checked every week. Tap a town to see its incentives.</p></div>
+  <p class="sub">Each town is checked on a regular schedule. Tap a town to see its incentives.</p></div>
   <div class="tw-s" role="search">
    <label for="tw-q" class="sr">Find your town</label>
    <span class="tw-s-ic" aria-hidden="true">{icon("pin")}</span>
@@ -1073,7 +1077,7 @@ def careers_main():
     {fl("em", "email", "Email", 'type="email" autocomplete="email" maxlength="120"')}
     <div class="ca-row">{fl("mo", "mobile", "Mobile", 'type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20"')}{fl("tw", "town", "Town", 'autocomplete="address-level2" maxlength="60"')}</div>
     <button class="btn primary ca-next" type="button">Continue{icon("chev")}</button>
-    <p class="ca-note">{icon("shield")}<span>About 1 minute. Kept 12 months, then deleted. Never sold or shared.</span></p>
+    <p class="ca-note">{icon("shield")}<span>About 1 minute. Kept 12 months, then deleted. Never sold.</span></p>
    </div>
    <div class="ca-step" data-step="2" hidden>
     <fieldset class="ca-f ca-areas"><legend>What interests you?</legend><div class="ca-tiles">{areas}</div></fieldset>
@@ -1090,7 +1094,7 @@ def careers_main():
     <label class="ca-ok"><input type="checkbox" name="consent" value="yes" required><span>{CAREERS_CONSENT}</span></label>
     <p class="ca-err" id="ca-err" role="alert" hidden></p>
     <div class="ca-nav"><button class="btn ghost ca-back" type="button">{icon("chev", "ic flip")}<span class="sr">Back</span></button><button class="btn primary ca-go" type="submit">{icon("check")}<span>Send my details</span></button></div>
-    <p class="ca-note">{icon("shield")}<span>Kept 12 months, then deleted. Never sold or shared. <a href="privacy-policy.html">Privacy Policy</a></span></p>
+    <p class="ca-note">{icon("shield")}<span>Kept 12 months, then deleted. Never sold. <a href="privacy-policy.html">Privacy Policy</a></span></p>
    </div>
   </form>
   <div class="ca-done" id="ca-done" hidden tabindex="-1">
@@ -1208,8 +1212,7 @@ def support_page(fn):
 <meta name="theme-color" content="#09283E">
 <link rel="icon" href="{root}favicon.ico" sizes="any"><link rel="icon" href="{root}assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <link rel="manifest" href="{root}site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="{root}assets/fonts/manrope-latin.woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/{CSS_FILE}">
 </head>
 <body>
@@ -1493,20 +1496,20 @@ def city_programs(c):
             basis = "Rebate per the program; summer payments on the battery's average performance during events"
         dl = ""   # owner decision Dec 18: no deadline notice on the public site
         cards.append(dict(id="csplus", name="ConnectedSolutions+", amt=amt, geo="Selected %s areas of %s" % (util, c["name"]), basis=basis, dl=dl,
-                          src=src, lab=util, vd=vd, exp=None))
+                          src=src, lab=util, vd=vd, exp=None, nosrc=bool(c.get("pending") or c.get("hold"))))
         geo2 = "%s addresses outside the selected areas" % c["name"]
         if not (c.get("hold") or c.get("pending")):   # owner hold / unverified: no figures of any kind on the page
           cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo=geo2, basis=base["basis"], dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
     elif c.get("pending") or c.get("hold"):   # unverified town (GG matrix): the program by name, no figure, the address decides
         cards.append(dict(id="cs", name=base["name"], amt="Program and amount confirmed for your address", geo="Depends on the utility at your address in %s" % c["name"],
-                          basis="Your utility and the program administrator confirm eligibility", dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
+                          basis="Your utility and the program administrator confirm eligibility", dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None, nosrc=True))
     else:
         cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo="%s electric customers in %s" % (util, c["name"]), basis=base["basis"], dl="",
                           src=src or base["source"], lab=util, vd=vd, exp=None))
     li = "".join(f"""<li class="pg unv" data-prog="{p["id"]}"{(' data-expires="%s"' % p["exp"]) if p["exp"] else ""}>
  <h3>{e(p["name"])}</h3><p class="amt">{e(p["amt"])}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>{p["dl"]}
- <div><dt>Source</dt><dd><a href="{e(p["src"])}" rel="noopener" target="_blank">{e(p["lab"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["vd"])}</dd></div></dl>
+ {"" if p.get("nosrc") else f'<div><dt>Source</dt><dd><a href="{e(p["src"])}" rel="noopener" target="_blank">{e(p["lab"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["vd"])}</dd></div>'}</dl>
  <p class="pg-pend" hidden>{PEND}</p>
 </li>""" for p in cards)
     return f"""<section class="blk" id="incentives" aria-labelledby="h-inc">
@@ -1534,7 +1537,7 @@ def page(made, city=None):
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" else ""
     ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
     url = "https://utiliwatt.com/" + ("cities/%s.html" % city["slug"] if city else "")
-    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "UtiliWatt", "url": url,
+    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": "https://utiliwatt.com/#business", "name": "UtiliWatt", "url": "https://utiliwatt.com/",
           "telephone": F.PHONE_LD, "email": F.EMAIL, "address": F.bases_schema(),
           "areaServed": ({"@type": "City", "name": city["name"] + ", MA"} if city else "Massachusetts"),
           "sameAs": [u for _, u in F.SOCIAL] + ([RV.PROFILE["url"]] if RV.PROFILE else [])}
@@ -1574,8 +1577,7 @@ def page(made, city=None):
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" as="image" type="image/webp" href="assets/img/{HERO_FILES["mobile"][0]}.webp" media="(max-width: 599px)" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/{CSS_FILE}">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
@@ -1595,6 +1597,28 @@ def page(made, city=None):
 <script src="assets/app.js" defer></script>
 </body></html>"""
     return relink_city(htm) if city else htm
+
+
+def finish_heads():
+    """SEO audit (Dec 20): every indexable page carries the same share block (site name, image size and alt, Twitter
+    card), and structured data writes the phone one way."""
+    alt = "UtiliWatt home battery backup for Massachusetts homeowners"
+    for f in OUT.rglob("*.html"):
+        if "fixtures" in f.parts: continue
+        h = f.read_text(); o = h
+        m = re.search(r'<meta property="og:image" content="([^"]+)">', h)
+        if m:
+            add = ""
+            if 'og:site_name' not in h: add += '<meta property="og:site_name" content="UtiliWatt">'
+            if 'og:image:width' not in h: add += '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            if 'og:image:alt' not in h: add += '<meta property="og:image:alt" content="%s">' % alt
+            if 'twitter:card' not in h: add += '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s">' % m.group(1)
+            h = h.replace(m.group(0), m.group(0) + add, 1)
+        h = re.sub(r'(?s)(<script type="application/ld\+json">)(.*?)(</script>)', lambda x: x.group(1) + x.group(2).replace("+1-781-375-1507", "+17813751507") + x.group(3), h)
+        if MODE == "production":   # no internal notes or names in shipped markup
+            h = re.sub(r"(?s)(<style[^>]*>)(.*?)(</style>)", lambda x: x.group(1) + re.sub(r"(?s)/\*.*?\*/", "", x.group(2)) + x.group(3), h)
+            h = re.sub(r"(?s)<!--(?!\[).*?-->", "", h)
+        if h != o: f.write_text(h)
 
 
 def _with_css(htm):
@@ -1757,6 +1781,7 @@ def main():
               "icon-maskable-192.png", "icon-maskable-512.png"):
         shutil.copy2(FAV / n, OUT / "assets" / "brand" / n)
     # installable web app (GG, Dec 18: like the previous version, which Drayton installed on his phone)
+    shutil.copytree(HERE / "vendor" / "fonts", OUT / "assets" / "fonts", ignore=shutil.ignore_patterns("*.css"))
     (OUT / "site.webmanifest").write_text(manifest(""))
     (OUT / "assets" / "brand" / "site.webmanifest").write_text(manifest("../../"))   # privacy, terms and 404 link this one
     (OUT / "sw.js").write_text(SW.replace("__V__", hashlib.sha256((HERE / "app.js").read_bytes() + (HERE / "style.css").read_bytes()).hexdigest()[:12]))
@@ -1774,7 +1799,12 @@ def main():
     made = build_images()
     import json as _j
     (OUT / "assets" / "img" / "hero-proof.json").write_text(_j.dumps({"sha256": made["_hero_proof"], "battery_box": HERO_BATTERY, "files": HERO_FILES}, indent=1)) if MODE == "staging" else None
-    shutil.copy2(HERE / "app.js", OUT / "assets" / "app.js")
+    js = (HERE / "app.js").read_text()
+    if MODE == "production":   # audit Dec 20: no internal notes or names in the shipped script
+        js = re.sub(r"(?s)(^|(?<=\s))/\*.*?\*/", "", js)
+        js = re.sub(r"(?m)^\s*//[^\n]*\n", "", js)
+        js = re.sub(r"(?m)[ \t]{2,}//[^\n]*$", "", js)
+    (OUT / "assets" / "app.js").write_text(js)
     (OUT / "assets" / CSS_FILE).write_text(CSS_TEXT)
     (OUT / "assets" / "utiliwatt.vcf").write_bytes(vcard().encode("utf-8"))
     if MODE == "staging":
@@ -1812,6 +1842,7 @@ def main():
         guard_guide(gh, "guide " + (g["slug"] if g else "index"))
         (OUT / "guides" / ("%s.html" % g["slug"] if g else "index.html")).write_text(gh)
     print("guides", len(G.GUIDES), "pages + index")
+    finish_heads()
     if MODE == "production":   # the live site serves both today: a publish must not drop them (Dec 19)
         # SEO (Dec 20): lastmod is the date each page's content last changed, kept in src/sitemap-dates.json (commit it
         # after a production build), not the build date, so search engines see a real change only when there is one.
