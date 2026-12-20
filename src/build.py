@@ -1885,6 +1885,20 @@ def main():
         (OUT / "CNAME").write_text("utiliwatt.com\n")   # GitHub Pages custom domain, as in the live repository
         (OUT / ".nojekyll").write_text("")
         print("sitemap", len(urls), "urls")
+        # Clean public addresses (Cloudflare migration, Dec 20): Cloudflare Pages answers /x.html with a redirect to /x, and
+        # GitHub Pages serves /x as x.html, so canonical, og:url, JSON-LD and the sitemap name /x (index.html -> folder).
+        # Relative links between pages stay as they are (they work on both hosts and in the local gates).
+        clean = lambda m: "https://utiliwatt.com/" + m.group(1) + ("" if m.group(2) == "index" else m.group(2))
+        n_clean = 0
+        for f in list(OUT.rglob("*.html")) + [OUT / "sitemap.xml"]:
+            if "fixtures" in f.parts: continue
+            t0 = f.read_text(); t1 = re.sub(r"https://utiliwatt\.com/((?:[a-z0-9-]+/)*)([a-z0-9-]+)\.html", clean, t0)
+            if t1 != t0:
+                f.write_text(t1); n_clean += 1
+        left = [str(f.relative_to(OUT)) for f in list(OUT.rglob("*.html")) + [OUT / "sitemap.xml"]
+                if "fixtures" not in f.parts and re.search(r"https://utiliwatt\.com/[^\"'<\s]*\.html", f.read_text())]
+        assert not left, "clean-URL guard: absolute .html address left in %s" % left[:3]
+        print("clean public addresses in", n_clean, "files")
     aw = [k for k, v in CR.status().items() if v == CR.AWAITING]
     if aw:
         print("credential slots (internal): %s: %s" % (CR.AWAITING, ", ".join(aw)))
