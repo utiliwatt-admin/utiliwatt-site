@@ -2551,3 +2551,38 @@ section.lg-s{padding-top:28px;margin-top:28px}section.lg-s>h2{margin-bottom:12px
 /* systems: specs line up across cards */
 @media(min-width:1024px){#systems .br .tag{min-height:2.9em;align-items:flex-start}}
 body:has(.nf-go){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body:has(.nf-go)>main{flex:1}
+
+/* ===== v3.2: second visual audit fixes ===== */
+#top-hero .hint{display:block;position:relative;padding-left:22px}
+#top-hero .hint::before{position:absolute;left:0;top:.2em}
+@media(min-width:900px){#top-hero .wz:not(:has(.wz-top:not([hidden]))) .hint a{color:#fff;text-decoration-color:rgba(255,255,255,.6)}}
+@media(min-width:900px){#top-hero .hero-img{height:auto;bottom:0}#top-hero>.wrap:last-of-type{top:auto;bottom:0}}
+@media(min-width:900px){#incentives .inc-hl.unv{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ #incentives .inc-hl.unv>.inc-pts{grid-column:1/-1;grid-row:1}
+ #incentives .inc-hl.unv>.inc-all{grid-row:2;grid-column:1}
+ #incentives .inc-hl.unv>.to-wz{grid-row:2;grid-column:2;margin:0}}
+#incentives .inc-hl.unv>.inc-all{margin-top:0;padding-top:0;border-top:0}
+#incentives .inc-hl.unv>.inc-pts{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(9,40,62,.16)}
+#protect .tg .tg-s .ck{width:11px;height:11px;padding:0;background:none;box-shadow:none}
+@media(min-width:600px) and (max-width:899px){#protect .tg-s{top:8px;margin-top:0;right:8px}}
+/* one selection badge: rounded-square navy check */
+#top-hero #check .ig .opt>span::before{border-radius:6px}
+#top-hero #check .ig .opt input[type=radio]:checked+span::before{background:#0B1620 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;border-color:#0B1620;border-radius:6px}
+#top-hero .opt input[type=checkbox]:checked+span::before{background-color:#0B1620;border-color:#0B1620}
+.chk input[type=checkbox]{accent-color:#0B1620}
+#top-hero #check .receipt .ok-b{background:#F1F4F6;box-shadow:0 0 0 8px rgba(11,22,32,.04)}#top-hero #check .receipt .ok-b .ic{color:#0B1620}
+.ca-tk{border-radius:6px}.ca-ti{background:#F1F4F6;color:#0B1620}
+.ca-done-ic{background:#fff;color:var(--green);box-shadow:0 0 0 2px #0B1620,0 0 0 10px rgba(11,22,32,.05)}
+#top-hero h3[tabindex="-1"]:focus{outline:none}
+/* P1 */
+.nf-go .btn{flex:0 0 240px;white-space:nowrap}
+@media(max-width:359px){#top-hero .st1-h{flex-wrap:wrap;row-gap:4px}.ol-ha{white-space:normal}}
+.st .q-row{align-items:start}.st .q-row .lbl{min-height:24px;display:flex;align-items:center}
+#top-hero #check .opts.ig5{grid-auto-rows:auto}
+#how-it-works .dg-ft:not(:has(> :not([hidden]))){display:none}
+main.gd,main.lg{padding-bottom:0}
+#top-hero .st label.lbl[for=kwdc]{font-size:15.5px;font-weight:800}
+@media(max-width:359px){.ft .ft-l{grid-template-columns:repeat(2,max-content)}}
+@media(min-width:900px){#incentives .inc-hl.unv>.inc-pts{margin-top:0;padding-top:0;border-top:0}
+ #incentives .inc-hl.unv>.inc-all{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(9,40,62,.16)}
+ #incentives .inc-hl.unv>.to-wz{align-self:end}}
