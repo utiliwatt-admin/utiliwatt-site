@@ -2648,3 +2648,9 @@ main.gd,main.lg{padding-bottom:0}
 /* 2-option tiles: badge in the top-right corner like every other tile */
 #top-hero #check .ig2 .opt>span::before{top:6px;right:6px;bottom:auto;margin-top:0}
 .crumb a{display:inline-flex;align-items:center;min-height:24px}
+
+/* Owner, Dec 20: on phones the quick-actions bar is always on screen; the back-to-top button floats above it, as before */
+@media(max-width:899px){
+ .bbar,.bbar.off{transform:none;visibility:visible;pointer-events:auto}
+ .totop{display:grid!important}
+}

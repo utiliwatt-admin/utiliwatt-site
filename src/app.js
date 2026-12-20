@@ -754,7 +754,7 @@
   /* GG live audit, Dec 19 (the bar was approved only if it never covers fields or content): the quick-actions bar steps
      aside while the form card (same actions) is on screen, and whenever a control, heading or text sits in the band it
      would cover. It hides at once and comes back only after scrolling settles over a clear band. */
-  var bb = $('.bbar');
+  var bb = null;   /* owner, Dec 20: the bar stays visible on phones (no step-aside) */
   if (bb) {
     var BLOCK = 'a,button,input,select,textarea,label,summary,legend,[role=tab],[role=button],h1,h2,h3,h4,h5,p,dt,dd,figcaption,img,svg,picture,video,canvas,iframe,small,strong,blockquote';
     var bbShowT = 0, bbRaf = 0;

@@ -1,114 +1,114 @@
 {
  "": {
   "date": "2026-12-20",
-  "sha": "5132ae325aebef64"
+  "sha": "02aeb11ec72ea189"
  },
  "careers.html": {
   "date": "2026-12-20",
-  "sha": "4f4e5de38e5ce520"
+  "sha": "7cdc6b39d5829126"
  },
  "cities/bridgewater.html": {
   "date": "2026-12-20",
-  "sha": "a19b49bb5a92a51d"
+  "sha": "d2453f25372de476"
  },
  "cities/cohasset.html": {
   "date": "2026-12-20",
-  "sha": "53ad778323ad7c7b"
+  "sha": "93648dc962552b7c"
  },
  "cities/dedham.html": {
   "date": "2026-12-20",
-  "sha": "fb3b58d87dbfdb78"
+  "sha": "e3559d4d234291cd"
  },
  "cities/dover.html": {
   "date": "2026-12-20",
-  "sha": "cbcbc1ffd5b79839"
+  "sha": "80a73c0b655f7346"
  },
  "cities/east-bridgewater.html": {
   "date": "2026-12-20",
-  "sha": "6255237a3d499cf3"
+  "sha": "c2276cd3b551ad3e"
  },
  "cities/foxborough.html": {
   "date": "2026-12-20",
-  "sha": "e5717a0b163ed196"
+  "sha": "08dbec03a83e266f"
  },
  "cities/lexington.html": {
   "date": "2026-12-20",
-  "sha": "3d214ef863624422"
+  "sha": "0987408f13edb315"
  },
  "cities/lynn.html": {
   "date": "2026-12-20",
-  "sha": "8626d1cea063cbc9"
+  "sha": "7cd307082799b858"
  },
  "cities/malden.html": {
   "date": "2026-12-20",
-  "sha": "e9f251b8fb2f16f3"
+  "sha": "48feed0b3f907d95"
  },
  "cities/medford.html": {
   "date": "2026-12-20",
-  "sha": "0758ca5a57ba5fa1"
+  "sha": "352af6056ee4d61e"
  },
  "cities/nantucket.html": {
   "date": "2026-12-20",
-  "sha": "a1a6cdd3ee99d1a8"
+  "sha": "072c4d4a49e3d86e"
  },
  "cities/needham.html": {
   "date": "2026-12-20",
-  "sha": "5501d0c15d2a5f56"
+  "sha": "96c7c75372fd4e06"
  },
  "cities/newton.html": {
   "date": "2026-12-20",
-  "sha": "0c1d335d5290fdaa"
+  "sha": "07ca82b8ee72cfb0"
  },
  "cities/plainville.html": {
   "date": "2026-12-20",
-  "sha": "485fe410cc3d407b"
+  "sha": "a8d988154b18832f"
  },
  "cities/weston.html": {
   "date": "2026-12-20",
-  "sha": "7c533c9d94fed322"
+  "sha": "2b58d9ce93af437f"
  },
  "cities/winchester.html": {
   "date": "2026-12-20",
-  "sha": "4f0f822187b0eda2"
+  "sha": "9bb8ce6a46a418f2"
  },
  "cities/worcester.html": {
   "date": "2026-12-20",
-  "sha": "62feab7898d8dab2"
+  "sha": "9fc3f1d3d5ca18e2"
  },
  "guides/": {
   "date": "2026-12-20",
-  "sha": "8ac807b62d303b94"
+  "sha": "757a3dc8255e8efb"
  },
  "guides/adding-a-battery-to-existing-solar.html": {
   "date": "2026-12-20",
-  "sha": "4b37b62e57ef1db4"
+  "sha": "29e74a4be82f82c7"
  },
  "guides/connectedsolutions-massachusetts-explained.html": {
   "date": "2026-12-20",
-  "sha": "c8744af728c0d73d"
+  "sha": "67c5c2e206961bdb"
  },
  "guides/franklinwh-enphase-eg4-sol-ark-tesla-compared.html": {
   "date": "2026-12-20",
-  "sha": "2c2eb048952f7c06"
+  "sha": "2e0eb3b1d08d7598"
  },
  "guides/home-battery-storm-prep-noreaster.html": {
   "date": "2026-12-20",
-  "sha": "b775a883ea32abca"
+  "sha": "d743d8a2e521ca5f"
  },
  "guides/home-battery-vs-generator-massachusetts.html": {
   "date": "2026-12-20",
-  "sha": "ec81c9eed0543c79"
+  "sha": "8941a2ef597095dc"
  },
  "guides/kw-vs-kwh-home-battery-sizing.html": {
   "date": "2026-12-20",
-  "sha": "3d9052e16c57eba4"
+  "sha": "03b43bc2cbc1dd6a"
  },
  "privacy-policy.html": {
   "date": "2026-12-20",
-  "sha": "182e92f00f847ab9"
+  "sha": "84e50e0a696cd74c"
  },
  "terms.html": {
   "date": "2026-12-20",
-  "sha": "29e9080159ed05f5"
+  "sha": "3ec1a9b496a21fce"
  }
 }
