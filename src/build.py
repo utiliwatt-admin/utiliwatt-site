@@ -668,8 +668,8 @@ def b09o():
     lease = (("A third-party company owns the system. You pay it to use the battery.", "info"),
              ("The lease contract sets the terms. Read it in full before you sign.", "info"))
     li = lambda rows: "".join('<li>%s<span>%s</span></li>' % (icon(ic), e(t)) for t, ic in rows)
-    heat = (f'<div class="ol-heat"><p class="ol-hk">{icon("doc")}<span>Mass Save HEAT Loan</span></p>'
-            f'<p class="ol-ha">0% financing up to {e(F.HEAT_MAX)}</p>'
+    heat = (f'<details class="ol-heat"><summary><span class="ol-hk">{icon("doc")}<span>Mass Save HEAT Loan</span></span>'
+            f'<span class="ol-ha">0% financing up to {e(F.HEAT_MAX)}</span><span class="ol-more">How it works</span></summary>'
             f'<ul class="ol-hl">'
             f'<li>Residential batteries enrolled in ConnectedSolutions are eligible.</li>'
             f'<li>The {e(F.HEAT_MAX)} maximum is per customer, over their lifetime.</li>'
@@ -678,11 +678,13 @@ def b09o():
             f'<li>From {e(F.HEAT_TERMS_FROM)}: terms up to {e(F.HEAT_TERM_QUALIFIED)} for income-verified customers or qualified areas, up to {e(F.HEAT_TERM_OTHER)} for everyone else.</li>'
             f'</ul>'
             f'<p class="ol-src">General information about a Mass Save program, not an offer from UtiliWatt. Source: '
-            f'<a href="{F.HEAT_SOURCE}" rel="noopener">Mass Save</a>, verified {e(F.HEAT_VERIFIED)}.</p></div>')
+            f'<a href="{F.HEAT_SOURCE}" rel="noopener">Mass Save</a>, verified {e(F.HEAT_VERIFIED)}.</p></details>')
     return f"""<section class="blk alt" id="own-or-lease" aria-labelledby="h-ol">
 <div class="wrap">
  <div class="sh"><h2 id="h-ol">Own it or lease it</h2>
  <p class="sub">Two ways homeowners pay for a battery. Here is how they differ.</p></div>
+ <input class="ol-r" type="radio" name="ol-t" id="ol-t1" checked><input class="ol-r" type="radio" name="ol-t" id="ol-t2">
+ <div class="ol-tabs" aria-hidden="true"><label for="ol-t1">Own it</label><label for="ol-t2">Lease it</label></div>
  <div class="ol-g">
   <article class="ol-c ol-own" aria-labelledby="h-ol-own">
    <p class="ol-k">{icon("t-own")}<span>Own it</span></p>
