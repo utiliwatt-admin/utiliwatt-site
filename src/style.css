@@ -2154,3 +2154,27 @@ body.kb .totop,#menu:not([hidden])~.totop{display:none}
 @media(min-width:900px){#incentives .inc-hl:not(.unv)>.inc-cap,#incentives .inc-hl>.inc-cap{grid-row:3;align-self:start}#incentives .inc-hl:not(.unv)>.inc-all,#incentives .inc-hl>.inc-all{grid-row:4;grid-column:1}#incentives .inc-hl>.inc-pts{grid-row:1/span 3}#incentives .inc-hl>.to-wz{grid-row:4;align-self:end}}
 /* owner: top-rebate towns just a touch larger */
 .tw-top{padding:10px 17px 10px 14px}.tw-top .tw-n{font-size:15.5px}.tw-top .tw-f{font-size:13.5px}
+/* Ownership options section (Dec 20, GG verdicts): two neutral cards; second card muted with a not-available badge */
+.ol-g{display:grid;gap:16px;margin-top:20px}
+.ol-c{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:20px}
+.ol-own{border-top:3px solid var(--green)}
+.ol-alt{border-top:3px solid var(--line);background:#FAFBFA}
+.ol-k{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d)}
+.ol-alt .ol-k{color:var(--ink-2)}
+.ol-c h3{margin-top:8px;font-size:20px}
+.ol-na{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:var(--line-2);color:var(--ink);font-size:13.5px;font-weight:700}
+.ol-l{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.ol-l li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45}
+.ol-l .ic{width:20px;height:20px;margin-top:2px;color:var(--green)}
+.ol-alt .ol-l .ic{color:var(--ink-2)}
+.ol-heat{margin-top:16px;padding:16px;border-radius:var(--r-s);background:var(--mist);border:1px solid var(--line-2)}
+.ol-hk{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:15px}
+.ol-hk .ic{width:20px;height:20px;color:var(--green)}
+.ol-ha{margin-top:4px;font-size:20px;font-weight:800;color:var(--navy);line-height:1.25}
+.ol-hl{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.ol-src{margin-top:10px;font-size:13px;color:var(--ink-2);line-height:1.45}
+@media(min-width:900px){.ol-g{grid-template-columns:1.25fr 1fr;gap:24px;align-items:start}.ol-c{padding:26px 28px}}
+.cr-st{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line-2);font-weight:700;color:var(--navy);font-size:15px}
+.cr-st .ic{width:18px;height:18px;color:var(--green)}
+.cr-g{max-width:860px}
+.cr-s:first-child{border-top:0;margin-top:0;padding-top:4px}

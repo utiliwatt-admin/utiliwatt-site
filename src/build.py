@@ -656,6 +656,51 @@ def b09():
 </div></section>"""
 
 
+def b09o():
+    """Own it or lease it (Genie suggestion, Drayton go, GG reconciled verdicts Dec 20). A neutral comparison.
+    Own: the Mass Save HEAT Loan as EDUCATIONAL facts only, from facts.py with its source and date; no claim that
+    UtiliWatt offers it (participation unconfirmed, HEAT_LOAN_CONFIRMED stays None). Lease: shown as NOT YET AVAILABLE
+    through UtiliWatt; no provider, no price, nothing about who receives incentive payments under a lease."""
+    assert not F.HEAT_LOAN_CONFIRMED, "HEAT participation confirmed: rewrite this section with GG before shipping"
+    own = (("You own the battery from installation day.", "check"),
+           ("Pay up front or with a loan. A loan keeps the battery yours.", "check"),
+           ("You enroll in the programs your address qualifies for.", "check"))
+    lease = (("A third-party company owns the system. You pay it to use the battery.", "info"),
+             ("The lease contract sets the terms. Read it in full before you sign.", "info"))
+    li = lambda rows: "".join('<li>%s<span>%s</span></li>' % (icon(ic), e(t)) for t, ic in rows)
+    heat = (f'<div class="ol-heat"><p class="ol-hk">{icon("doc")}<span>Mass Save HEAT Loan</span></p>'
+            f'<p class="ol-ha">0% financing up to {e(F.HEAT_MAX)}</p>'
+            f'<ul class="ol-hl">'
+            f'<li>Residential batteries enrolled in ConnectedSolutions are eligible.</li>'
+            f'<li>The {e(F.HEAT_MAX)} maximum is per customer, over their lifetime.</li>'
+            f'<li>Through participating lenders, subject to loan approval.</li>'
+            f'<li>Before any work: an application with a signed proposal from a participating contractor, program authorization and a lender commitment.</li>'
+            f'<li>From {e(F.HEAT_TERMS_FROM)}: terms up to {e(F.HEAT_TERM_QUALIFIED)} for income-verified customers or qualified areas, up to {e(F.HEAT_TERM_OTHER)} for everyone else.</li>'
+            f'</ul>'
+            f'<p class="ol-src">General information about a Mass Save program, not an offer from UtiliWatt. Source: '
+            f'<a href="{F.HEAT_SOURCE}" rel="noopener">Mass Save</a>, verified {e(F.HEAT_VERIFIED)}.</p></div>')
+    return f"""<section class="blk alt" id="own-or-lease" aria-labelledby="h-ol">
+<div class="wrap">
+ <div class="sh"><h2 id="h-ol">Own it or lease it</h2>
+ <p class="sub">Two ways homeowners pay for a battery. Here is how they differ.</p></div>
+ <div class="ol-g">
+  <article class="ol-c ol-own" aria-labelledby="h-ol-own">
+   <p class="ol-k">{icon("t-own")}<span>Own it</span></p>
+   <h3 id="h-ol-own">The battery is yours</h3>
+   <ul class="ol-l">{li(own)}</ul>
+   {heat}
+  </article>
+  <article class="ol-c ol-alt" aria-labelledby="h-ol-alt">
+   <p class="ol-k">{icon("doc")}<span>Lease it</span></p>
+   <p class="ol-na">Not yet available through UtiliWatt</p>
+   <h3 id="h-ol-alt">Someone else owns the system</h3>
+   <ul class="ol-l">{li(lease)}</ul>
+  </article>
+ </div>
+ <p class="chip-cta"><a href="#check" data-cta>Check what your address qualifies for</a></p>
+</div></section>"""
+
+
 def b10r():
     """Google reviews shell: hidden, empty markup. app.js fills it only from real Google data (GET /content/reviews)."""
     return """<section class="blk" id="reviews" aria-labelledby="h-rv" hidden>
@@ -885,7 +930,7 @@ def site_footer(home="#"):
     return f"""<footer class="ft"><div class="wrap ft-g">
  <div class="ft-b"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32" loading="lazy">
 </div>
- <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}<li><a href="{'../' if home.startswith('../') else ''}guides/">Guides</a></li></ul></nav>
+ <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}<li><a href="{'../' if home.startswith('../') else ''}guides/">Guides</a></li><li><a href="careers.html">Careers</a></li></ul></nav>
 </div>
 <div class="wrap ft-fine"><p class="ft-legal"><a href="privacy-policy.html">{icon("t-own")}Privacy Policy</a><a href="terms.html">{icon("doc")}Terms &amp; Conditions</a></p><p class="ft-na">Not affiliated with National Grid, Eversource or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
@@ -896,6 +941,9 @@ def site_footer(home="#"):
 # Dec 19 (Drayton): the legal pages carried the old site's header, nav and CTA. The legal WORDS are kept verbatim from the
 # approved live documents (pkg21-live); only the layout changes: title band, date chips, a sticky contents list, numbered sections.
 LEGAL_DOCS = {"privacy-policy.html": ("Privacy Policy", "t-own"), "terms.html": ("Terms & Conditions", "doc")}
+# Careers (Genie suggestion, Drayton go, GG verdict Dec 20): a separate page, footer link only. No openings, no form,
+# no invented team or benefits; an honest note on how installation work is done (independent contractors as partners).
+CAREERS_DESC = "Careers at UtiliWatt. No current openings. How we work with independent installation contractors."
 
 
 def _support_chrome(htm):
@@ -967,12 +1015,34 @@ def nf_main():
 </div></div>"""
 
 
+def careers_main():
+    return f"""<div class="lg-hero"><div class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a>{icon("chev")}<span aria-current="page">Careers</span></nav>
+ <div class="lg-ht"><span class="lg-ic" aria-hidden="true">{icon("user-plus")}</span><h1>Careers</h1></div>
+ <p class="cr-st">{icon("info")}<span>No current openings</span></p>
+</div></div>
+<div class="wrap lg-g cr-g">
+ <article class="lg-doc">
+  <section class="lg-s cr-s" aria-labelledby="cr-how"><h2 id="cr-how">How we work</h2>
+  <p>UtiliWatt helps Massachusetts homeowners plan home battery backup: what to keep running, which system fits and which incentives their address qualifies for.</p>
+  <p>Installation is done by independent electrical contractors who work with us as partners. They are separate businesses, not UtiliWatt employees.</p></section>
+  <section class="lg-s cr-s" aria-labelledby="cr-open"><h2 id="cr-open">Openings</h2>
+  <p>There are no open positions right now. When a role opens, it will be listed on this page.</p></section>
+  <section class="lg-s cr-s" aria-labelledby="cr-part"><h2 id="cr-part">Installation contractors</h2>
+  <p>Independent electricians and installers who want to talk about partnering can email <a href="mailto:{F.EMAIL}">{F.EMAIL}</a>.</p></section>
+  <p class="lg-back"><a class="btn ghost sm" href="./">{icon("chev", "ic flip")}Back to home</a></p>
+ </article>
+</div>"""
+
+
 def support_page(fn):
     css = (HERE / "style.css").read_text()
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" or fn == "404.html" else ""
     ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
     if fn == "404.html":
         title, desc, main, root = "Page not found — UtiliWatt", "This page isn't here.", nf_main(), "/"
+    elif fn == "careers.html":
+        title, desc, main, root = "Careers — UtiliWatt", CAREERS_DESC, careers_main(), ""
     else:
         t = LEGAL_DOCS[fn][0]
         title = "%s — UtiliWatt" % t
@@ -1142,7 +1212,7 @@ def guide_page(g=None):
     rest = re.sub(r'(?s)<footer class="ft">.*?</footer>\s*<a class="totop"[^>]*>.*?</a>', lambda _: ft, rest, 1)
     out = head + "<title>%s</title>" % e(title) + rest
     out = relink_city(out).replace('href="index.html#', 'href="../index.html#').replace('href="../../index.html#', 'href="../index.html#')
-    out = re.sub(r'(?<=href=")(?=privacy-policy\.html|terms\.html)', "../", out).replace('href="../../', 'href="../').replace('href="guides/"', 'href="./"')
+    out = re.sub(r'(?<=href=")(?=privacy-policy\.html|terms\.html|careers\.html)', "../", out).replace('href="../../', 'href="../').replace('href="guides/"', 'href="./"')
     return out
 
 
@@ -1302,7 +1372,7 @@ def relink_city(htm):
     """City pages live one folder down: point shared files at the site root. An FAQ link to a section the city page
     does not carry goes to that section on the home page (Dot, Dec 18)."""
     htm = re.sub(r'class="qa-to" href="#([\w-]+)"', lambda m: m.group(0) if ('id="%s"' % m.group(1)) in htm else 'class="qa-to" href="../#%s"' % m.group(1), htm)
-    htm = re.sub(r'(?<=["\s,])(assets/|favicon\.ico|apple-touch-icon\.png|site\.webmanifest|privacy-policy\.html|terms\.html)', r"../\1", htm)
+    htm = re.sub(r'(?<=["\s,])(assets/|favicon\.ico|apple-touch-icon\.png|site\.webmanifest|privacy-policy\.html|terms\.html|careers\.html)', r"../\1", htm)
     return htm.replace('href="./"', 'href="../"')
 
 
@@ -1335,7 +1405,7 @@ def page(made, city=None):
         title = "UtiliWatt — Home Battery Backup in Massachusetts"
         desc = "Automatic home battery backup for Massachusetts homeowners. Keep the essentials running, with or without solar. Check the incentives for your address."
         ogd = "Power goes out. Your life goes on. Automatic home battery backup for Massachusetts homeowners."
-        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b09(), b10r(), b10g(), b11()])
+        body = "\n".join([b01(made), b02(), b03(), b04(), b05(made), b06(made), b07(), b08(), b09(), b09o(), b10r(), b10g(), b11()])
         foot, hdr = b12(), header()
     htm = f"""<!doctype html>
 <html lang="en" class="{MODE}">
@@ -1385,8 +1455,19 @@ def guard_text(htm, label):
         assert bad not in txt, "banned content in %s: %s" % (label, bad)
     assert not re.search(r"(?i)\b(authori[sz]ed|certified|official) (dealer|partner|installer|reseller)\b", re.sub(r"<[^>]+>", " ", htm)), "no manufacturer affiliation claimed: " + label
     assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
-    lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
-    assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
+    ol = re.search(r'(?s)<section[^>]*id="own-or-lease".*?</section>', htm)
+    rest = htm.replace(ol.group(0), "") if ol else htm
+    rest = re.sub(r'<a class="qa-to" href="(?:\.\./|index\.html)?#own-or-lease">Own it or lease it</a>', "", rest)   # the FAQ's link to the section, by name
+    lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", rest))
+    assert not lease_hits, "owner directive: lease wording only inside Own it or lease it (%s): %s" % (label, lease_hits)
+    if ol:   # GG verdicts, Dec 20: lease shown as not available; no provider, price or incentive-recipient claim; HEAT educational
+        olt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", ol.group(0)))
+        assert "Not yet available through UtiliWatt" in olt and "not an offer from UtiliWatt" in olt, "own-or-lease disclaimers: " + label
+        assert not re.search(r"(?i)palmetto|lightreach|sunrun|tesla lease|per month|/mo\b|\$\d[\d,]*\s*(?:a|per)\s*month|escalator|\\brent\\b", olt), "own-or-lease: no provider or lease price: " + label
+        assert not re.search(r"(?i)(?:receives?|keeps?|gets?|paid to)\b[^.]*\b(?:incentive|ConnectedSolutions|payment)[^.]*\blease", olt), "own-or-lease: who receives incentives under a lease is unverified: " + label
+        assert F.HEAT_TERM_OTHER in olt and F.HEAT_SOURCE in ol.group(0), "HEAT: both terms and the source, never a universal 7-year term: " + label
+        assert not re.search(r"(?i)\b(?:we|UtiliWatt) (?:offer|provide|arrange)s? (?:the )?HEAT", olt), "HEAT participation is not confirmed: " + label
+    assert "HEAT" not in re.sub(r"<[^>]+>", " ", rest) or F.HEAT_LOAN_CONFIRMED, "HEAT Loan mentioned outside Own it or lease it: " + label
     new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|(?:a|our|young|small) start-?up|start-?up (?:company|business|team)|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not new_hits, "owner directive: never present UtiliWatt as new (%s): %s" % (label, new_hits)
     any_home = re.findall(r"(?i)\bany (?:homes?|houses?)\b|\bevery home\b(?! batter)|\ball (?:homes|houses)\b", re.sub(r"<[^>]+>", " ", htm))
@@ -1445,8 +1526,7 @@ def guard(htm, label):
         assert not re.search(r'(?s)<a\b[^>]*>(?:(?!</a>).)*class="br-p"', sysm), "brand photos never link off-site: " + label
         assert not re.search(r"(?i)\b(authori[sz]ed|certified|official) (dealer|partner|installer|reseller)\b", re.sub(r"<[^>]+>", " ", htm)), "no manufacturer affiliation claimed: " + label
     assert not re.search(r"(?i)\b(?:dec(?:ember)?\.?\s*31|12/31)\b|2026-12-31", txt), "owner decision: no year-end deadline on the public site: " + label
-    lease_hits = re.findall(r"(?i)\b(?:rent|rental|rentals|renting|lease|leases|leased|leasing|lessee|lessor|escalator)\b", re.sub(r"<[^>]+>", " ", htm))
-    assert not lease_hits, "owner directive: no rental/lease wording on any page (%s): %s" % (label, lease_hits)
+    guard_text(htm, label)   # shared copy rules, incl. lease wording scoped to Own it or lease it (Dec 20)
     new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|(?:a|our|young|small) start-?up|start-?up (?:company|business|team)|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not new_hits, "owner directive: never present UtiliWatt as new (%s): %s" % (label, new_hits)
     any_home = re.findall(r"(?i)\bany (?:homes?|houses?)\b|\bevery home\b(?! batter)|\ball (?:homes|houses)\b", re.sub(r"<[^>]+>", " ", htm))
@@ -1540,8 +1620,13 @@ def main():
     guard(htm, "index")
     assert (OUT / "assets/img/og-social-1200x630.png").exists(), "og:image file missing"
     (OUT / "index.html").write_text(htm)
-    for fn in ("privacy-policy.html", "terms.html", "404.html"):   # Dec 19: the support pages share the site's template
-        (OUT / fn).write_text(support_page(fn))
+    for fn in ("privacy-policy.html", "terms.html", "careers.html", "404.html"):   # Dec 19: the support pages share the site's template
+        sp = support_page(fn)
+        if fn == "careers.html":
+            guard_text(sp, "careers")
+            ct = re.sub(r"<[^>]+>", " ", sp.split('<main')[1])
+            assert "No current openings" in ct and "<form" not in sp.split('<main')[1] and not re.search(r"(?i)benefit|salary|\$\d|apply now|our team of", ct), "careers: honest, no form, no invented roles or benefits"
+        (OUT / fn).write_text(sp)
     if CITY_MODE == "v2":
         (OUT / "cities").mkdir()
         for c in CITIES:
@@ -1559,7 +1644,7 @@ def main():
     print("guides", len(G.GUIDES), "pages + index")
     if MODE == "production":   # the live site serves both today: a publish must not drop them (Dec 19)
         today = datetime.date.today().isoformat()
-        urls = [("", today), ("privacy-policy.html", today), ("terms.html", today)]
+        urls = [("", today), ("privacy-policy.html", today), ("terms.html", today), ("careers.html", today)]
         urls += [("cities/%s.html" % c["slug"], today) for c in CITIES] if CITY_MODE == "v2" else []
         urls += [("guides/", G.UPDATED)] + [("guides/%s.html" % g["slug"], G.UPDATED) for g in G.GUIDES]
         for u, _ in urls:

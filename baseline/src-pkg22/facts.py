@@ -41,6 +41,15 @@ CS_SPONSORS = "National Grid, Eversource or Cape Light Compact"
 #   HEAT Loan, 0% up to $25,000; "Residential batteries enrolled in ConnectedSolutions" are eligible;
 #   participating lenders, subject to loan approval; apply before work begins; participating contractor.
 HEAT_MAX = "$25,000"
+# Re-checked Dec 20, 2026 (GG + Dot research, reconciled; Mass Save financing page read again the same day):
+#   the $25,000 maximum is over the customer's LIFETIME of energy-efficiency upgrades; from January 1, 2027 term limits are
+#   7 years for income-verified customers or customers in qualified areas and 5 years for everyone else; before any work:
+#   application with a signed contractor proposal -> Authorization Form + a formal commitment from a Participating Lender.
+HEAT_VERIFIED = "Dec 20, 2026"
+HEAT_SOURCE = "https://www.masssave.com/Rebates-and-Incentives/financing"
+HEAT_TERMS_FROM = "January 1, 2027"
+HEAT_TERM_QUALIFIED = "7 years"
+HEAT_TERM_OTHER = "5 years"
 # Gate: the HEAT Loan is shown ONLY when GG confirms UtiliWatt can do HEAT Loan projects (participating
 # contractor). None = not confirmed -> not shown anywhere. Set True once confirmed.
 HEAT_LOAN_CONFIRMED = None
