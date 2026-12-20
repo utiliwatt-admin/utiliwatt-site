@@ -538,7 +538,7 @@
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
         '<div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
         fs('Preferred response', opts('pref', [['call', 'Call me', 'phone'], ['text', 'Text me', 'text']], CONTACT.pref || 'call')) +
-        fs('Best time', opts('cb', [['asap', 'As soon as possible', 'bolt'], ['morning', 'Morning', 'sunrise'], ['afternoon', 'Afternoon', 'sun'], ['evening', 'Evening', 'moon']], CONTACT.cb || 'asap')) +
+        fs('Best time', opts('cb', [['asap', 'Right away', 'bolt'], ['morning', 'Morning', 'sunrise'], ['afternoon', 'Afternoon', 'sun'], ['evening', 'Evening', 'moon']], CONTACT.cb || 'asap')) +
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
         '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>' +
         '<p class="fine">To prepare your visit, we use public property records and trusted data sources, as our <a href="privacy-policy.html">Privacy Policy</a> explains. <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
