@@ -536,7 +536,8 @@
   function contactFields() {
     return '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you the way you chose to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
-        '<div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
+        '<div class="q-row"><div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
+        '<div class="q"><label class="lbl" for="em">Email (optional) \u2014 for your confirmation</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120"></div></div>' +
         fs('Preferred response', opts('pref', [['call', 'Call me', 'phone'], ['text', 'Text me', 'text']], CONTACT.pref || 'call')) +
         fs('Best time', opts('cb', [['asap', 'Right away', 'bolt'], ['morning', 'Morning', 'sunrise'], ['afternoon', 'Afternoon', 'sun'], ['evening', 'Evening', 'moon']], CONTACT.cb || 'asap')) +
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
@@ -544,7 +545,7 @@
         '<p class="fine">To prepare your visit, we use public property records and trusted data sources, as our <a href="privacy-policy.html">Privacy Policy</a> explains. <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
         '<div id="send-err"></div>';
   }
-  function refill() { if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }
+  function refill() { if (CONTACT.fn) { $('#fn').value = CONTACT.fn; $('#ph').value = CONTACT.ph || ''; if ($('#em')) $('#em').value = CONTACT.em || ''; $('#auth').checked = !!CONTACT.auth; $('#auto').checked = !!CONTACT.auto; } }
   function rContact() {   // short flow, step 5
     if (S.receipt) return receipt(S.receipt);
     body.innerHTML = '<div class="st" data-step="5"><h3>How should we reach you?</h3>' + contactFields() + '</div>';
@@ -553,25 +554,27 @@
   var idemKey = null, sending = false;
   function send() {
     if (sending) return;
-    var fn = $('#fn'), ph = $('#ph'), auth = $('#auth');
+    var fn = $('#fn'), ph = $('#ph'), em = $('#em'), auth = $('#auth');
     if (!fn || !ph || !auth) return;
-    CONTACT = {fn: fn.value.trim(), ph: ph.value.trim(), pref: val('pref'), cb: val('cb'), auth: auth.checked, auto: $('#auto').checked};
+    CONTACT = {fn: fn.value.trim(), ph: ph.value.trim(), em: em ? em.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: auth.checked, auto: $('#auto').checked};
     S.chosen = val('opt'); save();
     var bad = [];
-    [fn, ph].forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    [fn, ph].concat(em ? [em] : []).forEach(function (x) { x.removeAttribute('aria-invalid'); });
     if (!CONTACT.fn) { fn.setAttribute('aria-invalid', 'true'); bad.push([fn, 'Enter your first name.']); }
     if (CONTACT.ph.replace(/\D/g, '').replace(/^1/, '').length !== 10) { ph.setAttribute('aria-invalid', 'true'); bad.push([ph, 'Enter a 10-digit US mobile number.']); }
+    if (CONTACT.em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CONTACT.em)) { em.setAttribute('aria-invalid', 'true'); bad.push([em, 'Check the email address, or leave it empty.']); }
     if (!CONTACT.auth) bad.push([auth, 'Check the box so we may contact you.']);
     if (bad.length) { say(bad.map(function (b) { return b[1]; }).join(' ')); bad[0][0].focus(); return; }
     idemKey = idemKey || uuid();   // one key per request: retries and double taps replay, never duplicate
     var btn = nav.querySelector('[data-act=next]'); sending = true; busy(btn, true); say('Sending your request\u2026');
     var req = SHORT ? {property_ref: S.property_ref, answers: answers()} : {property_ref: S.property_ref, sizing_ref: S.sizing_ref, reco_ref: S.reco_ref, selected_option_id: S.chosen,
-      contact: {first_name: CONTACT.fn, mobile: CONTACT.ph, response_preference: CONTACT.pref, callback: CONTACT.cb},
+      contact: {first_name: CONTACT.fn, mobile: CONTACT.ph, email: CONTACT.em || undefined, response_preference: CONTACT.pref, callback: CONTACT.cb},
       authorization: {request_contact: true, text_shown: auth.parentNode.textContent.trim(), version: 'REQ-1'},
       consent_automated: {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-1'}, page: location.pathname};
-    if (SHORT) { req.contact = {first_name: CONTACT.fn, mobile: CONTACT.ph, response_preference: CONTACT.pref, callback: CONTACT.cb};
+    if (SHORT) { req.contact = {first_name: CONTACT.fn, mobile: CONTACT.ph, email: CONTACT.em || undefined, response_preference: CONTACT.pref, callback: CONTACT.cb};
       req.authorization = {request_contact: true, text_shown: auth.parentNode.textContent.trim(), version: 'REQ-1'};
       req.consent_automated = {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-1'}; req.page = location.pathname; }
+    var hpi = $('#uw-cw'); req.company_website = hpi ? hpi.value : '';   // hidden bot trap: people never see it, so it stays empty
     API.call('/leads', req, {idem: idemKey, timeout: 12000}).then(function (r) {
       sending = false; busy(btn, false);
       if (!r.receipt_id || (r._status !== 201 && r._status !== 200)) throw Object.assign(new Error('We couldn\u2019t confirm your request was saved.'), {retryable: true});

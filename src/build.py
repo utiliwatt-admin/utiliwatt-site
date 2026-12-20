@@ -78,12 +78,23 @@ if MODE == "production" and not OFFLINE:
 OUT = pathlib.Path(OPTS["out"]).resolve() if "out" in OPTS else ROOT / "out" / MODE
 IMG_SRC = pathlib.Path("/tmp/claude-0/s/313363064073/scratchpad/official/v3")
 LIVE = ROOT / "baseline" / "pkg21-live"
-# Privacy Policy v2 (public records + data providers) approved by Drayton + counsel on 2026-12-19. --privacy=live builds the old text.
-PRIVACY = OPTS.get("privacy", "v2")
+# Privacy Policy v2 (public records + data providers): approved by Drayton; counsel review pending (Drayton takes it to the lawyer).
+# v3 (Dec 20): adds Careers, form-step tracking, unsent-request deletion, anti-abuse counts, providers and a retention table;
+# approved by Drayton; counsel review pending. --privacy=v2 or --privacy=live build the older texts.
+PRIVACY = OPTS.get("privacy", "v3")
 if PRIVACY == "v2-draft": PRIVACY = "v2"   # old flag name
-assert PRIVACY in ("live", "v2"), PRIVACY
+assert PRIVACY in ("live", "v2", "v3"), PRIVACY
+PRIVACY_DIR = {"v2": "privacy-v2-draft", "v3": "privacy-v3"}
 e = html.escape
 YEAR = datetime.date.today().year
+# Speed (Dec 20 audit): one cached, fingerprinted stylesheet instead of ~200 KB inlined on every page.
+# Linked in <head> (render-blocking, so no unstyled flash); the name changes whenever the CSS changes.
+def _css_min(s):
+    s = re.sub(r"(?s)/\*.*?\*/", "", s)
+    return re.sub(r"\n\s*", "\n", s).strip() + "\n"
+CSS_TEXT = _css_min((pathlib.Path(__file__).resolve().parent / "style.css").read_text())
+OG_IMG = "og-social-1200x630.jpg"
+CSS_FILE = "style.%s.css" % hashlib.sha256(CSS_TEXT.encode()).hexdigest()[:10]
 
 
 def phone_link(cls="", label=None):
@@ -225,6 +236,7 @@ def b01(made, h1="Power goes out. Your life goes on.",
  <div class="wz" id="check" tabindex="-1" aria-labelledby="wz-h">
   <h2 class="sr" id="wz-h">Check My Incentives</h2>
   <form id="uwf" class="wz-form" novalidate autocomplete="on">
+   <div class="hpf" aria-hidden="true"><label for="uw-cw">Company website</label><input id="uw-cw" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
    <div class="wz-top" hidden>
     <ol class="prog" aria-label="Progress"></ol>
     <button type="button" class="wz-x" data-act="close" aria-label="Close the form" aria-controls="wz-leave" aria-expanded="false">{icon("close")}</button>
@@ -860,7 +872,8 @@ def vcard_text():
 
 def qr_svg():
     m, n, q = QR["modules"], QR["size"], 4
-    d = []
+    # Speed (Dec 20): each dark run is one stroked line, written with relative moves; same modules, about half the bytes.
+    d, cx, cy = [], 0, 0.5
     for y, row in enumerate(m):
         x = 0
         while x < n:
@@ -868,7 +881,9 @@ def qr_svg():
                 k = x
                 while k < n and row[k] == "1":
                     k += 1
-                d.append("M%d %dh%dv1H%dz" % (x + q, y + q, k - x, x + q)); x = k
+                tx, ty = x + q, y + q + 0.5
+                d.append(("M%d %s" % (tx, ty) if not d else "m%d %s" % (tx - cx, ("%g" % (ty - cy)))) + "h%d" % (k - x))
+                cx, cy = tx + (k - x), ty; x = k
             else:
                 x += 1
     d = "".join(d)
@@ -881,7 +896,7 @@ def qr_svg():
     logo = (f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="1.6" fill="#fff"/>'
             f'<svg x="{bx + 1}" y="{by + 1}" width="{lw}" height="{lh}" viewBox="{" ".join(map(str, LOGO_VB))}" shape-rendering="geometricPrecision">{LOGO_INNER}</svg>')
     return (f'<svg class="qr" viewBox="0 0 {n + 2 * q} {n + 2 * q}" role="img" aria-label="QR code that adds UtiliWatt to your contacts">'
-            f'<rect width="100%" height="100%" fill="#fff"/><path fill="#09283E" shape-rendering="crispEdges" d="{d}"/>{logo}</svg>')
+            f'<rect width="100%" height="100%" fill="#fff"/><path fill="none" stroke="#09283E" stroke-width="1" shape-rendering="crispEdges" d="{d}"/>{logo}</svg>')
 
 
 # the official logo (same file the header uses), inlined into the QR; its clip id is namespaced for the page
@@ -966,7 +981,7 @@ def _legal_words(h):
 
 
 def legal_main(fn):
-    src = ((ROOT / "baseline" / "privacy-v2-draft") if (fn == "privacy-policy.html" and PRIVACY == "v2") else LIVE).joinpath(fn).read_text()
+    src = ((ROOT / "baseline" / PRIVACY_DIR[PRIVACY]) if (fn == "privacy-policy.html" and PRIVACY in PRIVACY_DIR) else LIVE).joinpath(fn).read_text()
     m = re.search(r"(?s)<main[^>]*>(.*)</main>", src).group(1)
     m = re.sub(r'<a href="(tel:[^"]+)"><a href="\1">(.*?)</a></a>', r'<a href="\1">\2</a>', m)   # nested link in the live file (markup fix, same words)
     title, ic = LEGAL_DOCS[fn]
@@ -986,7 +1001,8 @@ def legal_main(fn):
                                   '<li>%s<span><small>Email</small>%s</span></li><li>%s<span><small>Phone</small>%s</span></li>'
                                   '<li>%s<span><small>Website</small>%s</span></li></ul>') % (icon("pin"), c.group(1), icon("mail"), c.group(2), icon("phone"), c.group(3), icon("home"), c.group(4)), inner)
         inner = inner.replace('<div class="box">', '<div class="lg-box">')
-        secs.append(f'<section class="lg-s" id="{hid}" aria-labelledby="{hid}-h"><h2 id="{hid}-h"><span class="lg-n" aria-hidden="true">{int(num):02d}</span><span><span class="sr">{num}. </span>{ht}</span></h2>{inner.strip()}</section>')
+        # Dec 20 (owner: nothing makes a page long): each section is a title that opens on tap; contents links open it too
+        secs.append(f'<details class="lg-s" id="{hid}"><summary><h2 id="{hid}-h"><span class="lg-n" aria-hidden="true">{int(num):02d}</span><span><span class="sr">{num}. </span>{ht}</span></h2>{icon("chev-d", "ic lg-chev")}</summary><div class="lg-in">{inner.strip()}</div></details>')
     assert len(secs) == len(toc), "legal sections vs contents: " + fn
     other = [(f, t) for f, (t, _) in LEGAL_DOCS.items() if f != fn][0]
     tocl = "".join(f'<li><a href="#{a}"><span class="lg-tn">{int(n):02d}</span>{t}</a></li>' for a, n, t in toc)
@@ -999,7 +1015,7 @@ def legal_main(fn):
 <div class="wrap lg-g">
  <aside class="lg-side"><nav class="lg-toc" aria-label="On this page"><h2>On this page</h2><ol>{tocl}</ol></nav></aside>
  <article class="lg-doc">
-  <div class="lg-intro">{intro.strip()}</div>
+  <div class="lg-intro">{intro.strip().replace('<div class="box">', '<div class="lg-box">')}</div>
   {"".join(secs)}
   <p class="lg-back"><a class="btn ghost sm" href="./">{icon("chev", "ic flip")}Back to home</a></p>
  </article>
@@ -1146,6 +1162,25 @@ def careers_js():
     return CAREERS_JS.replace("/*STAGE*/", stub if MODE == "staging" or OFFLINE else "")
 
 
+def _support_social(fn, title, desc):
+    """SEO (Dec 20 audit): share tags and basic structured data for Careers, Privacy and Terms. Marked so guide pages,
+    which reuse this head, can swap in their own."""
+    url = "https://utiliwatt.com/%s" % fn
+    img = "https://utiliwatt.com/assets/img/%s" % OG_IMG
+    name = title.split(" — ")[0]
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": name, "description": desc, "url": url,
+           "isPartOf": {"@type": "WebSite", "name": "UtiliWatt", "url": "https://utiliwatt.com/"},
+           "publisher": {"@type": "Organization", "name": "UtiliWatt", "url": "https://utiliwatt.com/", "telephone": F.PHONE_TEL, "email": F.EMAIL}},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://utiliwatt.com/"},
+              {"@type": "ListItem", "position": 2, "name": name, "item": url}]}]
+    return ('<!--sup-social--><meta property="og:type" content="website"><meta property="og:site_name" content="UtiliWatt">'
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
+            '<meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s">%s<!--/sup-social-->'
+            % (e(title), e(desc), url, img, img, "".join('<script type="application/ld+json">%s</script>' % json.dumps(x) for x in ld)))
+
+
 def support_page(fn):
     css = (HERE / "style.css").read_text()
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" or fn == "404.html" else ""
@@ -1168,13 +1203,14 @@ def support_page(fn):
 <title>{e(title)}</title>
 <meta name="description" content="{desc}">
 {'<link rel="canonical" href="https://utiliwatt.com/%s">' % fn if fn != "404.html" else ""}
+{_support_social(fn, title, desc) if fn != "404.html" else ""}
 {robots}
 <meta name="theme-color" content="#09283E">
 <link rel="icon" href="{root}favicon.ico" sizes="any"><link rel="icon" href="{root}assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <link rel="manifest" href="{root}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<style>{css}</style>
+<link rel="stylesheet" href="{root}assets/{CSS_FILE}">
 </head>
 <body>
 {sprite()}
@@ -1189,6 +1225,7 @@ def support_page(fn):
 b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Close':'Menu';if(o)m.querySelector('a').focus();}});
 m.addEventListener('click',function(e){{if(e.target.closest('a'))c(false);}});document.addEventListener('click',function(e){{if(!m.hidden&&!e.target.closest('#hd')){{e.preventDefault();e.stopPropagation();c(false);}}}},true);document.addEventListener('keydown',function(e){{if(e.key==='Escape')c(true);}});
 var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
+var lgo=function(){{var h=location.hash.slice(1),d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){{d.open=true;d.scrollIntoView();}}}};addEventListener('hashchange',lgo);lgo();
 var T=[document.getElementById('totop'),document.getElementById('totop-h')].filter(Boolean);if(T.length){{var f=function(){{var on=scrollY>innerHeight*1.2;T.forEach(function(t){{t.classList.toggle('on',on);if(t.id==='totop-h'){{t.tabIndex=on?0:-1;t.setAttribute('aria-hidden',on?'false':'true');}}}});}};addEventListener('scroll',f,{{passive:true}});f();
 T.forEach(function(t){{t.addEventListener('click',function(e){{e.preventDefault();scrollTo({{top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}});var mn=document.getElementById('main');if(mn)mn.focus({{preventScroll:true}});}});}});}}
 var bb=document.querySelector('.bbar');if(bb){{var K='a,button,input,select,textarea,label,summary,legend,[role=tab],[role=button],h1,h2,h3,h4,h5,p,dt,dd,figcaption,img,svg,picture,video,canvas,iframe,small,strong,blockquote',st=0,rq=0;
@@ -1300,7 +1337,7 @@ def guide_page(g=None):
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["description"],
                "dateModified": G.UPDATED, "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "UtiliWatt"},
                "publisher": {"@type": "Organization", "name": "UtiliWatt", "logo": {"@type": "ImageObject", "url": "https://utiliwatt.com/assets/brand/utiliwatt-logo.svg"}},
-               "image": "https://utiliwatt.com/assets/img/og-social-1200x630.png", "citation": [u for _, u in g["sources"]]},
+               "image": "https://utiliwatt.com/assets/img/" + OG_IMG, "citation": [u for _, u in g["sources"]]},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://utiliwatt.com/"},
                   {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://utiliwatt.com/guides/"},
@@ -1315,9 +1352,10 @@ def guide_page(g=None):
     htm = support_page("terms.html")   # same head, scripts and chrome as the support pages
     head, rest = htm.split("<title>", 1)
     rest = rest.split("</title>", 1)[1]
+    rest = re.sub(r"(?s)<!--sup-social-->.*?<!--/sup-social-->", "", rest, 1)   # guides carry their own share tags
     rest = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % e(desc), rest, 1)
     rest = rest.replace('<link rel="canonical" href="https://utiliwatt.com/terms.html">',
-                        '<link rel="canonical" href="%s">\n<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="https://utiliwatt.com/assets/img/og-social-1200x630.png">' % (url, e(title), e(desc), url))
+                        '<link rel="canonical" href="%s">\n<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="https://utiliwatt.com/assets/img/%s">' % (url, e(title), e(desc), url, OG_IMG))
     rest = rest.replace("</head>", "".join('<script type="application/ld+json">%s</script>' % json.dumps(x) for x in ld) + "\n</head>", 1)
     rest = re.sub(r'(?s)<main id="main" tabindex="-1" class="lg">.*</main>', lambda _: '<main id="main" tabindex="-1" class="lg gd">\n%s\n</main>' % main, rest, 1)
     rest = re.sub(r"(?s)<header .*?</header>", lambda _: hdr.split('<a class="skip"', 1)[1].split("</a>", 1)[1].strip(), rest, 1)
@@ -1531,14 +1569,14 @@ def page(made, city=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="UtiliWatt">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(ogd)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="https://utiliwatt.com/assets/img/og-social-1200x630.png">
+<meta property="og:url" content="{url}"><meta property="og:image" content="https://utiliwatt.com/assets/img/{OG_IMG}">
 <meta name="theme-color" content="#09283E">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" as="image" type="image/webp" href="assets/img/{HERO_FILES["mobile"][0]}.webp" media="(max-width: 599px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<style>{css}</style>
+<link rel="stylesheet" href="assets/{CSS_FILE}">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body>
@@ -1559,8 +1597,14 @@ def page(made, city=None):
     return relink_city(htm) if city else htm
 
 
+def _with_css(htm):
+    m = re.search(r'<link rel="stylesheet" href="[^"]*%s">' % re.escape(CSS_FILE), htm)
+    return htm.replace(m.group(0), "<style>%s</style>" % CSS_TEXT, 1) if m else htm
+
+
 def guard_text(htm, label):
     """Copy and claim rules shared by every public page (landing, city, guides)."""
+    htm = _with_css(htm)   # the stylesheet is now a linked file: gate the page as it renders, CSS included
     EQ.leak_guard(htm)
     txt = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "data:", htm)   # embedded art bytes are not copy
     for bad in ("857", "BYD", "LinkedIn", "tvwatch", "TVWatch", "Nextdoor", "$400"):   # Dec 19: YouTube @utiliwatt approved; @tvwatch is not ours
@@ -1610,6 +1654,7 @@ def guard_guide(htm, label):
 
 
 def guard(htm, label):
+    htm = _with_css(htm)   # the stylesheet is now a linked file: gate the page as it renders, CSS included
     EQ.leak_guard(htm)
     txt = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "data:", htm)   # embedded art bytes are not copy
     for bad in ("857", "BYD", "LinkedIn", "tvwatch", "TVWatch", "Nextdoor", "$400"):   # Dec 19: YouTube @utiliwatt approved; @tvwatch is not ours
@@ -1716,12 +1761,21 @@ def main():
     (OUT / "assets" / "brand" / "site.webmanifest").write_text(manifest("../../"))   # privacy, terms and 404 link this one
     (OUT / "sw.js").write_text(SW.replace("__V__", hashlib.sha256((HERE / "app.js").read_bytes() + (HERE / "style.css").read_bytes()).hexdigest()[:12]))
     shutil.copy2(HERE / "vendor" / "og" / "og-social-1200x630.png", OUT / "assets" / "img" / "og-social-1200x630.png")   # Dot's definitive share image (Dec 18)
-    for n in seasons_files():   # Dot's twelve seasonal illustrations, copied byte for byte
-        (OUT / n).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(SEASONS_DIR / n, OUT / n)
+    # Speed (Dec 20): the share tags point at a JPEG copy of the same image (q86, ~70 KB instead of ~600 KB); the PNG stays for old shares
+    from PIL import Image as _Im
+    _Im.open(HERE / "vendor" / "og" / "og-social-1200x630.png").convert("RGB").save(OUT / "assets" / "img" / OG_IMG, "JPEG", quality=86, optimize=True, progressive=True)
+    from PIL import Image as _Im
+    for n in seasons_files():   # Dot's twelve seasonal illustrations (sources hash-verified above)
+        (OUT / n).parent.mkdir(parents=True, exist_ok=True)
+        if n.endswith(".webp"):   # Speed (Dec 20): re-encoded at WebP q82, method 6 (~20% smaller, no visible change)
+            _Im.open(SEASONS_DIR / n).save(OUT / n, "WEBP", quality=82, method=6)
+        else:
+            shutil.copy2(SEASONS_DIR / n, OUT / n)
     made = build_images()
     import json as _j
     (OUT / "assets" / "img" / "hero-proof.json").write_text(_j.dumps({"sha256": made["_hero_proof"], "battery_box": HERO_BATTERY, "files": HERO_FILES}, indent=1)) if MODE == "staging" else None
     shutil.copy2(HERE / "app.js", OUT / "assets" / "app.js")
+    (OUT / "assets" / CSS_FILE).write_text(CSS_TEXT)
     (OUT / "assets" / "utiliwatt.vcf").write_bytes(vcard().encode("utf-8"))
     if MODE == "staging":
         shutil.copytree(HERE / "fixtures", OUT / "fixtures")
@@ -1730,10 +1784,12 @@ def main():
         assert not (OUT / "fixtures").exists()
     htm = page(made)
     guard(htm, "index")
-    assert (OUT / "assets/img/og-social-1200x630.png").exists(), "og:image file missing"
+    assert (OUT / "assets/img" / OG_IMG).exists(), "og:image file missing"
     (OUT / "index.html").write_text(htm)
     for fn in ("privacy-policy.html", "terms.html", "careers.html", "404.html"):   # Dec 19: the support pages share the site's template
         sp = support_page(fn)
+        if fn == "privacy-policy.html":
+            guard_text(sp, fn)   # Dec 20: the new privacy text gets the same copy gate (Terms stays verbatim from the approved live file: "licensors")
         if fn == "careers.html":
             guard_text(sp, "careers")
             ct = re.sub(r"<[^>]+>", " ", sp.split('<main')[1])
@@ -1757,13 +1813,23 @@ def main():
         (OUT / "guides" / ("%s.html" % g["slug"] if g else "index.html")).write_text(gh)
     print("guides", len(G.GUIDES), "pages + index")
     if MODE == "production":   # the live site serves both today: a publish must not drop them (Dec 19)
+        # SEO (Dec 20): lastmod is the date each page's content last changed, kept in src/sitemap-dates.json (commit it
+        # after a production build), not the build date, so search engines see a real change only when there is one.
         today = datetime.date.today().isoformat()
-        urls = [("", today), ("privacy-policy.html", today), ("terms.html", today), ("careers.html", today)]
-        urls += [("cities/%s.html" % c["slug"], today) for c in CITIES] if CITY_MODE == "v2" else []
-        urls += [("guides/", G.UPDATED)] + [("guides/%s.html" % g["slug"], G.UPDATED) for g in G.GUIDES]
-        for u, _ in urls:
+        dfile = HERE / "sitemap-dates.json"
+        known = json.loads(dfile.read_text()) if dfile.exists() else {}
+        pages = [""] + ["privacy-policy.html", "terms.html", "careers.html"] + (["cities/%s.html" % c["slug"] for c in CITIES] if CITY_MODE == "v2" else []) \
+            + ["guides/"] + ["guides/%s.html" % g["slug"] for g in G.GUIDES]
+        urls, newk = [], {}
+        for u in pages:
             f = OUT / (u + "index.html" if u.endswith("/") or not u else u)
             assert f.is_file(), "sitemap points at a missing page: " + u
+            body = re.sub(r'<link rel="stylesheet" href="[^"]*style\.[0-9a-f]+\.css">', "", f.read_text())   # a style-only change is not a content change
+            h = hashlib.sha256(body.encode()).hexdigest()[:16]
+            old = known.get(u) or {}
+            d = old.get("date") if old.get("sha") == h else today
+            newk[u] = {"sha": h, "date": d}; urls.append((u, d))
+        dfile.write_text(json.dumps(newk, indent=1, sort_keys=True) + "\n")
         (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join("  <url><loc>https://utiliwatt.com/%s</loc><lastmod>%s</lastmod></url>\n" % (u, d) for u, d in urls) + "</urlset>\n")
         (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://utiliwatt.com/sitemap.xml\n")
