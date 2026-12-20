@@ -42,7 +42,7 @@ STEPS = [
     ("Get a written quote", "UtiliWatt", "After reviewing your panel, we itemize the equipment, labor and fees. You see the total and when the offer expires."),
     ("Install and inspect", "Installing contractor", "An independent licensed electrical contractor obtains the permit and installs the system. A local inspector checks the work."),
     ("Activate backup", "Utility and installer", "Your installer turns the system on after any required utility approval."),
-    ("Set up monitoring", "UtiliWatt", "We help you use the app and apply for eligible programs."),
+    ("Set up monitoring", "UtiliWatt", "We help you use the app and enroll in ConnectedSolutions."),
 ]
 STEPS_NOTE = "Timing varies with the work your home needs and local review schedules."
 
@@ -50,7 +50,7 @@ STEPS_NOTE = "Timing varies with the work your home needs and local review sched
 LEVELS = [
     ("Essential", "Start with a few circuits for the refrigerator, lights, router and heating controls."),
     ("Expanded", "Add larger loads, such as a well pump or a room air conditioner."),
-    ("Whole-Home", "Plan for the full panel. A load assessment determines which appliances can run together."),
+    ("Whole-home", "Plan for the full panel. A load assessment determines which appliances can run together."),
 ]
 
 # FAQ: fifteen entries (GG, Dec 18: "15 revised FAQs"). (question, answer, related destination or None)
@@ -67,7 +67,7 @@ FAQ = [
     ("What if I sell my home?", "Before closing, check whether financing, warranty registration or program enrollment requires action.", None),
     ("What does the warranty cover?", "Coverage varies by model. Check the warranty period, capacity limits, exclusions and whether labor is included.", None),
     ("What should I ask before signing?", "Ask which circuits will be backed up, what could change the scope and who handles service after installation.", None),
-    ("Is financing available?", "Mass Save offers 0% financing for residential batteries enrolled in ConnectedSolutions. Your plan shows the options for your home.", "#own-or-lease"),
+    ("Is financing available?", "Mass Save offers 0% financing up to $25,000 for residential batteries enrolled in ConnectedSolutions, subject to lender approval.", "#own-or-lease"),
     ("Does a battery need maintenance?", "Follow the maintenance and software guidance for your model.", None),
     ("What happens to my information?", "We use your details to prepare your plan and respond to your requests. Our Privacy Policy explains how we use and share them.", "privacy-policy.html"),
 ]

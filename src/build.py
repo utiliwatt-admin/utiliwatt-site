@@ -32,7 +32,7 @@ def _base_towns():
         dict(slug="east-bridgewater", name="East Bridgewater", region="on the South Shore",
              intro="East Bridgewater is home to one of our two bases. The electric utility can depend on the exact address, so we confirm yours before showing any program or amount.",
              local="Some addresses here may be outside Mass Save programs, so the address check comes first.",
-             reasons=["One of UtiliWatt's two bases.", "The utility can depend on the exact address.", "We confirm your program before any figure."],
+             reasons=["The utility can depend on the exact address.", "We confirm your program before any figure."],
              nearby=["bridgewater", "cohasset", "plainville"]),
     ]
     for d in rows:
@@ -273,7 +273,7 @@ def wizard_step1():
    placeholder="Street address, town" required>
   <ul class="sug" id="sug" role="listbox" aria-label="Address suggestions" hidden></ul>
  </div>
- <p class="hint" id="addr-hint">See your results before giving us a phone number. Your address is used only to check your utility and programs.</p>
+ <p class="hint" id="addr-hint">See your results before giving us a phone number. Your address is used for the program check and a property review (<a href="privacy-policy.html">Privacy Policy</a>). We contact you only if you send the form.</p>
  <div class="row1">
   <button type="submit" class="btn primary cta-main" data-act="next">Check My Incentives</button>
  </div>
@@ -569,7 +569,7 @@ def programs():
     """Approved program records rendered at build; server copy (GET /v1/content/programs) controls expiry at runtime."""
     return [
         {"id": "csplus", "name": "ConnectedSolutions+", "amount": "Up to %s rebate, plus %s/kW per summer in most areas" % (F.CSPLUS_MAX_UP, F.CSPLUS_RATE),
-         "geo": "Select National Grid areas only", "basis": "The rebate follows program terms. Summer payments follow the average power your battery delivers during events.",
+         "geo": "Select National Grid areas", "basis": "The rebate follows program terms. Summer payments follow the average power your battery delivers during events.",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/connectedsolutionsplus", "src_label": "National Grid",
          "expires": None},   # owner, Dec 18: the year-end deadline is not published; expiry is server-controlled
         {"id": "cs", "name": "ConnectedSolutions", "amount": "%s/kW per summer, rate locked for the first %d summers for eligible new residential installations" % (F.BASE_RATE, F.BASE_LOCK_SUMMERS),
@@ -645,7 +645,7 @@ def b09():
     """Home: one honest best-case figure, both programs side by side (neither favored), and the address check.
     Owner, Dec 19: generalize with true figures, show the best case, stress that each town differs."""
     def amt(p):   # the $ cap is shown once, in the feature panel; the card names what the program pays
-        return "Installation rebate, plus %s/kW per summer in most areas" % F.CSPLUS_RATE if p["id"] == "csplus" else p["amount"]
+        return "Installation rebate in many areas, plus %s/kW per summer in most areas" % F.CSPLUS_RATE if p["id"] == "csplus" else p["amount"]
     cards = "".join(f"""<li class="pg unv" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
  <h3>{e(p["name"])}</h3><p class="amt">{e(amt(p))}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>
@@ -958,7 +958,7 @@ def site_footer(home="#"):
 </div>
  <nav aria-label="Footer"><ul class="ft-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV(home))}<li><a href="{'../' if home.startswith('../') else ''}guides/">Guides</a></li><li><a href="careers.html">Careers</a></li></ul></nav>
 </div>
-<div class="wrap ft-fine"><p class="ft-legal"><a href="privacy-policy.html">{icon("t-own")}Privacy Policy</a><a href="terms.html">{icon("doc")}Terms &amp; Conditions</a></p><p class="ft-na">Not affiliated with National Grid, Eversource or Mass Save.</p>
+<div class="wrap ft-fine"><p class="ft-legal"><a href="privacy-policy.html">{icon("t-own")}Privacy Policy</a><a href="terms.html">{icon("doc")}Terms &amp; Conditions</a></p><p class="ft-na">Not affiliated with National Grid, Eversource, Cape Light Compact or Mass Save.</p>
 {cred_line("footer", "ft-cred")}<p>&copy; <span id="yr">{YEAR}</span> UtiliWatt. All rights reserved.</p></div>
 </footer>
 <a class="totop" id="totop" href="#main" aria-label="Back to top" title="Back to top">{icon("chev-u")}</a>"""
@@ -1035,8 +1035,8 @@ def legal_main(fn):
 
 def nf_main():
     return f"""<div class="lg-hero nf"><div class="wrap">
- <p class="eyebrow">Page not found</p><h1>This page isn't here.</h1>
- <p class="lede">The link may be old or mistyped. Here's where to go next.</p>
+ <p class="eyebrow">Page not found</p><h1>This page isn’t here.</h1>
+ <p class="lede">The link may be old or mistyped. Here’s where to go next.</p>
  <p class="nf-go"><a class="btn primary" href="index.html#check" data-cta>Check My Incentives</a><a class="btn ghost" href="tel:{F.PHONE_TEL}">{icon("phone")}{F.PHONE_TXT}</a></p>
  <ul class="nf-l">{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV("index.html#"))}<li><a href="privacy-policy.html">Privacy Policy</a></li></ul>
 </div></div>"""
@@ -1190,13 +1190,13 @@ def support_page(fn):
     robots = '<meta name="robots" content="noindex,nofollow">' if MODE == "staging" or fn == "404.html" else ""
     ribbon = '<div class="ribbon" role="note">STAGING · SYNTHETIC DATA · not for customers</div>' if MODE == "staging" else ""
     if fn == "404.html":
-        title, desc, main, root = "Page not found — UtiliWatt", "This page isn't here.", nf_main(), "/"
+        title, desc, main, root = "Page not found — UtiliWatt", "This page isn’t here.", nf_main(), "/"
     elif fn == "careers.html":
         title, desc, main, root = "Careers — UtiliWatt", CAREERS_DESC, careers_main(), ""
     else:
         t = LEGAL_DOCS[fn][0]
         title = "%s — UtiliWatt" % t
-        desc = re.search(r'<meta name="description" content="([^"]*)"', (LIVE / fn).read_text()).group(1)
+        desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', (LIVE / fn).read_text()).group(1))
         main, root = legal_main(fn), ""
     hdr, ft = _support_chrome(header()), _support_chrome(site_footer())
     htm = f"""<!doctype html>
@@ -1260,6 +1260,18 @@ def _gic(g):
     return GUIDE_IC.get(g["kicker"], "doc")
 
 
+GXREF = (("Our ConnectedSolutions guide", "connectedsolutions-massachusetts-explained.html"),
+         ("Our kW vs. kWh guide", "kw-vs-kwh-home-battery-sizing.html"),
+         ("Our guide to adding a battery to existing solar", "adding-a-battery-to-existing-solar.html"))
+
+
+def gxref(s):
+    """Audit Dec 20: a guide that names another guide links to it (pages share the guides/ folder)."""
+    for k, href in GXREF:
+        s = s.replace(k, f'<a href="{href}">{k}</a>', 1)
+    return s
+
+
 def guide_card(g, pre=""):
     return (f'<li><a class="gd-c" href="{pre}{g["slug"]}.html"><span class="gd-ic" aria-hidden="true">{icon(_gic(g))}</span>'
             f'<span class="gd-k">{e(g["kicker"])}</span><span class="gd-t">{e(g["title"])}</span><span class="gd-d">{e(g["description"])}</span>'
@@ -1271,7 +1283,7 @@ def guide_main(g):
     for i, s in enumerate(g["sections"], 1):
         sid = _slug(s["h"])
         toc.append(f'<li><a href="#{sid}"><span class="lg-tn">{i:02d}</span>{e(s["h"])}</a></li>')
-        inner = "".join(f"<p>{e(p)}</p>" for p in s.get("p", []))
+        inner = "".join(f"<p>{gxref(e(p))}</p>" for p in s.get("p", []))
         if s.get("list"):
             inner += "<ul>" + "".join(f"<li>{e(x)}</li>" for x in s["list"]) + "</ul>"
         if s.get("note"):
@@ -1306,7 +1318,7 @@ def guide_main(g):
  </article>
 </div>
 <section class="blk alt gd-more" aria-labelledby="gd-more-h"><div class="wrap"><div class="sh"><h2 id="gd-more-h">More guides</h2></div>
- <ul class="gd-l">{"".join(guide_card(x) for x in more)}</ul><p class="chip-cta"><a href="./">All guides</a></p></div></section>"""
+ <ul class="gd-l">{"".join(guide_card(x) for x in more)}</ul><p class="chip-cta"><a href="index.html">All guides</a></p></div></section>"""
 
 
 def guides_index_main():
@@ -1590,7 +1602,7 @@ def page(made, city=None):
 </main>
 {foot}
 <div class="dlg" id="dlg-restart" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d" hidden>
- <div class="dlg-in"><h2 id="dlg-t">Start over?</h2><p id="dlg-d">This clears your address and answers on this device. You can't undo it.</p>
+ <div class="dlg-in"><h2 id="dlg-t">Start over?</h2><p id="dlg-d">This clears your address and answers on this device. You can’t undo it.</p>
  <div class="row1"><button type="button" class="btn ghost" data-dlg="no">Keep my answers</button><button type="button" class="btn danger" data-dlg="yes">Start over</button></div></div>
 </div>
 <script>window.UW={json.dumps(js_cfg)};window.UW.programs={json.dumps(programs())};</script>

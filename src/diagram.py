@@ -29,7 +29,7 @@ STATES = {
     ("on", "off", "event"): ("Summer grid event, no solar",
                      "When your utility calls a ConnectedSolutions summer event, your enrolled battery shares stored energy to ease demand on the grid."),
     ("on", "on", "event"): ("Summer grid event, with solar",
-                     "On a ConnectedSolutions summer event, your enrolled battery shares stored energy while solar helps power your home."),
+                     "When your utility calls a ConnectedSolutions summer event, your enrolled battery shares stored energy while solar helps power your home."),
     ("off", "on"):  ("Power outage, with solar",
                      "Your home stays isolated from the grid. Solar powers selected circuits and charges the battery with any surplus it can store."),
 }

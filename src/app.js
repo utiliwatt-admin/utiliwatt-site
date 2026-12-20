@@ -537,14 +537,14 @@
     });
   }
   function contactFields() {
-    return '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you the way you chose to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
+    return '<div class="nx"><p class="nx-h">What happens next</p><ol><li>Our local team reviews your answers.</li><li>We contact you, the way you chose, to plan a site visit.</li><li>After the visit, you get a written quote. You decide from there.</li></ol></div>' +
         '<div class="q"><label class="lbl" for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
         '<div class="q-row"><div class="q"><label class="lbl" for="ph">Mobile phone</label><input id="ph" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" required></div>' +
         '<div class="q"><label class="lbl" for="em">Email <span class="opt-t">optional</span></label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="em-h"><p class="hint" id="em-h">Used only for this request.</p></div></div>' +
         fs('Preferred response', opts('pref', [['call', 'Call me', 'phone'], ['text', 'Text me', 'text']], CONTACT.pref || 'call')) +
         fs('Best time', opts('cb', [['asap', 'Right away', 'bolt'], ['morning', 'Morning', 'sunrise'], ['afternoon', 'Afternoon', 'sun'], ['evening', 'Evening', 'moon']], CONTACT.cb || 'asap')) +
         '<label class="chk"><input type="checkbox" name="auth" id="auth" required> <span>I ask UtiliWatt to contact me about my home battery plan at the number above. Required.</span></label>' +
-        '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>' +
+        '<label class="chk"><input type="checkbox" name="auto" id="auto"> <span>Optional: UtiliWatt may also send automated calls and texts about my plan. Consent isn\u2019t required to buy anything. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to opt out.</span></label>' +
         '<p class="fine">To prepare your visit, we use public property records and trusted data sources, as our <a href="privacy-policy.html">Privacy Policy</a> explains. <a href="terms.html">Terms</a>. Prefer not to use the form? <a href="tel:' + CFG.contact.tel + '">Call</a>, <a href="sms:' + CFG.contact.tel + '">text</a> or <a href="mailto:' + CFG.contact.email + '">email us</a>.</p>' +
         '<div id="send-err"></div>';
   }
@@ -573,10 +573,10 @@
     var req = SHORT ? {property_ref: S.property_ref, answers: answers()} : {property_ref: S.property_ref, sizing_ref: S.sizing_ref, reco_ref: S.reco_ref, selected_option_id: S.chosen,
       contact: {first_name: CONTACT.fn, mobile: CONTACT.ph, email: CONTACT.em || undefined, response_preference: CONTACT.pref, callback: CONTACT.cb},
       authorization: {request_contact: true, text_shown: auth.parentNode.textContent.trim(), version: 'REQ-1'},
-      consent_automated: {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-1'}, page: location.pathname};
+      consent_automated: {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-2'}, page: location.pathname};
     if (SHORT) { req.contact = {first_name: CONTACT.fn, mobile: CONTACT.ph, email: CONTACT.em || undefined, response_preference: CONTACT.pref, callback: CONTACT.cb};
       req.authorization = {request_contact: true, text_shown: auth.parentNode.textContent.trim(), version: 'REQ-1'};
-      req.consent_automated = {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-1'}; req.page = location.pathname; }
+      req.consent_automated = {granted: CONTACT.auto, text_shown: $('#auto').parentNode.textContent.trim(), version: 'AUTO-2'}; req.page = location.pathname; }
     var hpi = $('#uw-cw'); req.company_website = hpi ? hpi.value : '';   // hidden bot trap: people never see it, so it stays empty
     API.call('/leads', req, {idem: idemKey, timeout: 12000}).then(function (r) {
       sending = false; busy(btn, false);
@@ -600,7 +600,7 @@
   }
   function receipt(r) {
     nav.hidden = true;
-    var note = r.notification === 'sent' ? 'Our team has been notified.' : 'Your request is saved. Our team notification is still on its way.';
+    var note = r.notification === 'sent' ? 'Our team has been notified.' : 'Your request is saved. Our team will be notified shortly.';
     body.innerHTML = '<div class="st receipt" data-step="6">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RECEIPT · no real request was sent</span>' : '') +
       '<span class="ok-b">' + ico('check') + '</span><h3>Request received</h3><p>Reference <strong>' + esc(r.id) + '</strong>. ' + esc(note) + '</p>' +
       '<p class="hint">We\u2019ll reach out as you asked. Questions now? Call or text ' + esc(CFG.contact.txt) + '.</p>' +
@@ -611,7 +611,7 @@
   function doneSummary() {
     var L = {}; (CFG.loads || []).forEach(function (l) { L[l[0]] = l[1]; });
     var M = {overnight: 'Overnight', '1_day': 'About a day', '2_3_days': '2 to 3 days', essentials: 'The essentials', most: 'Most of the home', whole: 'The whole home',
-      single_family: 'Single-family', multi: 'Multi-family', condo: 'Condo or townhouse', existing: 'Has solar', planning: 'Planning solar', none: 'No solar',
+      single_family: 'Single-family', multi: 'Multi-family', condo: 'Condo or townhouse', existing: 'Has solar', planned: 'Planning solar', none: 'No solar',
       call: 'Call', text: 'Text', asap: 'Right away', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', yes: 'Owns the home', no: 'Rents'};
     var h = S.home || {}, rows = [];
     function add(k, v) { if (v) rows.push([k, v]); }
