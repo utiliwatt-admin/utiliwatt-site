@@ -1392,7 +1392,7 @@ def header(home="#"):
     links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in nav)
     MI = {"Home Backup": "battery", "How It Works": "bolt", "Incentives": "tag", "Service Areas": "pin", "FAQ": "info"}   # Dec 19: phone menu rows carry Dot's icons
     MI["Contact"] = "phone"
-    mlinks = "".join(f'<li><a href="{h}">{icon(MI[t], "ic mi")}<span>{t}</span></a></li>' for h, t in nav + [(home + "contact", "Contact")])
+    mlinks = "".join(f'<li><a href="{h}">{icon(MI[t], "ic mi")}<span>{t}</span></a></li>' for h, t in nav + [(("#contact" if home in ("#", "../#") else home + "contact"), "Contact")])   # audit Dec 20: city pages have their own #contact
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="hd" id="hd"><div class="wrap hd-in">
  <a class="logo" href="./" aria-label="UtiliWatt home"><img src="assets/brand/utiliwatt-logo.svg" alt="UtiliWatt" width="132" height="32"></a>
