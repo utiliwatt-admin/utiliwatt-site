@@ -72,10 +72,10 @@ GUIDES = [
     {
         "slug": "connectedsolutions-massachusetts-explained",
         "title": "ConnectedSolutions and ConnectedSolutions+ Explained for Massachusetts Homeowners",
-        "description": "How Mass Save’s battery program pays per kW in summer events, who qualifies, and how ConnectedSolutions+ differs in select National Grid areas.",
+        "description": "How Mass Save’s battery program pays per kW in summer events, who qualifies, and how National Grid’s ConnectedSolutions+ differs in select areas.",
         "kicker": "Incentives",
         "minutes": 6,
-        "lede": "ConnectedSolutions pays Massachusetts homeowners for letting their battery help the grid on summer peak days. ConnectedSolutions+ adds an installation rebate in select National Grid areas. Here is how both work, using only what the program sponsors publish.",
+        "lede": "ConnectedSolutions pays Massachusetts homeowners for letting their battery help the grid on summer peak days. National Grid’s ConnectedSolutions+ adds an installation rebate in select areas. Here is how both work, using only what the program sponsors publish.",
         "sections": [
             {"h": "What ConnectedSolutions is",
              "p": ["ConnectedSolutions is the Mass Save battery program for residential electric customers of National Grid, Eversource or Cape Light Compact. When demand on the grid peaks in summer, the program calls events. During an event, your enrolled battery shares stored energy to ease demand on the grid, and you are paid for the contribution.",
@@ -99,7 +99,7 @@ GUIDES = [
              "note": "The two programs cannot be combined. A home enrolls in one or the other."},
             {"h": "Who is outside these programs",
              "p": ["Not every Massachusetts home can join. Towns served by a municipal light plant are outside Mass Save and ConnectedSolutions. Some municipal light plants run their own battery programs with different terms, and some have none.",
-                   "Unitil is not a ConnectedSolutions sponsor, so Unitil customers should check with Unitil directly.",
+                   "The program materials name National Grid, Eversource and Cape Light Compact; Unitil customers should check with Unitil directly.",
                    "Your utility is set by your address, and some towns are split between utilities. The state’s franchise map is the official reference, and our address check flags which programs may apply; the utility confirms eligibility at the address level."]},
             {"h": "Who receives the performance payment",
              "p": ["National Grid’s enrollment form lets the customer assign the performance payment to a third party, such as an installer. Read who is named before you sign.",

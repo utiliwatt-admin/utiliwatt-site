@@ -39,7 +39,7 @@ LOADS = {"essentials_default": ["fridge", "lights", "internet"], "items": [
 # Gaps GG flags (no manufacturer efficiency, no max units, no peak kW) are simply not shown -- never filled in.
 DISPLAY = {
     "tesla-pw3": dict(needs='Tesla Gateway for backup (solar inverter built in)', match=("Tesla", "Powerwall 3"), name="Powerwall 3", kwh=13.5, kw=11.5, kwh_txt="13.5 kWh", kw_txt="11.5 kW",
-                      warranty="10 years", solar="Yes, with limits (built-in solar inverter)", kind="Battery with built-in solar inverter"),
+                      warranty="10 years", solar="Built-in solar inverter; works with existing solar depending on the system", kind="Battery with built-in solar inverter"),
     "franklin-apower2": dict(needs='FranklinWH aGate (required)', match=("FranklinWH", "aPower 2 (with aGate)"), name="aPower 2", kwh=15.0, kw=10.0, kwh_txt="15 kWh", kw_txt="10 kW",
                       warranty="15 years", solar="Yes, with any solar inverter (per FranklinWH)", kind="AC-coupled battery with aGate"),
     "enphase-5p": dict(needs='IQ System Controller 3/3G + IQ Combiner 5/5C', match=("Enphase", "IQ Battery 5P"), name="IQ Battery 5P", kwh=5.0, kw=3.84, kwh_txt="5 kWh", kw_txt="3.84 kW",
@@ -59,10 +59,10 @@ DISPLAY = {
     # Sol-Ark is an inverter: storage and its warranty belong to the paired battery bank, never to Sol-Ark.
     "solark-15k2p": dict(needs='A 48 V battery bank (EG4 in our line)', match=("Sol-Ark", "15K-2P Limitless (hybrid inverter + 48 V battery ecosystem)"), name="15K-2P Limitless", kwh=None, kw=12.0,
                       kwh_txt="Set by the paired 48 V battery bank", kw_txt="12 kW on battery backup", warranty="10 years (inverter)",
-                      solar="Yes, DC and AC-coupled solar", kind="Hybrid inverter, 200 A pass-through; pairs with a 48 V battery bank (EG4 in our line)"),
+                      solar="Yes, DC- and AC-coupled solar", kind="Hybrid inverter, 200 A pass-through; pairs with a 48 V battery bank (EG4 in our line)"),
     "solark-12k2pll": dict(needs='A 48 V battery bank (EG4 in our line)', match=("Sol-Ark", "12K-2P-LL Limitless (hybrid inverter + 48 V battery ecosystem)"), name="12K-2P-LL Limitless", kwh=None, kw=10.0,
                       kwh_txt="Set by the paired 48 V battery bank", kw_txt="10 kW on battery backup", warranty="10 years (inverter)",
-                      solar="Yes, DC and AC-coupled solar", kind="Hybrid inverter; pairs with a 48 V battery bank (EG4 in our line)"),
+                      solar="Yes, DC- and AC-coupled solar", kind="Hybrid inverter; pairs with a 48 V battery bank (EG4 in our line)"),
 }
 # OWNER DECISION 17/12 (final equipment list, for now): UtiliWatt works with exactly these five brands.
 ALLOWED_BRANDS = ("Tesla", "FranklinWH", "Enphase", "EG4", "Sol-Ark")

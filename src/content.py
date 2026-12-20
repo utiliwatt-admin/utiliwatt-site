@@ -7,7 +7,7 @@ BENEFITS = [   # S01 trust strip: one line each; the key line is the only owners
     ("bolt", "Automatic switchover on supported systems"),
     ("key", "You own your system from installation day"),
     ("sun", "Solar is optional"),
-    ("pin", "Based in East Bridgewater & Dedham, MA"),
+    ("pin", "Based in East Bridgewater and Dedham, MA"),
 ]
 
 # Block 02 and wizard step 2 share these ids (one state).

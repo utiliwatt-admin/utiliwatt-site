@@ -569,14 +569,15 @@ def programs():
     """Approved program records rendered at build; server copy (GET /v1/content/programs) controls expiry at runtime."""
     return [
         {"id": "csplus", "name": "ConnectedSolutions+", "amount": "Up to %s rebate, plus %s/kW per summer in most areas" % (F.CSPLUS_MAX_UP, F.CSPLUS_RATE),
-         "geo": "Select National Grid areas", "basis": "The rebate follows program terms. Summer payments follow the average power your battery delivers during events.",
+         "geo": "Selected National Grid areas", "basis": "The rebate follows program terms. Summer payments follow the average power your battery delivers during events.",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/connectedsolutionsplus", "src_label": "National Grid",
          "expires": None},   # owner, Dec 18: the year-end deadline is not published; expiry is server-controlled
         {"id": "cs", "name": "ConnectedSolutions", "amount": "%s/kW per summer, rate locked for the first %d summers for eligible new residential installations" % (F.BASE_RATE, F.BASE_LOCK_SUMMERS),
          "geo": "Electric customers of %s" % F.CS_SPONSORS, "basis": "Average power your battery delivers during summer events.",
-         "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/electric/home/ways-to-save/energy-saving-programs/connectedsolutions/battery-program", "src_label": "National Grid",
+         "verified": F.VERIFIED, "source": "https://www.masssave.com/Rebates-and-Incentives/Batteries", "src_label": "Mass Save",
          # Dec 19 (competitor review): the card names three sponsors, so it cites all three (GG 351-town matrix sources)
-         "more_src": [("https://www.eversource.com/residential/save-money-energy/energy-efficiency-programs/demand-response/battery-storage-demand-response/ema", "Eversource"),
+         "more_src": [("https://www.nationalgrid.com/us/ma/electric/home/ways-to-save/energy-saving-programs/connectedsolutions/battery-program", "National Grid"),
+                     ("https://www.eversource.com/residential/save-money-energy/energy-efficiency-programs/demand-response/battery-storage-demand-response/ema", "Eversource"),
                       ("https://www.capelightcompact.org/wp-content/uploads/2025/02/ma_resi_battery_program_materials-2-28-26.pdf", "Cape Light Compact")],
          "expires": None},
     ]
@@ -1088,7 +1089,7 @@ def careers_main():
     <div class="ca-opt">
      <details class="ca-more"><summary>{icon("text")}<span class="ca-file-t"><b>Message</b><small>optional</small></span></summary>
       <div class="ca-f"><label for="ca-msg" class="sr">Message</label><textarea id="ca-msg" name="message" rows="3" maxlength="600" placeholder="What you do and what you are looking for"></textarea><p class="ca-cnt"><span id="ca-n">0</span>/600</p></div></details>
-     <label class="ca-file" for="ca-cv">{icon("doc")}<span class="ca-file-t"><b>Resume</b><small>optional · PDF, Word</small></span><span class="ca-file-n" id="ca-cv-n"></span>
+     <label class="ca-file" for="ca-cv">{icon("doc")}<span class="ca-file-t"><b>Resume</b><small>optional · PDF or Word, up to 5 MB</small></span><span class="ca-file-n" id="ca-cv-n"></span>
       <input id="ca-cv" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
     </div>
     <div class="ca-hp" aria-hidden="true"><label for="ca-web">Website</label><input id="ca-web" name="website" tabindex="-1" autocomplete="off"></div>
@@ -1506,7 +1507,7 @@ def city_programs(c):
             amt, basis = "Current rate confirmed for your address", "Summer performance payments; we confirm the current terms before any numbers"
         else:
             amt = "Up to %s rebate, plus %s/kW per summer" % (c["up"], c["rate"])
-            basis = "Rebate per the program; summer payments on the battery's average performance during events"
+            basis = "The rebate follows program terms. Summer payments follow the average power your battery delivers during events."
         dl = ""   # owner decision Dec 18: no deadline notice on the public site
         cards.append(dict(id="csplus", name="ConnectedSolutions+", amt=amt, geo="Selected %s areas of %s" % (util, c["name"]), basis=basis, dl=dl,
                           src=src, lab=util, vd=vd, exp=None, nosrc=bool(c.get("pending") or c.get("hold"))))
