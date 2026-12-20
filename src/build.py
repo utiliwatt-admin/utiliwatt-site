@@ -950,7 +950,7 @@ def site_footer(home="#"):
 LEGAL_DOCS = {"privacy-policy.html": ("Privacy Policy", "t-own"), "terms.html": ("Terms & Conditions", "doc")}
 # Careers (Genie suggestion, Drayton go, GG verdict Dec 20): a separate page, footer link only. No openings, no form,
 # no invented team or benefits; an honest note on how installation work is done (independent contractors as partners).
-CAREERS_DESC = "Careers at UtiliWatt. No current openings. How we work with independent installation contractors."
+CAREERS_DESC = "Careers at UtiliWatt. No current openings: join our talent network and we will reach out if a role that fits opens."
 
 
 def _support_chrome(htm):
@@ -1022,24 +1022,110 @@ def nf_main():
 </div></div>"""
 
 
+CAREERS_AREAS = (("advisor", "people", "Energy advisor / sales"), ("install", "wrench", "Installation & electrical"),
+                 ("operations", "clipboard", "Operations & office"), ("other", "plus", "Other"))
+CAREERS_EXP = (("0-1", "Less than 1 year"), ("1-3", "1-3 years"), ("3-5", "3-5 years"), ("5-10", "5-10 years"), ("10+", "10+ years"))
+CAREERS_CONSENT = "UtiliWatt may contact me by phone, text or email about job opportunities."
+
+
 def careers_main():
-    return f"""<div class="lg-hero"><div class="wrap">
+    """Owner, Dec 20 ("Fazer Carreiras premium"): talent-network form. Still truthful: no openings, no invented roles,
+    team, pay or benefits. Short page: title, one line, the form; the rest opens on tap."""
+    api = "" if OFFLINE else (API_BASE or "/v1")
+    mode = "fixture" if MODE == "staging" else "live"
+    areas = "".join(f'<label class="ca-tile"><input type="radio" name="area" value="{v}" required>{icon(ic)}<span>{t}</span></label>'
+                    for v, ic, t in CAREERS_AREAS)
+    exp = "".join(f'<option value="{v}">{t}</option>' for v, t in CAREERS_EXP)
+    return f"""<div class="lg-hero ca-hero"><div class="wrap">
  <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a>{icon("chev")}<span aria-current="page">Careers</span></nav>
  <div class="lg-ht"><span class="lg-ic" aria-hidden="true">{icon("user-plus")}</span><h1>Careers</h1></div>
  <p class="cr-st">{icon("info")}<span>No current openings</span></p>
+ <p class="ca-lede">Join our talent network. Leave your details and we will reach out if a role that fits opens.</p>
 </div></div>
-<div class="wrap lg-g cr-g">
- <article class="lg-doc">
-  <section class="lg-s cr-s" aria-labelledby="cr-how"><h2 id="cr-how">How we work</h2>
-  <p>UtiliWatt helps Massachusetts homeowners plan home battery backup: what to keep running, which system fits and which incentives their address qualifies for.</p>
-  <p>Installation is done by independent electrical contractors who work with us as partners. They are separate businesses, not UtiliWatt employees.</p></section>
-  <section class="lg-s cr-s" aria-labelledby="cr-open"><h2 id="cr-open">Openings</h2>
-  <p>There are no open positions right now. When a role opens, it will be listed on this page.</p></section>
-  <section class="lg-s cr-s" aria-labelledby="cr-part"><h2 id="cr-part">Installation contractors</h2>
-  <p>Independent electricians and installers who want to talk about partnering can email <a href="mailto:{F.EMAIL}">{F.EMAIL}</a>.</p></section>
-  <p class="lg-back"><a class="btn ghost sm" href="./">{icon("chev", "ic flip")}Back to home</a></p>
- </article>
+<div class="wrap ca-g">
+ <section class="ca-card" aria-labelledby="ca-h">
+  <div class="ca-head"><h2 id="ca-h">Send your interest</h2><p>About 2 minutes. Fields marked * are required.</p></div>
+  <form id="ca-form" class="ca-form" novalidate data-api="{api}" data-mode="{mode}">
+   <div class="ca-row">
+    <div class="ca-f"><label for="ca-fn">First name *</label><input id="ca-fn" name="first_name" autocomplete="given-name" maxlength="60" required></div>
+    <div class="ca-f"><label for="ca-ln">Last name *</label><input id="ca-ln" name="last_name" autocomplete="family-name" maxlength="60" required></div>
+   </div>
+   <div class="ca-row">
+    <div class="ca-f"><label for="ca-em">Email *</label><input id="ca-em" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+    <div class="ca-f"><label for="ca-mo">Mobile *</label><input id="ca-mo" name="mobile" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" required></div>
+   </div>
+   <div class="ca-row">
+    <div class="ca-f"><label for="ca-tw">Town *</label><input id="ca-tw" name="town" autocomplete="address-level2" maxlength="60" required></div>
+    <div class="ca-f"><label for="ca-ex">Experience *</label><select id="ca-ex" name="experience" required><option value="">Choose</option>{exp}</select></div>
+   </div>
+   <fieldset class="ca-f ca-areas"><legend>Area of interest *</legend><div class="ca-tiles">{areas}</div></fieldset>
+   <fieldset class="ca-f ca-lic" hidden><legend>Do you hold a Massachusetts electrician’s license? *</legend>
+    <div class="ca-yn"><label><input type="radio" name="ma_elec" value="yes"><span>Yes</span></label><label><input type="radio" name="ma_elec" value="no"><span>No</span></label></div></fieldset>
+   <details class="ca-more"><summary>{icon("text")}<span>Add a short message</span><small>optional</small></summary>
+    <div class="ca-f"><label for="ca-msg" class="sr">Message</label><textarea id="ca-msg" name="message" rows="3" maxlength="600" placeholder="What you do and what you are looking for"></textarea><p class="ca-cnt"><span id="ca-n">0</span>/600</p></div></details>
+   <label class="ca-file" for="ca-cv">{icon("doc")}<span class="ca-file-t"><b>Attach a resume</b><small>Optional. PDF or Word, up to 5 MB</small></span><span class="ca-file-n" id="ca-cv-n"></span>
+    <input id="ca-cv" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+   <div class="ca-hp" aria-hidden="true"><label for="ca-web">Website</label><input id="ca-web" name="website" tabindex="-1" autocomplete="off"></div>
+   <label class="ca-ok"><input type="checkbox" name="consent" value="yes" required><span>{CAREERS_CONSENT} *</span></label>
+   <p class="ca-err" id="ca-err" role="alert" hidden></p>
+   <button class="btn primary ca-go" type="submit">{icon("check")}<span>Send my details</span></button>
+   <p class="ca-note">{icon("shield")}<span>Kept 12 months, then deleted. Never sold or shared. <a href="privacy-policy.html">Privacy Policy</a></span></p>
+  </form>
+  <div class="ca-done" id="ca-done" hidden tabindex="-1">
+   <span class="ca-done-ic">{icon("check")}</span><h2>Thank you</h2>
+   <p class="ca-ref">Reference <b id="ca-ref"></b></p>
+   <p id="ca-done-m">We received your details. There are no open positions right now; if a role that fits opens, we will contact you.</p>
+  </div>
+ </section>
+ <aside class="ca-side" aria-label="About working with UtiliWatt">
+  <details class="ca-acc"><summary>{icon("home")}<span>How we work</span></summary>
+   <p>UtiliWatt helps Massachusetts homeowners plan home battery backup: what to keep running, which system fits and which incentives their address qualifies for.</p>
+   <p>Installation is done by independent electrical contractors who work with us as partners. They are separate businesses, not UtiliWatt employees.</p></details>
+  <details class="ca-acc"><summary>{icon("handshake")}<span>Installation contractors</span></summary>
+   <p>Independent electricians and installers who want to talk about partnering can email <a href="mailto:{F.EMAIL}">{F.EMAIL}</a>.</p></details>
+  <details class="ca-acc"><summary>{icon("info")}<span>Openings</span></summary>
+   <p>There are no open positions right now. When a role opens, it will be listed on this page.</p></details>
+  <p class="ca-ct">{icon("mail")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a><span aria-hidden="true">·</span>{icon("phone")}<a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a></p>
+ </aside>
 </div>"""
+
+
+CAREERS_JS = r"""(function(){var f=document.getElementById('ca-form');if(!f)return;var t0=Date.now(),api=f.getAttribute('data-api'),mode=f.getAttribute('data-mode'),
+err=document.getElementById('ca-err'),done=document.getElementById('ca-done'),lc=f.querySelector('.ca-lic'),cv=document.getElementById('ca-cv'),cvn=document.getElementById('ca-cv-n'),
+msg=document.getElementById('ca-msg'),n=document.getElementById('ca-n'),go=f.querySelector('.ca-go'),MAX=5*1024*1024;
+function area(){var a=f.querySelector('input[name=area]:checked');return a?a.value:'';}
+f.addEventListener('change',function(e){if(e.target.name==='area'){var on=area()==='install';lc.hidden=!on;if(!on)f.querySelectorAll('input[name=ma_elec]').forEach(function(r){r.checked=false;});}
+ var fl=e.target.closest('.ca-f,.ca-ok');if(fl)fl.classList.remove('bad');});
+msg.addEventListener('input',function(){n.textContent=msg.value.length;});
+cv.addEventListener('change',function(){var x=cv.files[0];cvn.textContent=x?x.name:'';cv.closest('.ca-file').classList.toggle('has',!!x);cv.closest('.ca-file').classList.remove('bad');});
+function mark(name,on){if(/^lic/.test(name))name='ma_elec';var el=f.querySelector('[name='+name+']');if(!el)return;var w=el.closest('.ca-file,.ca-ok,.ca-f');if(w)w.classList.toggle('bad',on);}
+function show(m){err.textContent=m;err.hidden=!m;}
+function check(){var bad=[],v=function(k){return (f.elements[k].value||'').trim();};
+ ['first_name','last_name','town'].forEach(function(k){if(!v(k))bad.push(k);});
+ if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v('email')))bad.push('email');
+ var d=v('mobile').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);if(d.length!==10)bad.push('mobile');
+ if(!v('experience'))bad.push('experience');if(!area())bad.push('area');
+ if(area()==='install'&&!f.querySelector('input[name=ma_elec]:checked'))bad.push('ma_elec');
+ if(!f.elements.consent.checked)bad.push('consent');
+ var x=cv.files[0];if(x&&(x.size>MAX||!/\.(pdf|docx?)$/i.test(x.name)))bad.push('resume');
+ return bad;}
+function fin(ref,m){f.hidden=true;document.getElementById('ca-ref').textContent=ref;if(m)document.getElementById('ca-done-m').textContent=m;done.hidden=false;done.focus();
+ done.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+f.addEventListener('submit',function(e){e.preventDefault();f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad');});
+ var bad=check();if(bad.length){bad.forEach(function(k){mark(k,true);});show(bad.indexOf('resume')>=0&&bad.length===1?'Attach a PDF or Word file up to 5 MB, or remove it.':'Please check the highlighted fields.');
+  var first=f.querySelector('.bad input,.bad select,.bad textarea');if(first)first.focus();return;}
+ show('');var fd=new FormData(f);fd.set('t',String(Date.now()-t0));fd.set('consent_text','"""+CAREERS_CONSENT.replace("'", "\\'")+r"""');fd.set('page','careers');
+ if(!cv.files[0])fd.delete('resume');go.disabled=true;go.classList.add('busy');
+ /*STAGE*/
+ fetch(api+'/careers/apply',{method:'POST',body:fd,credentials:'omit'}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});}).then(function(o){
+  if(o.s===201&&o.j.reference){fin(o.j.reference,o.j.message);return;}
+  var er=(o.j&&o.j.error)||{};if(er.fields)Object.keys(er.fields).forEach(function(k){mark(k,true);});show(er.message||'Something went wrong. Please email info@utiliwatt.com.');
+  go.disabled=false;go.classList.remove('busy');}).catch(function(){show('We could not send your details. Please try again or email info@utiliwatt.com.');go.disabled=false;go.classList.remove('busy');});});})();"""
+
+
+def careers_js():
+    stub = "if(mode==='fixture'||!api){setTimeout(function(){fin('CA-STAGE1','Staging preview: nothing was sent.');},500);return;}"
+    return CAREERS_JS.replace("/*STAGE*/", stub if MODE == "staging" or OFFLINE else "")
 
 
 def support_page(fn):
@@ -1080,6 +1166,7 @@ def support_page(fn):
 {main}
 </main>
 {ft}
+{('<script>' + careers_js() + '</script>') if fn == "careers.html" else ""}
 <script>(function(){{var b=document.getElementById('menu-b'),m=document.getElementById('menu');if(!b||!m)return;function c(r){{if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false');b.querySelector('span').textContent='Menu';if(r)b.focus();}}
 b.addEventListener('click',function(){{var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Close':'Menu';if(o)m.querySelector('a').focus();}});
 m.addEventListener('click',function(e){{if(e.target.closest('a'))c(false);}});document.addEventListener('click',function(e){{if(!m.hidden&&!e.target.closest('#hd')){{e.preventDefault();e.stopPropagation();c(false);}}}},true);document.addEventListener('keydown',function(e){{if(e.key==='Escape')c(true);}});
@@ -1632,7 +1719,9 @@ def main():
         if fn == "careers.html":
             guard_text(sp, "careers")
             ct = re.sub(r"<[^>]+>", " ", sp.split('<main')[1])
-            assert "No current openings" in ct and "<form" not in sp.split('<main')[1] and not re.search(r"(?i)benefit|salary|\$\d|apply now|our team of", ct), "careers: honest, no form, no invented roles or benefits"
+            assert "No current openings" in ct and 'id="ca-form"' in sp and not re.search(r"(?i)benefit|salary|\$\d|apply now|our team of|hiring|join our team|open positions? (?:in|for)\b", ct), "careers: honest talent-network form; no invented roles, pay or benefits"
+            if MODE == "production":
+                assert "CA-STAGE1" not in sp and 'data-mode="live"' in sp and API_BASE + '"' in sp, "careers: production posts to the live API, no staging stub"
         (OUT / fn).write_text(sp)
     if CITY_MODE == "v2":
         (OUT / "cities").mkdir()
