@@ -296,7 +296,7 @@ GUIDES = [
                       "Enphase IQ Batteries have built-in microinverters. The 5P works with the IQ System Controller 3/3G and IQ Combiner 5/5C; the 10C uses the IQ Combiner 6C and IQ Meter Collar for backup.",
                       "EG4 wall-mount batteries are 48 V batteries that need a 48 V hybrid inverter, from EG4 or Sol-Ark.",
                       "Sol-Ark 15K-2P and 12K-2P-LL are hybrid inverters, not batteries. They pair with a 48 V battery bank, EG4 in our line. The 15K-2P has 200 A pass-through.",
-                      "Tesla Powerwall 3 is a battery with a built-in solar inverter and uses the Tesla Gateway for backup."]},
+                      "Tesla Powerwall 3 is a battery with a built-in solar inverter and uses a Tesla Gateway or Backup Switch for backup."]},
             {"h": "Placement and outdoor rating",
              "p": ["Where a battery can go depends on its enclosure rating, temperature limits and the installation requirements in its manual, plus local code. EG4, for example, offers the WallMount 314Ah in an indoor version and an all-weather, self-heating version, and the PowerPro 280Ah is an all-weather, self-heating model.",
                    "A garage can shelter equipment and shorten wiring runs. An outdoor-rated battery on a suitable wall saves indoor space. For any model, check its outdoor rating and operating temperature range on the manufacturer datasheet, with Massachusetts winters in mind."]},

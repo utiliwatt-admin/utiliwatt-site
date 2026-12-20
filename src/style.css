@@ -2654,3 +2654,30 @@ main.gd,main.lg{padding-bottom:0}
  .bbar,.bbar.off{transform:none;visibility:visible;pointer-events:auto}
  .totop{display:grid!important}
 }
+
+/* ===== Owner, Dec 20: Talk to our local team (action tiles) + modern two-bar menu button ===== */
+#contact .vx{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#contact .vx-a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);text-decoration:none;transition:border-color var(--t),box-shadow var(--t),transform var(--t)}
+#contact .vx-a:hover{border-color:#0B1620;box-shadow:0 8px 20px -14px rgba(9,40,62,.45)}
+#contact .vx-a:active{transform:scale(.99)}
+#contact .vx-a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#contact .vx-i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#F1F4F6;color:#0B1620}
+#contact .vx-i .ic{width:20px;height:20px}
+#contact .vx-t{display:grid;min-width:0;line-height:1.25}
+#contact .vx-t b{font-size:15.5px;font-weight:800}
+#contact .vx-t span{font-size:14.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#contact .vx-a::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--green);border-top:2px solid var(--green);transform:rotate(45deg);margin-right:4px}
+#contact .vx-base{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:var(--ink-2)}
+#contact .vx-base .ic{width:16px;height:16px;color:var(--green);flex:none}
+#contact .vc-b .soc{margin-top:14px}
+@media(min-width:900px){#contact .vc{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto}}
+
+#hd .menu-b{width:46px;height:46px;border-radius:12px!important;border:1.5px solid var(--line);background:#fff}
+#hd .mb-l{width:22px;height:14px}
+#hd .mb-l b{height:2.5px;border-radius:3px;background:#0B1620!important;left:auto;right:0}
+#hd .mb-l b:first-child{top:1px;width:22px}
+#hd .mb-l b+b{top:10.5px;width:13px;background:var(--green)!important}
+#hd .menu-b:hover .mb-l b+b,#hd .menu-b:focus-visible .mb-l b+b{width:22px}
+#hd .menu-b[aria-expanded=true] .mb-l b{top:5.75px;width:22px;background:#0B1620!important}
+/* phones can't scan their own screen: on phones the contact card offers "Save contact" only */
+@media(max-width:599px){#contact .vc-qr .qr-f,#contact .vc-qr .qr-l{display:none}#contact .vc-qr{display:block;padding-top:14px}#contact .vc-qr .vc-add{display:flex;width:100%;justify-content:center;min-height:48px}}

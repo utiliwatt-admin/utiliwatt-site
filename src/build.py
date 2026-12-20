@@ -939,10 +939,12 @@ def b12(home="#"):
   <p class="sub">Questions about your home, your utility or a program? Call, text or email us.</p>
   <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a></div>
   <div class="vc-b" aria-label="UtiliWatt contact details">
-   <ul class="vc-l">
-    <li>{icon("phone", "ic ib")}<span><a href="tel:{F.PHONE_TEL}">{F.PHONE_TXT}</a><small>Call or <a href="sms:{F.PHONE_TEL}">text</a></small></span></li>
-    <li>{icon("mail", "ic ib")}<a href="mailto:{F.EMAIL}">{F.EMAIL}</a></li>
+   <ul class="vx">
+    <li><a class="vx-a" href="tel:{F.PHONE_TEL}"><span class="vx-i">{icon("phone")}</span><span class="vx-t"><b>Call</b><span>{F.PHONE_TXT}</span></span></a></li>
+    <li><a class="vx-a" href="sms:{F.PHONE_TEL}"><span class="vx-i">{icon("text")}</span><span class="vx-t"><b>Text</b><span>Same number, by text</span></span></a></li>
+    <li><a class="vx-a" href="mailto:{F.EMAIL}"><span class="vx-i">{icon("mail")}</span><span class="vx-t"><b>Email</b><span>{F.EMAIL}</span></span></a></li>
    </ul>
+   <p class="vx-base">{icon("pin")}<span>Based in {F.bases_and()}, MA</span></p>
    {social_icons("soc")}{reviews_links()}
   </div>
   <div class="vc-qr"><div class="qr-f">{qr_svg()}</div>
@@ -1511,7 +1513,7 @@ def city_programs(c):
         cards.append(dict(id="csplus", name="ConnectedSolutions+", amt=amt, geo="Selected %s areas of %s" % (util, c["name"]), basis=basis, dl=dl,
                           src=src, lab=util, vd=vd, exp=None, nosrc=bool(c.get("pending") or c.get("hold"))))
         geo2 = "%s addresses outside the selected areas" % c["name"]
-        if not (c.get("hold") or c.get("pending")):   # owner hold / unverified: no figures of any kind on the page
+        if c.get("hold") or not c.get("pending"):   # GG, Dec 20: hold towns (no CS+ figure) still show the base program outside the selected areas
           cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo=geo2, basis=base["basis"], dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
     elif c.get("pending") or c.get("hold"):   # unverified town (GG matrix): the program by name, no figure, the address decides
         cards.append(dict(id="cs", name=base["name"], amt="Program and amount confirmed for your address", geo="Depends on the utility at your address in %s" % c["name"],
@@ -1846,7 +1848,7 @@ def main():
             ch = page(made, c)
             guard(ch, c["slug"])
             if c.get("hold") or c.get("pending"):
-                assert not re.search(r"\$\d", ch.split('id="incentives"')[1].split("</section>")[0]), "held/pending city shows a figure: " + c["slug"]
+                assert not re.search(r"\$(?!275/kW)\d", ch.split('id="incentives"')[1].split("</section>")[0]), "held/pending city shows a figure: " + c["slug"]
             (OUT / "cities" / ("%s.html" % c["slug"])).write_text(ch)
         print("cities", CITY_MODE, len(CITIES), "pages")
     (OUT / "guides").mkdir()

@@ -153,3 +153,10 @@ def _overlay():
         else:
             c["pending"] = True
 _overlay()
+
+
+# GG verification, Dec 20, 2026: Plainville's offer confirmed on its official town page ($5,000 rebate, $300/kW).
+for _c in CITIES:
+    if _c["slug"] == "plainville":
+        _c.update(pending=False, deadline=True, deadline_quoted=False, scope="selected areas", src_date="2026-12-20",
+                  src_url="https://www.nationalgrid.com/us/ma/connectedsolutionsplus-plainville")

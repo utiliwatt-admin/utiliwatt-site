@@ -38,10 +38,10 @@ LOADS = {"essentials_default": ["fridge", "lights", "internet"], "items": [
 # Public display per product (GG database v2.0, five brands). Every number is checked against GG's record in _verify().
 # Gaps GG flags (no manufacturer efficiency, no max units, no peak kW) are simply not shown -- never filled in.
 DISPLAY = {
-    "tesla-pw3": dict(needs='Tesla Gateway for backup (solar inverter built in)', match=("Tesla", "Powerwall 3"), name="Powerwall 3", kwh=13.5, kw=11.5, kwh_txt="13.5 kWh", kw_txt="11.5 kW",
+    "tesla-pw3": dict(needs='Tesla Gateway or Backup Switch for backup (solar inverter built in)', match=("Tesla", "Powerwall 3"), name="Powerwall 3", kwh=13.5, kw=11.5, kwh_txt="13.5 kWh", kw_txt="11.5 kW",
                       warranty="10 years", solar="Built-in solar inverter; works with existing solar depending on the system", kind="Battery with built-in solar inverter"),
     "franklin-apower2": dict(needs='FranklinWH aGate (required)', match=("FranklinWH", "aPower 2 (with aGate)"), name="aPower 2", kwh=15.0, kw=10.0, kwh_txt="15 kWh", kw_txt="10 kW",
-                      warranty="15 years", solar="Yes, with any solar inverter (per FranklinWH)", kind="AC-coupled battery with aGate"),
+                      warranty="15 years or 60 MWh throughput", solar="Yes, with any solar inverter (per FranklinWH)", kind="AC-coupled battery with aGate"),
     "enphase-5p": dict(needs='IQ System Controller 3/3G + IQ Combiner 5/5C', match=("Enphase", "IQ Battery 5P"), name="IQ Battery 5P", kwh=5.0, kw=3.84, kwh_txt="5 kWh", kw_txt="3.84 kW",
                       warranty="15 years, up to 6,000 cycles", solar="Enphase IQ systems", kind="AC-coupled, built-in microinverters"),
     "enphase-10c": dict(needs='IQ Combiner 6C + IQ Meter Collar for backup', match=("Enphase", "IQ Battery 10C"), name="IQ Battery 10C", kwh=10.0, kw=7.08, kwh_txt="10 kWh", kw_txt="7.08 kW",
