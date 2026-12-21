@@ -17,11 +17,13 @@
   if (FIXTURE_BLOCKED || CFG.offline) CO = true;
 
   
+  var MEM = ['addrText', 'display'];
+  function strip(o) { var c = {}; Object.keys(o).forEach(function (k) { if (MEM.indexOf(k) < 0) c[k] = o[k]; }); return c; }
   var KEY = 'uw-v2';
   var S = load() || fresh();
   function fresh() { return {v: 1, step: 1, max: 1, loads: [], details: {}, home: {}, solar: {}, season: null}; }
-  function load() { try { var s = JSON.parse(sessionStorage.getItem(KEY)); return s && s.v === 1 ? s : null; } catch (e) { return null; } }
-  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {  } }
+  function load() { try { var s = JSON.parse(sessionStorage.getItem(KEY)); if (s && MEM.some(function (k) { return k in s; })) { s = strip(s); sessionStorage.setItem(KEY, JSON.stringify(s)); } return s && s.v === 1 ? s : null; } catch (e) { return null; } }
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(strip(S))); } catch (e) {  } }
   var CONTACT = {};
 
   
@@ -345,8 +347,7 @@
       return '<li class="cfg"><h4>' + esc(p.name) + '</h4>' + (amt ? '<p>' + esc(amt) + '</p>' : '<p>Amount confirmed for your address during your review.</p>') + '<p>' + esc(p.geo) + '</p><p><a href="' + esc(p.source) + '" target="_blank" rel="noopener">Source: ' + esc(p.src_label) + '</a>, verified ' + esc(p.verified) + '</p></li>';
     }).join('') + '</ul>' : msg('', ico('info') + '<span>We\u2019ll confirm which programs apply to this address during your review. No figure is shown until it\u2019s verified.</span>');
     body.innerHTML = '<div class="st" data-step="1">' + (CFG.mode === 'fixture' ? '<span class="syn">SYNTHETIC RESULT</span>' : '') +
-      '<h3>' + esc(head) + '</h3><p class="hint">' + esc(S.display) + (S.utility && S.utility.name ? ' · ' + esc(S.utility.name) : '') +
-      (S.match === 'manual_unverified' ? ' · address not yet verified' : '') + '</p>' +
+      '<h3>' + esc(head) + '</h3><p class="hint">' + [esc(S.display || (S.town ? S.town + ', MA' : '')), S.utility && S.utility.name ? esc(S.utility.name) : '', S.match === 'manual_unverified' ? 'address not yet verified' : ''].filter(Boolean).join(' · ') + '</p>' +
       (S.geoAuto ? '<p class="geo-auto">' + ico('locate') + '<span>Found from your location. <button type="button" class="lnk" id="chg-geo">Not your address? Change</button></span></p>' : '') + listHtml +
       '<p class="fine">Not guaranteed until the program confirms it. Sending this form doesn\u2019t start interconnection or enrollment.</p>' +
       '<div class="row1"><button type="button" class="btn ghost" id="chg">Change address</button><button type="button" class="btn primary cta-main" id="go2">Continue</button></div></div>';
