@@ -1081,7 +1081,7 @@ def careers_main():
     <div class="ca-row">{fl("mo", "mobile", "Mobile", 'type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20"')}{fl("tw", "town", "Town", 'autocomplete="address-level2" maxlength="60"')}</div>
     <p class="ca-err" id="ca-err1" role="alert" hidden></p>
     <button class="btn primary ca-next" type="button">Continue{icon("chev")}</button>
-    <p class="ca-note">{icon("shield")}<span>About 1 minute. Kept 12 months, then deleted. Never sold.</span></p>
+    <p class="ca-note">{icon("shield")}<span>About 1 minute. Kept 12 months, then deleted. Never sold. <a href="privacy-policy.html">Privacy Policy</a></span></p>
    </div>
    <div class="ca-step" data-step="2" hidden>
     <fieldset class="ca-f ca-areas"><legend>What interests you?</legend><div class="ca-tiles">{areas}</div></fieldset>
