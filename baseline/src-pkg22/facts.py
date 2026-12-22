@@ -52,7 +52,7 @@ HEAT_TERM_QUALIFIED = "7 years"
 HEAT_TERM_OTHER = "5 years"
 # Gate: the HEAT Loan is shown ONLY when GG confirms UtiliWatt can do HEAT Loan projects (participating
 # contractor). None = not confirmed -> not shown anywhere. Set True once confirmed.
-HEAT_LOAN_CONFIRMED = None
+HEAT_LOAN_CONFIRMED = "Owner, Dec 22, 2026: UtiliWatt or its installer takes part in the program"
 CSPLUS_MAX_UP = "$7,500"             # highest ConnectedSolutions+ upfront rebate (select areas)
 CSPLUS_RATE = "$300"                 # ConnectedSolutions+ performance rate, $/kW (select areas)
 DEADLINE_ISO = "2026-12-31"          # enhanced-rebate interconnection deadline (select areas)

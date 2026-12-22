@@ -678,10 +678,10 @@ def b09():
 
 def b09o():
     """Own it or lease it (Genie suggestion, Drayton go, GG reconciled verdicts Dec 20). A neutral comparison.
-    Own: the Mass Save HEAT Loan as EDUCATIONAL facts only, from facts.py with its source and date; no claim that
-    UtiliWatt offers it (participation unconfirmed, HEAT_LOAN_CONFIRMED stays None). Lease: shown as NOT YET AVAILABLE
+    Own: the Mass Save HEAT Loan, facts from facts.py with its source and date, plus what the owner
+    confirmed on Dec 22: projects can use it through a participating contractor. The lender makes the loan, never UtiliWatt. Lease: shown as NOT YET AVAILABLE
     through UtiliWatt; no provider, no price, nothing about who receives incentive payments under a lease."""
-    assert not F.HEAT_LOAN_CONFIRMED, "HEAT participation confirmed: rewrite this section with GG before shipping"
+    assert F.HEAT_LOAN_CONFIRMED, "HEAT participation not confirmed: this section says projects can use it"
     own = (("You own the battery from installation day.", "check"),
            ("Pay up front or with a loan. A loan keeps the battery yours.", "check"),
            ("You enroll in the programs your address qualifies for.", "check"))
@@ -689,15 +689,16 @@ def b09o():
              ("The lease contract sets the terms. Read it in full before you sign.", "info"))
     li = lambda rows: "".join('<li>%s<span>%s</span></li>' % (icon(ic), e(t)) for t, ic in rows)
     heat = (f'<details class="ol-heat"><summary><span class="ol-hk">{icon("doc")}<span>Mass Save HEAT Loan</span></span>'
-            f'<span class="ol-ha">0% financing up to {e(F.HEAT_MAX)}</span><span class="ol-more">How it works</span></summary>'
+            f'<span class="ol-ha">0% financing up to {e(F.HEAT_MAX)}</span><span class="ol-yes">Available for UtiliWatt projects</span><span class="ol-more">How it works</span></summary>'
             f'<ul class="ol-hl">'
             f'<li>Residential batteries enrolled in ConnectedSolutions are eligible.</li>'
             f'<li>The {e(F.HEAT_MAX)} maximum is per customer, over their lifetime.</li>'
             f'<li>Through participating lenders, subject to loan approval.</li>'
-            f'<li>Before any work: an application with a signed proposal from a participating contractor, program authorization and a lender commitment.</li>'
+            f'<li>We prepare the signed proposal from a participating contractor that your application needs.</li>'
+            f'<li>Before any work: program authorization and a lender commitment.</li>'
             f'<li>From {e(F.HEAT_TERMS_FROM)}: terms up to {e(F.HEAT_TERM_QUALIFIED)} for income-verified customers or qualified areas, up to {e(F.HEAT_TERM_OTHER)} for everyone else.</li>'
             f'</ul>'
-            f'<p class="ol-src">General information about a Mass Save program, not an offer from UtiliWatt. Source: '
+            f'<p class="ol-src">The loan comes from a participating lender, not from UtiliWatt. Source: '
             f'<a href="{F.HEAT_SOURCE}" rel="noopener">Mass Save</a>, verified {e(F.HEAT_VERIFIED)}.</p></details>')
     return f"""<section class="blk alt" id="own-or-lease" aria-labelledby="h-ol">
 <div class="wrap">
@@ -1660,12 +1661,12 @@ def guard_text(htm, label):
     assert not lease_hits, "owner directive: lease wording only inside Own it or lease it (%s): %s" % (label, lease_hits)
     if ol:   # GG verdicts, Dec 20: lease shown as not available; no provider, price or incentive-recipient claim; HEAT educational
         olt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", ol.group(0)))
-        assert "Not yet available through UtiliWatt" in olt and "not an offer from UtiliWatt" in olt, "own-or-lease disclaimers: " + label
+        assert "Not yet available through UtiliWatt" in olt and "not from UtiliWatt" in olt and "subject to loan approval" in olt, "own-or-lease disclaimers: " + label
         assert not re.search(r"(?i)palmetto|lightreach|sunrun|tesla lease|per month|/mo\b|\$\d[\d,]*\s*(?:a|per)\s*month|escalator|\\brent\\b", olt), "own-or-lease: no provider or lease price: " + label
         assert not re.search(r"(?i)(?:receives?|keeps?|gets?|paid to)\b[^.]*\b(?:incentive|ConnectedSolutions|payment)[^.]*\blease", olt), "own-or-lease: who receives incentives under a lease is unverified: " + label
         assert F.HEAT_TERM_OTHER in olt and F.HEAT_SOURCE in ol.group(0), "HEAT: both terms and the source, never a universal 7-year term: " + label
-        assert not re.search(r"(?i)\b(?:we|UtiliWatt) (?:offer|provide|arrange)s? (?:the )?HEAT", olt), "HEAT participation is not confirmed: " + label
-    assert "HEAT" not in re.sub(r"<[^>]+>", " ", rest) or F.HEAT_LOAN_CONFIRMED, "HEAT Loan mentioned outside Own it or lease it: " + label
+        assert not re.search(r"(?i)\b(?:we|UtiliWatt) (?:offer|provide|arrange)s? (?:the )?HEAT", olt), "the lender makes the HEAT Loan, not UtiliWatt: " + label
+    assert "HEAT" not in re.sub(r"<[^>]+>", " ", rest), "HEAT Loan mentioned outside Own it or lease it: " + label
     new_hits = re.findall(r"(?i)\b(?:newly|brand[- ]new|launch(?:ed|ing)?|(?:a|our|young|small) start-?up|start-?up (?:company|business|team)|just (?:opened|started|launched)|recently (?:founded|opened|started)|(?:founded|established|since) (?:in )?(?:19|20)\d\d|new (?:company|business|team|installer|crew|venture|to (?:this|the (?:industry|area|business)))|first (?:year|project|install(?:ation)?|customers?|clients?)|getting started|grand opening)\b", re.sub(r"<[^>]+>", " ", htm))
     assert not new_hits, "owner directive: never present UtiliWatt as new (%s): %s" % (label, new_hits)
     any_home = re.findall(r"(?i)\bany (?:homes?|houses?)\b|\bevery home\b(?! batter)|\ball (?:homes|houses)\b", re.sub(r"<[^>]+>", " ", htm))
