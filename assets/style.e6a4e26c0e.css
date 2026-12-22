@@ -2384,3 +2384,5 @@ body:has(#addr:focus) .bbar,body:has(#sug:not([hidden])) .bbar,body:has(#addr:fo
 #top-hero .ig2 .opt>span::before{margin-top:-9px}
 .ca-tk{width:18px;height:18px}
 .ca-ok input,.chk input[type=checkbox]{width:18px;height:18px;accent-color:#0B1620}
+/* Manrope's own space is narrow (0.19em): words in titles read as joined without this */
+body{word-spacing:.06em}button,input,select,textarea,summary{word-spacing:inherit}
