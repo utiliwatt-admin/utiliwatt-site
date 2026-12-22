@@ -2697,4 +2697,6 @@ main.gd,main.lg{padding-bottom:0}
 .ca-tk{width:18px;height:18px}
 .ca-ok input,.chk input[type=checkbox]{width:18px;height:18px;accent-color:#0B1620}
 /* Manrope's own space is narrow (0.19em): words in titles read as joined without this */
-body{word-spacing:.06em}button,input,select,textarea,summary{word-spacing:inherit}
+*{word-spacing:.06em}
+#incentives .inc-all .ic{margin-right:8px}
+@media(max-width:400px){.st1-h{gap:8px}.st1-h .lbl{white-space:nowrap;font-size:14px}.st1-h .geo{white-space:nowrap;font-size:12.5px}}
