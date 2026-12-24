@@ -615,6 +615,17 @@ def srcs(p):
     return ", ".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(l)}<span class="sr"> (opens in a new tab)</span></a>' for u, l in links)
 
 
+def until(c):
+    """The last day a home can start this town's rebate program (None: no last day). app.js takes the amount out after it."""
+    from towns import build as _towns
+    return ((_towns()["towns"].get(c["name"].lower()) or {}).get("deadline")) if c["program"] == "csplus" and c.get("up") else None
+
+
+def dated(now, day, after=""):
+    """Text that is right up to a day, and what stands in for it afterwards (app.js, data-until and data-after)."""
+    return '<span data-until="%s">%s</span>%s' % (day, now, '<span data-after="%s" hidden>%s</span>' % (day, after) if after else "") if day else now
+
+
 def inc_tiers():
     """Owner, Dec 19: the best-case figures large, without town names (towns live in the carousel and the city pages).
     Amounts come only from the verified city records; the first must be the headline figure."""
@@ -622,7 +633,13 @@ def inc_tiers():
                   key=lambda a: -int(re.sub(r"\D", "", a)))
     assert amts and amts[0] == F.CSPLUS_MAX_UP, "the headline figure must be the highest verified town amount"
     labels = ["Highest installation rebate", "In other select areas"]
-    tiers = "".join(f'<div class="inc-t inc-t{i + 1}"><span class="inc-up">Up to</span><span class="inc-n">{e(a)}</span><span class="inc-l">{labels[min(i, 1)]}</span></div>'
+    # the highest amount is dated: after its last day the best amount without one takes its place, and the second figure goes
+    top = [c for c in CITIES if c["program"] == "csplus" and c.get("up") == amts[0]]
+    day = min((until(c) or "" for c in top), default="") or None
+    rest = [c["up"] for c in CITIES if c["program"] == "csplus" and c.get("up") and not until(c) and not (c.get("pending") or c.get("hold"))]
+    best = max(rest, key=lambda a: int(re.sub(r"\D", "", a)), default="")
+    tiers = "".join(f'<div class="inc-t inc-t{i + 1}"{(chr(32) + "data-until=" + chr(34) + day + chr(34)) if day and i else ""}><span class="inc-up">Up to</span>'
+                    f'<span class="inc-n">{dated(e(a), None if i else day, e(best))}</span><span class="inc-l">{labels[min(i, 1)]}</span></div>'
                     for i, a in enumerate(amts[:2]))
     return f'<div class="inc-fig inc-tiers">{tiers}</div>'
 
@@ -745,8 +762,8 @@ def town_card(c, top=False):
     else:
         badge, fig, prog = "Incentives", "%s/kW per summer" % F.BASE_RATE, "ConnectedSolutions &middot; %s" % e(util)
     return (f'<a class="tw{" tw-top" if top else ""}" href="cities/{c["slug"]}.html" data-town="{e(c["name"].lower())}">'
-            f'<span class="tw-b sr">{e(badge)}: </span><span class="tw-n">{e(c["name"])}</span>'
-            f'<span class="tw-f">{e(fig)}</span></a>')
+            f'<span class="tw-b sr"{(chr(32) + "data-until=" + chr(34) + until(c) + chr(34)) if until(c) else ""}>{e(badge)}: </span><span class="tw-n">{e(c["name"])}</span>'
+            f'<span class="tw-f">{dated(e(fig), until(c), "Check your address")}</span></a>')
 
 
 def towns_live():
@@ -1515,7 +1532,7 @@ def city_programs(c):
             basis = "The rebate follows program terms. Summer payments follow the average power your battery delivers during events."
         dl = ""   # owner decision Dec 18: no deadline notice on the public site
         cards.append(dict(id="csplus", name="ConnectedSolutions+", amt=amt, geo="Selected %s areas of %s" % (util, c["name"]), basis=basis, dl=dl,
-                          src=src, lab=util, vd=vd, exp=None, nosrc=bool(c.get("pending") or c.get("hold"))))
+                          src=src, lab=util, vd=vd, exp=until(c), nosrc=bool(c.get("pending") or c.get("hold"))))
         geo2 = "%s addresses outside the selected areas" % c["name"]
         if c.get("hold") or not c.get("pending"):   # GG, Dec 20: hold towns (no CS+ figure) still show the base program outside the selected areas
           cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo=geo2, basis=base["basis"], dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))

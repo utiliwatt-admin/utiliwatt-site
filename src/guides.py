@@ -1,7 +1,7 @@
 """Guides (blog) content. Facts trace to facts.py / GG’s 351-town matrix; sources listed per guide.
 
 Rules kept here: no prices, no tax-credit claims, ownership-only language, no invented statistics or runtimes.
-Program figures are limited to facts.BASE_RATE ($275/kW), facts.CSPLUS_RATE ($300/kW) and facts.CSPLUS_MAX_UP ($7,500).
+Program figures are limited to facts.BASE_RATE ($275/kW), and facts.CSPLUS_RATE ($300/kW). No dated rebate amount: a guide has no script that could take it out.
 Equipment specs come only from equipment.DISPLAY (GG database v2.0, manufacturer datasheets)."""
 
 UPDATED = "2026-12-19"
@@ -93,7 +93,7 @@ GUIDES = [
                    "Your monitoring app is where you see your battery’s state and, on many systems, its reserve and program settings. We help you set it up and enroll in ConnectedSolutions once your system is running."]},
             {"h": "ConnectedSolutions+: select National Grid areas",
              "p": ["National Grid’s ConnectedSolutions+ is an enhanced version offered in selected National Grid areas. Those areas are defined by the local grid, down to circuits, not by town lines. Two homes in the same town, or even on the same street, can get different answers.",
-                   "Where it is offered, it can include an installation rebate of up to $7,500, and the summer performance rate is $300 per kW in most of the listed areas. Some areas offer the enhanced summer rate with no installation rebate at all."],
+                   "Where it is offered, it can include an installation rebate, and the summer performance rate is $300 per kW in most of the listed areas. Some areas offer the enhanced summer rate with no installation rebate at all."],
              "list": ["Eligibility is confirmed at the address level, not by town.",
                       "National Grid’s ConnectedSolutions+ applies in National Grid service areas. Eversource runs a separate ConnectedSolutions+ pilot in a few neighborhoods; your address check confirms what applies."],
              "note": "The two programs cannot be combined. A home enrolls in one or the other."},
@@ -112,7 +112,7 @@ GUIDES = [
         ],
         "takeaways": ["The base program pays $275/kW per summer on average event discharge, locked for the first 5 summers for eligible new residential installations.",
                       "Season runs June 1 to September 30; opted-out or failed events count as 0 kW.",
-                      "National Grid’s ConnectedSolutions+ is offered in selected areas, confirmed by address: up to $7,500 rebate.",
+                      "National Grid’s ConnectedSolutions+ is offered in selected areas, confirmed by address: an installation rebate in many of them.",
                       "The two programs cannot be combined; municipal light plant towns are outside Mass Save.",
                       "Check who receives the payment and whether the manufacturer keeps a share."],
         "sources": [_MASSSAVE, _NG_CS, _NG_CSPLUS, _EVERSOURCE, _CLC, _DPU],

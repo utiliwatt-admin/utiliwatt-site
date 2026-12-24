@@ -1097,6 +1097,10 @@
       hl.classList.toggle('expired', !!(c && c.classList.contains('expired'))); hl.classList.toggle('unv', !c || c.classList.contains('unv'));
     });
   }
+  /* a figure with a last day: hidden once that day is over, and what stands in for it is shown */
+  (function () { var over = function (d) { return new Date() > new Date(d + 'T23:59:59-05:00'); };
+    $$('[data-until]').forEach(function (n) { n.hidden = over(n.dataset.until); });
+    $$('[data-after]').forEach(function (n) { n.hidden = !over(n.dataset.after); }); })();
   applyPrograms(null);
   function loadPrograms() { if (CFG.offline) return applyPrograms(null); API.call('/content/programs', null, {timeout: 6000}).then(function (r) { var m = null; (r && r.programs || []).forEach(function (p) { if (p && p.program_id) { m = m || {}; m[p.program_id] = p; } }); applyPrograms(m); }, function () { applyPrograms(null); }); }
   loadPrograms();
