@@ -327,7 +327,7 @@
       var list = (r && r.suggestions) || [];
       var exact = list.filter(function (s) { return s.precision === 'address'; });
       if (exact.length === 1 && list.length === 1) { picked = exact[0]; return confirmAddr({candidate_ref: picked.candidate_ref}); }
-      manualOffer(list.length ? 'Choose your address from the list above, or use it exactly as typed.' : 'We couldn\u2019t match this address. You can use it as typed, and we\u2019ll verify it.');
+      manualOffer(list.length ? 'Choose your address from the list above, or use it exactly as typed.' : 'We couldn\u2019t find this address in the state\u2019s list. A new home may be missing there. You can use it as typed, and we\u2019ll verify it.');
     }, function () { busy(btn, false); manualOffer('Address lookup is unavailable right now. You can use the address as typed.'); });
   }
   function manualOffer(text) {

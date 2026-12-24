@@ -568,7 +568,7 @@ def b08():
 def programs():
     """Approved program records rendered at build; server copy (GET /v1/content/programs) controls expiry at runtime."""
     return [
-        {"id": "csplus", "name": "ConnectedSolutions+", "amount": "Up to %s rebate, plus %s/kW per summer in most areas" % (F.CSPLUS_MAX_UP, F.CSPLUS_RATE),
+        {"id": "csplus", "name": "ConnectedSolutions+", "amount": "%s/kW per summer in most areas, plus an installation rebate in some" % F.CSPLUS_RATE,
          "geo": "Selected National Grid areas", "basis": "The rebate follows program terms. Summer payments follow the average power your battery delivers during events.",
          "verified": F.VERIFIED, "source": "https://www.nationalgrid.com/us/ma/connectedsolutionsplus", "src_label": "National Grid",
          "expires": None},   # owner, Dec 18: the year-end deadline is not published; expiry is server-controlled
@@ -621,6 +621,10 @@ def until(c):
     return ((_towns()["towns"].get(c["name"].lower()) or {}).get("deadline")) if c["program"] == "csplus" and c.get("up") else None
 
 
+ONE_TIME_TO = "2026-12-31"  # last day a new home can start the one-time rebate, where the town page has that footnote
+SUMMER_TO = "2030-03-31"   # last day of the select-area program on every town page (read by hand Dec 24, 2026): the summer pay goes on after the one-time rebate
+
+
 def dated(now, day, after=""):
     """Text that is right up to a day, and what stands in for it afterwards (app.js, data-until and data-after)."""
     return '<span data-until="%s">%s</span>%s' % (day, now, '<span data-after="%s" hidden>%s</span>' % (day, after) if after else "") if day else now
@@ -663,9 +667,10 @@ def b09():
     """Home: one honest best-case figure, both programs side by side (neither favored), and the address check.
     Owner, Dec 19: generalize with true figures, show the best case, stress that each town differs."""
     def amt(p):   # the $ cap is shown once, in the feature panel; the card names what the program pays
-        return "Installation rebate in many areas, plus %s/kW per summer in most areas" % F.CSPLUS_RATE if p["id"] == "csplus" else p["amount"]
+        return dated("Installation rebate in many areas, plus %s/kW per summer in most areas" % F.CSPLUS_RATE, ONE_TIME_TO,
+                     "%s/kW per summer in most areas, plus an installation rebate in some" % F.CSPLUS_RATE) if p["id"] == "csplus" else e(p["amount"])
     cards = "".join(f"""<li class="pg unv" data-prog="{p["id"]}"{(' data-expires="%s"' % p["expires"]) if p["expires"] else ""}>
- <h3>{e(p["name"])}</h3><p class="amt">{e(amt(p))}</p>
+ <h3>{e(p["name"])}</h3><p class="amt">{amt(p)}</p>
  <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>
  <div><dt>Source</dt><dd>{srcs(p)}, verified {e(p["verified"])}</dd></div></dl>
  <p class="pg-pend" hidden>{PEND}</p>
@@ -762,8 +767,8 @@ def town_card(c, top=False):
     else:
         badge, fig, prog = "Incentives", "%s/kW per summer" % F.BASE_RATE, "ConnectedSolutions &middot; %s" % e(util)
     return (f'<a class="tw{" tw-top" if top else ""}" href="cities/{c["slug"]}.html" data-town="{e(c["name"].lower())}">'
-            f'<span class="tw-b sr"{(chr(32) + "data-until=" + chr(34) + until(c) + chr(34)) if until(c) else ""}>{e(badge)}: </span><span class="tw-n">{e(c["name"])}</span>'
-            f'<span class="tw-f">{dated(e(fig), until(c), "Check your address")}</span></a>')
+            f'<span class="tw-b sr"{(chr(32) + "data-until=" + chr(34) + until(c) + chr(34)) if until(c) else ""}>{e(badge)}: </span>{'<span class="tw-b sr" data-after="%s" hidden>Summer pay: </span>' % until(c) if until(c) else ""}<span class="tw-n">{e(c["name"])}</span>'
+            f'<span class="tw-f">{dated(e(fig), until(c), "%s/kW per summer" % e(c["rate"]) if c.get("rate") else "Check your address")}</span></a>')
 
 
 def towns_live():
@@ -1530,9 +1535,11 @@ def city_programs(c):
         else:
             amt = "Up to %s rebate, plus %s/kW per summer" % (c["up"], c["rate"])
             basis = "The rebate follows program terms. Summer payments follow the average power your battery delivers during events."
+            amt = dated(e(amt), until(c), "%s/kW per summer" % e(c["rate"]))              # the one-time part ends on its own day, the summer pay stays
+            basis = dated("The rebate follows program terms. ", until(c)) + "Summer payments follow the average power your battery delivers during events."
         dl = ""   # owner decision Dec 18: no deadline notice on the public site
         cards.append(dict(id="csplus", name="ConnectedSolutions+", amt=amt, geo="Selected %s areas of %s" % (util, c["name"]), basis=basis, dl=dl,
-                          src=src, lab=util, vd=vd, exp=until(c), nosrc=bool(c.get("pending") or c.get("hold"))))
+                          src=src, lab=util, vd=vd, exp=SUMMER_TO, html=True, nosrc=bool(c.get("pending") or c.get("hold"))))
         geo2 = "%s addresses outside the selected areas" % c["name"]
         if c.get("hold") or not c.get("pending"):   # GG, Dec 20: hold towns (no CS+ figure) still show the base program outside the selected areas
           cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo=geo2, basis=base["basis"], dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
@@ -1543,8 +1550,8 @@ def city_programs(c):
         cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo="%s electric customers in %s" % (util, c["name"]), basis=base["basis"], dl="",
                           src=src or base["source"], lab=util, vd=vd, exp=None))
     li = "".join(f"""<li class="pg unv" data-prog="{p["id"]}"{(' data-expires="%s"' % p["exp"]) if p["exp"] else ""}>
- <h3>{e(p["name"])}</h3><p class="amt">{e(p["amt"])}</p>
- <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{e(p["basis"])}</dd></div>{p["dl"]}
+ <h3>{e(p["name"])}</h3><p class="amt">{p["amt"] if p.get("html") else e(p["amt"])}</p>
+ <dl><div><dt>Where</dt><dd>{e(p["geo"])}</dd></div><div><dt>Based on</dt><dd>{p["basis"] if p.get("html") else e(p["basis"])}</dd></div>{p["dl"]}
  {"" if p.get("nosrc") else f'<div><dt>Source</dt><dd><a href="{e(p["src"])}" rel="noopener" target="_blank">{e(p["lab"])}<span class="sr"> (opens in a new tab)</span></a>, verified {e(p["vd"])}</dd></div>'}</dl>
  <p class="pg-pend" hidden>{PEND}</p>
 </li>""" for p in cards)

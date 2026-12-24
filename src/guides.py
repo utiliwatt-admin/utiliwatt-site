@@ -112,7 +112,7 @@ GUIDES = [
         ],
         "takeaways": ["The base program pays $275/kW per summer on average event discharge, locked for the first 5 summers for eligible new residential installations.",
                       "Season runs June 1 to September 30; opted-out or failed events count as 0 kW.",
-                      "National Grid’s ConnectedSolutions+ is offered in selected areas, confirmed by address: an installation rebate in many of them.",
+                      "National Grid’s ConnectedSolutions+ is offered in selected areas, confirmed by address: an installation rebate in some of them.",
                       "The two programs cannot be combined; municipal light plant towns are outside Mass Save.",
                       "Check who receives the payment and whether the manufacturer keeps a share."],
         "sources": [_MASSSAVE, _NG_CS, _NG_CSPLUS, _EVERSOURCE, _CLC, _DPU],
