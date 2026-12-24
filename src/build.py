@@ -398,7 +398,7 @@ def b04():
     rows = EQ.comparison()
     by = {b: [r for r in rows if r["brand"] == b] for b in BRANDS}
     order_ok = {"FranklinWH": ["aPower 2"], "Enphase": ["IQ Battery 10C", "IQ Battery 5P"],
-                "EG4": ["WallMount 314Ah Indoor", "WallMount 314Ah All Weather", "PowerPro WallMount All Weather 280Ah"],
+                "EG4": ["WallMount 314Ah Indoor", "WallMount 314Ah All Weather", "WallMount All Weather 280Ah"],
                 "Sol-Ark": ["15K-2P Limitless", "12K-2P-LL Limitless"], "Tesla": ["Powerwall 3"]}
     photos = brand_photos()
     lg = brand_logos()
