@@ -20,7 +20,7 @@ assert all(c.get("src_date") for c in CITIES), "city overlay from GG's matrix di
 def _base_towns():
     """Dec 19 (competitor review): our two bases get their own pages. Status, utility, source and date come only from
     GG's 351-town matrix: Dedham is verified (Eversource, ConnectedSolutions, whole town); East Bridgewater is not
-    (utility depends on the address), so its page carries no figure and sends visitors to the address check."""
+    (its electricity is National Grid's, said by the owner on Dec 24), so its page carries no figure and sends visitors to the address check."""
     raw = {r["city"].lower(): r for r in json.loads((ROOT / "baseline" / "data" / "towns-matrix-351.gg.json").read_text())["towns"]}
     have = {c["slug"] for c in CITIES}
     rows = [
@@ -29,10 +29,10 @@ def _base_towns():
              local="Planning a battery here starts with the same address check as anywhere else: it confirms your utility and program before any numbers.",
              reasons=["Every address in town is served by Eversource.", "ConnectedSolutions is open across the whole town.", "Your address check confirms the program before any figure."],
              nearby=["needham", "dover", "newton"]),
-        dict(slug="east-bridgewater", name="East Bridgewater", region="on the South Shore",
-             intro="East Bridgewater is home to one of our two bases. The electric utility can depend on the exact address, so we confirm yours before showing any program or amount.",
-             local="Some addresses here may be outside Mass Save programs, so the address check comes first.",
-             reasons=["The utility can depend on the exact address.", "We confirm your program before any figure."],
+        dict(slug="east-bridgewater", name="East Bridgewater", region="on the South Shore", grid="National Grid",
+             intro="East Bridgewater is home to one of our two bases. National Grid supplies the electricity here. We confirm the programs for your home before showing any amount.",
+             local="The programs open to you depend on your home and your battery, so the address check comes first.",
+             reasons=["National Grid supplies the electricity here.", "We confirm your program before any figure."],
              nearby=["bridgewater", "cohasset", "plainville"]),
     ]
     for d in rows:
@@ -43,7 +43,7 @@ def _base_towns():
         ok = bool(r.get("verified")) and r.get("publish_status") == "publishable"
         if ok:
             assert r["program"] == "ConnectedSolutions" and r["performance_rate_usd_kw"] == 275 and not r["upfront_rebate_usd"], "base town changed in GG's matrix: " + d["name"]
-        d.update(utility=r["utility"] if ok else "Confirmed by address", program="base", up=None, rate="$275" if ok else None,
+        d.update(utility=r["utility"] if ok else d.get("grid") or "Confirmed by address", program="base", up=None, rate="$275" if ok else None,
                  deadline=False, deadline_quoted=False, facts=[], pending=not ok, hold=False,
                  src_url=r.get("official_source_url"), src_date=r.get("date_last_verified"), scope=r.get("eligibility_scope"))
         assert all(n in have for n in d["nearby"]), d["slug"]
@@ -1544,7 +1544,7 @@ def city_programs(c):
         if c.get("hold") or not c.get("pending"):   # GG, Dec 20: hold towns (no CS+ figure) still show the base program outside the selected areas
           cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo=geo2, basis=base["basis"], dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None))
     elif c.get("pending") or c.get("hold"):   # unverified town (GG matrix): the program by name, no figure, the address decides
-        cards.append(dict(id="cs", name=base["name"], amt="Program and amount confirmed for your address", geo="Depends on the utility at your address in %s" % c["name"],
+        cards.append(dict(id="cs", name=base["name"], amt="Program and amount confirmed for your address", geo=("%s electric customers in %s" % (c["grid"], c["name"])) if c.get("grid") else "Depends on the utility at your address in %s" % c["name"],
                           basis="Your utility and the program administrator confirm eligibility", dl="", src=base["source"], lab=base["src_label"], vd=base["verified"], exp=None, nosrc=True))
     else:
         cards.append(dict(id="cs", name=base["name"], amt=base["amount"], geo="%s electric customers in %s" % (util, c["name"]), basis=base["basis"], dl="",
