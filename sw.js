@@ -1,6 +1,6 @@
-/* UtiliWatt service worker, cache 2725e9b40145 */
+/* UtiliWatt service worker, cache 3a1c0d9e7b52 */
 'use strict';
-var CACHE = 'uw-2725e9b40145';
+var CACHE = 'uw-3a1c0d9e7b52';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (ev) {
   ev.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
