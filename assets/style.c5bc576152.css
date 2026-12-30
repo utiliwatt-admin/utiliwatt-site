@@ -2390,3 +2390,17 @@ body:has(#addr:focus) .bbar,body:has(#sug:not([hidden])) .bbar,body:has(#addr:fo
 @media(max-width:400px){.st1-h{gap:8px}.st1-h .lbl{white-space:nowrap;font-size:14px}.st1-h .geo{white-space:nowrap;font-size:12.5px}}
 details.ol-heat .ol-yes{grid-column:1/-1;justify-self:start;margin-top:6px;padding:4px 10px;border-radius:999px;background:var(--ok-bg);color:var(--green-d);font-size:13px;font-weight:700}
 @media(max-width:350px){details.ol-heat .ol-yes{padding:4px 8px;font-size:12px;white-space:nowrap}}
+/* Dec 30: a missing answer is said under its own field; phone text and touch targets */
+#top-hero #check input[aria-invalid=true]{border-color:var(--err);box-shadow:0 0 0 3px rgba(180,35,24,.12)}
+.f-err{margin:6px 0 0;color:var(--err);font-size:14px;font-weight:600;line-height:1.35}
+@media(max-width:899px){
+ .ft .ft-l a,.ft .ft-legal a,.crumb a,.lg-toc a{display:inline-flex;align-items:center;min-height:44px}
+ .ft .ft-fine,.ft .ft-fine p,.ft .ft-fine a{font-size:14px}
+ #com .tw,.tw{min-height:44px}
+ #top-hero #check .hint,#top-hero #check .fine{font-size:14px}
+ #top-hero #check .ig .opt>span b,#top-hero #check #wz-body .tg .tg-l{font-size:13px}
+ .inc-l,.inc-up,.inc-cap,.inc-k,.tw-f,.tw-k,.fine,.gd-m,.gd-go,.rail-c,.now-t,.sea-m,.sea-m *,.sea-ft,.inst-n,.who,.ol-k,.ol-more,.faq-k,.faq-l,.lc-k,.lc-why,.lc-g,.cc-u,.gd-kick,.gd-k,.gd-keys,.lg-toc,.lg-n,.lg-n *,.lg-tn,.ca-eye,.ca-note,.ca-note a,.ca-ct,.st1-h .geo{font-size:14px!important}
+ .inc-tiers .inc-up,.dg-n,.dg-pl{font-size:13px!important}
+ #hd .logo{min-height:44px;display:inline-flex;align-items:center}
+ .lv-go,.gd-src a{min-height:44px;display:inline-flex;align-items:center}
+}
