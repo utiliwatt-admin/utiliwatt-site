@@ -306,7 +306,7 @@
     if (!list.length) { ul.innerHTML = '<li role="option" aria-disabled="true" class="none">No match yet. Keep typing, or continue with the address as typed.</li>'; }
     else ul.innerHTML = list.map(function (s, i) { return '<li role="option" id="sg-' + i + '" data-i="' + i + '" aria-selected="false">' + esc(s.line1) + '<span class="s2">' + esc(s.town + ', MA ' + s.zip) + (s.precision !== 'address' ? ' · street only' : '') + '</span></li>'; }).join('');
     ul.hidden = false; inp.setAttribute('aria-expanded', 'true');
-    say(list.length ? list.length + (list.length === 1 ? ' suggestion' : ' suggestions') + '. Use the arrow keys to choose.' : 'No matching addresses yet.');
+    say(list.length ? list.length + (list.length === 1 ? ' suggestion. ' : ' suggestions. ') + (matchMedia('(pointer: coarse)').matches ? 'Tap your address.' : 'Use the arrow keys to choose.') : 'No matching addresses yet.');
   }
   function mark(items) { items.forEach(function (li, i) { li.setAttribute('aria-selected', i === active ? 'true' : 'false'); }); $('#addr').setAttribute('aria-activedescendant', active >= 0 ? 'sg-' + active : ''); }
   function closeSug() { var ul = $('#sug'), inp = $('#addr'); if (!ul) return; ul.hidden = true; ul.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); active = -1; }
@@ -569,12 +569,12 @@
     CONTACT = {fn: fn.value.trim(), ph: ph.value.trim(), em: em ? em.value.trim() : '', pref: val('pref'), cb: val('cb'), auth: auth.checked, auto: $('#auto').checked};
     S.chosen = val('opt'); save();
     var bad = [];
-    [fn, ph].concat(em ? [em] : []).forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    $$('.f-err', body).forEach(function (x) { x.remove(); }); [fn, ph, auth].concat(em ? [em] : []).forEach(function (x) { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }); if (em) em.setAttribute('aria-describedby', 'em-h');
     if (!CONTACT.fn) { fn.setAttribute('aria-invalid', 'true'); bad.push([fn, 'Enter your first name.']); }
     if (CONTACT.ph.replace(/\D/g, '').replace(/^1/, '').length !== 10) { ph.setAttribute('aria-invalid', 'true'); bad.push([ph, 'Enter a 10-digit US mobile number.']); }
     if (CONTACT.em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CONTACT.em)) { em.setAttribute('aria-invalid', 'true'); bad.push([em, 'Check the email address, or leave it empty.']); }
-    if (!CONTACT.auth) bad.push([auth, 'Check the box so we may contact you.']);
-    if (bad.length) { say(bad.map(function (b) { return b[1]; }).join(' ')); bad[0][0].focus(); return; }
+    if (!CONTACT.auth) { auth.setAttribute('aria-invalid', 'true'); bad.push([auth, 'Check the box so we may contact you.']); }
+    if (bad.length) { bad.forEach(function (b) { var p = document.createElement('p'), id = b[0].id + '-err', at = b[0].closest('.chk') || b[0]; p.className = 'f-err'; p.id = id; p.textContent = b[1]; at.insertAdjacentElement('afterend', p); b[0].setAttribute('aria-describedby', id); }); say(bad.length === 1 ? bad[0][1] : bad.length + ' answers are missing or need a check.'); bad[0][0].focus({preventScroll: true}); (bad[0][0].closest('.q, .chk') || bad[0][0]).scrollIntoView({block: 'center'}); return; }
     idemKey = idemKey || uuid();   // one key per request: retries and double taps replay, never duplicate
     var btn = nav.querySelector('[data-act=next]'); sending = true; busy(btn, true); say('Sending your request\u2026');
     var req = SHORT ? {property_ref: S.property_ref, answers: answers()} : {property_ref: S.property_ref, sizing_ref: S.sizing_ref, reco_ref: S.reco_ref, selected_option_id: S.chosen,
@@ -742,7 +742,7 @@
   /* GG live audit, Dec 19: on phones and tablets the button sits in the header (#totop-h), never over content */
   var tts = $$('#totop, #totop-h');
   if (tts.length) {
-    var ttS = function () { var on = window.scrollY > window.innerHeight * 1.2;
+    var ttY = 0, ttS = function () { var y = window.scrollY, on = y > window.innerHeight * 1.2 && y < ttY; if (Math.abs(y - ttY) < 4 && y > 0) return; ttY = y;
       tts.forEach(function (t) { t.classList.toggle('on', on); if (t.id === 'totop-h') { t.tabIndex = on ? 0 : -1; t.setAttribute('aria-hidden', on ? 'false' : 'true'); } }); };
     window.addEventListener('scroll', ttS, { passive: true }); ttS();
     tts.forEach(function (tt) { tt.addEventListener('click', function (e) {
@@ -1098,9 +1098,11 @@
     });
   }
   /* a figure with a last day: hidden once that day is over, and what stands in for it is shown */
-  (function () { var over = function (d) { return new Date() > new Date(d + 'T23:59:59-05:00'); };
+  function datedNow() { var over = function (d) { return new Date() > new Date(d + 'T23:59:59-05:00'); };
     $$('[data-until]').forEach(function (n) { n.hidden = over(n.dataset.until); });
-    $$('[data-after]').forEach(function (n) { n.hidden = !over(n.dataset.after); }); })();
+    $$('[data-after]').forEach(function (n) { n.hidden = !over(n.dataset.after); });
+    var y = $('#yr'); if (y) y.textContent = Math.max(new Date().getFullYear(), +y.textContent || 0); }
+  datedNow(); addEventListener('pageshow', datedNow); document.addEventListener('visibilitychange', datedNow);
   applyPrograms(null);
   function loadPrograms() { if (CFG.offline) return applyPrograms(null); API.call('/content/programs', null, {timeout: 6000}).then(function (r) { var m = null; (r && r.programs || []).forEach(function (p) { if (p && p.program_id) { m = m || {}; m[p.program_id] = p; } }); applyPrograms(m); }, function () { applyPrograms(null); }); }
   loadPrograms();

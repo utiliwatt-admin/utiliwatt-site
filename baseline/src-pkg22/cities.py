@@ -8,7 +8,7 @@ from facts import VERIFIED  # single source (facts.py)
 CITIES = [
  dict(slug="medford", name="Medford", utility="National Grid", program="csplus", up="$7,500", rate="$300", deadline=False,
       region="north of Boston",
-      intro="Medford is one of the few places in Massachusetts where National Grid offers its top ConnectedSolutions+ rebate. If your home is in one of the selected areas, a battery here can qualify for more incentive money than almost anywhere else in the state.",
+      intro="Parts of Medford are in National Grid's ConnectedSolutions+ program. Your address decides which program applies.",
       local="In Medford, the goal is usually the same: keep the heat, the fridge and the Wi-Fi on, and find out exactly what the address qualifies for.",
       facts=[],
       reasons=["One of the few towns with National Grid’s top ConnectedSolutions+ rebate.", 'Keep the heat, the fridge and the Wi-Fi on through an outage.', 'We check exactly what your address qualifies for.'],

@@ -75,7 +75,7 @@ GUIDES = [
         "description": "How Mass Save’s battery program pays per kW in summer events, who qualifies, and how National Grid’s ConnectedSolutions+ differs in select areas.",
         "kicker": "Incentives",
         "minutes": 6,
-        "lede": "ConnectedSolutions pays Massachusetts homeowners for letting their battery help the grid on summer peak days. National Grid’s ConnectedSolutions+ adds an installation rebate in select areas. Here is how both work, using only what the program sponsors publish.",
+        "lede": "ConnectedSolutions pays Massachusetts homeowners for letting their battery help the grid on summer peak days. National Grid’s ConnectedSolutions+ can include an installation rebate where it is still offered. Here is how both work, using only what the program sponsors publish.",
         "sections": [
             {"h": "What ConnectedSolutions is",
              "p": ["ConnectedSolutions is the Mass Save battery program for residential electric customers of National Grid, Eversource or Cape Light Compact. When demand on the grid peaks in summer, the program calls events. During an event, your enrolled battery shares stored energy to ease demand on the grid, and you are paid for the contribution.",
@@ -112,7 +112,7 @@ GUIDES = [
         ],
         "takeaways": ["The base program pays $275/kW per summer on average event discharge, locked for the first 5 summers for eligible new residential installations.",
                       "Season runs June 1 to September 30; opted-out or failed events count as 0 kW.",
-                      "National Grid’s ConnectedSolutions+ is offered in selected areas, confirmed by address: an installation rebate in some of them.",
+                      "National Grid’s ConnectedSolutions+ is offered in selected areas, confirmed by address, and can include an installation rebate where it is still offered.",
                       "The two programs cannot be combined; municipal light plant towns are outside Mass Save.",
                       "Check who receives the payment and whether the manufacturer keeps a share."],
         "sources": [_MASSSAVE, _NG_CS, _NG_CSPLUS, _EVERSOURCE, _CLC, _DPU],

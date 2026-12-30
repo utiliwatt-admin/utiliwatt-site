@@ -685,9 +685,9 @@ def b09():
  <p class="sub">{INC_HOME_SUB}</p>
  <div class="inc-g">
   <div class="inc-hl unv" data-prog-hl="csplus">
-   <p class="inc-k">Best-case rebates right now</p>
+   <p class="inc-k">Highest rebate available</p>
    {inc_tiers()}
-   <p class="inc-cap">{icon("bolt")}<span>ConnectedSolutions+ installation rebates in select National Grid areas</span></p>
+   <p class="inc-cap">{icon("bolt")}<span>ConnectedSolutions+ installation rebate in select National Grid areas</span></p>
    <p class="inc-q inc-all">{icon("pin")}<span><strong>{e(INC_ALL.split(" may ")[0])}</strong> may {e(INC_ALL.split(" may ", 1)[1])}</span></p>
    <ul class="inc-pts">{pts}</ul>
    <a class="btn primary to-wz" href="#check" data-cta>Check My Incentives</a>
@@ -795,8 +795,8 @@ def towns_live():
     return f"""<section class="blk tw-sec" id="communities" aria-labelledby="h-com">
 <div class="wrap">
  <div class="tw-h">
-  <div><p class="tw-k">Live</p><h2 id="h-com">{e(F.AREAS_HEADING)}</h2>
-  <p class="sub">Each town is checked on a regular schedule. Tap a town to see its incentives.</p></div>
+  <div><p class="tw-k">By town</p><h2 id="h-com">{e(F.AREAS_HEADING)}</h2>
+  <p class="sub">Tap a town to see its incentives.</p></div>
   <div class="tw-s" role="search">
    <label for="tw-q" class="sr">Find your town</label>
    <span class="tw-s-ic" aria-hidden="true">{icon("pin")}</span>
