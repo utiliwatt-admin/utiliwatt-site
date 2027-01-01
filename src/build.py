@@ -5,7 +5,7 @@ production  -> out/production/ refuses to build unless UW_API_BASE (https, Codex
                API mode = live. (Nothing is deployed from here: GG publishes.)
 
 Facts come from the baseline single sources (baseline/src-pkg22: facts, cities, equipment). Nothing factual is typed here."""
-import os, sys, re, json, html, shutil, pathlib, hashlib, datetime
+import os, sys, re, json, html, shutil, pathlib, hashlib, datetime, zoneinfo
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 BASE_SRC = ROOT / "baseline" / "src-pkg22"
@@ -625,8 +625,14 @@ ONE_TIME_TO = "2026-12-31"  # last day a new home can start the one-time rebate,
 SUMMER_TO = "2030-03-31"   # last day of the select-area program on every town page (read by hand Dec 24, 2026): the summer pay goes on after the one-time rebate
 
 
+def ended(day):
+    return bool(day) and day < datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York")).date().isoformat()
+
+
 def dated(now, day, after=""):
     """Text that is right up to a day, and what stands in for it afterwards (app.js, data-until and data-after)."""
+    if ended(day):                                              # the page is built after that day: only what is true now is written
+        return after
     return '<span data-until="%s">%s</span>%s' % (day, now, '<span data-after="%s" hidden>%s</span>' % (day, after) if after else "") if day else now
 
 
@@ -644,7 +650,7 @@ def inc_tiers():
     best = max(rest, key=lambda a: int(re.sub(r"\D", "", a)), default="")
     tiers = "".join(f'<div class="inc-t inc-t{i + 1}"{(chr(32) + "data-until=" + chr(34) + day + chr(34)) if day and i else ""}><span class="inc-up">Up to</span>'
                     f'<span class="inc-n">{dated(e(a), None if i else day, e(best))}</span><span class="inc-l">{labels[min(i, 1)]}</span></div>'
-                    for i, a in enumerate(amts[:2]))
+                    for i, a in enumerate(amts[:2]) if not (i and ended(day)))
     return f'<div class="inc-fig inc-tiers">{tiers}</div>'
 
 
@@ -756,6 +762,13 @@ def b10r():
 </div></section>"""
 
 
+def badge_sr(c, badge):
+    day = until(c)
+    if ended(day):
+        return '<span class="tw-b sr">Summer pay: </span>'
+    return '<span class="tw-b sr"%s>%s: </span>%s' % (' data-until="%s"' % day if day else "", e(badge), '<span class="tw-b sr" data-after="%s" hidden>Summer pay: </span>' % day if day else "")
+
+
 def town_card(c, top=False):
     """One town in the live towns carousel (owner, Dec 19). Only verified figures; held or unverified towns get no
     figure, only a positive invitation to check the address. The card opens the town's own page."""
@@ -767,7 +780,7 @@ def town_card(c, top=False):
     else:
         badge, fig, prog = "Incentives", "%s/kW per summer" % F.BASE_RATE, "ConnectedSolutions &middot; %s" % e(util)
     return (f'<a class="tw{" tw-top" if top else ""}" href="cities/{c["slug"]}.html" data-town="{e(c["name"].lower())}">'
-            f'<span class="tw-b sr"{(chr(32) + "data-until=" + chr(34) + until(c) + chr(34)) if until(c) else ""}>{e(badge)}: </span>{'<span class="tw-b sr" data-after="%s" hidden>Summer pay: </span>' % until(c) if until(c) else ""}<span class="tw-n">{e(c["name"])}</span>'
+            f'{badge_sr(c, badge)}<span class="tw-n">{e(c["name"])}</span>'
             f'<span class="tw-f">{dated(e(fig), until(c), "%s/kW per summer" % e(c["rate"]) if c.get("rate") else "Check your address")}</span></a>')
 
 
